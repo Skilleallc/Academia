@@ -8,6 +8,8 @@ import Index from "./pages/Index";
 import RecruitmentPage from "./pages/Recruitment";
 import TrainingPage from "./pages/Training";
 import AcademyPage from "./pages/Academy";
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -23,6 +25,8 @@ const App = () => (
           <Route path="/recruitment" element={<RecruitmentPage />} />
           <Route path="/training" element={<TrainingPage />} />
           <Route path="/academy" element={<AcademyPage />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

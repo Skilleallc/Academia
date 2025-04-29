@@ -1,0 +1,205 @@
+
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { z } from "zod";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
+import { 
+  Form, 
+  FormControl, 
+  FormField, 
+  FormItem, 
+  FormLabel, 
+  FormMessage 
+} from "@/components/ui/form";
+import { UserPlus } from "lucide-react";
+import { toast } from "sonner";
+
+const formSchema = z.object({
+  name: z.string().min(2, "El nombre debe tener al menos 2 caracteres"),
+  email: z.string().email("Ingresa un correo electrónico válido"),
+  password: z.string().min(6, "La contraseña debe tener al menos 6 caracteres"),
+  confirmPassword: z.string(),
+  acceptTerms: z.boolean().refine(value => value === true, {
+    message: "Debes aceptar los términos y condiciones"
+  })
+}).refine(data => data.password === data.confirmPassword, {
+  message: "Las contraseñas no coinciden",
+  path: ["confirmPassword"]
+});
+
+type FormValues = z.infer<typeof formSchema>;
+
+const Signup = () => {
+  const [isLoading, setIsLoading] = useState(false);
+
+  const form = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+      acceptTerms: false
+    }
+  });
+
+  const onSubmit = async (data: FormValues) => {
+    setIsLoading(true);
+    try {
+      // Aquí se conectaría con un backend para registrar al usuario
+      console.log("Usuario registrado:", data);
+      
+      // Simulamos una respuesta exitosa
+      setTimeout(() => {
+        toast.success("¡Registro exitoso! Bienvenido/a.");
+        setIsLoading(false);
+      }, 1000);
+      
+    } catch (error) {
+      toast.error("Error al registrar usuario");
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="container mx-auto px-4 py-12">
+      <div className="max-w-md mx-auto bg-white p-8 rounded-lg shadow-md">
+        <div className="text-center mb-6">
+          <h1 className="text-3xl font-bold">Crear una cuenta</h1>
+          <p className="text-muted-foreground mt-2">Completa los siguientes campos para registrarte</p>
+        </div>
+        
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+            <FormField
+              control={form.control}
+              name="name"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Nombre Completo</FormLabel>
+                  <FormControl>
+                    <Input 
+                      placeholder="Juan Pérez" 
+                      disabled={isLoading}
+                      {...field} 
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            
+            <FormField
+              control={form.control}
+              name="email"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Correo Electrónico</FormLabel>
+                  <FormControl>
+                    <Input 
+                      placeholder="nombre@ejemplo.com" 
+                      type="email"
+                      disabled={isLoading}
+                      {...field} 
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            
+            <FormField
+              control={form.control}
+              name="password"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Contraseña</FormLabel>
+                  <FormControl>
+                    <Input 
+                      placeholder="••••••••" 
+                      type="password" 
+                      disabled={isLoading}
+                      {...field} 
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            
+            <FormField
+              control={form.control}
+              name="confirmPassword"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Confirmar Contraseña</FormLabel>
+                  <FormControl>
+                    <Input 
+                      placeholder="••••••••" 
+                      type="password" 
+                      disabled={isLoading}
+                      {...field} 
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            
+            <FormField
+              control={form.control}
+              name="acceptTerms"
+              render={({ field }) => (
+                <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                  <FormControl>
+                    <Checkbox 
+                      checked={field.value} 
+                      onCheckedChange={field.onChange}
+                      disabled={isLoading}
+                    />
+                  </FormControl>
+                  <div className="space-y-1 leading-none">
+                    <FormLabel>
+                      Acepto los <Link to="/terms" className="text-primary hover:underline">términos y condiciones</Link>
+                    </FormLabel>
+                    <FormMessage />
+                  </div>
+                </FormItem>
+              )}
+            />
+
+            <Button 
+              type="submit" 
+              className="w-full mt-6"
+              disabled={isLoading}
+            >
+              {isLoading ? (
+                <span>Cargando...</span>
+              ) : (
+                <>
+                  <UserPlus size={18} className="mr-2" />
+                  <span>Crear Cuenta</span>
+                </>
+              )}
+            </Button>
+          </form>
+        </Form>
+
+        <div className="mt-6 text-center">
+          <p>
+            ¿Ya tienes una cuenta?{" "}
+            <Link to="/login" className="text-primary hover:underline font-medium">
+              Iniciar Sesión
+            </Link>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Signup;
