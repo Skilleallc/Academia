@@ -4,25 +4,25 @@ import ServiceCard from "./ServiceCard";
 
 const services = [
   {
-    title: "Recruitment Services",
-    description: "Connecting top talent with leading companies. We help both clients find the perfect candidates and job seekers find their dream roles.",
+    title: "Servicios de Reclutamiento",
+    description: "Conectamos talento de alto nivel con empresas líderes. Ayudamos a clientes a encontrar candidatos ideales y a los buscadores de empleo a encontrar sus trabajos soñados.",
     icon: BriefcaseBusiness,
     link: "/recruitment",
-    linkText: "Learn More",
+    linkText: "Más información",
   },
   {
-    title: "Interview Training",
-    description: "Comprehensive training on how to prepare for and excel in job interviews, including mock interviews, resume building, and salary negotiation.",
+    title: "Formación para Entrevistas",
+    description: "Entrenamiento completo sobre cómo prepararse y destacar en entrevistas de trabajo, incluidas entrevistas simuladas, creación de CV y negociación salarial.",
     icon: Users,
     link: "/training",
-    linkText: "Explore Courses",
+    linkText: "Explorar Cursos",
   },
   {
-    title: "Career Academy",
-    description: "Intensive programs to build skills and improve English proficiency, significantly enhancing your employability in the global job market.",
+    title: "Academia Profesional",
+    description: "Programas intensivos para desarrollar habilidades y mejorar el dominio del inglés, aumentando significativamente tu empleabilidad en el mercado laboral global.",
     icon: GraduationCap,
     link: "/academy",
-    linkText: "Join Academy",
+    linkText: "Unirse a la Academia",
   },
 ];
 
@@ -31,9 +31,9 @@ const ServiceSection = () => {
     <section className="py-20 bg-white">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Our Services</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">Nuestros Servicios</h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Comprehensive solutions to launch your career to new heights through recruitment, training, and skill development.
+            Soluciones integrales para impulsar tu carrera a nuevas alturas a través del reclutamiento, la formación y el desarrollo de habilidades.
           </p>
         </div>
         

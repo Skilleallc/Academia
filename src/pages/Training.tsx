@@ -10,25 +10,25 @@ import { Book, Pencil, Users } from "lucide-react";
 const TrainingPage = () => {
   const courses = [
     {
-      title: "Interview Mastery",
-      description: "Learn techniques to excel in job interviews, including preparation strategies, question handling, and follow-up.",
-      duration: "4 weeks",
+      title: "Dominio de Entrevistas",
+      description: "Aprende técnicas para destacar en entrevistas de trabajo, incluyendo estrategias de preparación, manejo de preguntas y seguimiento.",
+      duration: "4 semanas",
       icon: Users,
-      level: "All levels",
+      level: "Todos los niveles",
     },
     {
-      title: "Resume Building Workshop",
-      description: "Create a standout resume that highlights your skills and experiences in the most effective way.",
-      duration: "2 weeks",
+      title: "Taller de Creación de CV",
+      description: "Crea un CV destacado que resalte tus habilidades y experiencias de la manera más efectiva.",
+      duration: "2 semanas",
       icon: Pencil,
-      level: "Beginner to Intermediate",
+      level: "Principiante a Intermedio",
     },
     {
-      title: "Salary Negotiation Skills",
-      description: "Develop the confidence and techniques to negotiate your compensation package effectively.",
-      duration: "3 weeks",
+      title: "Habilidades de Negociación Salarial",
+      description: "Desarrolla la confianza y las técnicas para negociar tu paquete de compensación de manera efectiva.",
+      duration: "3 semanas",
       icon: Book,
-      level: "Intermediate to Advanced",
+      level: "Intermedio a Avanzado",
     },
   ];
 
@@ -37,10 +37,10 @@ const TrainingPage = () => {
       <Navbar />
       
       <Hero
-        title="Interview Training Programs"
-        subtitle="Comprehensive training to help you prepare for and excel in job interviews, boosting your chances of landing your dream role."
+        title="Programas de Formación para Entrevistas"
+        subtitle="Entrenamiento completo para ayudarte a prepararte y destacar en entrevistas de trabajo, aumentando tus posibilidades de conseguir tu trabajo ideal."
         ctaLink="/contact"
-        ctaText="Enroll Now"
+        ctaText="Inscríbete Ahora"
         bgClass="bg-gradient-to-r from-blue-50 to-green-50"
       />
       
@@ -48,9 +48,9 @@ const TrainingPage = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl font-bold mb-6">Why Interview Training Matters</h2>
+              <h2 className="text-3xl font-bold mb-6">Por Qué Importa la Formación para Entrevistas</h2>
               <p className="text-gray-700 mb-6">
-                Even the most qualified candidates can struggle to secure jobs if they don't perform well in interviews. Our training programs equip you with the skills and confidence to showcase your abilities effectively.
+                Incluso los candidatos más cualificados pueden tener dificultades para asegurar empleos si no se desempeñan bien en las entrevistas. Nuestros programas de formación te equipan con las habilidades y la confianza para mostrar tus capacidades de manera efectiva.
               </p>
               <div className="space-y-4 mb-8">
                 <div className="flex items-start gap-3">
@@ -59,7 +59,7 @@ const TrainingPage = () => {
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
                   </div>
-                  <p className="text-gray-700">Learn to communicate your value effectively</p>
+                  <p className="text-gray-700">Aprende a comunicar tu valor de manera efectiva</p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="bg-primary/10 rounded-full p-1 mt-1">
@@ -67,7 +67,7 @@ const TrainingPage = () => {
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
                   </div>
-                  <p className="text-gray-700">Practice through mock interviews with industry experts</p>
+                  <p className="text-gray-700">Practica a través de entrevistas simuladas con expertos de la industria</p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="bg-primary/10 rounded-full p-1 mt-1">
@@ -75,14 +75,14 @@ const TrainingPage = () => {
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
                   </div>
-                  <p className="text-gray-700">Receive personalized feedback and improvement strategies</p>
+                  <p className="text-gray-700">Recibe retroalimentación personalizada y estrategias de mejora</p>
                 </div>
               </div>
             </div>
             <div className="order-first md:order-last">
               <img 
                 src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" 
-                alt="Interview training" 
+                alt="Formación para entrevistas" 
                 className="rounded-lg shadow-lg w-full h-auto object-cover"
               />
             </div>
@@ -93,9 +93,9 @@ const TrainingPage = () => {
       <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Our Training Courses</h2>
+            <h2 className="text-3xl font-bold mb-4">Nuestros Cursos de Formación</h2>
             <p className="text-gray-700 max-w-3xl mx-auto">
-              Comprehensive courses designed to prepare you for every aspect of the job interview process.
+              Cursos completos diseñados para prepararte para cada aspecto del proceso de entrevista laboral.
             </p>
           </div>
           
@@ -108,13 +108,13 @@ const TrainingPage = () => {
                   </div>
                   <CardTitle>{course.title}</CardTitle>
                   <CardDescription>
-                    Duration: {course.duration} | Level: {course.level}
+                    Duración: {course.duration} | Nivel: {course.level}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <p className="text-gray-700 mb-6">{course.description}</p>
                   <Button asChild variant="outline" className="w-full">
-                    <Link to="/contact">Learn More</Link>
+                    <Link to="/contact">Más Información</Link>
                   </Button>
                 </CardContent>
               </Card>
@@ -129,38 +129,38 @@ const TrainingPage = () => {
             <div className="order-last md:order-first">
               <img 
                 src="https://images.unsplash.com/photo-1552581234-26160f608093?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" 
-                alt="Training methodology" 
+                alt="Metodología de formación" 
                 className="rounded-lg shadow-lg w-full h-auto object-cover"
               />
             </div>
             <div>
-              <h2 className="text-3xl font-bold mb-6">Our Training Methodology</h2>
+              <h2 className="text-3xl font-bold mb-6">Nuestra Metodología de Formación</h2>
               <p className="text-gray-700 mb-6">
-                We combine theoretical knowledge with practical experience to ensure you're fully prepared for real-world interviews.
+                Combinamos conocimiento teórico con experiencia práctica para asegurar que estés completamente preparado para entrevistas reales.
               </p>
               <div className="space-y-6">
                 <div>
-                  <h3 className="font-semibold text-xl mb-2">Learn</h3>
+                  <h3 className="font-semibold text-xl mb-2">Aprender</h3>
                   <p className="text-gray-700">
-                    Study interview techniques, common questions, and industry-specific preparation through our comprehensive materials.
+                    Estudia técnicas de entrevista, preguntas comunes y preparación específica para la industria a través de nuestros materiales completos.
                   </p>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-xl mb-2">Practice</h3>
+                  <h3 className="font-semibold text-xl mb-2">Practicar</h3>
                   <p className="text-gray-700">
-                    Participate in mock interviews with industry professionals who provide realistic interview experiences.
+                    Participa en entrevistas simuladas con profesionales de la industria que proporcionan experiencias de entrevista realistas.
                   </p>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-xl mb-2">Review</h3>
+                  <h3 className="font-semibold text-xl mb-2">Revisar</h3>
                   <p className="text-gray-700">
-                    Receive detailed feedback and personalized improvement plans to enhance your performance.
+                    Recibe retroalimentación detallada y planes de mejora personalizados para mejorar tu desempeño.
                   </p>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-xl mb-2">Master</h3>
+                  <h3 className="font-semibold text-xl mb-2">Dominar</h3>
                   <p className="text-gray-700">
-                    Apply what you've learned through continued practice until interview excellence becomes second nature.
+                    Aplica lo que has aprendido a través de la práctica continua hasta que la excelencia en entrevistas se convierta en algo natural.
                   </p>
                 </div>
               </div>
@@ -171,12 +171,12 @@ const TrainingPage = () => {
       
       <section className="py-16 bg-primary">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">Ready to Ace Your Next Interview?</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">¿Listo para Destacar en Tu Próxima Entrevista?</h2>
           <p className="text-lg text-white/90 max-w-3xl mx-auto mb-10">
-            Enroll in our training programs and boost your confidence and interview performance.
+            Inscríbete en nuestros programas de formación y aumenta tu confianza y desempeño en entrevistas.
           </p>
           <Button asChild size="lg" variant="secondary">
-            <Link to="/contact">Enroll Today</Link>
+            <Link to="/contact">Inscríbete Hoy</Link>
           </Button>
         </div>
       </section>

@@ -6,44 +6,44 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { Book, BookOpen, GraduationCap, School } from "lucide-react";
+import { Book, BookOpen, GraduationCap, School, Users } from "lucide-react";
 
 const AcademyPage = () => {
   const programs = [
     {
-      title: "Professional English",
-      description: "Intensive English language training focusing on business and professional communication.",
-      duration: "12 weeks",
+      title: "Inglés Profesional",
+      description: "Entrenamiento intensivo de inglés enfocado en comunicación empresarial y profesional.",
+      duration: "12 semanas",
       icon: Book,
       features: [
-        "Business vocabulary and terminology",
-        "Email and professional writing",
-        "Presentation and public speaking",
-        "Job interview language skills"
+        "Vocabulario empresarial y terminología",
+        "Correos electrónicos y escritura profesional",
+        "Presentaciones y hablar en público",
+        "Habilidades lingüísticas para entrevistas de trabajo"
       ]
     },
     {
-      title: "Technical Skills Development",
-      description: "Develop in-demand technical skills that make you more attractive to employers.",
-      duration: "16 weeks",
+      title: "Desarrollo de Habilidades Técnicas",
+      description: "Desarrolla habilidades técnicas demandadas que te hacen más atractivo para los empleadores.",
+      duration: "16 semanas",
       icon: GraduationCap,
       features: [
-        "Programming fundamentals",
-        "Data analysis basics",
-        "Digital marketing skills",
-        "Project management methodologies"
+        "Fundamentos de programación",
+        "Conceptos básicos de análisis de datos",
+        "Habilidades de marketing digital",
+        "Metodologías de gestión de proyectos"
       ]
     },
     {
-      title: "Career Readiness Program",
-      description: "Comprehensive preparation for entering or advancing in the professional world.",
-      duration: "8 weeks",
+      title: "Programa de Preparación Profesional",
+      description: "Preparación integral para ingresar o avanzar en el mundo profesional.",
+      duration: "8 semanas",
       icon: School,
       features: [
-        "Resume and portfolio building",
-        "Professional networking",
-        "Career planning and goal setting",
-        "Work culture and professional etiquette"
+        "Creación de CV y portafolio",
+        "Networking profesional",
+        "Planificación de carrera y establecimiento de objetivos",
+        "Cultura laboral y etiqueta profesional"
       ]
     },
   ];
@@ -53,10 +53,10 @@ const AcademyPage = () => {
       <Navbar />
       
       <Hero
-        title="Career Academy"
-        subtitle="Intensive programs to build skills and improve English proficiency, significantly enhancing your employability in the global job market."
+        title="Academia Profesional"
+        subtitle="Programas intensivos para desarrollar habilidades y mejorar el dominio del inglés, aumentando significativamente tu empleabilidad en el mercado laboral global."
         ctaLink="/contact"
-        ctaText="Apply Now"
+        ctaText="Solicitar Ahora"
         bgClass="bg-gradient-to-r from-green-50 to-blue-50"
       />
       
@@ -64,9 +64,9 @@ const AcademyPage = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl font-bold mb-6">Transform Your Career Prospects</h2>
+              <h2 className="text-3xl font-bold mb-6">Transforma tus Perspectivas Profesionales</h2>
               <p className="text-gray-700 mb-6">
-                Our Career Academy offers intensive training programs designed to develop crucial skills that employers are looking for, with a special focus on English language proficiency and professional communication.
+                Nuestra Academia Profesional ofrece programas de formación intensiva diseñados para desarrollar habilidades cruciales que los empleadores están buscando, con especial énfasis en el dominio del idioma inglés y la comunicación profesional.
               </p>
               <div className="space-y-4 mb-8">
                 <div className="flex items-start gap-3">
@@ -75,7 +75,7 @@ const AcademyPage = () => {
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
                   </div>
-                  <p className="text-gray-700">Expert instructors with industry experience</p>
+                  <p className="text-gray-700">Instructores expertos con experiencia en la industria</p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="bg-primary/10 rounded-full p-1 mt-1">
@@ -83,7 +83,7 @@ const AcademyPage = () => {
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
                   </div>
-                  <p className="text-gray-700">Small class sizes for personalized attention</p>
+                  <p className="text-gray-700">Clases pequeñas para atención personalizada</p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="bg-primary/10 rounded-full p-1 mt-1">
@@ -91,7 +91,7 @@ const AcademyPage = () => {
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
                   </div>
-                  <p className="text-gray-700">Practical, hands-on learning with real-world applications</p>
+                  <p className="text-gray-700">Aprendizaje práctico y aplicado con aplicaciones en el mundo real</p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="bg-primary/10 rounded-full p-1 mt-1">
@@ -99,17 +99,17 @@ const AcademyPage = () => {
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
                   </div>
-                  <p className="text-gray-700">Job placement assistance upon completion</p>
+                  <p className="text-gray-700">Asistencia para la colocación laboral al finalizar</p>
                 </div>
               </div>
               <Button asChild>
-                <Link to="/contact">Learn More About Our Academy</Link>
+                <Link to="/contact">Más Información Sobre Nuestra Academia</Link>
               </Button>
             </div>
             <div className="order-first md:order-last">
               <img 
                 src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" 
-                alt="Academy training" 
+                alt="Formación académica" 
                 className="rounded-lg shadow-lg w-full h-auto object-cover"
               />
             </div>
@@ -120,17 +120,17 @@ const AcademyPage = () => {
       <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Our Academy Programs</h2>
+            <h2 className="text-3xl font-bold mb-4">Nuestros Programas Académicos</h2>
             <p className="text-gray-700 max-w-3xl mx-auto">
-              Comprehensive programs designed to build the skills you need for career success.
+              Programas completos diseñados para desarrollar las habilidades que necesitas para el éxito profesional.
             </p>
           </div>
           
           <Tabs defaultValue="program1" className="w-full">
             <TabsList className="grid w-full grid-cols-3 mb-8">
-              <TabsTrigger value="program1">Professional English</TabsTrigger>
-              <TabsTrigger value="program2">Technical Skills</TabsTrigger>
-              <TabsTrigger value="program3">Career Readiness</TabsTrigger>
+              <TabsTrigger value="program1">Inglés Profesional</TabsTrigger>
+              <TabsTrigger value="program2">Habilidades Técnicas</TabsTrigger>
+              <TabsTrigger value="program3">Preparación Profesional</TabsTrigger>
             </TabsList>
             
             {programs.map((program, index) => (
@@ -141,12 +141,12 @@ const AcademyPage = () => {
                       <program.icon size={24} className="text-primary" />
                     </div>
                     <CardTitle className="text-2xl">{program.title}</CardTitle>
-                    <CardDescription>Duration: {program.duration}</CardDescription>
+                    <CardDescription>Duración: {program.duration}</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <p className="text-gray-700 mb-6">{program.description}</p>
                     <div className="mb-6">
-                      <h4 className="font-semibold mb-3">Program Features:</h4>
+                      <h4 className="font-semibold mb-3">Características del Programa:</h4>
                       <ul className="space-y-2">
                         {program.features.map((feature, idx) => (
                           <li key={idx} className="flex items-start gap-2">
@@ -159,7 +159,7 @@ const AcademyPage = () => {
                       </ul>
                     </div>
                     <Button asChild>
-                      <Link to="/contact">Apply for this Program</Link>
+                      <Link to="/contact">Solicitar este Programa</Link>
                     </Button>
                   </CardContent>
                 </Card>
@@ -175,50 +175,50 @@ const AcademyPage = () => {
             <div className="order-last md:order-first">
               <img 
                 src="https://images.unsplash.com/photo-1544717305-2782549b5136?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1074&q=80" 
-                alt="Study path" 
+                alt="Ruta de estudio" 
                 className="rounded-lg shadow-lg w-full h-auto object-cover"
               />
             </div>
             <div>
-              <h2 className="text-3xl font-bold mb-6">Our Learning Approach</h2>
+              <h2 className="text-3xl font-bold mb-6">Nuestro Enfoque de Aprendizaje</h2>
               <p className="text-gray-700 mb-6">
-                We believe in practical, results-oriented learning that prepares you for real-world success. Our methodology combines:
+                Creemos en el aprendizaje práctico y orientado a resultados que te prepara para el éxito en el mundo real. Nuestra metodología combina:
               </p>
               <div className="space-y-6">
                 <div>
                   <h3 className="font-semibold text-xl mb-2 flex items-center">
                     <BookOpen className="mr-2 h-5 w-5 text-primary" />
-                    Structured Learning
+                    Aprendizaje Estructurado
                   </h3>
                   <p className="text-gray-700">
-                    Carefully designed curriculum that builds skills progressively, with clear learning objectives and outcomes.
+                    Plan de estudios cuidadosamente diseñado que desarrolla habilidades progresivamente, con objetivos y resultados de aprendizaje claros.
                   </p>
                 </div>
                 <div>
                   <h3 className="font-semibold text-xl mb-2 flex items-center">
                     <GraduationCap className="mr-2 h-5 w-5 text-primary" />
-                    Practical Application
+                    Aplicación Práctica
                   </h3>
                   <p className="text-gray-700">
-                    Hands-on projects and exercises that apply concepts to real-world scenarios and challenges.
+                    Proyectos y ejercicios prácticos que aplican conceptos a escenarios y desafíos del mundo real.
                   </p>
                 </div>
                 <div>
                   <h3 className="font-semibold text-xl mb-2 flex items-center">
                     <Users className="mr-2 h-5 w-5 text-primary" />
-                    Collaborative Learning
+                    Aprendizaje Colaborativo
                   </h3>
                   <p className="text-gray-700">
-                    Group work and peer learning that develops teamwork skills and builds professional networks.
+                    Trabajo en grupo y aprendizaje entre pares que desarrolla habilidades de trabajo en equipo y construye redes profesionales.
                   </p>
                 </div>
                 <div>
                   <h3 className="font-semibold text-xl mb-2 flex items-center">
                     <School className="mr-2 h-5 w-5 text-primary" />
-                    Personalized Feedback
+                    Retroalimentación Personalizada
                   </h3>
                   <p className="text-gray-700">
-                    Regular assessments and personalized feedback to track progress and focus on areas for improvement.
+                    Evaluaciones regulares y retroalimentación personalizada para seguir el progreso y enfocarse en áreas de mejora.
                   </p>
                 </div>
               </div>
@@ -229,12 +229,12 @@ const AcademyPage = () => {
       
       <section className="py-16 bg-primary">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">Ready to Elevate Your Skills?</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">¿Listo para Elevar tus Habilidades?</h2>
           <p className="text-lg text-white/90 max-w-3xl mx-auto mb-10">
-            Apply to our Career Academy today and transform your professional prospects.
+            Solicita ingreso a nuestra Academia Profesional hoy y transforma tus perspectivas profesionales.
           </p>
           <Button asChild size="lg" variant="secondary">
-            <Link to="/contact">Start Your Application</Link>
+            <Link to="/contact">Comienza tu Solicitud</Link>
           </Button>
         </div>
       </section>

@@ -11,71 +11,71 @@ const Footer = () => {
           <div>
             <h3 className="text-xl font-bold mb-4">CareerLaunchpad</h3>
             <p className="text-gray-400 mb-4">
-              Helping professionals reach their full potential through recruitment, training, and skills development.
+              Ayudando a profesionales a alcanzar su máximo potencial a través del reclutamiento, formación y desarrollo de habilidades.
             </p>
           </div>
           
           <div>
-            <h4 className="text-lg font-semibold mb-4">Services</h4>
+            <h4 className="text-lg font-semibold mb-4">Servicios</h4>
             <ul className="space-y-2">
               <li>
                 <Link to="/recruitment" className="text-gray-400 hover:text-white transition-colors">
-                  Recruitment
+                  Reclutamiento
                 </Link>
               </li>
               <li>
                 <Link to="/training" className="text-gray-400 hover:text-white transition-colors">
-                  Interview Training
+                  Formación para Entrevistas
                 </Link>
               </li>
               <li>
                 <Link to="/academy" className="text-gray-400 hover:text-white transition-colors">
-                  Career Academy
+                  Academia Profesional
                 </Link>
               </li>
             </ul>
           </div>
           
           <div>
-            <h4 className="text-lg font-semibold mb-4">Company</h4>
+            <h4 className="text-lg font-semibold mb-4">Empresa</h4>
             <ul className="space-y-2">
               <li>
                 <Link to="/about" className="text-gray-400 hover:text-white transition-colors">
-                  About Us
+                  Sobre Nosotros
                 </Link>
               </li>
               <li>
                 <Link to="/contact" className="text-gray-400 hover:text-white transition-colors">
-                  Contact
+                  Contacto
                 </Link>
               </li>
               <li>
                 <Link to="/privacy" className="text-gray-400 hover:text-white transition-colors">
-                  Privacy Policy
+                  Política de Privacidad
                 </Link>
               </li>
               <li>
                 <Link to="/terms" className="text-gray-400 hover:text-white transition-colors">
-                  Terms of Service
+                  Términos de Servicio
                 </Link>
               </li>
             </ul>
           </div>
           
           <div>
-            <h4 className="text-lg font-semibold mb-4">Contact Us</h4>
+            <h4 className="text-lg font-semibold mb-4">Contáctanos</h4>
             <address className="text-gray-400 not-italic">
-              <p className="mb-2">123 Career Street</p>
-              <p className="mb-2">New York, NY 10001</p>
+              <p className="mb-2">123 Calle Carrera</p>
+              <p className="mb-2">Madrid, España 28001</p>
               <p className="mb-2">Email: info@careerlaunchpad.com</p>
-              <p>Phone: (123) 456-7890</p>
+              <p>Teléfono: +34 123 456 789</p>
             </address>
           </div>
         </div>
         
         <div className="border-t border-gray-800 pt-8">
           <p className="text-center text-gray-500">
-            &copy; {currentYear} CareerLaunchpad. All rights reserved.
+            &copy; {currentYear} CareerLaunchpad. Todos los derechos reservados.
           </p>
         </div>
       </div>

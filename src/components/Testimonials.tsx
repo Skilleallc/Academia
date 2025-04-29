@@ -3,24 +3,24 @@ import { Card, CardContent } from "@/components/ui/card";
 
 const testimonials = [
   {
-    name: "Sarah Johnson",
-    position: "Software Developer",
+    name: "Sara Jiménez",
+    position: "Desarrolladora de Software",
     company: "TechCorp",
-    testimonial: "Thanks to CareerLaunchpad's Academy program, I improved my coding skills and English proficiency, which helped me land my dream job at a top tech company.",
+    testimonial: "Gracias al programa de Academia de CareerLaunchpad, mejoré mis habilidades de programación y mi nivel de inglés, lo que me ayudó a conseguir mi trabajo ideal en una empresa tecnológica líder.",
     image: "https://randomuser.me/api/portraits/women/32.jpg",
   },
   {
-    name: "Michael Rodriguez",
-    position: "Marketing Manager",
+    name: "Miguel Rodríguez",
+    position: "Gerente de Marketing",
     company: "Global Brands",
-    testimonial: "The interview training was invaluable. I learned exactly what employers are looking for and how to present myself confidently. Got three job offers after completing the course!",
+    testimonial: "La formación para entrevistas fue invaluable. Aprendí exactamente lo que los empleadores buscan y cómo presentarme con confianza. ¡Recibí tres ofertas de trabajo después de completar el curso!",
     image: "https://randomuser.me/api/portraits/men/22.jpg",
   },
   {
-    name: "Emily Chen",
-    position: "HR Director",
+    name: "Elena Chen",
+    position: "Directora de RR.HH.",
     company: "Innovate Inc",
-    testimonial: "As an employer, I've found exceptional candidates through CareerLaunchpad's recruitment service. Their academy graduates are particularly well-prepared and professionally skilled.",
+    testimonial: "Como empleadora, he encontrado candidatos excepcionales a través del servicio de reclutamiento de CareerLaunchpad. Los graduados de su academia están particularmente bien preparados y tienen habilidades profesionales destacadas.",
     image: "https://randomuser.me/api/portraits/women/56.jpg",
   },
 ];
@@ -30,9 +30,9 @@ const Testimonials = () => {
     <section className="py-20 bg-gray-50">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Success Stories</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">Historias de Éxito</h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Hear from people who transformed their careers with our services.
+            Conoce a personas que transformaron sus carreras con nuestros servicios.
           </p>
         </div>
         

@@ -13,10 +13,10 @@ const RecruitmentPage = () => {
       <Navbar />
       
       <Hero
-        title="Recruitment Services"
-        subtitle="Connecting top talent with leading companies. Our recruitment services are designed to benefit both employers and job seekers."
+        title="Servicios de Reclutamiento"
+        subtitle="Conectamos talento de alto nivel con empresas líderes. Nuestros servicios de reclutamiento están diseñados para beneficiar tanto a empleadores como a buscadores de empleo."
         ctaLink="/contact"
-        ctaText="Get Started"
+        ctaText="Comenzar"
         bgClass="bg-gradient-to-r from-blue-50 to-indigo-50"
       />
       
@@ -24,9 +24,9 @@ const RecruitmentPage = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl font-bold mb-6">For Employers</h2>
+              <h2 className="text-3xl font-bold mb-6">Para Empleadores</h2>
               <p className="text-gray-700 mb-6">
-                Finding the right talent is crucial for your company's success. Our recruitment services are designed to connect you with qualified candidates who match not only your skill requirements but also your company culture.
+                Encontrar el talento adecuado es crucial para el éxito de su empresa. Nuestros servicios de reclutamiento están diseñados para conectarlo con candidatos calificados que coincidan no solo con sus requisitos de habilidades, sino también con su cultura empresarial.
               </p>
               <div className="space-y-4 mb-8">
                 <div className="flex items-start gap-3">
@@ -35,7 +35,7 @@ const RecruitmentPage = () => {
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
                   </div>
-                  <p className="text-gray-700">Access to pre-screened, qualified candidates</p>
+                  <p className="text-gray-700">Acceso a candidatos preseleccionados y calificados</p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="bg-primary/10 rounded-full p-1 mt-1">
@@ -43,7 +43,7 @@ const RecruitmentPage = () => {
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
                   </div>
-                  <p className="text-gray-700">Reduced time-to-hire and recruitment costs</p>
+                  <p className="text-gray-700">Reducción del tiempo de contratación y costos de reclutamiento</p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="bg-primary/10 rounded-full p-1 mt-1">
@@ -51,17 +51,17 @@ const RecruitmentPage = () => {
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
                   </div>
-                  <p className="text-gray-700">Specialized recruitment for technical and professional roles</p>
+                  <p className="text-gray-700">Reclutamiento especializado para roles técnicos y profesionales</p>
                 </div>
               </div>
               <Button asChild>
-                <Link to="/contact">Hire Talent</Link>
+                <Link to="/contact">Contratar Talento</Link>
               </Button>
             </div>
             <div className="order-first md:order-last">
               <img 
                 src="https://images.unsplash.com/photo-1573164574572-cb89e39749b4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1469&q=80" 
-                alt="Employer hiring" 
+                alt="Contratación de empleador" 
                 className="rounded-lg shadow-lg w-full h-auto object-cover"
               />
             </div>
@@ -75,14 +75,14 @@ const RecruitmentPage = () => {
             <div>
               <img 
                 src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1471&q=80" 
-                alt="Job seeker" 
+                alt="Buscador de empleo" 
                 className="rounded-lg shadow-lg w-full h-auto object-cover"
               />
             </div>
             <div>
-              <h2 className="text-3xl font-bold mb-6">For Job Seekers</h2>
+              <h2 className="text-3xl font-bold mb-6">Para Buscadores de Empleo</h2>
               <p className="text-gray-700 mb-6">
-                Your career deserves the best opportunities. Our recruitment services help connect you with companies that value your skills and offer growth potential.
+                Tu carrera merece las mejores oportunidades. Nuestros servicios de reclutamiento te ayudan a conectarte con empresas que valoran tus habilidades y ofrecen potencial de crecimiento.
               </p>
               <div className="space-y-4 mb-8">
                 <div className="flex items-start gap-3">
@@ -91,7 +91,7 @@ const RecruitmentPage = () => {
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
                   </div>
-                  <p className="text-gray-700">Access to exclusive job opportunities not listed elsewhere</p>
+                  <p className="text-gray-700">Acceso a oportunidades laborales exclusivas no listadas en otros lugares</p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="bg-primary/10 rounded-full p-1 mt-1">
@@ -99,7 +99,7 @@ const RecruitmentPage = () => {
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
                   </div>
-                  <p className="text-gray-700">Career guidance and job matching based on your skills and goals</p>
+                  <p className="text-gray-700">Orientación profesional y emparejamiento laboral basado en tus habilidades y objetivos</p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="bg-primary/10 rounded-full p-1 mt-1">
@@ -107,11 +107,11 @@ const RecruitmentPage = () => {
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
                   </div>
-                  <p className="text-gray-700">Interview preparation and feedback to help you succeed</p>
+                  <p className="text-gray-700">Preparación para entrevistas y retroalimentación para ayudarte a tener éxito</p>
                 </div>
               </div>
               <Button asChild>
-                <Link to="/contact">Find a Job</Link>
+                <Link to="/contact">Encontrar un Trabajo</Link>
               </Button>
             </div>
           </div>
@@ -121,9 +121,9 @@ const RecruitmentPage = () => {
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Our Recruitment Process</h2>
+            <h2 className="text-3xl font-bold mb-4">Nuestro Proceso de Reclutamiento</h2>
             <p className="text-gray-700 max-w-3xl mx-auto">
-              We follow a structured and transparent recruitment process to ensure the best matches between candidates and companies.
+              Seguimos un proceso de reclutamiento estructurado y transparente para garantizar las mejores coincidencias entre candidatos y empresas.
             </p>
           </div>
           
@@ -133,11 +133,11 @@ const RecruitmentPage = () => {
                 <div className="mx-auto mb-4 bg-primary/10 rounded-full w-16 h-16 flex items-center justify-center">
                   <Search size={32} className="text-primary" />
                 </div>
-                <CardTitle>1. Assessment</CardTitle>
+                <CardTitle>1. Evaluación</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-gray-700 text-center">
-                  We carefully assess both employer needs and candidate qualifications to ensure the right match.
+                  Evaluamos cuidadosamente tanto las necesidades del empleador como las cualificaciones del candidato para garantizar la coincidencia adecuada.
                 </p>
               </CardContent>
             </Card>
@@ -147,11 +147,11 @@ const RecruitmentPage = () => {
                 <div className="mx-auto mb-4 bg-primary/10 rounded-full w-16 h-16 flex items-center justify-center">
                   <Users size={32} className="text-primary" />
                 </div>
-                <CardTitle>2. Connection</CardTitle>
+                <CardTitle>2. Conexión</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-gray-700 text-center">
-                  We facilitate interviews and discussions between employers and pre-screened candidates.
+                  Facilitamos entrevistas y discusiones entre empleadores y candidatos preseleccionados.
                 </p>
               </CardContent>
             </Card>
@@ -161,11 +161,11 @@ const RecruitmentPage = () => {
                 <div className="mx-auto mb-4 bg-primary/10 rounded-full w-16 h-16 flex items-center justify-center">
                   <BriefcaseBusiness size={32} className="text-primary" />
                 </div>
-                <CardTitle>3. Placement</CardTitle>
+                <CardTitle>3. Colocación</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-gray-700 text-center">
-                  We support both parties through the hiring process and provide follow-up to ensure satisfaction.
+                  Apoyamos a ambas partes durante el proceso de contratación y proporcionamos seguimiento para garantizar la satisfacción.
                 </p>
               </CardContent>
             </Card>
@@ -175,12 +175,12 @@ const RecruitmentPage = () => {
       
       <section className="py-16 bg-primary">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">Ready to Transform Your Hiring or Job Search?</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">¿Listo para Transformar tu Contratación o Búsqueda de Empleo?</h2>
           <p className="text-lg text-white/90 max-w-3xl mx-auto mb-10">
-            Contact us today to discuss how our recruitment services can help you.
+            Contáctanos hoy para discutir cómo nuestros servicios de reclutamiento pueden ayudarte.
           </p>
           <Button asChild size="lg" variant="secondary">
-            <Link to="/contact">Contact Our Recruitment Team</Link>
+            <Link to="/contact">Contactar a Nuestro Equipo de Reclutamiento</Link>
           </Button>
         </div>
       </section>
