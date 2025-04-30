@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -26,6 +26,7 @@ type FormValues = z.infer<typeof formSchema>;
 
 const Login = () => {
   const [isLoading, setIsLoading] = useState(false);
+  const navigate = useNavigate();
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -44,6 +45,18 @@ const Login = () => {
       // Simulamos una respuesta exitosa
       setTimeout(() => {
         toast.success("Inicio de sesión exitoso");
+        
+        // Verificamos si es un admin (en un caso real, esta información
+        // vendría del backend después de la autenticación)
+        const isAdmin = data.email.includes("admin");
+        
+        // Redirigimos según el rol
+        if (isAdmin) {
+          navigate("/admin");
+        } else {
+          navigate("/");
+        }
+        
         setIsLoading(false);
       }, 1000);
       
@@ -110,6 +123,20 @@ const Login = () => {
                 </FormItem>
               )}
             />
+
+            <div className="rounded-md bg-blue-50 p-4">
+              <div className="flex">
+                <div className="ml-3">
+                  <p className="text-sm font-medium text-blue-800">
+                    Información de demostración
+                  </p>
+                  <div className="mt-2 text-sm text-blue-700">
+                    <p>Para acceder como administrador, usa un correo que incluya "admin".</p>
+                    <p className="mt-1">Ejemplo: admin@ejemplo.com</p>
+                  </div>
+                </div>
+              </div>
+            </div>
 
             <Button 
               type="submit" 
