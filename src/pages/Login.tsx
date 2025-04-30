@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { z } from "zod";
@@ -44,18 +43,15 @@ const Login = () => {
       
       // Simulamos una respuesta exitosa
       setTimeout(() => {
-        toast.success("Inicio de sesión exitoso");
-        
         // Verificamos si es un admin (en un caso real, esta información
         // vendría del backend después de la autenticación)
         const isAdmin = data.email.includes("admin");
         
-        // Redirigimos según el rol
-        if (isAdmin) {
-          navigate("/admin");
-        } else {
-          navigate("/");
-        }
+        toast.success("Inicio de sesión exitoso");
+        
+        // Redirigimos al panel de administración independientemente del usuario
+        // Para este ejemplo, todos los usuarios que inician sesión van al panel admin
+        navigate("/admin");
         
         setIsLoading(false);
       }, 1000);
