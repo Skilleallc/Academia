@@ -1,11 +1,10 @@
-
 import { useState, useEffect } from "react";
-import { Navigate, Link } from "react-router-dom";
+import { Navigate, Link, useNavigate } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Play, Home, Lock } from "lucide-react";
+import { Play, Home, Lock, ArrowLeft } from "lucide-react";
 
 // Auth hook (in a real app, this would be replaced with your actual auth system)
 const useAuth = () => {
@@ -25,6 +24,7 @@ interface VideoMaterial {
 }
 
 const TrainingMaterials = () => {
+  const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
   const [selectedLevel, setSelectedLevel] = useState<number>(1);
   const [selectedVideo, setSelectedVideo] = useState<VideoMaterial | null>(null);
@@ -105,12 +105,22 @@ const TrainingMaterials = () => {
           <div className="p-4">
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-lg font-semibold">Material Formativo</h2>
-              <Button asChild variant="outline" size="sm">
-                <Link to="/training">
-                  <Home size={16} className="mr-2" />
+              <div className="flex gap-2">
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={() => navigate(-1)}
+                >
+                  <ArrowLeft size={16} className="mr-2" />
                   Volver
-                </Link>
-              </Button>
+                </Button>
+                <Button asChild variant="outline" size="sm">
+                  <Link to="/training">
+                    <Home size={16} className="mr-2" />
+                    Inicio
+                  </Link>
+                </Button>
+              </div>
             </div>
             
             {/* Level selection */}

@@ -1,6 +1,5 @@
-
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -15,7 +14,7 @@ import {
   FormLabel, 
   FormMessage 
 } from "@/components/ui/form";
-import { UserPlus } from "lucide-react";
+import { UserPlus, ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
 
 const formSchema = z.object({
@@ -35,6 +34,7 @@ type FormValues = z.infer<typeof formSchema>;
 
 const Signup = () => {
   const [isLoading, setIsLoading] = useState(false);
+  const navigate = useNavigate();
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -68,10 +68,19 @@ const Signup = () => {
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="max-w-md mx-auto bg-white p-8 rounded-lg shadow-md">
-        <div className="text-center mb-6">
+        <div className="flex justify-between items-center mb-6">
+          <Button 
+            variant="ghost" 
+            size="sm" 
+            onClick={() => navigate(-1)} 
+            className="flex items-center"
+          >
+            <ArrowLeft size={16} className="mr-1" /> Volver
+          </Button>
           <h1 className="text-3xl font-bold">Crear una cuenta</h1>
-          <p className="text-muted-foreground mt-2">Completa los siguientes campos para registrarte</p>
         </div>
+        
+        <p className="text-muted-foreground mb-6 text-center">Completa los siguientes campos para registrarte</p>
         
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
