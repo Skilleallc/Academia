@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Navigate, Link, useNavigate } from "react-router-dom";
 import Navbar from "@/components/Navbar";
@@ -28,6 +29,10 @@ const TrainingMaterials = () => {
 
   // In a real app, fetch videos from your backend
   useEffect(() => {
+    // Attempt to load videos from localStorage (those uploaded by admin)
+    const adminUploadedVideos = localStorage.getItem("adminUploadedVideos");
+    const parsedAdminVideos = adminUploadedVideos ? JSON.parse(adminUploadedVideos) : [];
+
     // Mock data for videos
     const mockVideos: VideoMaterial[] = [
       {
@@ -68,15 +73,17 @@ const TrainingMaterials = () => {
       },
     ];
     
-    setVideoList(mockVideos);
+    // Combine mock videos with admin videos
+    const combinedVideos = [...mockVideos, ...parsedAdminVideos];
+    setVideoList(combinedVideos);
     
     // Extract unique levels
-    const uniqueLevels = Array.from(new Set(mockVideos.map(video => video.level))).sort();
+    const uniqueLevels = Array.from(new Set(combinedVideos.map(video => video.level))).sort();
     setLevels(uniqueLevels);
     
     // Set default selected video
-    if (mockVideos.length > 0) {
-      const levelOneVideos = mockVideos.filter(video => video.level === 1);
+    if (combinedVideos.length > 0) {
+      const levelOneVideos = combinedVideos.filter(video => video.level === 1);
       if (levelOneVideos.length > 0) {
         setSelectedVideo(levelOneVideos[0]);
       }

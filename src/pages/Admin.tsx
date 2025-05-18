@@ -27,15 +27,7 @@ import {
   TableRow,
   TableCell
 } from "@/components/ui/table";
-
-// Simulación de autenticación - en un caso real, esto vendría de un contexto de autenticación
-const useAuth = () => {
-  // Simular un usuario autenticado (en producción, esto vendría de tu sistema de autenticación real)
-  const [isAuthenticated, setIsAuthenticated] = useState(true);
-  const [isAdmin, setIsAdmin] = useState(true);
-  
-  return { isAuthenticated, isAdmin };
-};
+import { useAuth } from "@/context/AuthContext";
 
 // Interfaz para los cursos
 interface Course {
@@ -45,6 +37,8 @@ interface Course {
   videoUrl: string;
   createdAt: Date;
   level?: number; // Nuevo campo para nivel
+  duration?: string; // Adding duration field
+  thumbnail?: string; // Adding thumbnail field
 }
 
 // Interfaz para las estadísticas
@@ -59,8 +53,16 @@ interface Stats {
   };
 }
 
+// Helper function to generate random duration string (for demo purposes)
+const generateRandomDuration = () => {
+  const minutes = Math.floor(Math.random() * 30) + 5; // 5-35 minutes
+  const seconds = Math.floor(Math.random() * 60);
+  return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+};
+
 const Admin = () => {
-  const { isAuthenticated, isAdmin } = useAuth();
+  const { isAuthenticated, user } = useAuth();
+  const isAdmin = user?.isAdmin;
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [videoFile, setVideoFile] = useState<File | null>(null);
@@ -106,7 +108,7 @@ const Admin = () => {
     }
   });
 
-  // Si el usuario no está autenticado o no es administrador, redirigir
+  // If the user is not authenticated or not admin, redirect
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
   }
@@ -115,29 +117,18 @@ const Admin = () => {
     return <Navigate to="/" replace />;
   }
 
-  // En una implementación real, aquí cargarías los cursos desde tu backend
+  // In a real implementation, here you would load courses from your backend
   useEffect(() => {
-    // Simulamos datos de ejemplo
-    const mockCourses: Course[] = [
-      {
-        id: "1",
-        title: "Introducción a React",
-        description: "Curso básico para aprender los fundamentos de React",
-        videoUrl: "/videos/react-intro.mp4",
-        createdAt: new Date(2023, 5, 15),
-        level: 1
-      },
-      {
-        id: "2",
-        title: "TypeScript Avanzado",
-        description: "Conceptos avanzados de TypeScript para desarrollo frontend",
-        videoUrl: "/videos/typescript-advanced.mp4",
-        createdAt: new Date(2023, 6, 20),
-        level: 2
+    // Load admin uploaded videos from localStorage if available
+    const savedVideos = localStorage.getItem("adminUploadedVideos");
+    if (savedVideos) {
+      try {
+        const parsedVideos = JSON.parse(savedVideos);
+        setCourses(parsedVideos);
+      } catch (error) {
+        console.error("Error parsing saved videos:", error);
       }
-    ];
-    
-    setCourses(mockCourses);
+    }
   }, []);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -158,23 +149,35 @@ const Admin = () => {
     setIsUploading(true);
     
     try {
-      // Aquí iría la lógica real de carga al servidor
-      // Simulamos una carga exitosa después de un tiempo
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      // Generate a random thumbnail from unsplash
+      const thumbnailUrl = `https://source.unsplash.com/random/800x450/?${encodeURIComponent(title.split(' ')[0])}`;
       
-      // Simulamos agregar el nuevo curso a la lista
+      // Create a new video URL (in a real app, this would be a server upload)
+      const videoUrl = URL.createObjectURL(videoFile);
+      
+      // Generate a random duration for demo purposes
+      const duration = generateRandomDuration();
+      
+      // Create the new course object
       const newCourse: Course = {
         id: String(Date.now()),
         title,
         description,
-        videoUrl: URL.createObjectURL(videoFile),
+        videoUrl,
         createdAt: new Date(),
-        level: videoLevel
+        level: videoLevel,
+        duration,
+        thumbnail: thumbnailUrl
       };
       
-      setCourses([newCourse, ...courses]);
+      // Update the local state
+      const updatedCourses = [newCourse, ...courses];
+      setCourses(updatedCourses);
       
-      // Limpiar el formulario
+      // Save to localStorage so videos are accessible in the TrainingMaterials component
+      localStorage.setItem("adminUploadedVideos", JSON.stringify(updatedCourses));
+      
+      // Clear the form
       setTitle("");
       setDescription("");
       setVideoFile(null);
@@ -389,7 +392,7 @@ const Admin = () => {
               <div className="space-y-6">
                 <div className="grid gap-4">
                   <div className="space-y-2">
-                    <Label>T��tulo de la oferta</Label>
+                    <Label>Título de la oferta</Label>
                     <Input placeholder="Ej: Especialista en desarrollo frontend" />
                   </div>
                   
