@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Menu, X, LogIn, UserPlus } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import UserProfileMenu from "./UserProfileMenu";
+import AdminButton from "./AdminButton";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -38,7 +39,10 @@ const Navbar = () => {
             </Link>
             
             {isAuthenticated ? (
-              <UserProfileMenu />
+              <div className="flex items-center">
+                <AdminButton />
+                <UserProfileMenu />
+              </div>
             ) : (
               <div className="flex items-center space-x-2">
                 <Button variant="outline" size="sm" asChild className="flex items-center gap-1">
@@ -63,7 +67,12 @@ const Navbar = () => {
 
           {/* Mobile Menu Button */}
           <div className="md:hidden flex items-center space-x-2">
-            {isAuthenticated && <UserProfileMenu />}
+            {isAuthenticated && (
+              <>
+                <AdminButton />
+                <UserProfileMenu />
+              </>
+            )}
             <Button variant="ghost" size="icon" onClick={toggleMenu}>
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </Button>
