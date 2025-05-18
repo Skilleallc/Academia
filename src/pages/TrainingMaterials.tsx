@@ -5,12 +5,7 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Play, Home, Lock, ArrowLeft } from "lucide-react";
-
-// Auth hook (in a real app, this would be replaced with your actual auth system)
-const useAuth = () => {
-  const [isAuthenticated, setIsAuthenticated] = useState(true); // For demo purposes
-  return { isAuthenticated };
-};
+import { useAuth } from "@/context/AuthContext";
 
 // Interface for video materials
 interface VideoMaterial {

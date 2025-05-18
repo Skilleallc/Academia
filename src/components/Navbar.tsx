@@ -3,9 +3,12 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, LogIn, UserPlus } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
+import UserProfileMenu from "./UserProfileMenu";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { isAuthenticated } = useAuth();
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -33,27 +36,34 @@ const Navbar = () => {
             <Link to="/academy" className="text-gray-700 hover:text-primary font-medium">
               Academia
             </Link>
-            <div className="flex items-center space-x-2">
-              <Button variant="outline" size="sm" asChild className="flex items-center gap-1">
-                <Link to="/login">
-                  <LogIn size={18} />
-                  <span>Iniciar Sesión</span>
-                </Link>
-              </Button>
-              <Button size="sm" asChild className="flex items-center gap-1">
-                <Link to="/signup">
-                  <UserPlus size={18} />
-                  <span>Registrarse</span>
-                </Link>
-              </Button>
-            </div>
+            
+            {isAuthenticated ? (
+              <UserProfileMenu />
+            ) : (
+              <div className="flex items-center space-x-2">
+                <Button variant="outline" size="sm" asChild className="flex items-center gap-1">
+                  <Link to="/login">
+                    <LogIn size={18} />
+                    <span>Iniciar Sesión</span>
+                  </Link>
+                </Button>
+                <Button size="sm" asChild className="flex items-center gap-1">
+                  <Link to="/signup">
+                    <UserPlus size={18} />
+                    <span>Registrarse</span>
+                  </Link>
+                </Button>
+              </div>
+            )}
+            
             <Button asChild>
               <Link to="/contact">Contáctanos</Link>
             </Button>
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden">
+          <div className="md:hidden flex items-center space-x-2">
+            {isAuthenticated && <UserProfileMenu />}
             <Button variant="ghost" size="icon" onClick={toggleMenu}>
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </Button>
@@ -92,18 +102,24 @@ const Navbar = () => {
               >
                 Academia
               </Link>
-              <Button variant="outline" asChild className="w-full flex justify-center items-center gap-1">
-                <Link to="/login" onClick={() => setIsMenuOpen(false)}>
-                  <LogIn size={18} />
-                  <span>Iniciar Sesión</span>
-                </Link>
-              </Button>
-              <Button variant="default" asChild className="w-full flex justify-center items-center gap-1">
-                <Link to="/signup" onClick={() => setIsMenuOpen(false)}>
-                  <UserPlus size={18} />
-                  <span>Registrarse</span>
-                </Link>
-              </Button>
+              
+              {!isAuthenticated && (
+                <>
+                  <Button variant="outline" asChild className="w-full flex justify-center items-center gap-1">
+                    <Link to="/login" onClick={() => setIsMenuOpen(false)}>
+                      <LogIn size={18} />
+                      <span>Iniciar Sesión</span>
+                    </Link>
+                  </Button>
+                  <Button variant="default" asChild className="w-full flex justify-center items-center gap-1">
+                    <Link to="/signup" onClick={() => setIsMenuOpen(false)}>
+                      <UserPlus size={18} />
+                      <span>Registrarse</span>
+                    </Link>
+                  </Button>
+                </>
+              )}
+              
               <Button asChild className="w-full">
                 <Link to="/contact" onClick={() => setIsMenuOpen(false)}>Contáctanos</Link>
               </Button>

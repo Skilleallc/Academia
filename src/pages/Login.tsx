@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/form";
 import { LogIn } from "lucide-react";
 import { toast } from "sonner";
+import { useAuth } from "@/context/AuthContext";
 
 const formSchema = z.object({
   email: z.string().email("Ingresa un correo electrónico válido"),
@@ -26,6 +27,7 @@ type FormValues = z.infer<typeof formSchema>;
 const Login = () => {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -47,11 +49,22 @@ const Login = () => {
         // vendría del backend después de la autenticación)
         const isAdmin = data.email.includes("admin");
         
+        // Login user with auth context
+        login({
+          id: "user-" + Math.random().toString(36).substr(2, 9),
+          name: data.email.split('@')[0],
+          email: data.email,
+          isAdmin
+        });
+        
         toast.success("Inicio de sesión exitoso");
         
-        // Redirigimos al panel de administración independientemente del usuario
-        // Para este ejemplo, todos los usuarios que inician sesión van al panel admin
-        navigate("/admin");
+        // Redirigimos al panel de administración o página principal
+        if (isAdmin) {
+          navigate("/admin");
+        } else {
+          navigate("/");
+        }
         
         setIsLoading(false);
       }, 1000);
