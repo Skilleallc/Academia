@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Navigate, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -10,9 +9,16 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { 
   Upload, Video, Folder, BriefcaseBusiness, 
   Users, GraduationCap, BarChart, Settings, 
-  Home
+  Home, List
 } from "lucide-react";
 import { toast } from "sonner";
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+} from "@/components/ui/select";
 import { 
   Table,
   TableBody,
@@ -38,6 +44,7 @@ interface Course {
   description: string;
   videoUrl: string;
   createdAt: Date;
+  level?: number; // Nuevo campo para nivel
 }
 
 // Interfaz para las estadísticas
@@ -59,6 +66,7 @@ const Admin = () => {
   const [videoFile, setVideoFile] = useState<File | null>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [courses, setCourses] = useState<Course[]>([]);
+  const [videoLevel, setVideoLevel] = useState<number>(1);
   
   // Datos simulados para estadísticas
   const [stats, setStats] = useState<{
@@ -116,14 +124,16 @@ const Admin = () => {
         title: "Introducción a React",
         description: "Curso básico para aprender los fundamentos de React",
         videoUrl: "/videos/react-intro.mp4",
-        createdAt: new Date(2023, 5, 15)
+        createdAt: new Date(2023, 5, 15),
+        level: 1
       },
       {
         id: "2",
         title: "TypeScript Avanzado",
         description: "Conceptos avanzados de TypeScript para desarrollo frontend",
         videoUrl: "/videos/typescript-advanced.mp4",
-        createdAt: new Date(2023, 6, 20)
+        createdAt: new Date(2023, 6, 20),
+        level: 2
       }
     ];
     
@@ -158,7 +168,8 @@ const Admin = () => {
         title,
         description,
         videoUrl: URL.createObjectURL(videoFile),
-        createdAt: new Date()
+        createdAt: new Date(),
+        level: videoLevel
       };
       
       setCourses([newCourse, ...courses]);
@@ -215,6 +226,10 @@ const Admin = () => {
           <TabsTrigger value="courses">
             <Video size={18} className="mr-2" />
             Materiales
+          </TabsTrigger>
+          <TabsTrigger value="audiovisual">
+            <List size={18} className="mr-2" />
+            Audiovisuales
           </TabsTrigger>
           <TabsTrigger value="account">
             <Settings size={18} className="mr-2" />
@@ -378,7 +393,7 @@ const Admin = () => {
               <div className="space-y-6">
                 <div className="grid gap-4">
                   <div className="space-y-2">
-                    <Label>Título de la oferta</Label>
+                    <Label>T��tulo de la oferta</Label>
                     <Input placeholder="Ej: Especialista en desarrollo frontend" />
                   </div>
                   
@@ -756,6 +771,174 @@ const Admin = () => {
           </Card>
         </TabsContent>
         
+        {/* Nueva Pestaña de Materiales Audiovisuales */}
+        <TabsContent value="audiovisual">
+          <Card>
+            <CardHeader>
+              <CardTitle>Gestión de Material Audiovisual</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="space-y-2 md:col-span-2">
+                      <Label htmlFor="title">Título del Video</Label>
+                      <Input 
+                        id="title" 
+                        value={title} 
+                        onChange={(e) => setTitle(e.target.value)} 
+                        placeholder="Ej: Técnicas para Entrevistas Exitosas"
+                        disabled={isUploading}
+                      />
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <Label htmlFor="level">Nivel</Label>
+                      <Select 
+                        value={String(videoLevel)}
+                        onValueChange={(value) => setVideoLevel(Number(value))}
+                        disabled={isUploading}
+                      >
+                        <SelectTrigger>
+                          <SelectValue placeholder="Selecciona el nivel" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="1">Nivel 1 (Básico)</SelectItem>
+                          <SelectItem value="2">Nivel 2 (Intermedio)</SelectItem>
+                          <SelectItem value="3">Nivel 3 (Avanzado)</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="description">Descripción</Label>
+                    <Textarea 
+                      id="description" 
+                      value={description} 
+                      onChange={(e) => setDescription(e.target.value)}
+                      placeholder="Escribe una descripción detallada del video..."
+                      className="min-h-[120px]"
+                      disabled={isUploading}
+                    />
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="video">Archivo de Video</Label>
+                    <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                      <Input 
+                        id="video" 
+                        type="file" 
+                        accept="video/mp4"
+                        onChange={handleFileChange}
+                        className="hidden"
+                        disabled={isUploading}
+                      />
+                      <label htmlFor="video" className="cursor-pointer flex flex-col items-center justify-center">
+                        <Video className="h-10 w-10 text-gray-400 mb-2" />
+                        {videoFile ? (
+                          <span className="text-sm text-primary font-medium">
+                            {videoFile.name}
+                          </span>
+                        ) : (
+                          <span className="text-sm text-gray-500">
+                            Haz clic para seleccionar un archivo de video MP4 o arrástralo aquí
+                          </span>
+                        )}
+                        <span className="text-xs text-gray-400 mt-2">
+                          Solo se permiten archivos en formato MP4
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                
+                <Button 
+                  type="submit" 
+                  className="w-full"
+                  disabled={isUploading}
+                >
+                  {isUploading ? (
+                    <span>Subiendo...</span>
+                  ) : (
+                    <>
+                      <Upload size={18} className="mr-2" />
+                      <span>Subir Video</span>
+                    </>
+                  )}
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+          
+          <Card className="mt-6">
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <List className="mr-2" size={20} />
+                <span>Materiales Audiovisuales por Nivel</span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Tabs defaultValue="1">
+                <TabsList className="mb-4">
+                  <TabsTrigger value="1">Nivel 1</TabsTrigger>
+                  <TabsTrigger value="2">Nivel 2</TabsTrigger>
+                  <TabsTrigger value="3">Nivel 3</TabsTrigger>
+                  <TabsTrigger value="all">Todos</TabsTrigger>
+                </TabsList>
+                
+                {[1, 2, 3, "all"].map((level) => (
+                  <TabsContent key={level} value={String(level)}>
+                    {courses.filter(course => level === "all" || course.level === Number(level)).length > 0 ? (
+                      <div className="space-y-4">
+                        <Table>
+                          <TableHeader>
+                            <TableRow>
+                              <TableHead>Título</TableHead>
+                              <TableHead>Nivel</TableHead>
+                              <TableHead>Fecha de Creación</TableHead>
+                              <TableHead>Acciones</TableHead>
+                            </TableRow>
+                          </TableHeader>
+                          <TableBody>
+                            {courses
+                              .filter(course => level === "all" || course.level === Number(level))
+                              .map((course) => (
+                                <TableRow key={course.id}>
+                                  <TableCell className="font-medium">{course.title}</TableCell>
+                                  <TableCell>Nivel {course.level || 1}</TableCell>
+                                  <TableCell>{course.createdAt.toLocaleDateString()}</TableCell>
+                                  <TableCell>
+                                    <div className="flex space-x-2">
+                                      <Button size="sm" variant="outline">
+                                        <Link to="/training-materials">Ver</Link>
+                                      </Button>
+                                      <Button size="sm" variant="outline" className="text-red-500">Eliminar</Button>
+                                    </div>
+                                  </TableCell>
+                                </TableRow>
+                            ))}
+                          </TableBody>
+                        </Table>
+                      </div>
+                    ) : (
+                      <div className="text-center py-12">
+                        <Folder className="h-12 w-12 text-gray-300 mx-auto mb-4" />
+                        <h3 className="text-lg font-medium text-gray-600">
+                          No hay videos disponibles{level !== "all" ? ` para el Nivel ${level}` : ""}
+                        </h3>
+                        <p className="text-sm text-gray-500 mt-1">
+                          Los videos que subas aparecerán aquí
+                        </p>
+                      </div>
+                    )}
+                  </TabsContent>
+                ))}
+              </Tabs>
+            </CardContent>
+          </Card>
+        </TabsContent>
+        
         {/* Pestaña de Configuración de Cuenta */}
         <TabsContent value="account">
           <Card>
@@ -802,4 +985,3 @@ const Admin = () => {
 };
 
 export default Admin;
-

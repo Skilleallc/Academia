@@ -5,7 +5,7 @@ import Hero from "@/components/Hero";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { Book, Pencil, Users } from "lucide-react";
+import { Book, Pencil, Users, Video } from "lucide-react";
 
 const TrainingPage = () => {
   const courses = [
@@ -119,6 +119,30 @@ const TrainingPage = () => {
                 </CardContent>
               </Card>
             ))}
+          </div>
+          
+          {/* New Card for Material Audiovisual */}
+          <div className="mt-12">
+            <Card className="border-2 border-primary/20 hover:shadow-lg transition-all">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <div className="bg-primary/10 rounded-full w-12 h-12 flex items-center justify-center">
+                      <Video size={24} className="text-primary" />
+                    </div>
+                    <div>
+                      <CardTitle>Material Audiovisual</CardTitle>
+                      <CardDescription>Accede a nuestra biblioteca completa de videos formativos</CardDescription>
+                    </div>
+                  </div>
+                  <Button asChild>
+                    <Link to="/training-materials">
+                      Acceder
+                    </Link>
+                  </Button>
+                </div>
+              </CardHeader>
+            </Card>
           </div>
         </div>
       </section>
