@@ -6,11 +6,27 @@ import Testimonials from "@/components/Testimonials";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { useAuth } from "@/context/AuthContext";
+import { Cog } from "lucide-react";
 
 const Index = () => {
+  const { user } = useAuth();
+  
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
+      
+      {/* Admin Quick Access Button - Only visible for admins */}
+      {user?.isAdmin && (
+        <div className="container mx-auto px-4 py-4">
+          <Button asChild variant="outline" className="flex items-center gap-2">
+            <Link to="/admin">
+              <Cog className="h-5 w-5" />
+              <span>Acceder al Panel de Administración</span>
+            </Link>
+          </Button>
+        </div>
+      )}
       
       <Hero
         title="Impulsa Tu Carrera a Nuevas Alturas"
