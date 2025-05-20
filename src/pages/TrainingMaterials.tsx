@@ -5,8 +5,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Play, Home, Lock, ArrowLeft } from "lucide-react";
+import { Play, Home, Lock, ArrowLeft, ShoppingCart } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 
 // Interface for video materials
 interface VideoMaterial {
@@ -21,13 +22,18 @@ interface VideoMaterial {
 
 const TrainingMaterials = () => {
   const navigate = useNavigate();
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user, updateUserStatus } = useAuth();
   const [selectedLevel, setSelectedLevel] = useState<number>(1);
   const [selectedVideo, setSelectedVideo] = useState<VideoMaterial | null>(null);
   const [videoList, setVideoList] = useState<VideoMaterial[]>([]);
   const [levels, setLevels] = useState<number[]>([]);
+  const [showPremiumDialog, setShowPremiumDialog] = useState(false);
+  const [completedVideo, setCompletedVideo] = useState<string | null>(null);
 
-  // In a real app, fetch videos from your backend
+  // Verifica si el usuario tiene acceso premium
+  const hasPremiumAccess = user?.isAdmin || user?.isPremium;
+
+  // En una app real, esto se cargaría desde el backend
   useEffect(() => {
     // Attempt to load videos from localStorage (those uploaded by admin)
     const adminUploadedVideos = localStorage.getItem("adminUploadedVideos");
@@ -88,14 +94,61 @@ const TrainingMaterials = () => {
         setSelectedVideo(levelOneVideos[0]);
       }
     }
-  }, []);
 
-  // If user is not authenticated, redirect to login
+    // Actualizar los niveles completados
+    if (localStorage.getItem("completedVideos")) {
+      const completedVideos = JSON.parse(localStorage.getItem("completedVideos") || "[]");
+      if (completedVideos.length > 0 && user) {
+        updateUserStatus({ completedLevels: [1] });
+      }
+    }
+  }, [updateUserStatus, user]);
+
+  // Si el usuario no está autenticado, redirigir al login
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
   }
 
   const filteredVideos = videoList.filter(video => video.level === selectedLevel);
+
+  // Función para verificar acceso al nivel seleccionado
+  const handleLevelSelect = (level: number) => {
+    if (level === 1 || hasPremiumAccess) {
+      setSelectedLevel(level);
+      const videosForLevel = videoList.filter(v => v.level === level);
+      if (videosForLevel.length > 0) {
+        setSelectedVideo(videosForLevel[0]);
+      } else {
+        setSelectedVideo(null);
+      }
+    } else {
+      // Mostrar diálogo premium si intenta acceder a niveles premium
+      setShowPremiumDialog(true);
+    }
+  };
+
+  // Función para manejar cuando un video termina
+  const handleVideoEnd = () => {
+    if (selectedVideo) {
+      // Guardar ID del video como completado
+      let completedVideos = JSON.parse(localStorage.getItem("completedVideos") || "[]");
+      if (!completedVideos.includes(selectedVideo.id)) {
+        completedVideos.push(selectedVideo.id);
+        localStorage.setItem("completedVideos", JSON.stringify(completedVideos));
+        
+        // Verificar si ha completado todos los videos del nivel 1
+        const level1Videos = videoList.filter(v => v.level === 1);
+        const completedLevel1 = level1Videos.every(v => completedVideos.includes(v.id));
+        
+        if (completedLevel1 && !hasPremiumAccess) {
+          setCompletedVideo(selectedVideo.id);
+          setTimeout(() => {
+            setShowPremiumDialog(true);
+          }, 500);
+        }
+      }
+    }
+  };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -134,9 +187,13 @@ const TrainingMaterials = () => {
                     key={level}
                     variant={selectedLevel === level ? "default" : "outline"}
                     size="sm"
-                    onClick={() => setSelectedLevel(level)}
+                    onClick={() => handleLevelSelect(level)}
+                    className={level > 1 && !hasPremiumAccess ? "relative" : ""}
                   >
                     Nivel {level}
+                    {level > 1 && !hasPremiumAccess && (
+                      <Lock size={12} className="ml-1 text-amber-500" />
+                    )}
                   </Button>
                 ))}
               </div>
@@ -146,34 +203,43 @@ const TrainingMaterials = () => {
             <div className="space-y-3">
               <h3 className="text-sm font-medium">Videos de Nivel {selectedLevel}</h3>
               {filteredVideos.length > 0 ? (
-                filteredVideos.map(video => (
-                  <div
-                    key={video.id}
-                    onClick={() => setSelectedVideo(video)}
-                    className={`p-3 rounded-lg cursor-pointer transition ${
-                      selectedVideo?.id === video.id
-                        ? "bg-primary/10 border border-primary/20"
-                        : "hover:bg-gray-100"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <div
-                        className="w-16 h-12 rounded bg-cover bg-center flex items-center justify-center"
-                        style={
-                          video.thumbnail
-                            ? { backgroundImage: `url(${video.thumbnail})` }
-                            : { backgroundColor: "rgba(0,0,0,0.1)" }
-                        }
-                      >
-                        <Play size={16} className="text-white drop-shadow" />
-                      </div>
-                      <div className="flex-grow overflow-hidden">
-                        <h4 className="font-medium text-sm truncate">{video.title}</h4>
-                        <p className="text-xs text-gray-500">{video.duration}</p>
+                filteredVideos.map(video => {
+                  const isPremiumVideo = video.level > 1;
+                  const isLocked = isPremiumVideo && !hasPremiumAccess;
+                  
+                  return (
+                    <div
+                      key={video.id}
+                      onClick={() => isLocked ? setShowPremiumDialog(true) : setSelectedVideo(video)}
+                      className={`p-3 rounded-lg cursor-pointer transition ${
+                        selectedVideo?.id === video.id
+                          ? "bg-primary/10 border border-primary/20"
+                          : "hover:bg-gray-100"
+                      } ${isLocked ? "opacity-60" : ""}`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <div
+                          className="w-16 h-12 rounded bg-cover bg-center flex items-center justify-center relative"
+                          style={
+                            video.thumbnail
+                              ? { backgroundImage: `url(${video.thumbnail})` }
+                              : { backgroundColor: "rgba(0,0,0,0.1)" }
+                          }
+                        >
+                          {isLocked ? (
+                            <Lock size={16} className="text-white drop-shadow" />
+                          ) : (
+                            <Play size={16} className="text-white drop-shadow" />
+                          )}
+                        </div>
+                        <div className="flex-grow overflow-hidden">
+                          <h4 className="font-medium text-sm truncate">{video.title}</h4>
+                          <p className="text-xs text-gray-500">{video.duration}</p>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))
+                  );
+                })
               ) : (
                 <p className="text-sm text-gray-500 py-4 text-center">
                   No hay videos disponibles para este nivel.
@@ -195,6 +261,7 @@ const TrainingMaterials = () => {
                   controls
                   controlsList="nodownload"
                   onContextMenu={(e) => e.preventDefault()}
+                  onEnded={handleVideoEnd}
                 >
                   Your browser does not support the video tag.
                 </video>
@@ -224,6 +291,72 @@ const TrainingMaterials = () => {
           )}
         </div>
       </div>
+
+      {/* Premium Access Dialog */}
+      <Dialog open={showPremiumDialog} onOpenChange={setShowPremiumDialog}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-center text-2xl">¡Desbloquea Todo el Contenido!</DialogTitle>
+            <DialogDescription className="text-center pt-2">
+              {completedVideo ? (
+                <div className="mb-4">
+                  <div className="bg-green-100 text-green-800 p-3 rounded-md mb-4">
+                    ¡Felicidades! Has completado el Nivel 1. Desbloquea niveles avanzados para seguir aprendiendo.
+                  </div>
+                </div>
+              ) : (
+                <span>Para acceder a material formativo avanzado</span>
+              )}
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="space-y-6 py-4">
+            <div className="bg-gray-50 p-6 rounded-lg">
+              <h3 className="font-bold text-xl mb-2">Plan Premium</h3>
+              <ul className="space-y-2 mb-6">
+                <li className="flex items-center">
+                  <div className="bg-green-500 rounded-full p-1 mr-2">
+                    <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path>
+                    </svg>
+                  </div>
+                  Acceso a todos los niveles de formación
+                </li>
+                <li className="flex items-center">
+                  <div className="bg-green-500 rounded-full p-1 mr-2">
+                    <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path>
+                    </svg>
+                  </div>
+                  Material formativo exclusivo
+                </li>
+                <li className="flex items-center">
+                  <div className="bg-green-500 rounded-full p-1 mr-2">
+                    <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path>
+                    </svg>
+                  </div>
+                  Certificados de finalización
+                </li>
+              </ul>
+              <p className="text-2xl font-bold mb-4">$29.99</p>
+            </div>
+          </div>
+          
+          <DialogFooter className="sm:justify-center">
+            <Button
+              onClick={() => {
+                setShowPremiumDialog(false);
+                navigate('/checkout');
+              }}
+              className="w-full sm:w-auto"
+            >
+              <ShoppingCart className="mr-2 h-4 w-4" />
+              Comprar Ahora
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <Footer />
     </div>

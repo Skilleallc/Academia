@@ -7,6 +7,8 @@ type User = {
   name: string;
   email: string;
   isAdmin?: boolean;
+  isPremium?: boolean; // Nuevo campo para usuarios premium
+  completedLevels?: number[]; // Niveles completados por el usuario
 };
 
 type AuthContextType = {
@@ -14,6 +16,7 @@ type AuthContextType = {
   isAuthenticated: boolean;
   login: (user: User) => void;
   logout: () => void;
+  updateUserStatus: (updates: Partial<User>) => void; // Nueva función para actualizar el estado del usuario
 };
 
 // Create context with default values
@@ -22,6 +25,7 @@ const AuthContext = createContext<AuthContextType>({
   isAuthenticated: false,
   login: () => {},
   logout: () => {},
+  updateUserStatus: () => {},
 });
 
 // Custom hook to use the auth context
@@ -55,8 +59,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(null);
   };
 
+  // Update user status function (for updating premium status, completed levels, etc.)
+  const updateUserStatus = (updates: Partial<User>) => {
+    if (user) {
+      const updatedUser = { ...user, ...updates };
+      setUser(updatedUser);
+    }
+  };
+
   return (
-    <AuthContext.Provider value={{ user, isAuthenticated, login, logout }}>
+    <AuthContext.Provider value={{ user, isAuthenticated, login, logout, updateUserStatus }}>
       {children}
     </AuthContext.Provider>
   );
