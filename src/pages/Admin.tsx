@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { 
   Upload, Video, Folder, BriefcaseBusiness, 
   Users, GraduationCap, BarChart, Settings, 
-  Home
+  Home, Pencil, Trash2
 } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -29,16 +29,16 @@ import {
 } from "@/components/ui/table";
 import { useAuth } from "@/context/AuthContext";
 
-// Interfaz para los cursos
-interface Course {
+// Interfaz para materiales de video
+interface VideoMaterial {
   id: string;
   title: string;
   description: string;
   videoUrl: string;
   createdAt: Date;
-  level?: number; // Nuevo campo para nivel
-  duration?: string; // Adding duration field
-  thumbnail?: string; // Adding thumbnail field
+  level: number;
+  duration: string;
+  thumbnail?: string;
 }
 
 // Interfaz para las estadísticas
@@ -67,8 +67,10 @@ const Admin = () => {
   const [description, setDescription] = useState("");
   const [videoFile, setVideoFile] = useState<File | null>(null);
   const [isUploading, setIsUploading] = useState(false);
-  const [courses, setCourses] = useState<Course[]>([]);
+  const [videos, setVideos] = useState<VideoMaterial[]>([]);
   const [videoLevel, setVideoLevel] = useState<number>(1);
+  const [editingVideo, setEditingVideo] = useState<VideoMaterial | null>(null);
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   
   // Datos simulados para estadísticas
   const [stats, setStats] = useState<{
@@ -117,14 +119,13 @@ const Admin = () => {
     return <Navigate to="/" replace />;
   }
 
-  // In a real implementation, here you would load courses from your backend
+  // Load videos from localStorage
   useEffect(() => {
-    // Load admin uploaded videos from localStorage if available
     const savedVideos = localStorage.getItem("adminUploadedVideos");
     if (savedVideos) {
       try {
         const parsedVideos = JSON.parse(savedVideos);
-        setCourses(parsedVideos);
+        setVideos(parsedVideos);
       } catch (error) {
         console.error("Error parsing saved videos:", error);
       }
@@ -158,8 +159,8 @@ const Admin = () => {
       // Generate a random duration for demo purposes
       const duration = generateRandomDuration();
       
-      // Create the new course object
-      const newCourse: Course = {
+      // Create the new video object
+      const newVideo: VideoMaterial = {
         id: String(Date.now()),
         title,
         description,
@@ -171,23 +172,64 @@ const Admin = () => {
       };
       
       // Update the local state
-      const updatedCourses = [newCourse, ...courses];
-      setCourses(updatedCourses);
+      const updatedVideos = [newVideo, ...videos];
+      setVideos(updatedVideos);
       
-      // Save to localStorage so videos are accessible in the TrainingMaterials component
-      localStorage.setItem("adminUploadedVideos", JSON.stringify(updatedCourses));
+      // Save to localStorage
+      localStorage.setItem("adminUploadedVideos", JSON.stringify(updatedVideos));
       
       // Clear the form
       setTitle("");
       setDescription("");
       setVideoFile(null);
       
-      toast.success("¡Material de curso subido exitosamente!");
+      toast.success("¡Video de formación subido exitosamente!");
     } catch (error) {
       console.error("Error al subir el archivo:", error);
       toast.error("Error al subir el archivo. Inténtalo de nuevo.");
     } finally {
       setIsUploading(false);
+    }
+  };
+
+  // Function to handle editing video
+  const handleEditVideo = (video: VideoMaterial) => {
+    setEditingVideo(video);
+    setIsEditDialogOpen(true);
+  };
+
+  // Function to save edited video
+  const saveEditedVideo = () => {
+    if (!editingVideo) return;
+    
+    try {
+      const updatedVideos = videos.map(video => 
+        video.id === editingVideo.id ? editingVideo : video
+      );
+      
+      setVideos(updatedVideos);
+      localStorage.setItem("adminUploadedVideos", JSON.stringify(updatedVideos));
+      
+      setIsEditDialogOpen(false);
+      setEditingVideo(null);
+      
+      toast.success("Video actualizado correctamente");
+    } catch (error) {
+      toast.error("Error al actualizar el video");
+    }
+  };
+
+  // Function to delete video
+  const handleDeleteVideo = (videoId: string) => {
+    if (confirm("¿Estás seguro de que deseas eliminar este video?")) {
+      try {
+        const updatedVideos = videos.filter(video => video.id !== videoId);
+        setVideos(updatedVideos);
+        localStorage.setItem("adminUploadedVideos", JSON.stringify(updatedVideos));
+        toast.success("Video eliminado correctamente");
+      } catch (error) {
+        toast.error("Error al eliminar el video");
+      }
     }
   };
 
@@ -208,7 +250,7 @@ const Admin = () => {
         </Button>
       </div>
       
-      <Tabs defaultValue="dashboard" className="w-full">
+      <Tabs defaultValue="videos" className="w-full">
         <TabsList className="mb-6 flex flex-wrap">
           <TabsTrigger value="dashboard">
             <BarChart size={18} className="mr-2" />
@@ -226,9 +268,9 @@ const Admin = () => {
             <GraduationCap size={18} className="mr-2" />
             Academia
           </TabsTrigger>
-          <TabsTrigger value="courses">
+          <TabsTrigger value="videos">
             <Video size={18} className="mr-2" />
-            Materiales
+            Videos
           </TabsTrigger>
           <TabsTrigger value="account">
             <Settings size={18} className="mr-2" />
@@ -475,7 +517,7 @@ const Admin = () => {
           </Card>
         </TabsContent>
         
-        {/* Modified Training Tab with Video Upload */}
+        {/* Pestaña de Formación */}
         <TabsContent value="training">
           <Card>
             <CardHeader>
@@ -587,9 +629,9 @@ const Admin = () => {
                               <SelectValue placeholder="Selecciona el nivel" />
                             </SelectTrigger>
                             <SelectContent>
-                              <SelectItem value="1">Nivel 1 (Básico)</SelectItem>
-                              <SelectItem value="2">Nivel 2 (Intermedio)</SelectItem>
-                              <SelectItem value="3">Nivel 3 (Avanzado)</SelectItem>
+                              <SelectItem value="1">Nivel 1 (Básico - Gratis)</SelectItem>
+                              <SelectItem value="2">Nivel 2 (Intermedio - Premium)</SelectItem>
+                              <SelectItem value="3">Nivel 3 (Avanzado - Premium)</SelectItem>
                             </SelectContent>
                           </Select>
                         </div>
@@ -613,7 +655,7 @@ const Admin = () => {
                           <Input 
                             id="video" 
                             type="file" 
-                            accept="video/mp4"
+                            accept="video/*"
                             onChange={handleFileChange}
                             className="hidden"
                             disabled={isUploading}
@@ -626,11 +668,11 @@ const Admin = () => {
                               </span>
                             ) : (
                               <span className="text-sm text-gray-500">
-                                Haz clic para seleccionar un archivo de video MP4 o arrástralo aquí
+                                Haz clic para seleccionar un archivo de video o arrástralo aquí
                               </span>
                             )}
                             <span className="text-xs text-gray-400 mt-2">
-                              Solo se permiten archivos en formato MP4
+                              Formatos recomendados: MP4, WebM
                             </span>
                           </label>
                         </div>
@@ -746,24 +788,44 @@ const Admin = () => {
           </Card>
         </TabsContent>
         
-        {/* Pestaña de Materiales de Curso */}
-        <TabsContent value="courses">
+        {/* Pestaña de Videos - Reemplaza la antigua pestaña de Materials de Curso */}
+        <TabsContent value="videos">
           <Card>
             <CardHeader>
-              <CardTitle>Subir Nuevo Material de Curso</CardTitle>
+              <CardTitle>Subir Nuevo Video de Formación</CardTitle>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="title">Título del Material</Label>
-                    <Input 
-                      id="title" 
-                      value={title} 
-                      onChange={(e) => setTitle(e.target.value)} 
-                      placeholder="Ej: Introducción a React"
-                      disabled={isUploading}
-                    />
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="space-y-2 md:col-span-2">
+                      <Label htmlFor="title">Título del Video</Label>
+                      <Input 
+                        id="title" 
+                        value={title} 
+                        onChange={(e) => setTitle(e.target.value)} 
+                        placeholder="Ej: Técnicas para Entrevistas Exitosas"
+                        disabled={isUploading}
+                      />
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <Label htmlFor="level">Nivel</Label>
+                      <Select 
+                        value={String(videoLevel)}
+                        onValueChange={(value) => setVideoLevel(Number(value))}
+                        disabled={isUploading}
+                      >
+                        <SelectTrigger>
+                          <SelectValue placeholder="Selecciona el nivel" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="1">Nivel 1 (Básico - Gratis)</SelectItem>
+                          <SelectItem value="2">Nivel 2 (Intermedio - Premium)</SelectItem>
+                          <SelectItem value="3">Nivel 3 (Avanzado - Premium)</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
                   </div>
                   
                   <div className="space-y-2">
@@ -772,7 +834,7 @@ const Admin = () => {
                       id="description" 
                       value={description} 
                       onChange={(e) => setDescription(e.target.value)}
-                      placeholder="Escribe una descripción detallada del material..."
+                      placeholder="Escribe una descripción detallada del video..."
                       className="min-h-[120px]"
                       disabled={isUploading}
                     />
@@ -800,6 +862,9 @@ const Admin = () => {
                             Haz clic para seleccionar un archivo de video o arrástralo aquí
                           </span>
                         )}
+                        <span className="text-xs text-gray-400 mt-2">
+                          Formatos recomendados: MP4, WebM
+                        </span>
                       </label>
                     </div>
                   </div>
@@ -815,7 +880,7 @@ const Admin = () => {
                   ) : (
                     <>
                       <Upload size={18} className="mr-2" />
-                      <span>Subir Material</span>
+                      <span>Subir Video</span>
                     </>
                   )}
                 </Button>
@@ -825,39 +890,70 @@ const Admin = () => {
           
           <Card className="mt-6">
             <CardHeader>
-              <CardTitle>Materiales de Curso Existentes</CardTitle>
+              <CardTitle>Videos de Formación</CardTitle>
             </CardHeader>
             <CardContent>
-              {courses.length > 0 ? (
-                <div className="space-y-4">
-                  {courses.map((course) => (
-                    <div 
-                      key={course.id} 
-                      className="border rounded-lg p-4 flex justify-between items-start"
-                    >
-                      <div>
-                        <h3 className="font-medium">{course.title}</h3>
-                        <p className="text-sm text-gray-500 mt-1">
-                          {course.description.substring(0, 100)}
-                          {course.description.length > 100 ? "..." : ""}
-                        </p>
-                        <p className="text-xs text-gray-400 mt-2">
-                          Subido el {course.createdAt.toLocaleDateString()}
-                        </p>
-                      </div>
-                      <div className="flex space-x-2">
-                        <Button size="sm" variant="outline">Ver</Button>
-                        <Button size="sm" variant="outline" className="text-red-500">Eliminar</Button>
-                      </div>
-                    </div>
-                  ))}
+              {videos.length > 0 ? (
+                <div className="overflow-x-auto">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Título</TableHead>
+                        <TableHead>Nivel</TableHead>
+                        <TableHead>Duración</TableHead>
+                        <TableHead>Fecha de creación</TableHead>
+                        <TableHead className="text-right">Acciones</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {videos.map((video) => (
+                        <TableRow key={video.id}>
+                          <TableCell className="font-medium">{video.title}</TableCell>
+                          <TableCell>
+                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                              video.level === 1 
+                                ? 'bg-blue-100 text-blue-800' 
+                                : video.level === 2 
+                                ? 'bg-amber-100 text-amber-800' 
+                                : 'bg-green-100 text-green-800'
+                            }`}>
+                              Nivel {video.level}
+                            </span>
+                          </TableCell>
+                          <TableCell>{video.duration}</TableCell>
+                          <TableCell>{new Date(video.createdAt).toLocaleDateString()}</TableCell>
+                          <TableCell className="text-right">
+                            <div className="flex justify-end gap-2">
+                              <Button 
+                                variant="outline" 
+                                size="sm"
+                                onClick={() => handleEditVideo(video)}
+                              >
+                                <Pencil size={16} className="mr-1" />
+                                Editar
+                              </Button>
+                              <Button 
+                                variant="outline" 
+                                size="sm"
+                                className="text-red-500 hover:text-red-700" 
+                                onClick={() => handleDeleteVideo(video.id)}
+                              >
+                                <Trash2 size={16} className="mr-1" />
+                                Eliminar
+                              </Button>
+                            </div>
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
                 </div>
               ) : (
                 <div className="text-center py-12">
                   <Folder className="h-12 w-12 text-gray-300 mx-auto mb-4" />
-                  <h3 className="text-lg font-medium text-gray-600">No hay materiales disponibles</h3>
+                  <h3 className="text-lg font-medium text-gray-600">No hay videos disponibles</h3>
                   <p className="text-sm text-gray-500 mt-1">
-                    Los materiales que subas aparecerán aquí
+                    Los videos que subas aparecerán aquí
                   </p>
                 </div>
               )}
@@ -906,6 +1002,58 @@ const Admin = () => {
           </Card>
         </TabsContent>
       </Tabs>
+
+      {/* Dialog for editing videos */}
+      <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Editar Video</DialogTitle>
+          </DialogHeader>
+          {editingVideo && (
+            <div className="space-y-4 py-3">
+              <div className="space-y-2">
+                <Label htmlFor="edit-title">Título</Label>
+                <Input 
+                  id="edit-title" 
+                  value={editingVideo.title} 
+                  onChange={(e) => setEditingVideo({...editingVideo, title: e.target.value})}
+                />
+              </div>
+              
+              <div className="space-y-2">
+                <Label htmlFor="edit-description">Descripción</Label>
+                <Textarea 
+                  id="edit-description" 
+                  value={editingVideo.description}
+                  onChange={(e) => setEditingVideo({...editingVideo, description: e.target.value})} 
+                  className="min-h-[100px]"
+                />
+              </div>
+              
+              <div className="space-y-2">
+                <Label htmlFor="edit-level">Nivel</Label>
+                <Select 
+                  value={String(editingVideo.level)}
+                  onValueChange={(value) => setEditingVideo({...editingVideo, level: Number(value)})}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="Selecciona el nivel" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="1">Nivel 1 (Básico - Gratis)</SelectItem>
+                    <SelectItem value="2">Nivel 2 (Intermedio - Premium)</SelectItem>
+                    <SelectItem value="3">Nivel 3 (Avanzado - Premium)</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+          )}
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setIsEditDialogOpen(false)}>Cancelar</Button>
+            <Button onClick={saveEditedVideo}>Guardar Cambios</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };

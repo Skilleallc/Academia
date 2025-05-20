@@ -33,13 +33,12 @@ const TrainingMaterials = () => {
   // Verifica si el usuario tiene acceso premium
   const hasPremiumAccess = user?.isAdmin || user?.isPremium;
 
-  // En una app real, esto se cargaría desde el backend
   useEffect(() => {
-    // Attempt to load videos from localStorage (those uploaded by admin)
+    // Load videos from localStorage (those uploaded by admin)
     const adminUploadedVideos = localStorage.getItem("adminUploadedVideos");
     const parsedAdminVideos = adminUploadedVideos ? JSON.parse(adminUploadedVideos) : [];
 
-    // Mock data for videos
+    // Mock data for videos if needed
     const mockVideos: VideoMaterial[] = [
       {
         id: "1",
@@ -79,15 +78,15 @@ const TrainingMaterials = () => {
       },
     ];
     
-    // Combine mock videos with admin videos
-    const combinedVideos = [...mockVideos, ...parsedAdminVideos];
+    // Use admin videos if available, otherwise fall back to mock videos if there are no admin videos
+    const combinedVideos = parsedAdminVideos.length > 0 ? parsedAdminVideos : mockVideos;
     setVideoList(combinedVideos);
     
-    // Extract unique levels
+    // Extract unique levels and sort them
     const uniqueLevels = Array.from(new Set(combinedVideos.map(video => video.level))).sort();
     setLevels(uniqueLevels);
     
-    // Set default selected video
+    // Set default selected video from level 1
     if (combinedVideos.length > 0) {
       const levelOneVideos = combinedVideos.filter(video => video.level === 1);
       if (levelOneVideos.length > 0) {
@@ -95,7 +94,7 @@ const TrainingMaterials = () => {
       }
     }
 
-    // Actualizar los niveles completados
+    // Update completed levels
     if (localStorage.getItem("completedVideos")) {
       const completedVideos = JSON.parse(localStorage.getItem("completedVideos") || "[]");
       if (completedVideos.length > 0 && user) {
