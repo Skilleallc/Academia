@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { z } from "zod";
@@ -45,9 +46,8 @@ const Login = () => {
       
       // Simulamos una respuesta exitosa
       setTimeout(() => {
-        // Verificamos si es un admin (en un caso real, esta información
-        // vendría del backend después de la autenticación)
-        const isAdmin = data.email.includes("admin");
+        // Check for specific admin users
+        const isAdmin = data.email.includes("admin") || data.email === "andrick712@gmail.com";
         
         // Login user with auth context
         login({
