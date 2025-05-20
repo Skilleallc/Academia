@@ -1,5 +1,5 @@
 
-import { Engine } from "lucide-react";
+import { Cog } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,7 +22,7 @@ const AdminButton = () => {
         <TooltipTrigger asChild>
           <Button variant="ghost" size="icon" asChild className="mr-2">
             <Link to="/admin">
-              <Engine className="h-5 w-5" />
+              <Cog className="h-5 w-5" />
               <span className="sr-only">Panel de Administración</span>
             </Link>
           </Button>
