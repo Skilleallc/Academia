@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Navigate, Link, useNavigate } from "react-router-dom";
 import Navbar from "@/components/Navbar";
@@ -82,8 +81,11 @@ const TrainingMaterials = () => {
     const combinedVideos = parsedAdminVideos.length > 0 ? parsedAdminVideos : mockVideos;
     setVideoList(combinedVideos);
     
-    // Extract unique levels and sort them
-    const uniqueLevels = Array.from(new Set(combinedVideos.map(video => video.level))).sort();
+    // Extract unique levels and sort them - Fix the type error by ensuring we have a number array
+    const uniqueLevels = Array.from(
+      new Set(combinedVideos.map(video => video.level))
+    ).sort((a, b) => Number(a) - Number(b)) as number[];
+    
     setLevels(uniqueLevels);
     
     // Set default selected video from level 1
