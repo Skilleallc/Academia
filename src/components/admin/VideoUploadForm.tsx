@@ -15,13 +15,6 @@ import {
 } from "@/components/ui/select";
 import { VideoMaterial } from "@/components/training/VideoTypes";
 
-// Helper function to generate random duration string (for demo purposes)
-const generateRandomDuration = () => {
-  const minutes = Math.floor(Math.random() * 30) + 5; // 5-35 minutes
-  const seconds = Math.floor(Math.random() * 60);
-  return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
-};
-
 interface VideoUploadFormProps {
   onVideoUploaded: (newVideo: VideoMaterial) => void;
 }
@@ -32,11 +25,44 @@ const VideoUploadForm = ({ onVideoUploaded }: VideoUploadFormProps) => {
   const [videoFile, setVideoFile] = useState<File | null>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [videoLevel, setVideoLevel] = useState<number>(1);
+  const [videoDuration, setVideoDuration] = useState<string>("");
+
+  // Helper function to format duration in MM:SS format
+  const formatDuration = (durationInSeconds: number): string => {
+    const minutes = Math.floor(durationInSeconds / 60);
+    const seconds = Math.floor(durationInSeconds % 60);
+    return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+  };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (files && files[0]) {
-      setVideoFile(files[0]);
+      const file = files[0];
+      setVideoFile(file);
+      
+      // Create a URL for the video file
+      const videoURL = URL.createObjectURL(file);
+      
+      // Create a video element to get the duration
+      const video = document.createElement("video");
+      video.addEventListener("loadedmetadata", () => {
+        // Once metadata is loaded, we can get the duration
+        const duration = formatDuration(video.duration);
+        setVideoDuration(duration);
+        
+        // Revoke the object URL to free memory
+        URL.revokeObjectURL(videoURL);
+      });
+      
+      // Handle errors in case the video format is not supported
+      video.addEventListener("error", () => {
+        toast.error("No se pudo determinar la duración del video");
+        URL.revokeObjectURL(videoURL);
+      });
+      
+      // Set the source and load the video
+      video.src = videoURL;
+      video.load();
     }
   };
 
@@ -45,6 +71,11 @@ const VideoUploadForm = ({ onVideoUploaded }: VideoUploadFormProps) => {
     
     if (!title || !description || !videoFile) {
       toast.error("Por favor completa todos los campos y sube un video");
+      return;
+    }
+    
+    if (!videoDuration) {
+      toast.error("No se pudo determinar la duración del video");
       return;
     }
     
@@ -57,17 +88,14 @@ const VideoUploadForm = ({ onVideoUploaded }: VideoUploadFormProps) => {
       // Create a new video URL (in a real app, this would be a server upload)
       const videoUrl = URL.createObjectURL(videoFile);
       
-      // Generate a random duration for demo purposes
-      const duration = generateRandomDuration();
-      
-      // Create the new video object
+      // Create the new video object with the real duration
       const newVideo: VideoMaterial = {
         id: String(Date.now()),
         title,
         description,
         videoUrl,
         level: videoLevel,
-        duration,
+        duration: videoDuration,
         thumbnail: thumbnailUrl
       };
       
@@ -78,6 +106,7 @@ const VideoUploadForm = ({ onVideoUploaded }: VideoUploadFormProps) => {
       setTitle("");
       setDescription("");
       setVideoFile(null);
+      setVideoDuration("");
       
       toast.success("¡Video de formación subido exitosamente!");
     } catch (error) {
@@ -148,9 +177,16 @@ const VideoUploadForm = ({ onVideoUploaded }: VideoUploadFormProps) => {
             <label htmlFor="video" className="cursor-pointer flex flex-col items-center justify-center">
               <Video className="h-10 w-10 text-gray-400 mb-2" />
               {videoFile ? (
-                <span className="text-sm text-primary font-medium">
-                  {videoFile.name}
-                </span>
+                <div className="space-y-1">
+                  <span className="text-sm text-primary font-medium block">
+                    {videoFile.name}
+                  </span>
+                  {videoDuration && (
+                    <span className="text-xs text-gray-500 block">
+                      Duración: {videoDuration}
+                    </span>
+                  )}
+                </div>
               ) : (
                 <span className="text-sm text-gray-500">
                   Haz clic para seleccionar un archivo de video o arrástralo aquí
