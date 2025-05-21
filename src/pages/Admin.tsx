@@ -1,7 +1,6 @@
 
 import { useState, useEffect } from "react";
 import { Navigate } from "react-router-dom";
-import { Card } from "@/components/ui/card";
 import { toast } from "sonner";
 import { useAuth } from "@/context/AuthContext";
 import { VideoMaterial } from "@/components/training/VideoTypes";
@@ -32,6 +31,7 @@ import {
   TableRow,
   TableCell
 } from "@/components/ui/table";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const Admin = () => {
   const { isAuthenticated, user } = useAuth();
@@ -445,7 +445,7 @@ const Admin = () => {
         
         <Card className="mt-6">
           <CardHeader>
-            <h2 className="text-lg font-semibold">Videos de Formación</h2>
+            <CardTitle>Videos de Formación</CardTitle>
           </CardHeader>
           <CardContent>
             <VideoList 
