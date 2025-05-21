@@ -7,4 +7,5 @@ export interface VideoMaterial {
   level: number;
   duration: string;
   thumbnail?: string;
+  createdAt?: Date;
 }
