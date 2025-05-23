@@ -10,7 +10,7 @@ import AdminTabs, {
   DashboardTabContent, 
   RecruitmentTabContent,
   TrainingTabContent,
-  MaterialAudiovisualTabContent,
+  AcademiaTabContent,
   VideosTabContent,
   AccountTabContent
 } from "@/components/admin/AdminTabs";
@@ -350,10 +350,10 @@ const Admin = () => {
         </TabContentCard>
       </TrainingTabContent>
       
-      <MaterialAudiovisualTabContent>
+      <AcademiaTabContent>
         <TabContentCard title="Gestionar Material Audiovisual">
           <div className="space-y-6">
-            {/* Video Upload Section moved from Training to Material Audiovisual */}
+            {/* Video Upload Section moved from Training to Academia */}
             <div className="mt-4">
               <h3 className="text-lg font-medium mb-4">Subir Material Audiovisual</h3>
               <VideoUploadForm onVideoUploaded={handleVideoUploaded} />
@@ -373,7 +373,7 @@ const Admin = () => {
             </Card>
           </div>
         </TabContentCard>
-      </MaterialAudiovisualTabContent>
+      </AcademiaTabContent>
       
       <VideosTabContent>
         <TabContentCard title="Subir Nuevo Video de Formación">
