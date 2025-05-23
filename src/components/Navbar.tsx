@@ -34,9 +34,6 @@ const Navbar = () => {
             <Link to="/training" className="text-gray-700 hover:text-primary font-medium">
               Formación
             </Link>
-            <Link to="/material-audiovisual" className="text-gray-700 hover:text-primary font-medium">
-              Material Audiovisual
-            </Link>
             
             {isAuthenticated ? (
               <div className="flex items-center">
@@ -103,13 +100,6 @@ const Navbar = () => {
                 onClick={() => setIsMenuOpen(false)}
               >
                 Formación
-              </Link>
-              <Link 
-                to="/material-audiovisual" 
-                className="text-gray-700 hover:text-primary font-medium py-2"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Material Audiovisual
               </Link>
               
               {!isAuthenticated && (

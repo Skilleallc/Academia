@@ -5,7 +5,7 @@ import Hero from "@/components/Hero";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { Book, Pencil, Users } from "lucide-react";
+import { Book, Pencil, Users, GraduationCap } from "lucide-react";
 
 const TrainingPage = () => {
   const courses = [
@@ -29,6 +29,14 @@ const TrainingPage = () => {
       duration: "3 semanas",
       icon: Book,
       level: "Intermedio a Avanzado",
+    },
+    {
+      title: "Academia",
+      description: "Accede a nuestra biblioteca de videos formativos para mejorar tus habilidades y prepararte para entrevistas de trabajo.",
+      duration: "Acceso ilimitado",
+      icon: GraduationCap,
+      level: "Todos los niveles",
+      link: "/training-materials"
     },
   ];
 
@@ -99,7 +107,7 @@ const TrainingPage = () => {
             </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {courses.map((course, index) => (
               <Card key={index} className="transition-all duration-300 hover:shadow-lg animate-fade-up h-full" style={{ animationDelay: `${index * 150}ms` }}>
                 <CardHeader>
@@ -114,7 +122,9 @@ const TrainingPage = () => {
                 <CardContent>
                   <p className="text-gray-700 mb-6">{course.description}</p>
                   <Button asChild variant="outline" className="w-full">
-                    <Link to="/contact">Más Información</Link>
+                    <Link to={course.link || "/contact"}>
+                      {course.title === "Academia" ? "Ver Material" : "Más Información"}
+                    </Link>
                   </Button>
                 </CardContent>
               </Card>
@@ -175,9 +185,14 @@ const TrainingPage = () => {
           <p className="text-lg text-white/90 max-w-3xl mx-auto mb-10">
             Inscríbete en nuestros programas de formación y aumenta tu confianza y desempeño en entrevistas.
           </p>
-          <Button asChild size="lg" variant="secondary">
-            <Link to="/contact">Inscríbete Hoy</Link>
-          </Button>
+          <div className="flex flex-col md:flex-row gap-4 justify-center">
+            <Button asChild size="lg" variant="secondary">
+              <Link to="/contact">Inscríbete Hoy</Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="bg-transparent text-white border-white hover:bg-white/10">
+              <Link to="/training-materials">Visitar Academia</Link>
+            </Button>
+          </div>
         </div>
       </section>
       

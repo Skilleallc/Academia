@@ -8,7 +8,6 @@ import { AuthProvider } from "./context/AuthContext";
 import Index from "./pages/Index";
 import RecruitmentPage from "./pages/Recruitment";
 import TrainingPage from "./pages/Training";
-import MaterialAudiovisualPage from "./pages/MaterialAudiovisual"; // Renamed from Academy
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Admin from "./pages/Admin";
@@ -29,7 +28,6 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/recruitment" element={<RecruitmentPage />} />
             <Route path="/training" element={<TrainingPage />} />
-            <Route path="/material-audiovisual" element={<MaterialAudiovisualPage />} />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/admin" element={<Admin />} />
