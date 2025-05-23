@@ -5,12 +5,12 @@ import { toast } from "sonner";
 import { useAuth } from "@/context/AuthContext";
 import { VideoMaterial } from "@/components/training/VideoTypes";
 
-// Import the new components
+// Import the components
 import AdminTabs, { 
   DashboardTabContent, 
   RecruitmentTabContent,
   TrainingTabContent,
-  AcademyTabContent,
+  MaterialAudiovisualTabContent,
   VideosTabContent,
   AccountTabContent
 } from "@/components/admin/AdminTabs";
@@ -346,97 +346,34 @@ const Admin = () => {
                 </TableBody>
               </Table>
             </div>
-            
-            {/* Video Upload Section in Training Tab */}
-            <div className="mt-8 border-t pt-8">
-              <h3 className="text-lg font-medium mb-4">Subir Material Audiovisual</h3>
-              <VideoUploadForm onVideoUploaded={handleVideoUploaded} />
-            </div>
           </div>
         </TabContentCard>
       </TrainingTabContent>
       
-      <AcademyTabContent>
-        <TabContentCard title="Gestionar Academia Profesional">
+      <MaterialAudiovisualTabContent>
+        <TabContentCard title="Gestionar Material Audiovisual">
           <div className="space-y-6">
-            <div className="grid gap-4">
-              <div className="space-y-2">
-                <Label>Título del Programa</Label>
-                <Input placeholder="Ej: Programa de Inglés Corporativo" />
-              </div>
-              
-              <div className="space-y-2">
-                <Label>Descripción</Label>
-                <Textarea placeholder="Descripción detallada del programa..." className="min-h-[120px]" />
-              </div>
-              
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label>Duración</Label>
-                  <Input placeholder="Ej: 3 meses" />
-                </div>
-                <div className="space-y-2">
-                  <Label>Nivel</Label>
-                  <Input placeholder="Ej: Intermedio" />
-                </div>
-              </div>
-              
-              <div className="flex justify-end">
-                <Button>Publicar Programa</Button>
-              </div>
+            {/* Video Upload Section moved from Training to Material Audiovisual */}
+            <div className="mt-4">
+              <h3 className="text-lg font-medium mb-4">Subir Material Audiovisual</h3>
+              <VideoUploadForm onVideoUploaded={handleVideoUploaded} />
             </div>
             
-            <div className="mt-8">
-              <h3 className="text-lg font-medium mb-4">Programas Activos</h3>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Título</TableHead>
-                    <TableHead>Nivel</TableHead>
-                    <TableHead>Estudiantes</TableHead>
-                    <TableHead>Estado</TableHead>
-                    <TableHead>Acciones</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-medium">Inglés para TI</TableCell>
-                    <TableCell>Intermedio-Avanzado</TableCell>
-                    <TableCell>32</TableCell>
-                    <TableCell>
-                      <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                        Activo
-                      </span>
-                    </TableCell>
-                    <TableCell>
-                      <div className="flex gap-2">
-                        <Button size="sm" variant="outline">Editar</Button>
-                        <Button size="sm" variant="outline" className="text-red-500">Pausar</Button>
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-medium">Desarrollo de Soft Skills</TableCell>
-                    <TableCell>Todos los niveles</TableCell>
-                    <TableCell>28</TableCell>
-                    <TableCell>
-                      <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                        Activo
-                      </span>
-                    </TableCell>
-                    <TableCell>
-                      <div className="flex gap-2">
-                        <Button size="sm" variant="outline">Editar</Button>
-                        <Button size="sm" variant="outline" className="text-red-500">Pausar</Button>
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </div>
+            <Card className="mt-6">
+              <CardHeader>
+                <CardTitle>Videos de Formación</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <VideoList 
+                  videos={videos}
+                  onEdit={handleEditVideo}
+                  onDelete={handleDeleteVideo}
+                />
+              </CardContent>
+            </Card>
           </div>
         </TabContentCard>
-      </AcademyTabContent>
+      </MaterialAudiovisualTabContent>
       
       <VideosTabContent>
         <TabContentCard title="Subir Nuevo Video de Formación">

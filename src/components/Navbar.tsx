@@ -34,8 +34,8 @@ const Navbar = () => {
             <Link to="/training" className="text-gray-700 hover:text-primary font-medium">
               Formación
             </Link>
-            <Link to="/academy" className="text-gray-700 hover:text-primary font-medium">
-              Academia
+            <Link to="/material-audiovisual" className="text-gray-700 hover:text-primary font-medium">
+              Material Audiovisual
             </Link>
             
             {isAuthenticated ? (
@@ -105,11 +105,11 @@ const Navbar = () => {
                 Formación
               </Link>
               <Link 
-                to="/academy" 
+                to="/material-audiovisual" 
                 className="text-gray-700 hover:text-primary font-medium py-2"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Academia
+                Material Audiovisual
               </Link>
               
               {!isAuthenticated && (

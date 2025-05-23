@@ -30,8 +30,8 @@ export const TrainingTabContent = ({ children }: TabContentProps) => (
   </TabsContent>
 );
 
-export const AcademyTabContent = ({ children }: TabContentProps) => (
-  <TabsContent value="academy">
+export const MaterialAudiovisualTabContent = ({ children }: TabContentProps) => (
+  <TabsContent value="materialAudiovisual">
     {children}
   </TabsContent>
 );
@@ -80,9 +80,9 @@ const AdminTabs = ({ defaultTab = "videos", children }: AdminTabsProps) => {
             <Users size={18} className="mr-2" />
             Formación
           </TabsTrigger>
-          <TabsTrigger value="academy">
+          <TabsTrigger value="materialAudiovisual">
             <GraduationCap size={18} className="mr-2" />
-            Academia
+            Material Audiovisual
           </TabsTrigger>
           <TabsTrigger value="videos">
             <Video size={18} className="mr-2" />
