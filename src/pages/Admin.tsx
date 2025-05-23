@@ -129,7 +129,13 @@ const Admin = () => {
 
   // Video upload handler
   const handleVideoUploaded = (newVideo: VideoMaterial) => {
-    const updatedVideos = [newVideo, ...videos];
+    // Add isPublished property set to false by default
+    const videoWithPublishState = {
+      ...newVideo,
+      isPublished: false
+    };
+    
+    const updatedVideos = [videoWithPublishState, ...videos];
     setVideos(updatedVideos);
     localStorage.setItem("adminUploadedVideos", JSON.stringify(updatedVideos));
   };
@@ -172,6 +178,31 @@ const Admin = () => {
       } catch (error) {
         toast.error("Error al eliminar el video");
       }
+    }
+  };
+
+  // Function to publish a video
+  const handlePublishVideo = (video: VideoMaterial) => {
+    try {
+      // Toggle the published status
+      const isCurrentlyPublished = video.isPublished || false;
+      
+      const updatedVideos = videos.map(v => 
+        v.id === video.id 
+          ? { ...v, isPublished: !isCurrentlyPublished } 
+          : v
+      );
+      
+      setVideos(updatedVideos);
+      localStorage.setItem("adminUploadedVideos", JSON.stringify(updatedVideos));
+      
+      toast.success(
+        isCurrentlyPublished
+          ? "Video retirado de publicación correctamente" 
+          : "Video publicado correctamente"
+      );
+    } catch (error) {
+      toast.error("Error al publicar el video");
     }
   };
 
@@ -368,6 +399,8 @@ const Admin = () => {
                   videos={videos}
                   onEdit={handleEditVideo}
                   onDelete={handleDeleteVideo}
+                  onPublish={handlePublishVideo}
+                  showPublishButton={true}
                 />
               </CardContent>
             </Card>
@@ -389,6 +422,8 @@ const Admin = () => {
               videos={videos}
               onEdit={handleEditVideo}
               onDelete={handleDeleteVideo}
+              onPublish={handlePublishVideo}
+              showPublishButton={true}
             />
           </CardContent>
         </Card>

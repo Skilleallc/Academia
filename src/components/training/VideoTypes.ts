@@ -8,4 +8,5 @@ export interface VideoMaterial {
   duration: string;
   thumbnail?: string;
   createdAt?: Date;
+  isPublished?: boolean;
 }

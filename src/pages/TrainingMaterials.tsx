@@ -22,9 +22,14 @@ const TrainingMaterials = () => {
   const hasPremiumAccess = user?.isAdmin || user?.isPremium;
 
   useEffect(() => {
-    // Load videos from localStorage (those uploaded by admin)
+    // Load videos from localStorage (those uploaded and published by admin)
     const adminUploadedVideos = localStorage.getItem("adminUploadedVideos");
     const parsedAdminVideos = adminUploadedVideos ? JSON.parse(adminUploadedVideos) : [];
+    
+    // Filter only published videos for regular users, but show all videos to admins
+    const visibleVideos = user?.isAdmin 
+      ? parsedAdminVideos 
+      : parsedAdminVideos.filter((video: VideoMaterial) => video.isPublished === true);
 
     // Mock data for videos if needed
     const mockVideos: VideoMaterial[] = [
@@ -36,6 +41,7 @@ const TrainingMaterials = () => {
         level: 1,
         duration: "15:20",
         thumbnail: "https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2070&q=80",
+        isPublished: true,
       },
       {
         id: "2",
@@ -45,6 +51,7 @@ const TrainingMaterials = () => {
         level: 1,
         duration: "18:45",
         thumbnail: "https://images.unsplash.com/photo-1573497161161-c3e73707e25c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2070&q=80",
+        isPublished: true,
       },
       {
         id: "3",
@@ -54,6 +61,7 @@ const TrainingMaterials = () => {
         level: 2,
         duration: "22:10",
         thumbnail: "https://images.unsplash.com/photo-1542744094-3a31f272c490?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80",
+        isPublished: true,
       },
       {
         id: "4",
@@ -63,11 +71,14 @@ const TrainingMaterials = () => {
         level: 3,
         duration: "19:30",
         thumbnail: "https://images.unsplash.com/photo-1579389083078-4e7018379f7e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80",
+        isPublished: true,
       },
     ];
     
-    // Use admin videos if available, otherwise fall back to mock videos if there are no admin videos
-    const combinedVideos = parsedAdminVideos.length > 0 ? parsedAdminVideos : mockVideos;
+    // Use admin videos if available, otherwise fall back to mock videos
+    // For regular users: only show published admin videos, or mock videos if no admin videos
+    // For admins: show all admin videos, or mock videos if no admin videos
+    const combinedVideos = visibleVideos.length > 0 ? visibleVideos : mockVideos;
     setVideoList(combinedVideos);
     
     // Extract unique levels and sort them - Fix the type error by ensuring we have a number array

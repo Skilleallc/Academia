@@ -9,16 +9,24 @@ import {
   TableRow,
   TableCell
 } from "@/components/ui/table";
-import { Folder, Pencil, Trash2 } from "lucide-react";
+import { Folder, Pencil, Trash2, Upload } from "lucide-react";
 import { VideoMaterial } from "@/components/training/VideoTypes";
 
 interface VideoListProps {
   videos: VideoMaterial[];
   onEdit: (video: VideoMaterial) => void;
   onDelete: (videoId: string) => void;
+  onPublish?: (video: VideoMaterial) => void;
+  showPublishButton?: boolean;
 }
 
-const VideoList = ({ videos, onEdit, onDelete }: VideoListProps) => {
+const VideoList = ({ 
+  videos, 
+  onEdit, 
+  onDelete, 
+  onPublish, 
+  showPublishButton = false 
+}: VideoListProps) => {
   if (videos.length === 0) {
     return (
       <div className="text-center py-12">
@@ -62,6 +70,17 @@ const VideoList = ({ videos, onEdit, onDelete }: VideoListProps) => {
               <TableCell>{typeof video.createdAt === 'object' ? new Date(video.createdAt).toLocaleDateString() : 'N/A'}</TableCell>
               <TableCell className="text-right">
                 <div className="flex justify-end gap-2">
+                  {showPublishButton && onPublish && (
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      className="text-green-500 hover:text-green-700" 
+                      onClick={() => onPublish(video)}
+                    >
+                      <Upload size={16} className="mr-1" />
+                      Publicar
+                    </Button>
+                  )}
                   <Button 
                     variant="outline" 
                     size="sm"
