@@ -1,4 +1,3 @@
-
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
@@ -231,11 +230,16 @@ const AcademyPage = () => {
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">¿Listo para Elevar tus Habilidades?</h2>
           <p className="text-lg text-white/90 max-w-3xl mx-auto mb-10">
-            Solicita ingreso a nuestra Academia Profesional hoy y transforma tus perspectivas profesionales.
+            Explora nuestro catálogo de estudios o solicita ingreso a nuestra Academia Profesional.
           </p>
-          <Button asChild size="lg" variant="secondary">
-            <Link to="/contact">Comienza tu Solicitud</Link>
-          </Button>
+          <div className="flex flex-col md:flex-row gap-4 justify-center">
+            <Button asChild size="lg" variant="secondary">
+              <Link to="/study-catalog">Ver Catálogo de Estudios</Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="bg-transparent text-white border-white hover:bg-white/10">
+              <Link to="/contact">Solicitar Academia</Link>
+            </Button>
+          </div>
         </div>
       </section>
       

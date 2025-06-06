@@ -1,6 +1,5 @@
-
 import { useState, useEffect } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, useSearchParams } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useAuth } from "@/context/AuthContext";
@@ -11,12 +10,45 @@ import { VideoMaterial } from "@/components/training/VideoTypes";
 
 const TrainingMaterials = () => {
   const { isAuthenticated, user, updateUserStatus } = useAuth();
+  const [searchParams] = useSearchParams();
+  const selectedBranch = searchParams.get('branch');
+  
   const [selectedLevel, setSelectedLevel] = useState<number>(1);
   const [selectedVideo, setSelectedVideo] = useState<VideoMaterial | null>(null);
   const [videoList, setVideoList] = useState<VideoMaterial[]>([]);
   const [levels, setLevels] = useState<number[]>([]);
   const [showPremiumDialog, setShowPremiumDialog] = useState(false);
   const [completedVideo, setCompletedVideo] = useState<string | null>(null);
+
+  // Branch information for display
+  const branchInfo = {
+    "interview-mastery": {
+      title: "Dominio de Entrevistas",
+      description: "Técnicas avanzadas para destacar en entrevistas de trabajo"
+    },
+    "cv-workshop": {
+      title: "Taller de CV Profesional", 
+      description: "Aprende a crear un CV que destaque"
+    },
+    "salary-negotiation": {
+      title: "Negociación Salarial",
+      description: "Estrategias efectivas para negociar tu salario"
+    },
+    "technical-skills": {
+      title: "Habilidades Técnicas",
+      description: "Fundamentos de programación y tecnología"
+    },
+    "english-professional": {
+      title: "Inglés Profesional", 
+      description: "Mejora tu inglés para comunicación empresarial"
+    },
+    "leadership": {
+      title: "Liderazgo y Gestión",
+      description: "Desarrolla habilidades de liderazgo"
+    }
+  };
+
+  const currentBranch = selectedBranch ? branchInfo[selectedBranch] : null;
 
   // Verifica si el usuario tiene acceso premium
   const hasPremiumAccess = user?.isAdmin || user?.isPremium;
@@ -152,6 +184,16 @@ const TrainingMaterials = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
+
+      {/* Branch Header if branch is selected */}
+      {currentBranch && (
+        <div className="bg-primary text-white py-8">
+          <div className="container mx-auto px-4">
+            <h1 className="text-3xl font-bold mb-2">{currentBranch.title}</h1>
+            <p className="text-primary-foreground/90">{currentBranch.description}</p>
+          </div>
+        </div>
+      )}
 
       <div className="flex-grow flex flex-col md:flex-row">
         {/* Sidebar for video navigation */}

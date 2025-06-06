@@ -11,6 +11,8 @@ import TrainingPage from "./pages/Training";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Admin from "./pages/Admin";
+import Academy from "./pages/Academy";
+import StudyCatalog from "./pages/StudyCatalog";
 import TrainingMaterials from "./pages/TrainingMaterials";
 import Checkout from "./pages/Checkout";
 import NotFound from "./pages/NotFound";
@@ -31,6 +33,8 @@ const App = () => (
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/admin" element={<Admin />} />
+            <Route path="/academy" element={<Academy />} />
+            <Route path="/study-catalog" element={<StudyCatalog />} />
             <Route path="/training-materials" element={<TrainingMaterials />} />
             <Route path="/checkout" element={<Checkout />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
