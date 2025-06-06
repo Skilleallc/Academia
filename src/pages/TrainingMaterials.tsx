@@ -33,7 +33,7 @@ const TrainingMaterials = () => {
     if (localStorage.getItem("completedVideos")) {
       const completedVideos = JSON.parse(localStorage.getItem("completedVideos") || "[]");
       if (completedVideos.length > 0 && user) {
-        updateUserStatus({ completedLevels: [1] });
+        updateUserStatus({ completedLevels: [] });
       }
     }
   }, [updateUserStatus, user, videoList]);
