@@ -24,10 +24,18 @@ const VideoUploadForm = ({ onVideoUploaded }: VideoUploadFormProps) => {
   const [description, setDescription] = useState("");
   const [videoFile, setVideoFile] = useState<File | null>(null);
   const [isUploading, setIsUploading] = useState(false);
-  const [videoLevel, setVideoLevel] = useState<number>(1);
   const [videoDuration, setVideoDuration] = useState<string>("");
+  const [selectedBranch, setSelectedBranch] = useState<string>("");
 
-  // Helper function to format duration in MM:SS format
+  const branches = [
+    { value: "interview-mastery", label: "Dominio de Entrevistas" },
+    { value: "cv-workshop", label: "Taller de CV Profesional" },
+    { value: "salary-negotiation", label: "Negociación Salarial" },
+    { value: "technical-skills", label: "Habilidades Técnicas" },
+    { value: "english-professional", label: "Inglés Profesional" },
+    { value: "leadership", label: "Liderazgo y Gestión" }
+  ];
+
   const formatDuration = (durationInSeconds: number): string => {
     const minutes = Math.floor(durationInSeconds / 60);
     const seconds = Math.floor(durationInSeconds % 60);
@@ -40,27 +48,20 @@ const VideoUploadForm = ({ onVideoUploaded }: VideoUploadFormProps) => {
       const file = files[0];
       setVideoFile(file);
       
-      // Create a URL for the video file
       const videoURL = URL.createObjectURL(file);
-      
-      // Create a video element to get the duration
       const video = document.createElement("video");
+      
       video.addEventListener("loadedmetadata", () => {
-        // Once metadata is loaded, we can get the duration
         const duration = formatDuration(video.duration);
         setVideoDuration(duration);
-        
-        // Revoke the object URL to free memory
         URL.revokeObjectURL(videoURL);
       });
       
-      // Handle errors in case the video format is not supported
       video.addEventListener("error", () => {
         toast.error("No se pudo determinar la duración del video");
         URL.revokeObjectURL(videoURL);
       });
       
-      // Set the source and load the video
       video.src = videoURL;
       video.load();
     }
@@ -69,7 +70,7 @@ const VideoUploadForm = ({ onVideoUploaded }: VideoUploadFormProps) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!title || !description || !videoFile) {
+    if (!title || !description || !videoFile || !selectedBranch) {
       toast.error("Por favor completa todos los campos y sube un video");
       return;
     }
@@ -82,31 +83,29 @@ const VideoUploadForm = ({ onVideoUploaded }: VideoUploadFormProps) => {
     setIsUploading(true);
     
     try {
-      // Generate a random thumbnail from unsplash
       const thumbnailUrl = `https://source.unsplash.com/random/800x450/?${encodeURIComponent(title.split(' ')[0])}`;
-      
-      // Create a new video URL (in a real app, this would be a server upload)
       const videoUrl = URL.createObjectURL(videoFile);
       
-      // Create the new video object with the real duration
       const newVideo: VideoMaterial = {
         id: String(Date.now()),
         title,
         description,
         videoUrl,
-        level: videoLevel,
         duration: videoDuration,
-        thumbnail: thumbnailUrl
+        thumbnail: thumbnailUrl,
+        branch: selectedBranch,
+        createdAt: new Date(),
+        isPublished: false,
+        order: 1
       };
       
-      // Notify parent component
       onVideoUploaded(newVideo);
       
-      // Clear the form
       setTitle("");
       setDescription("");
       setVideoFile(null);
       setVideoDuration("");
+      setSelectedBranch("");
       
       toast.success("¡Video de formación subido exitosamente!");
     } catch (error) {
@@ -120,8 +119,8 @@ const VideoUploadForm = ({ onVideoUploaded }: VideoUploadFormProps) => {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="grid gap-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="space-y-2 md:col-span-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="space-y-2">
             <Label htmlFor="title">Título del Video</Label>
             <Input 
               id="title" 
@@ -133,19 +132,21 @@ const VideoUploadForm = ({ onVideoUploaded }: VideoUploadFormProps) => {
           </div>
           
           <div className="space-y-2">
-            <Label htmlFor="level">Nivel</Label>
+            <Label htmlFor="branch">Programa</Label>
             <Select 
-              value={String(videoLevel)}
-              onValueChange={(value) => setVideoLevel(Number(value))}
+              value={selectedBranch}
+              onValueChange={setSelectedBranch}
               disabled={isUploading}
             >
               <SelectTrigger>
-                <SelectValue placeholder="Selecciona el nivel" />
+                <SelectValue placeholder="Selecciona un programa" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="1">Nivel 1 (Básico - Gratis)</SelectItem>
-                <SelectItem value="2">Nivel 2 (Intermedio - Premium)</SelectItem>
-                <SelectItem value="3">Nivel 3 (Avanzado - Premium)</SelectItem>
+                {branches.map((branch) => (
+                  <SelectItem key={branch.value} value={branch.value}>
+                    {branch.label}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>

@@ -1,11 +1,8 @@
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Navigate } from "react-router-dom";
-import { toast } from "sonner";
 import { useAuth } from "@/context/AuthContext";
-import { VideoMaterial } from "@/components/training/VideoTypes";
 
-// Import the components
 import AdminTabs, { 
   DashboardTabContent, 
   RecruitmentTabContent,
@@ -14,9 +11,7 @@ import AdminTabs, {
   VideosTabContent,
   AccountTabContent
 } from "@/components/admin/AdminTabs";
-import VideoUploadForm from "@/components/admin/VideoUploadForm";
-import VideoList from "@/components/admin/VideoList";
-import EditVideoDialog from "@/components/admin/EditVideoDialog";
+import AdminVideoManager from "@/components/admin/AdminVideoManager";
 import DashboardStats from "@/components/admin/DashboardStats";
 import { TabContentCard } from "@/components/admin/TabContent";
 import { Button } from "@/components/ui/button";
@@ -31,48 +26,12 @@ import {
   TableRow,
   TableCell
 } from "@/components/ui/table";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const Admin = () => {
   const { isAuthenticated, user } = useAuth();
   const isAdmin = user?.isAdmin;
-  const [videos, setVideos] = useState<VideoMaterial[]>([]);
-  const [editingVideo, setEditingVideo] = useState<VideoMaterial | null>(null);
-  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   
-  // Datos simulados para estadísticas
-  const [stats] = useState<{
-    recruitment: {
-      views: number;
-      applications: number;
-      conversions: number;
-      lastMonth: {
-        views: number;
-        applications: number;
-        conversions: number;
-      };
-    };
-    training: {
-      views: number;
-      applications: number;
-      conversions: number;
-      lastMonth: {
-        views: number;
-        applications: number;
-        conversions: number;
-      };
-    };
-    academy: {
-      views: number;
-      applications: number;
-      conversions: number;
-      lastMonth: {
-        views: number;
-        applications: number;
-        conversions: number;
-      };
-    };
-  }>({
+  const [stats] = useState({
     recruitment: {
       views: 1245,
       applications: 89,
@@ -105,7 +64,6 @@ const Admin = () => {
     }
   });
 
-  // If the user is not authenticated or not admin, redirect
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
   }
@@ -113,98 +71,6 @@ const Admin = () => {
   if (!isAdmin) {
     return <Navigate to="/" replace />;
   }
-
-  // Load videos from localStorage
-  useEffect(() => {
-    const savedVideos = localStorage.getItem("adminUploadedVideos");
-    if (savedVideos) {
-      try {
-        const parsedVideos = JSON.parse(savedVideos);
-        setVideos(parsedVideos);
-      } catch (error) {
-        console.error("Error parsing saved videos:", error);
-      }
-    }
-  }, []);
-
-  // Video upload handler
-  const handleVideoUploaded = (newVideo: VideoMaterial) => {
-    // Add isPublished property set to false by default
-    const videoWithPublishState = {
-      ...newVideo,
-      isPublished: false
-    };
-    
-    const updatedVideos = [videoWithPublishState, ...videos];
-    setVideos(updatedVideos);
-    localStorage.setItem("adminUploadedVideos", JSON.stringify(updatedVideos));
-  };
-
-  // Function to handle editing video
-  const handleEditVideo = (video: VideoMaterial) => {
-    setEditingVideo(video);
-    setIsEditDialogOpen(true);
-  };
-
-  // Function to save edited video
-  const saveEditedVideo = () => {
-    if (!editingVideo) return;
-    
-    try {
-      const updatedVideos = videos.map(video => 
-        video.id === editingVideo.id ? editingVideo : video
-      );
-      
-      setVideos(updatedVideos);
-      localStorage.setItem("adminUploadedVideos", JSON.stringify(updatedVideos));
-      
-      setIsEditDialogOpen(false);
-      setEditingVideo(null);
-      
-      toast.success("Video actualizado correctamente");
-    } catch (error) {
-      toast.error("Error al actualizar el video");
-    }
-  };
-
-  // Function to delete video
-  const handleDeleteVideo = (videoId: string) => {
-    if (confirm("¿Estás seguro de que deseas eliminar este video?")) {
-      try {
-        const updatedVideos = videos.filter(video => video.id !== videoId);
-        setVideos(updatedVideos);
-        localStorage.setItem("adminUploadedVideos", JSON.stringify(updatedVideos));
-        toast.success("Video eliminado correctamente");
-      } catch (error) {
-        toast.error("Error al eliminar el video");
-      }
-    }
-  };
-
-  // Function to publish a video
-  const handlePublishVideo = (video: VideoMaterial) => {
-    try {
-      // Toggle the published status
-      const isCurrentlyPublished = video.isPublished || false;
-      
-      const updatedVideos = videos.map(v => 
-        v.id === video.id 
-          ? { ...v, isPublished: !isCurrentlyPublished } 
-          : v
-      );
-      
-      setVideos(updatedVideos);
-      localStorage.setItem("adminUploadedVideos", JSON.stringify(updatedVideos));
-      
-      toast.success(
-        isCurrentlyPublished
-          ? "Video retirado de publicación correctamente" 
-          : "Video publicado correctamente"
-      );
-    } catch (error) {
-      toast.error("Error al publicar el video");
-    }
-  };
 
   return (
     <AdminTabs>
@@ -276,22 +142,6 @@ const Admin = () => {
                       </div>
                     </TableCell>
                   </TableRow>
-                  <TableRow>
-                    <TableCell className="font-medium">UX/UI Designer</TableCell>
-                    <TableCell>Remoto</TableCell>
-                    <TableCell>8</TableCell>
-                    <TableCell>
-                      <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                        Activa
-                      </span>
-                    </TableCell>
-                    <TableCell>
-                      <div className="flex gap-2">
-                        <Button size="sm" variant="outline">Editar</Button>
-                        <Button size="sm" variant="outline" className="text-red-500">Pausar</Button>
-                      </div>
-                    </TableCell>
-                  </TableRow>
                 </TableBody>
               </Table>
             </div>
@@ -328,105 +178,18 @@ const Admin = () => {
                 <Button>Publicar Curso</Button>
               </div>
             </div>
-            
-            <div className="mt-8">
-              <h3 className="text-lg font-medium mb-4">Cursos Activos</h3>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Título</TableHead>
-                    <TableHead>Duración</TableHead>
-                    <TableHead>Inscritos</TableHead>
-                    <TableHead>Estado</TableHead>
-                    <TableHead>Acciones</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-medium">Master en Entrevistas Técnicas</TableCell>
-                    <TableCell>6 semanas</TableCell>
-                    <TableCell>24</TableCell>
-                    <TableCell>
-                      <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                        Activo
-                      </span>
-                    </TableCell>
-                    <TableCell>
-                      <div className="flex gap-2">
-                        <Button size="sm" variant="outline">Editar</Button>
-                        <Button size="sm" variant="outline" className="text-red-500">Pausar</Button>
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-medium">Coaching para CV</TableCell>
-                    <TableCell>2 semanas</TableCell>
-                    <TableCell>18</TableCell>
-                    <TableCell>
-                      <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                        Activo
-                      </span>
-                    </TableCell>
-                    <TableCell>
-                      <div className="flex gap-2">
-                        <Button size="sm" variant="outline">Editar</Button>
-                        <Button size="sm" variant="outline" className="text-red-500">Pausar</Button>
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </div>
           </div>
         </TabContentCard>
       </TrainingTabContent>
       
       <AcademiaTabContent>
         <TabContentCard title="Gestionar Material Audiovisual">
-          <div className="space-y-6">
-            {/* Video Upload Section moved from Training to Academia */}
-            <div className="mt-4">
-              <h3 className="text-lg font-medium mb-4">Subir Material Audiovisual</h3>
-              <VideoUploadForm onVideoUploaded={handleVideoUploaded} />
-            </div>
-            
-            <Card className="mt-6">
-              <CardHeader>
-                <CardTitle>Videos de Formación</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <VideoList 
-                  videos={videos}
-                  onEdit={handleEditVideo}
-                  onDelete={handleDeleteVideo}
-                  onPublish={handlePublishVideo}
-                  showPublishButton={true}
-                />
-              </CardContent>
-            </Card>
-          </div>
+          <AdminVideoManager />
         </TabContentCard>
       </AcademiaTabContent>
       
       <VideosTabContent>
-        <TabContentCard title="Subir Nuevo Video de Formación">
-          <VideoUploadForm onVideoUploaded={handleVideoUploaded} />
-        </TabContentCard>
-        
-        <Card className="mt-6">
-          <CardHeader>
-            <CardTitle>Videos de Formación</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <VideoList 
-              videos={videos}
-              onEdit={handleEditVideo}
-              onDelete={handleDeleteVideo}
-              onPublish={handlePublishVideo}
-              showPublishButton={true}
-            />
-          </CardContent>
-        </Card>
+        <AdminVideoManager />
       </VideosTabContent>
       
       <AccountTabContent>
@@ -463,15 +226,6 @@ const Admin = () => {
           </div>
         </TabContentCard>
       </AccountTabContent>
-
-      {/* Dialog for editing videos */}
-      <EditVideoDialog 
-        isOpen={isEditDialogOpen}
-        onOpenChange={setIsEditDialogOpen}
-        editingVideo={editingVideo}
-        onEditingVideoChange={setEditingVideo}
-        onSave={saveEditedVideo}
-      />
     </AdminTabs>
   );
 };

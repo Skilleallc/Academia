@@ -10,13 +10,6 @@ import {
   DialogFooter,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { VideoMaterial } from "@/components/training/VideoTypes";
 
 interface EditVideoDialogProps {
@@ -63,20 +56,13 @@ const EditVideoDialog = ({
           </div>
           
           <div className="space-y-2">
-            <Label htmlFor="edit-level">Nivel</Label>
-            <Select 
-              value={String(editingVideo.level)}
-              onValueChange={(value) => onEditingVideoChange({...editingVideo, level: Number(value)})}
-            >
-              <SelectTrigger>
-                <SelectValue placeholder="Selecciona el nivel" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="1">Nivel 1 (Básico - Gratis)</SelectItem>
-                <SelectItem value="2">Nivel 2 (Intermedio - Premium)</SelectItem>
-                <SelectItem value="3">Nivel 3 (Avanzado - Premium)</SelectItem>
-              </SelectContent>
-            </Select>
+            <Label htmlFor="edit-duration">Duración</Label>
+            <Input 
+              id="edit-duration" 
+              value={editingVideo.duration}
+              onChange={(e) => onEditingVideoChange({...editingVideo, duration: e.target.value})} 
+              placeholder="ej: 15:30"
+            />
           </div>
         </div>
         <DialogFooter>
