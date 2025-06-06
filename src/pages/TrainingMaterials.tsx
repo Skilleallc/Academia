@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Navigate, useSearchParams } from "react-router-dom";
 import Navbar from "@/components/Navbar";
@@ -13,10 +14,8 @@ const TrainingMaterials = () => {
   const [searchParams] = useSearchParams();
   const selectedBranch = searchParams.get('branch');
   
-  const [selectedLevel, setSelectedLevel] = useState<number>(1);
   const [selectedVideo, setSelectedVideo] = useState<VideoMaterial | null>(null);
   const [videoList, setVideoList] = useState<VideoMaterial[]>([]);
-  const [levels, setLevels] = useState<number[]>([]);
   const [showPremiumDialog, setShowPremiumDialog] = useState(false);
   const [completedVideo, setCompletedVideo] = useState<string | null>(null);
 
@@ -49,8 +48,6 @@ const TrainingMaterials = () => {
   };
 
   const currentBranch = selectedBranch ? branchInfo[selectedBranch] : null;
-
-  // Verifica si el usuario tiene acceso premium
   const hasPremiumAccess = user?.isAdmin || user?.isPremium;
 
   useEffect(() => {
@@ -58,105 +55,112 @@ const TrainingMaterials = () => {
     const adminUploadedVideos = localStorage.getItem("adminUploadedVideos");
     const parsedAdminVideos = adminUploadedVideos ? JSON.parse(adminUploadedVideos) : [];
     
+    // Filter videos by branch if selected
+    let filteredVideos = parsedAdminVideos;
+    if (selectedBranch) {
+      filteredVideos = parsedAdminVideos.filter((video: VideoMaterial) => video.branch === selectedBranch);
+    }
+    
     // Filter only published videos for regular users, but show all videos to admins
     const visibleVideos = user?.isAdmin 
-      ? parsedAdminVideos 
-      : parsedAdminVideos.filter((video: VideoMaterial) => video.isPublished === true);
+      ? filteredVideos 
+      : filteredVideos.filter((video: VideoMaterial) => video.isPublished === true);
 
-    // Mock data for videos if needed
-    const mockVideos: VideoMaterial[] = [
-      {
-        id: "1",
-        title: "Introducción a las Entrevistas",
-        description: "Este video cubre los fundamentos de cómo prepararse para una entrevista de trabajo.",
-        videoUrl: "/videos/intro-interview.mp4", 
-        level: 1,
-        duration: "15:20",
-        thumbnail: "https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2070&q=80",
-        isPublished: true,
-      },
-      {
-        id: "2",
-        title: "Preguntas Comunes en Entrevistas",
-        description: "Aprende a responder las preguntas más frecuentes en entrevistas de trabajo.",
-        videoUrl: "/videos/common-questions.mp4",
-        level: 1,
-        duration: "18:45",
-        thumbnail: "https://images.unsplash.com/photo-1573497161161-c3e73707e25c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2070&q=80",
-        isPublished: true,
-      },
-      {
-        id: "3",
-        title: "Técnicas Avanzadas de Entrevista",
-        description: "Estrategias avanzadas para destacar en entrevistas competitivas.",
-        videoUrl: "/videos/advanced-techniques.mp4",
-        level: 2,
-        duration: "22:10",
-        thumbnail: "https://images.unsplash.com/photo-1542744094-3a31f272c490?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80",
-        isPublished: true,
-      },
-      {
-        id: "4",
-        title: "Negociación Salarial",
-        description: "Cómo negociar efectivamente tu salario y beneficios.",
-        videoUrl: "/videos/salary-negotiation.mp4",
-        level: 3,
-        duration: "19:30",
-        thumbnail: "https://images.unsplash.com/photo-1579389083078-4e7018379f7e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80",
-        isPublished: true,
-      },
-    ];
+    // Mock data for videos if needed (organized by branch)
+    const mockVideosByBranch = {
+      "interview-mastery": [
+        {
+          id: "1",
+          title: "Introducción a las Entrevistas",
+          description: "Este video cubre los fundamentos de cómo prepararse para una entrevista de trabajo.",
+          videoUrl: "/videos/intro-interview.mp4", 
+          duration: "15:20",
+          thumbnail: "https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2070&q=80",
+          isPublished: true,
+          branch: "interview-mastery",
+          order: 1
+        },
+        {
+          id: "2",
+          title: "Preguntas Comunes en Entrevistas",
+          description: "Aprende a responder las preguntas más frecuentes en entrevistas de trabajo.",
+          videoUrl: "/videos/common-questions.mp4",
+          duration: "18:45",
+          thumbnail: "https://images.unsplash.com/photo-1573497161161-c3e73707e25c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2070&q=80",
+          isPublished: true,
+          branch: "interview-mastery",
+          order: 2
+        },
+        {
+          id: "3",
+          title: "Técnicas Avanzadas de Entrevista",
+          description: "Estrategias avanzadas para destacar en entrevistas competitivas.",
+          videoUrl: "/videos/advanced-techniques.mp4",
+          duration: "22:10",
+          thumbnail: "https://images.unsplash.com/photo-1542744094-3a31f272c490?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80",
+          isPublished: true,
+          branch: "interview-mastery",
+          order: 3
+        }
+      ],
+      "english-professional": [
+        {
+          id: "4",
+          title: "Business English Fundamentals",
+          description: "Fundamentos del inglés empresarial para comunicación profesional.",
+          videoUrl: "/videos/business-english.mp4",
+          duration: "25:30",
+          thumbnail: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80",
+          isPublished: true,
+          branch: "english-professional",
+          order: 1
+        }
+      ],
+      "technical-skills": [
+        {
+          id: "5",
+          title: "Introducción a la Programación",
+          description: "Conceptos básicos de programación y desarrollo de software.",
+          videoUrl: "/videos/programming-intro.mp4",
+          duration: "30:15",
+          thumbnail: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80",
+          isPublished: true,
+          branch: "technical-skills",
+          order: 1
+        }
+      ]
+    };
     
-    // Use admin videos if available, otherwise fall back to mock videos
-    // For regular users: only show published admin videos, or mock videos if no admin videos
-    // For admins: show all admin videos, or mock videos if no admin videos
-    const combinedVideos = visibleVideos.length > 0 ? visibleVideos : mockVideos;
-    setVideoList(combinedVideos);
+    // Use admin videos if available, otherwise fall back to mock videos for the selected branch
+    let finalVideos = visibleVideos;
+    if (finalVideos.length === 0 && selectedBranch && mockVideosByBranch[selectedBranch]) {
+      finalVideos = mockVideosByBranch[selectedBranch];
+    } else if (finalVideos.length === 0 && !selectedBranch) {
+      // Show all mock videos if no branch is selected and no admin videos
+      finalVideos = Object.values(mockVideosByBranch).flat();
+    }
     
-    // Extract unique levels and sort them - Fix the type error by ensuring we have a number array
-    const uniqueLevels = Array.from(
-      new Set(combinedVideos.map(video => video.level))
-    ).sort((a, b) => Number(a) - Number(b)) as number[];
+    setVideoList(finalVideos);
     
-    setLevels(uniqueLevels);
-    
-    // Set default selected video from level 1
-    if (combinedVideos.length > 0) {
-      const levelOneVideos = combinedVideos.filter(video => video.level === 1);
-      if (levelOneVideos.length > 0) {
-        setSelectedVideo(levelOneVideos[0]);
-      }
+    // Set default selected video (first video)
+    if (finalVideos.length > 0) {
+      const sortedVideos = finalVideos.sort((a, b) => (a.order || 0) - (b.order || 0));
+      setSelectedVideo(sortedVideos[0]);
     }
 
-    // Update completed levels
+    // Update completed videos
     if (localStorage.getItem("completedVideos")) {
       const completedVideos = JSON.parse(localStorage.getItem("completedVideos") || "[]");
       if (completedVideos.length > 0 && user) {
         updateUserStatus({ completedLevels: [1] });
       }
     }
-  }, [updateUserStatus, user]);
+  }, [updateUserStatus, user, selectedBranch]);
 
   // Si el usuario no está autenticado, redirigir al login
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
   }
-
-  // Función para verificar acceso al nivel seleccionado
-  const handleLevelSelect = (level: number) => {
-    if (level === 1 || hasPremiumAccess) {
-      setSelectedLevel(level);
-      const videosForLevel = videoList.filter(v => v.level === level);
-      if (videosForLevel.length > 0) {
-        setSelectedVideo(videosForLevel[0]);
-      } else {
-        setSelectedVideo(null);
-      }
-    } else {
-      // Mostrar diálogo premium si intenta acceder a niveles premium
-      setShowPremiumDialog(true);
-    }
-  };
 
   // Función para manejar cuando un video termina
   const handleVideoEnd = () => {
@@ -167,11 +171,9 @@ const TrainingMaterials = () => {
         completedVideos.push(selectedVideo.id);
         localStorage.setItem("completedVideos", JSON.stringify(completedVideos));
         
-        // Verificar si ha completado todos los videos del nivel 1
-        const level1Videos = videoList.filter(v => v.level === 1);
-        const completedLevel1 = level1Videos.every(v => completedVideos.includes(v.id));
-        
-        if (completedLevel1 && !hasPremiumAccess) {
+        // Show premium dialog if user completed first video and doesn't have premium access
+        const videoIndex = videoList.findIndex(v => v.id === selectedVideo.id);
+        if (videoIndex === 0 && !hasPremiumAccess) {
           setCompletedVideo(selectedVideo.id);
           setTimeout(() => {
             setShowPremiumDialog(true);
@@ -199,13 +201,11 @@ const TrainingMaterials = () => {
         {/* Sidebar for video navigation */}
         <VideoSidebar
           videoList={videoList}
-          levels={levels}
-          selectedLevel={selectedLevel}
           selectedVideo={selectedVideo}
           hasPremiumAccess={hasPremiumAccess}
-          onLevelSelect={handleLevelSelect}
           onVideoSelect={(video) => setSelectedVideo(video)}
           onShowPremiumDialog={() => setShowPremiumDialog(true)}
+          currentBranch={currentBranch}
         />
 
         {/* Main content area */}

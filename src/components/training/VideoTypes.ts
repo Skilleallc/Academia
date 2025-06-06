@@ -4,9 +4,10 @@ export interface VideoMaterial {
   title: string;
   description: string;
   videoUrl: string;
-  level: number;
   duration: string;
   thumbnail?: string;
   createdAt?: Date;
   isPublished?: boolean;
+  branch?: string;
+  order?: number;
 }
