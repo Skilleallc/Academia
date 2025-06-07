@@ -2,16 +2,7 @@
 import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Lock } from "lucide-react";
-
-interface VideoMaterial {
-  id: string;
-  title: string;
-  description: string;
-  videoUrl: string;
-  level: number;
-  duration: string;
-  thumbnail?: string;
-}
+import { VideoMaterial } from "./VideoTypes";
 
 interface VideoPlayerProps {
   selectedVideo: VideoMaterial | null;
@@ -51,7 +42,7 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({ selectedVideo, onVideoEnd }) 
       
       <h1 className="text-2xl font-bold mb-2">{selectedVideo.title}</h1>
       <p className="text-sm text-gray-500 mb-4">
-        Nivel {selectedVideo.level} • {selectedVideo.duration}
+        {selectedVideo.duration}
       </p>
       <Card>
         <CardContent className="pt-6">
