@@ -10,6 +10,8 @@ import RecruitmentPage from "./pages/Recruitment";
 import TrainingPage from "./pages/Training";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 import Admin from "./pages/Admin";
 import Academy from "./pages/Academy";
 import StudyCatalog from "./pages/StudyCatalog";
@@ -34,6 +36,8 @@ const App = () => (
             <Route path="/training" element={<TrainingPage />} />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/academy" element={<Academy />} />
             <Route path="/study-catalog" element={<StudyCatalog />} />

@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { z } from "zod";
@@ -16,9 +17,11 @@ import {
 } from "@/components/ui/form";
 import { UserPlus, ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
+import { useAuth } from "@/context/AuthContext";
+import { useEffect } from "react";
 
 const formSchema = z.object({
-  name: z.string().min(2, "El nombre debe tener al menos 2 caracteres"),
+  username: z.string().min(3, "El nombre de usuario debe tener al menos 3 caracteres"),
   email: z.string().email("Ingresa un correo electrónico válido"),
   password: z.string().min(6, "La contraseña debe tener al menos 6 caracteres"),
   confirmPassword: z.string(),
@@ -35,11 +38,12 @@ type FormValues = z.infer<typeof formSchema>;
 const Signup = () => {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
+  const { signUp, isAuthenticated } = useAuth();
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      name: "",
+      username: "",
       email: "",
       password: "",
       confirmPassword: "",
@@ -47,20 +51,35 @@ const Signup = () => {
     }
   });
 
+  // Redirect if already authenticated
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate("/");
+    }
+  }, [isAuthenticated, navigate]);
+
   const onSubmit = async (data: FormValues) => {
     setIsLoading(true);
     try {
-      // Aquí se conectaría con un backend para registrar al usuario
-      console.log("Usuario registrado:", data);
+      const { error } = await signUp(data.email, data.password, data.username);
       
-      // Simulamos una respuesta exitosa
-      setTimeout(() => {
-        toast.success("¡Registro exitoso! Bienvenido/a.");
-        setIsLoading(false);
-      }, 1000);
-      
+      if (error) {
+        console.error("Signup error:", error);
+        if (error.message.includes("User already registered")) {
+          toast.error("Ya existe una cuenta con este correo electrónico.");
+        } else if (error.message.includes("Password should be at least")) {
+          toast.error("La contraseña debe tener al menos 6 caracteres.");
+        } else {
+          toast.error("Error al registrar usuario: " + error.message);
+        }
+      } else {
+        toast.success("¡Registro exitoso! Revisa tu correo para confirmar tu cuenta.");
+        navigate("/login");
+      }
     } catch (error) {
-      toast.error("Error al registrar usuario");
+      console.error("Unexpected error:", error);
+      toast.error("Error inesperado al registrar usuario");
+    } finally {
       setIsLoading(false);
     }
   };
@@ -86,13 +105,13 @@ const Signup = () => {
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
             <FormField
               control={form.control}
-              name="name"
+              name="username"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Nombre Completo</FormLabel>
+                  <FormLabel>Nombre de Usuario</FormLabel>
                   <FormControl>
                     <Input 
-                      placeholder="Juan Pérez" 
+                      placeholder="usuario123" 
                       disabled={isLoading}
                       {...field} 
                     />

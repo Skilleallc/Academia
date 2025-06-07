@@ -17,6 +17,7 @@ import {
 import { LogIn } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/context/AuthContext";
+import { useEffect } from "react";
 
 const formSchema = z.object({
   email: z.string().email("Ingresa un correo electrónico válido"),
@@ -28,7 +29,7 @@ type FormValues = z.infer<typeof formSchema>;
 const Login = () => {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { signIn, isAuthenticated, userProfile } = useAuth();
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -38,39 +39,38 @@ const Login = () => {
     }
   });
 
+  // Redirect if already authenticated
+  useEffect(() => {
+    if (isAuthenticated && userProfile) {
+      if (userProfile.account_type === 'admin') {
+        navigate("/admin");
+      } else {
+        navigate("/");
+      }
+    }
+  }, [isAuthenticated, userProfile, navigate]);
+
   const onSubmit = async (data: FormValues) => {
     setIsLoading(true);
     try {
-      // Aquí se conectaría con un backend para autenticación
-      console.log("Inicio de sesión con:", data);
+      const { error } = await signIn(data.email, data.password);
       
-      // Simulamos una respuesta exitosa
-      setTimeout(() => {
-        // Check for specific admin users
-        const isAdmin = data.email.includes("admin") || data.email === "andrick712@gmail.com";
-        
-        // Login user with auth context
-        login({
-          id: "user-" + Math.random().toString(36).substr(2, 9),
-          name: data.email.split('@')[0],
-          email: data.email,
-          isAdmin
-        });
-        
-        toast.success("Inicio de sesión exitoso");
-        
-        // Redirigimos al panel de administración o página principal
-        if (isAdmin) {
-          navigate("/admin");
+      if (error) {
+        console.error("Login error:", error);
+        if (error.message.includes("Invalid login credentials")) {
+          toast.error("Credenciales inválidas. Verifica tu correo y contraseña.");
+        } else if (error.message.includes("Email not confirmed")) {
+          toast.error("Por favor confirma tu correo electrónico antes de iniciar sesión.");
         } else {
-          navigate("/");
+          toast.error("Error al iniciar sesión: " + error.message);
         }
-        
-        setIsLoading(false);
-      }, 1000);
-      
+      } else {
+        toast.success("Inicio de sesión exitoso");
+      }
     } catch (error) {
-      toast.error("Error al iniciar sesión");
+      console.error("Unexpected error:", error);
+      toast.error("Error inesperado al iniciar sesión");
+    } finally {
       setIsLoading(false);
     }
   };
@@ -132,20 +132,6 @@ const Login = () => {
                 </FormItem>
               )}
             />
-
-            <div className="rounded-md bg-blue-50 p-4">
-              <div className="flex">
-                <div className="ml-3">
-                  <p className="text-sm font-medium text-blue-800">
-                    Información de demostración
-                  </p>
-                  <div className="mt-2 text-sm text-blue-700">
-                    <p>Para acceder como administrador, usa un correo que incluya "admin".</p>
-                    <p className="mt-1">Ejemplo: admin@ejemplo.com</p>
-                  </div>
-                </div>
-              </div>
-            </div>
 
             <Button 
               type="submit" 
