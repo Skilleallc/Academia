@@ -63,25 +63,25 @@ const Contact = () => {
       name: "Facebook",
       icon: Facebook,
       url: "https://facebook.com/careerlaunchpad",
-      color: "text-blue-600"
+      color: "text-blue-600 hover:text-blue-700"
     },
     {
       name: "Instagram", 
       icon: Instagram,
       url: "https://instagram.com/careerlaunchpad",
-      color: "text-pink-600"
+      color: "text-pink-600 hover:text-pink-700"
     },
     {
       name: "LinkedIn",
       icon: Linkedin,
       url: "https://linkedin.com/company/careerlaunchpad",
-      color: "text-blue-700"
+      color: "text-blue-700 hover:text-blue-800"
     },
     {
       name: "Twitter",
       icon: Twitter,
       url: "https://twitter.com/careerlaunchpad",
-      color: "text-blue-500"
+      color: "text-blue-500 hover:text-blue-600"
     }
   ];
 
@@ -94,29 +94,29 @@ const Contact = () => {
         subtitle="Estamos aquí para ayudarte a impulsar tu carrera profesional. Ponte en contacto con nosotros."
         ctaLink="/about"
         ctaText="Conoce más sobre nosotros"
-        bgClass="bg-gradient-to-r from-primary/10 to-primary/20"
+        bgClass="gradient-bg-primary"
       />
 
-      <section className="py-20 bg-white">
+      <section className="py-24 bg-gradient-to-br from-slate-50 to-white">
         <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-16 max-w-6xl mx-auto">
             {/* Contact Information */}
-            <div>
-              <h2 className="text-3xl font-bold mb-6 text-gray-900">
+            <div className="space-y-8">
+              <h2 className="text-3xl font-bold text-slate-800">
                 Información de Contacto
               </h2>
               
-              <div className="space-y-6 mb-8">
-                <div>
-                  <h3 className="text-lg font-semibold mb-2">Dirección</h3>
-                  <p className="text-gray-700">
+              <div className="space-y-8">
+                <div className="p-6 bg-gradient-to-br from-white to-slate-50 rounded-2xl shadow-soft border border-slate-100">
+                  <h3 className="text-xl font-semibold mb-3 text-slate-800">Dirección</h3>
+                  <p className="text-slate-600 leading-relaxed">
                     Caracas, Venezuela
                   </p>
                 </div>
                 
-                <div>
-                  <h3 className="text-lg font-semibold mb-2">Contacto</h3>
-                  <p className="text-gray-700">
+                <div className="p-6 bg-gradient-to-br from-white to-slate-50 rounded-2xl shadow-soft border border-slate-100">
+                  <h3 className="text-xl font-semibold mb-3 text-slate-800">Contacto</h3>
+                  <p className="text-slate-600 leading-relaxed">
                     Email: info@careerlaunchpad.com<br />
                     Teléfono: +58 123 456 789
                   </p>
@@ -125,7 +125,7 @@ const Contact = () => {
 
               {/* Social Media */}
               <div>
-                <h3 className="text-lg font-semibold mb-4">Síguenos en Redes Sociales</h3>
+                <h3 className="text-xl font-semibold mb-6 text-slate-800">Síguenos en Redes Sociales</h3>
                 <div className="flex space-x-4">
                   {socialLinks.map((social) => {
                     const IconComponent = social.icon;
@@ -135,7 +135,7 @@ const Contact = () => {
                         href={social.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`p-3 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors ${social.color}`}
+                        className={`p-4 rounded-2xl bg-white shadow-soft hover:shadow-medium transition-all duration-300 hover:scale-110 border border-slate-100 ${social.color}`}
                         aria-label={`Síguenos en ${social.name}`}
                       >
                         <IconComponent size={24} />
@@ -147,14 +147,14 @@ const Contact = () => {
             </div>
 
             {/* Contact Form */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Envíanos un Mensaje</CardTitle>
+            <Card className="shadow-strong border-0 bg-gradient-to-br from-white to-slate-50">
+              <CardHeader className="pb-6">
+                <CardTitle className="text-2xl text-slate-800">Envíanos un Mensaje</CardTitle>
               </CardHeader>
               <CardContent>
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} className="space-y-6">
                   <div>
-                    <Label htmlFor="name">Nombre *</Label>
+                    <Label htmlFor="name" className="text-slate-700 font-medium">Nombre *</Label>
                     <Input
                       id="name"
                       name="name"
@@ -162,11 +162,12 @@ const Contact = () => {
                       value={formData.name}
                       onChange={handleInputChange}
                       required
+                      className="mt-2 border-slate-200 focus:border-primary focus:ring-primary/20 rounded-xl"
                     />
                   </div>
                   
                   <div>
-                    <Label htmlFor="email">Email *</Label>
+                    <Label htmlFor="email" className="text-slate-700 font-medium">Email *</Label>
                     <Input
                       id="email"
                       name="email"
@@ -174,22 +175,24 @@ const Contact = () => {
                       value={formData.email}
                       onChange={handleInputChange}
                       required
+                      className="mt-2 border-slate-200 focus:border-primary focus:ring-primary/20 rounded-xl"
                     />
                   </div>
                   
                   <div>
-                    <Label htmlFor="phone">Teléfono</Label>
+                    <Label htmlFor="phone" className="text-slate-700 font-medium">Teléfono</Label>
                     <Input
                       id="phone"
                       name="phone"
                       type="tel"
                       value={formData.phone}
                       onChange={handleInputChange}
+                      className="mt-2 border-slate-200 focus:border-primary focus:ring-primary/20 rounded-xl"
                     />
                   </div>
                   
                   <div>
-                    <Label htmlFor="message">Mensaje *</Label>
+                    <Label htmlFor="message" className="text-slate-700 font-medium">Mensaje *</Label>
                     <Textarea
                       id="message"
                       name="message"
@@ -197,10 +200,11 @@ const Contact = () => {
                       value={formData.message}
                       onChange={handleInputChange}
                       required
+                      className="mt-2 border-slate-200 focus:border-primary focus:ring-primary/20 rounded-xl"
                     />
                   </div>
                   
-                  <Button type="submit" className="w-full">
+                  <Button type="submit" className="w-full bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 shadow-medium hover:shadow-strong transition-all duration-300 hover:scale-105 py-6 text-lg font-semibold rounded-xl">
                     Enviar Mensaje
                   </Button>
                 </form>
