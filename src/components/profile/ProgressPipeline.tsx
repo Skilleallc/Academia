@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
@@ -6,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { BookOpen, GraduationCap } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import ProgressDetailDialog from "./ProgressDetailDialog";
 
 interface ProgressData {
   period: string;
@@ -19,6 +19,7 @@ const ProgressPipeline = () => {
   const [progressData, setProgressData] = useState<ProgressData[]>([]);
   const [selectedPeriod, setSelectedPeriod] = useState("last12months");
   const [isLoading, setIsLoading] = useState(true);
+  const [dialogOpen, setDialogOpen] = useState<"courses" | "lessons" | null>(null);
 
   const periodOptions = [
     { value: "last12months", label: "Últimos 12 meses" },
@@ -139,6 +140,17 @@ const ProgressPipeline = () => {
     return option ? option.label.toLowerCase() : "el período seleccionado";
   };
 
+  const getDetailData = (type: "courses" | "lessons") => {
+    return progressData.map(item => ({
+      period: item.period,
+      count: type === "courses" ? item.courses : item.lessons
+    }));
+  };
+
+  const handleNumberClick = (type: "courses" | "lessons") => {
+    setDialogOpen(type);
+  };
+
   if (isLoading) {
     return <div className="flex items-center justify-center h-64">Cargando datos...</div>;
   }
@@ -168,12 +180,12 @@ const ProgressPipeline = () => {
 
       {/* Numeric Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Card className="shadow-medium border-0">
+        <Card className="shadow-medium border-0 cursor-pointer hover:shadow-lg transition-shadow" onClick={() => handleNumberClick("courses")}>
           <CardHeader className="text-center">
             <div className="mx-auto p-3 bg-primary/10 rounded-full w-fit mb-3">
               <GraduationCap className="h-8 w-8 text-primary" />
             </div>
-            <CardTitle className="text-3xl font-bold text-slate-800">{totalCourses}</CardTitle>
+            <CardTitle className="text-3xl font-bold text-slate-800 hover:text-primary transition-colors">{totalCourses}</CardTitle>
             <p className="text-sm text-slate-600">Cursos Completados</p>
           </CardHeader>
           <CardContent className="pt-0">
@@ -181,22 +193,28 @@ const ProgressPipeline = () => {
               <p className="text-xs text-slate-500">
                 Durante {getPeriodLabel()}
               </p>
+              <p className="text-xs text-primary font-medium mt-1">
+                Click para ver detalles
+              </p>
             </div>
           </CardContent>
         </Card>
         
-        <Card className="shadow-medium border-0">
+        <Card className="shadow-medium border-0 cursor-pointer hover:shadow-lg transition-shadow" onClick={() => handleNumberClick("lessons")}>
           <CardHeader className="text-center">
             <div className="mx-auto p-3 bg-secondary/10 rounded-full w-fit mb-3">
               <BookOpen className="h-8 w-8 text-secondary" />
             </div>
-            <CardTitle className="text-3xl font-bold text-slate-800">{totalLessons}</CardTitle>
+            <CardTitle className="text-3xl font-bold text-slate-800 hover:text-secondary transition-colors">{totalLessons}</CardTitle>
             <p className="text-sm text-slate-600">Lecciones Completadas</p>
           </CardHeader>
           <CardContent className="pt-0">
             <div className="text-center">
               <p className="text-xs text-slate-500">
                 Durante {getPeriodLabel()}
+              </p>
+              <p className="text-xs text-secondary font-medium mt-1">
+                Click para ver detalles
               </p>
             </div>
           </CardContent>
@@ -225,6 +243,25 @@ const ProgressPipeline = () => {
           </div>
         </CardContent>
       </Card>
+
+      {/* Detail Dialogs */}
+      <ProgressDetailDialog
+        isOpen={dialogOpen === "courses"}
+        onClose={() => setDialogOpen(null)}
+        type="courses"
+        data={getDetailData("courses")}
+        selectedPeriod={selectedPeriod}
+        periodLabel={getPeriodLabel()}
+      />
+      
+      <ProgressDetailDialog
+        isOpen={dialogOpen === "lessons"}
+        onClose={() => setDialogOpen(null)}
+        type="lessons"
+        data={getDetailData("lessons")}
+        selectedPeriod={selectedPeriod}
+        periodLabel={getPeriodLabel()}
+      />
     </div>
   );
 };
