@@ -1,4 +1,5 @@
 
+
 import React from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Card, CardContent } from "@/components/ui/card";
@@ -8,6 +9,7 @@ interface ProgressDetailItem {
   name: string;
   completedDate: string;
   period: string;
+  courseName?: string; // Added for lessons to show which course they belong to
 }
 
 interface ProgressDetailDialogProps {
@@ -68,6 +70,11 @@ const ProgressDetailDialog: React.FC<ProgressDetailDialogProps> = ({
                         <div className="text-sm font-medium text-slate-800">
                           {item.name}
                         </div>
+                        {!isCourses && item.courseName && (
+                          <div className="text-xs text-slate-600 bg-slate-200 px-2 py-1 rounded-md w-fit">
+                            Curso: {item.courseName}
+                          </div>
+                        )}
                         <div className="text-xs text-slate-500">
                           Completado: {item.completedDate}
                         </div>
@@ -93,3 +100,4 @@ const ProgressDetailDialog: React.FC<ProgressDetailDialogProps> = ({
 };
 
 export default ProgressDetailDialog;
+

@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
@@ -94,37 +93,44 @@ const ProgressPipeline = () => {
         {
           name: "Introducción a los Hooks",
           completedDate: "18 de marzo, 2024",
-          period: "marzo"
+          period: "marzo",
+          courseName: "Fundamentos de React"
         },
         {
           name: "useState en Profundidad",
           completedDate: "16 de marzo, 2024",
-          period: "marzo"
+          period: "marzo",
+          courseName: "Fundamentos de React"
         },
         {
           name: "useEffect y Ciclo de Vida",
           completedDate: "14 de marzo, 2024",
-          period: "marzo"
+          period: "marzo",
+          courseName: "Fundamentos de React"
         },
         {
           name: "Promesas y Async/Await",
           completedDate: "10 de febrero, 2024",
-          period: "febrero"
+          period: "febrero",
+          courseName: "JavaScript Avanzado"
         },
         {
           name: "Manejo de Errores",
           completedDate: "6 de febrero, 2024",
-          period: "febrero"
+          period: "febrero",
+          courseName: "JavaScript Avanzado"
         },
         {
           name: "Tipos Básicos en TypeScript",
           completedDate: "25 de enero, 2024",
-          period: "enero"
+          period: "enero",
+          courseName: "TypeScript Esencial"
         },
         {
           name: "Interfaces y Tipos",
           completedDate: "23 de enero, 2024",
-          period: "enero"
+          period: "enero",
+          courseName: "TypeScript Esencial"
         }
       ];
 
