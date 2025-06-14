@@ -4,16 +4,17 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Card, CardContent } from "@/components/ui/card";
 import { BookOpen, GraduationCap, Calendar } from "lucide-react";
 
-interface ProgressDetailData {
+interface ProgressDetailItem {
+  name: string;
+  completedDate: string;
   period: string;
-  count: number;
 }
 
 interface ProgressDetailDialogProps {
   isOpen: boolean;
   onClose: () => void;
   type: "courses" | "lessons";
-  data: ProgressDetailData[];
+  data: ProgressDetailItem[];
   selectedPeriod: string;
   periodLabel: string;
 }
@@ -31,12 +32,12 @@ const ProgressDetailDialog: React.FC<ProgressDetailDialogProps> = ({
   const title = isCourses ? "Cursos Completados" : "Lecciones Completadas";
   const itemName = isCourses ? "cursos" : "lecciones";
 
-  const totalCount = data.reduce((sum, item) => sum + item.count, 0);
+  const totalCount = data.length;
   const hasData = totalCount > 0;
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-md">
+      <DialogContent className="max-w-md max-h-[80vh] overflow-hidden flex flex-col">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Icon className="h-5 w-5 text-primary" />
@@ -44,7 +45,7 @@ const ProgressDetailDialog: React.FC<ProgressDetailDialogProps> = ({
           </DialogTitle>
         </DialogHeader>
         
-        <div className="space-y-4">
+        <div className="space-y-4 flex-1 overflow-hidden">
           <div className="text-center">
             <div className="text-3xl font-bold text-slate-800 mb-1">{totalCount}</div>
             <div className="text-sm text-slate-600">
@@ -53,28 +54,26 @@ const ProgressDetailDialog: React.FC<ProgressDetailDialogProps> = ({
           </div>
 
           {hasData ? (
-            <div className="space-y-2">
+            <div className="space-y-2 flex-1 overflow-hidden">
               <div className="flex items-center gap-2 text-sm font-medium text-slate-700 mb-3">
                 <Calendar className="h-4 w-4" />
-                Desglose por período
+                Lista completa
               </div>
               
-              <div className="max-h-48 overflow-y-auto space-y-2">
+              <div className="max-h-96 overflow-y-auto space-y-2 pr-2">
                 {data.map((item, index) => (
-                  item.count > 0 && (
-                    <Card key={index} className="border-0 bg-slate-50">
-                      <CardContent className="p-3">
-                        <div className="flex justify-between items-center">
-                          <span className="text-sm font-medium text-slate-700 capitalize">
-                            {item.period}
-                          </span>
-                          <span className="text-sm font-bold text-primary">
-                            {item.count} {item.count === 1 ? (isCourses ? 'curso' : 'lección') : itemName}
-                          </span>
+                  <Card key={index} className="border-0 bg-slate-50">
+                    <CardContent className="p-3">
+                      <div className="space-y-1">
+                        <div className="text-sm font-medium text-slate-800">
+                          {item.name}
                         </div>
-                      </CardContent>
-                    </Card>
-                  )
+                        <div className="text-xs text-slate-500">
+                          Completado: {item.completedDate}
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
                 ))}
               </div>
             </div>
