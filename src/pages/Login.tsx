@@ -29,7 +29,7 @@ type FormValues = z.infer<typeof formSchema>;
 const Login = () => {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
-  const { signIn, isAuthenticated, userProfile } = useAuth();
+  const { signIn, isAuthenticated, userProfile, isLoading: authLoading } = useAuth();
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -41,14 +41,14 @@ const Login = () => {
 
   // Redirect if already authenticated
   useEffect(() => {
-    if (isAuthenticated && userProfile) {
-      if (userProfile.account_type === 'admin') {
+    if (isAuthenticated && !authLoading) {
+      if (userProfile?.account_type === 'admin') {
         navigate("/admin");
       } else {
         navigate("/");
       }
     }
-  }, [isAuthenticated, userProfile, navigate]);
+  }, [isAuthenticated, userProfile, navigate, authLoading]);
 
   const onSubmit = async (data: FormValues) => {
     setIsLoading(true);
@@ -66,6 +66,7 @@ const Login = () => {
         }
       } else {
         toast.success("Inicio de sesión exitoso");
+        // Navigation will be handled by the useEffect
       }
     } catch (error) {
       console.error("Unexpected error:", error);
@@ -74,6 +75,11 @@ const Login = () => {
       setIsLoading(false);
     }
   };
+
+  // Don't render the form if user is authenticated and we're not loading
+  if (isAuthenticated && !authLoading) {
+    return null; // The useEffect will handle navigation
+  }
 
   return (
     <div className="container mx-auto px-4 py-16">
@@ -136,7 +142,7 @@ const Login = () => {
             <Button 
               type="submit" 
               className="w-full"
-              disabled={isLoading}
+              disabled={isLoading || authLoading}
             >
               {isLoading ? (
                 <span>Cargando...</span>

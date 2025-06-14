@@ -1,128 +1,97 @@
 
 import { useState } from "react";
+import { MessageCircle, X, Send, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { MessageCircle, X, ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
 
-type ChatMessage = {
-  id: string;
+type Message = {
+  id: number;
   text: string;
   isBot: boolean;
-  options?: Array<{
-    text: string;
-    action: 'message' | 'link';
-    value: string;
-  }>;
+  options?: { text: string; action: "link" | "message"; value: string; }[];
 };
 
 const ChatBot = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([
+  const [messages, setMessages] = useState<Message[]>([
     {
-      id: '1',
-      text: '¡Hola! Soy tu asistente virtual de CareerLaunchpad. ¿En qué puedo ayudarte hoy?',
+      id: 1,
+      text: "¡Hola! Soy tu asistente virtual de CareerLaunchpad. ¿En qué puedo ayudarte hoy?",
       isBot: true,
       options: [
-        { text: 'Servicios de Reclutamiento', action: 'message', value: 'recruitment' },
-        { text: 'Formación y Capacitación', action: 'message', value: 'training' },
-        { text: 'Información de Precios', action: 'message', value: 'pricing' },
-        { text: 'Contactar con Nosotros', action: 'link', value: '/contact' }
+        { text: "Servicios de Reclutamiento", action: "message", value: "reclutamiento" },
+        { text: "Servicios de Formación", action: "message", value: "formacion" },
+        { text: "Precios y Planes", action: "message", value: "precios" },
+        { text: "Contacto", action: "link", value: "/contact" }
       ]
     }
   ]);
 
   const predefinedResponses = {
-    recruitment: {
-      text: 'Nuestros servicios de reclutamiento incluyen:\n\n• Búsqueda especializada de talento\n• Evaluación técnica de candidatos\n• Entrevistas estructuradas\n• Seguimiento post-contratación\n\n¿Te gustaría conocer más detalles o ver nuestras ofertas actuales?',
+    reclutamiento: {
+      text: "Ofrecemos servicios completos de reclutamiento para ayudar a las empresas a encontrar el talento perfecto. Nuestros servicios incluyen búsqueda de candidatos, evaluación de perfiles y proceso de selección.",
       options: [
-        { text: 'Ver Ofertas de Trabajo', action: 'link', value: '/recruitment' },
-        { text: 'Más sobre el Proceso', action: 'message', value: 'recruitment_process' },
-        { text: 'Volver al Menú Principal', action: 'message', value: 'main_menu' }
+        { text: "Ver más sobre Reclutamiento", action: "link", value: "/recruitment" },
+        { text: "Contactar para más info", action: "link", value: "/contact" },
+        { text: "Volver al menú principal", action: "message", value: "inicio" }
       ]
     },
-    training: {
-      text: 'Nuestros programas de formación incluyen:\n\n• Preparación para entrevistas\n• Desarrollo de habilidades técnicas\n• Coaching profesional\n• Certificaciones especializadas\n\n¿Qué área te interesa más?',
+    formacion: {
+      text: "Proporcionamos programas de formación profesional para mejorar las habilidades de los candidatos y empleados. Incluye preparación para entrevistas, desarrollo de habilidades técnicas y soft skills.",
       options: [
-        { text: 'Ver Cursos Disponibles', action: 'link', value: '/training' },
-        { text: 'Academia Online', action: 'link', value: '/academy' },
-        { text: 'Precios de Formación', action: 'message', value: 'training_pricing' },
-        { text: 'Volver al Menú Principal', action: 'message', value: 'main_menu' }
+        { text: "Ver Programas de Formación", action: "link", value: "/training" },
+        { text: "Ver Material de Estudio", action: "link", value: "/study-catalog" },
+        { text: "Contactar para más info", action: "link", value: "/contact" },
+        { text: "Volver al menú principal", action: "message", value: "inicio" }
       ]
     },
-    pricing: {
-      text: 'Nuestros planes de precios son flexibles:\n\n• Plan Básico: Acceso a recursos fundamentales\n• Plan Premium: Incluye cursos avanzados y mentoring\n• Plan Empresarial: Soluciones personalizadas\n\n¿Te gustaría ver los detalles de cada plan?',
+    precios: {
+      text: "Ofrecemos diferentes planes adaptados a tus necesidades: Plan Estándar (básico), Plan Premium (acceso completo) y servicios personalizados para empresas.",
       options: [
-        { text: 'Ver Planes Detallados', action: 'link', value: '/checkout' },
-        { text: 'Solicitar Cotización', action: 'link', value: '/contact' },
-        { text: 'Volver al Menú Principal', action: 'message', value: 'main_menu' }
+        { text: "Ver detalles de precios", action: "link", value: "/contact" },
+        { text: "Contactar para cotización", action: "link", value: "/contact" },
+        { text: "Volver al menú principal", action: "message", value: "inicio" }
       ]
     },
-    recruitment_process: {
-      text: 'Nuestro proceso de reclutamiento sigue estos pasos:\n\n1. Análisis de necesidades del cliente\n2. Búsqueda activa de candidatos\n3. Evaluación técnica y cultural\n4. Presentación de candidatos finalistas\n5. Acompañamiento durante la selección\n\n¿Necesitas ayuda con algún paso específico?',
+    inicio: {
+      text: "¿En qué más puedo ayudarte?",
       options: [
-        { text: 'Solicitar Servicio', action: 'link', value: '/contact' },
-        { text: 'Ver Casos de Éxito', action: 'link', value: '/about' },
-        { text: 'Volver al Menú Principal', action: 'message', value: 'main_menu' }
-      ]
-    },
-    training_pricing: {
-      text: 'Precios de nuestros programas de formación:\n\n• Cursos individuales: Desde $99\n• Paquetes de certificación: $299-$599\n• Coaching personalizado: $150/hora\n• Acceso premium anual: $499\n\n¿Te interesa algún programa específico?',
-      options: [
-        { text: 'Ver Catálogo Completo', action: 'link', value: '/study-catalog' },
-        { text: 'Solicitar Descuento', action: 'link', value: '/contact' },
-        { text: 'Volver al Menú Principal', action: 'message', value: 'main_menu' }
-      ]
-    },
-    main_menu: {
-      text: '¿En qué más puedo ayudarte?',
-      options: [
-        { text: 'Servicios de Reclutamiento', action: 'message', value: 'recruitment' },
-        { text: 'Formación y Capacitación', action: 'message', value: 'training' },
-        { text: 'Información de Precios', action: 'message', value: 'pricing' },
-        { text: 'Contactar con Nosotros', action: 'link', value: '/contact' }
+        { text: "Servicios de Reclutamiento", action: "message", value: "reclutamiento" },
+        { text: "Servicios de Formación", action: "message", value: "formacion" },
+        { text: "Precios y Planes", action: "message", value: "precios" },
+        { text: "Contacto", action: "link", value: "/contact" }
       ]
     }
   };
 
-  const handleOptionClick = (option: { text: string; action: 'message' | 'link'; value: string }) => {
-    if (option.action === 'link') {
-      // For links, we'll let the Link component handle the navigation
-      return;
+  const handleOptionClick = (action: "link" | "message", value: string) => {
+    if (action === "link") {
+      window.location.href = value;
+    } else if (action === "message") {
+      const response = predefinedResponses[value as keyof typeof predefinedResponses];
+      if (response) {
+        const newMessage: Message = {
+          id: messages.length + 1,
+          text: response.text,
+          isBot: true,
+          options: response.options
+        };
+        setMessages(prev => [...prev, newMessage]);
+      }
     }
-
-    // Add user message
-    const userMessage: ChatMessage = {
-      id: Date.now().toString(),
-      text: option.text,
-      isBot: false
-    };
-
-    // Get bot response
-    const response = predefinedResponses[option.value as keyof typeof predefinedResponses];
-    const botMessage: ChatMessage = {
-      id: (Date.now() + 1).toString(),
-      text: response?.text || 'Lo siento, no tengo información sobre eso. ¿Puedo ayudarte con algo más?',
-      isBot: true,
-      options: response?.options || [
-        { text: 'Volver al Menú Principal', action: 'message', value: 'main_menu' }
-      ]
-    };
-
-    setMessages(prev => [...prev, userMessage, botMessage]);
   };
 
   const resetChat = () => {
     setMessages([
       {
-        id: '1',
-        text: '¡Hola! Soy tu asistente virtual de CareerLaunchpad. ¿En qué puedo ayudarte hoy?',
+        id: 1,
+        text: "¡Hola! Soy tu asistente virtual de CareerLaunchpad. ¿En qué puedo ayudarte hoy?",
         isBot: true,
         options: [
-          { text: 'Servicios de Reclutamiento', action: 'message', value: 'recruitment' },
-          { text: 'Formación y Capacitación', action: 'message', value: 'training' },
-          { text: 'Información de Precios', action: 'message', value: 'pricing' },
-          { text: 'Contactar con Nosotros', action: 'link', value: '/contact' }
+          { text: "Servicios de Reclutamiento", action: "message", value: "reclutamiento" },
+          { text: "Servicios de Formación", action: "message", value: "formacion" },
+          { text: "Precios y Planes", action: "message", value: "precios" },
+          { text: "Contacto", action: "link", value: "/contact" }
         ]
       }
     ]);
@@ -130,84 +99,76 @@ const ChatBot = () => {
 
   return (
     <>
-      {/* Chat Toggle Button */}
-      <Button
-        onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-6 rounded-full w-14 h-14 shadow-lg z-50"
-        size="icon"
-      >
-        {isOpen ? <X size={24} /> : <MessageCircle size={24} />}
-      </Button>
+      {/* Floating Chat Button */}
+      {!isOpen && (
+        <Button
+          onClick={() => setIsOpen(true)}
+          className="fixed bottom-4 right-4 z-50 rounded-full w-14 h-14 shadow-lg hover:shadow-xl transition-all duration-300"
+          size="icon"
+        >
+          <MessageCircle className="h-6 w-6" />
+        </Button>
+      )}
 
       {/* Chat Window */}
       {isOpen && (
-        <Card className="fixed bottom-24 right-6 w-80 h-96 shadow-xl z-40 flex flex-col">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-lg flex items-center justify-between">
-              Asistente CareerLaunchpad
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={resetChat}
-                className="text-xs"
-              >
-                Reiniciar
-              </Button>
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="flex-1 flex flex-col p-4 pt-0">
-            {/* Messages Area */}
-            <div className="flex-1 overflow-y-auto space-y-3 mb-4">
-              {messages.map((message) => (
-                <div
-                  key={message.id}
-                  className={`flex ${message.isBot ? 'justify-start' : 'justify-end'}`}
+        <Card className="fixed bottom-4 right-4 z-50 w-80 h-96 shadow-xl">
+          <CardHeader className="pb-2 bg-primary text-white rounded-t-lg">
+            <div className="flex justify-between items-center">
+              <CardTitle className="text-sm">Asistente Virtual</CardTitle>
+              <div className="flex gap-1">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={resetChat}
+                  className="h-6 w-6 text-white hover:bg-white/10"
                 >
+                  <RefreshCw className="h-4 w-4" />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setIsOpen(false)}
+                  className="h-6 w-6 text-white hover:bg-white/10"
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+          </CardHeader>
+          
+          <CardContent className="p-0 h-full flex flex-col">
+            {/* Messages Area */}
+            <div className="flex-1 overflow-y-auto p-4 space-y-3">
+              {messages.map((message) => (
+                <div key={message.id} className="space-y-2">
                   <div
-                    className={`max-w-[80%] p-3 rounded-lg text-sm ${
+                    className={`p-2 rounded-lg text-sm ${
                       message.isBot
-                        ? 'bg-gray-100 text-gray-800'
-                        : 'bg-primary text-primary-foreground'
+                        ? "bg-gray-100 text-gray-800"
+                        : "bg-primary text-white ml-8"
                     }`}
                   >
-                    <p className="whitespace-pre-line">{message.text}</p>
+                    {message.text}
                   </div>
+                  
+                  {/* Options */}
+                  {message.options && (
+                    <div className="space-y-1">
+                      {message.options.map((option, index) => (
+                        <button
+                          key={index}
+                          onClick={() => handleOptionClick(option.action, option.value)}
+                          className="block w-full text-left p-2 text-xs bg-white border border-gray-200 rounded hover:bg-gray-50 transition-colors"
+                        >
+                          {option.text}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
-
-            {/* Options */}
-            {messages.length > 0 && messages[messages.length - 1].options && (
-              <div className="space-y-2">
-                {messages[messages.length - 1].options!.map((option, index) => (
-                  option.action === 'link' ? (
-                    <Button
-                      key={index}
-                      variant="outline"
-                      size="sm"
-                      className="w-full justify-between text-left"
-                      asChild
-                    >
-                      <Link to={option.value}>
-                        {option.text}
-                        <ArrowRight size={16} />
-                      </Link>
-                    </Button>
-                  ) : (
-                    <Button
-                      key={index}
-                      variant="outline"
-                      size="sm"
-                      className="w-full justify-between text-left"
-                      onClick={() => handleOptionClick(option)}
-                    >
-                      {option.text}
-                      <ArrowRight size={16} />
-                    </Button>
-                  )
-                ))}
-              </div>
-            )}
           </CardContent>
         </Card>
       )}

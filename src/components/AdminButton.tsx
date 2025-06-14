@@ -11,10 +11,10 @@ import {
 import { useAuth } from "@/context/AuthContext";
 
 const AdminButton = () => {
-  const { user } = useAuth();
+  const { isAdmin } = useAuth();
   
   // Only render the component if the user is an admin
-  if (!user?.isAdmin) return null;
+  if (!isAdmin()) return null;
   
   return (
     <TooltipProvider>
