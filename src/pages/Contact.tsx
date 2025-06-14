@@ -110,8 +110,7 @@ const Contact = () => {
                 <div>
                   <h3 className="text-lg font-semibold mb-2">Dirección</h3>
                   <p className="text-gray-700">
-                    123 Calle Carrera<br />
-                    Madrid, España 28001
+                    Caracas, Venezuela
                   </p>
                 </div>
                 
@@ -119,7 +118,7 @@ const Contact = () => {
                   <h3 className="text-lg font-semibold mb-2">Contacto</h3>
                   <p className="text-gray-700">
                     Email: info@careerlaunchpad.com<br />
-                    Teléfono: +34 123 456 789
+                    Teléfono: +58 123 456 789
                   </p>
                 </div>
               </div>

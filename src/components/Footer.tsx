@@ -60,10 +60,9 @@ const Footer = () => {
           <div>
             <h4 className="text-lg font-semibold mb-4">Contáctanos</h4>
             <address className="text-gray-400 not-italic">
-              <p className="mb-2">123 Calle Carrera</p>
-              <p className="mb-2">Madrid, España 28001</p>
+              <p className="mb-2">Caracas, Venezuela</p>
               <p className="mb-2">Email: info@careerlaunchpad.com</p>
-              <p>Teléfono: +34 123 456 789</p>
+              <p>Teléfono: +58 123 456 789</p>
             </address>
           </div>
         </div>
