@@ -59,12 +59,12 @@ const SkillsRadarChart = () => {
 
       if (error) throw error;
 
-      const formattedData = skillCategories.map(category => {
+      const formattedData: SkillData[] = skillCategories.map(category => {
         const skillData = data?.find(d => d.skill_category === category.key);
         return {
           skill: category.label,
           value: skillData?.skill_level || 0,
-          fullMark: 100,
+          fullMark: 100 as const,
         };
       });
 

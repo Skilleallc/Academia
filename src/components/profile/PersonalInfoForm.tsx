@@ -44,12 +44,12 @@ const PersonalInfoForm = () => {
       reset({
         username: userProfile.username || "",
         email: user.email || "",
-        phone: userProfile.phone || "",
-        location: userProfile.location || "",
-        bio: userProfile.bio || "",
-        birth_date: userProfile.birth_date || "",
-        linkedin_url: userProfile.linkedin_url || "",
-        github_url: userProfile.github_url || "",
+        phone: (userProfile as any).phone || "",
+        location: (userProfile as any).location || "",
+        bio: (userProfile as any).bio || "",
+        birth_date: (userProfile as any).birth_date || "",
+        linkedin_url: (userProfile as any).linkedin_url || "",
+        github_url: (userProfile as any).github_url || "",
       });
     }
   }, [userProfile, user, reset]);
