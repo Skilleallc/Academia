@@ -9,9 +9,9 @@ import { Button } from "@/components/ui/button";
 import { Book, Users, Briefcase, Code, Languages, Trophy, Lock } from "lucide-react";
 
 const StudyCatalog = () => {
-  const { isAuthenticated, user } = useAuth();
+  const { isAuthenticated, isAdmin, isPremium } = useAuth();
   const navigate = useNavigate();
-  const hasPremiumAccess = user?.isAdmin || user?.isPremium;
+  const hasPremiumAccess = isAdmin() || isPremium();
 
   // Si el usuario no está autenticado, redirigir al login
   if (!isAuthenticated) {

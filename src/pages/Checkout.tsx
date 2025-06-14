@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
@@ -15,7 +14,7 @@ import { ShoppingCart, CreditCard, Lock } from "lucide-react";
 
 const Checkout = () => {
   const navigate = useNavigate();
-  const { user, updateUserStatus } = useAuth();
+  const { user, userProfile, updateUserStatus } = useAuth();
   const [isProcessing, setIsProcessing] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState("card");
   
@@ -29,9 +28,9 @@ const Checkout = () => {
     setIsProcessing(true);
     
     // Simulamos procesamiento de pago
-    setTimeout(() => {
+    setTimeout(async () => {
       // En una app real, aquí se conectaría con una pasarela de pago como Stripe
-      updateUserStatus({ isPremium: true });
+      await updateUserStatus("premium");
       toast.success("¡Pago procesado correctamente! Ahora tienes acceso Premium.");
       navigate("/training-materials");
       setIsProcessing(false);
@@ -62,7 +61,7 @@ const Checkout = () => {
                         <Input 
                           id="name" 
                           placeholder="Tu nombre" 
-                          defaultValue={user?.name || ''}
+                          defaultValue={userProfile?.username || ''}
                           required
                         />
                       </div>

@@ -15,16 +15,16 @@ import { LogOut, Settings, User } from "lucide-react";
 import { Button } from "./ui/button";
 
 const UserProfileMenu = () => {
-  const { user, logout } = useAuth();
+  const { user, userProfile, signOut, isAdmin } = useAuth();
   
   // Get user initials for avatar
   const getInitials = () => {
-    if (!user?.name) return "U";
-    return user.name.charAt(0).toUpperCase();
+    if (!userProfile?.username) return "U";
+    return userProfile.username.charAt(0).toUpperCase();
   };
 
   const handleLogout = () => {
-    logout();
+    signOut();
   };
 
   return (
@@ -41,7 +41,7 @@ const UserProfileMenu = () => {
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel>
           <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none">{user?.name}</p>
+            <p className="text-sm font-medium leading-none">{userProfile?.username}</p>
             <p className="text-xs leading-none text-muted-foreground">
               {user?.email}
             </p>
@@ -61,7 +61,7 @@ const UserProfileMenu = () => {
               <span>Configuración</span>
             </Link>
           </DropdownMenuItem>
-          {user?.isAdmin && (
+          {isAdmin() && (
             <DropdownMenuItem asChild>
               <Link to="/admin" className="flex w-full cursor-pointer items-center">
                 <Settings className="mr-2 h-4 w-4" />

@@ -62,7 +62,7 @@ const ChatBot = () => {
         { text: "Contacto", action: "link", value: "/contact" }
       ]
     }
-  };
+  } as const;
 
   const handleOptionClick = (action: "link" | "message", value: string) => {
     if (action === "link") {

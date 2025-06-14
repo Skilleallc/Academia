@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Navigate, useSearchParams } from "react-router-dom";
 import Navbar from "@/components/Navbar";
@@ -12,7 +11,7 @@ import { VideoMaterial } from "@/components/training/VideoTypes";
 import { useBranchInfo, useTrainingVideos } from "@/components/training/hooks/useTrainingData";
 
 const TrainingMaterials = () => {
-  const { isAuthenticated, user, updateUserStatus } = useAuth();
+  const { isAuthenticated, userProfile, isAdmin, isPremium } = useAuth();
   const [searchParams] = useSearchParams();
   const selectedBranch = searchParams.get('branch');
   
@@ -21,8 +20,8 @@ const TrainingMaterials = () => {
   const [completedVideo, setCompletedVideo] = useState<string | null>(null);
 
   const currentBranch = useBranchInfo(selectedBranch);
-  const videoList = useTrainingVideos(selectedBranch, user?.isAdmin || false);
-  const hasPremiumAccess = user?.isAdmin || user?.isPremium;
+  const videoList = useTrainingVideos(selectedBranch, isAdmin() || false);
+  const hasPremiumAccess = isAdmin() || isPremium();
 
   useEffect(() => {
     if (videoList.length > 0) {
@@ -32,11 +31,12 @@ const TrainingMaterials = () => {
 
     if (localStorage.getItem("completedVideos")) {
       const completedVideos = JSON.parse(localStorage.getItem("completedVideos") || "[]");
-      if (completedVideos.length > 0 && user) {
-        updateUserStatus({ completedLevels: [] });
+      if (completedVideos.length > 0 && userProfile) {
+        // Note: updateUserStatus is meant for updating account type, not tracking video completion
+        // We'll keep the video completion tracking in localStorage for now
       }
     }
-  }, [updateUserStatus, user, videoList]);
+  }, [userProfile, videoList]);
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
