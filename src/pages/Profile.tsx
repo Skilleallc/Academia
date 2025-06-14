@@ -93,10 +93,10 @@ const Profile = () => {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <BarChart3 className="h-5 w-5 text-primary" />
-                    Pipeline de Progreso
+                    Mi Progreso
                   </CardTitle>
                   <CardDescription>
-                    Visualiza tu avance en diferentes áreas a lo largo del tiempo
+                    Visualiza tu avance en cursos y lecciones completadas
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
