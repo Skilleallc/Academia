@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
@@ -11,6 +12,7 @@ interface ProgressDetailItem {
   name: string;
   completedDate: string;
   period: string;
+  courseName?: string; // Added for lessons to show which course they belong to
 }
 
 const ProgressPipeline = () => {
