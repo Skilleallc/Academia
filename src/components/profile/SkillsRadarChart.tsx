@@ -89,14 +89,11 @@ const SkillsRadarChart = () => {
   const addSampleData = async () => {
     if (!user) return;
 
-    const sampleValues: Record<string, number> = {
-      technical: 75,
-      communication: 80,
-      leadership: 65,
-      problem_solving: 85,
-      teamwork: 90,
-      creativity: 70,
-    };
+    // Generate random values between 40 and 95 for each skill
+    const sampleValues: Record<string, number> = {};
+    skillCategories.forEach(category => {
+      sampleValues[category.key] = Math.floor(Math.random() * 56) + 40; // Random between 40-95
+    });
 
     try {
       for (const category of skillCategories) {
@@ -111,7 +108,7 @@ const SkillsRadarChart = () => {
 
       toast({
         title: "Datos de ejemplo añadidos",
-        description: "Se han añadido datos de ejemplo para visualizar las habilidades.",
+        description: "Se han generado valores aleatorios para visualizar las habilidades.",
       });
 
       fetchSkillsData();
@@ -165,8 +162,11 @@ const SkillsRadarChart = () => {
             <p className="text-slate-600 mb-4">
               Completa las pruebas en los cursos para ver tu evaluación de habilidades aquí.
             </p>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-slate-500 mb-4">
               Los valores se actualizarán automáticamente según tu desempeño en las evaluaciones.
+            </p>
+            <p className="text-xs text-slate-400">
+              Usa el botón "Datos de Ejemplo" para generar valores aleatorios y ver cómo funcionará la visualización.
             </p>
           </CardContent>
         </Card>
