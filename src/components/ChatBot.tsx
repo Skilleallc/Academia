@@ -11,6 +11,11 @@ type Message = {
   options?: { text: string; action: "link" | "message"; value: string; }[];
 };
 
+type PredefinedResponse = {
+  text: string;
+  options: { text: string; action: "link" | "message"; value: string; }[];
+};
+
 const ChatBot = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
@@ -27,7 +32,7 @@ const ChatBot = () => {
     }
   ]);
 
-  const predefinedResponses = {
+  const predefinedResponses: Record<string, PredefinedResponse> = {
     reclutamiento: {
       text: "Ofrecemos servicios completos de reclutamiento para ayudar a las empresas a encontrar el talento perfecto. Nuestros servicios incluyen búsqueda de candidatos, evaluación de perfiles y proceso de selección.",
       options: [
@@ -68,7 +73,7 @@ const ChatBot = () => {
     if (action === "link") {
       window.location.href = value;
     } else if (action === "message") {
-      const response = predefinedResponses[value as keyof typeof predefinedResponses];
+      const response = predefinedResponses[value];
       if (response) {
         const newMessage: Message = {
           id: messages.length + 1,
