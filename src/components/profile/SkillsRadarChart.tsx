@@ -47,6 +47,7 @@ const SkillsRadarChart = () => {
   const fetchSkillsData = async () => {
     if (!user) return;
 
+    console.log("Fetching skills data for user:", user.id);
     setIsLoading(true);
     try {
       const { data, error } = await supabase
@@ -54,13 +55,20 @@ const SkillsRadarChart = () => {
         .select("*")
         .eq("user_id", user.id);
 
-      if (error) throw error;
+      if (error) {
+        console.error("Error fetching skills data:", error);
+        throw error;
+      }
+
+      console.log("Fetched skills data:", data);
 
       const formattedData: SkillData[] = skillCategories.map(category => {
         const skillData = data?.find(d => d.skill_category === category.key);
+        const value = skillData?.skill_level || 0;
+        console.log(`Category ${category.key}: ${value}`);
         return {
           skill: category.label,
-          value: skillData?.skill_level || 0,
+          value: value,
           fullMark: 100 as const,
         };
       });
@@ -74,6 +82,9 @@ const SkillsRadarChart = () => {
         values[category.key] = skillData?.skill_level || 0;
       });
       setSkillValues(values);
+      
+      console.log("Updated skillsData:", formattedData);
+      console.log("Updated skillValues:", values);
     } catch (error) {
       console.error("Error fetching skills data:", error);
       toast({
@@ -89,29 +100,55 @@ const SkillsRadarChart = () => {
   const addSampleData = async () => {
     if (!user) return;
 
+    console.log("Adding sample data for user:", user.id);
+    
     // Generate random values between 40 and 95 for each skill
     const sampleValues: Record<string, number> = {};
     skillCategories.forEach(category => {
       sampleValues[category.key] = Math.floor(Math.random() * 56) + 40; // Random between 40-95
     });
 
+    console.log("Generated sample values:", sampleValues);
+
     try {
-      for (const category of skillCategories) {
-        await supabase
-          .from("user_skills_assessment")
-          .upsert({
-            user_id: user.id,
-            skill_category: category.key,
-            skill_level: sampleValues[category.key] || 0,
-          });
+      // First, delete any existing records for this user
+      const { error: deleteError } = await supabase
+        .from("user_skills_assessment")
+        .delete()
+        .eq("user_id", user.id);
+
+      if (deleteError) {
+        console.error("Error deleting existing data:", deleteError);
       }
+
+      // Insert new sample data
+      const insertData = skillCategories.map(category => ({
+        user_id: user.id,
+        skill_category: category.key,
+        skill_level: sampleValues[category.key] || 0,
+      }));
+
+      console.log("Inserting data:", insertData);
+
+      const { data: insertedData, error: insertError } = await supabase
+        .from("user_skills_assessment")
+        .insert(insertData)
+        .select();
+
+      if (insertError) {
+        console.error("Error inserting sample data:", insertError);
+        throw insertError;
+      }
+
+      console.log("Successfully inserted data:", insertedData);
 
       toast({
         title: "Datos de ejemplo añadidos",
         description: "Se han generado valores aleatorios para visualizar las habilidades.",
       });
 
-      fetchSkillsData();
+      // Refresh the data
+      await fetchSkillsData();
     } catch (error) {
       console.error("Error adding sample data:", error);
       toast({
@@ -127,6 +164,8 @@ const SkillsRadarChart = () => {
   }
 
   const hasAnyData = skillsData.some(skill => skill.value > 0);
+  console.log("Has any data:", hasAnyData);
+  console.log("Current skillsData:", skillsData);
 
   return (
     <div className="space-y-6">
