@@ -12,27 +12,105 @@ export type Database = {
       profiles: {
         Row: {
           account_type: Database["public"]["Enums"]["account_type"]
+          bio: string | null
+          birth_date: string | null
           created_at: string
           email: string
+          github_url: string | null
           id: string
+          linkedin_url: string | null
+          location: string | null
+          phone: string | null
           updated_at: string
           username: string
         }
         Insert: {
           account_type?: Database["public"]["Enums"]["account_type"]
+          bio?: string | null
+          birth_date?: string | null
           created_at?: string
           email: string
+          github_url?: string | null
           id: string
+          linkedin_url?: string | null
+          location?: string | null
+          phone?: string | null
           updated_at?: string
           username: string
         }
         Update: {
           account_type?: Database["public"]["Enums"]["account_type"]
+          bio?: string | null
+          birth_date?: string | null
           created_at?: string
           email?: string
+          github_url?: string | null
           id?: string
+          linkedin_url?: string | null
+          location?: string | null
+          phone?: string | null
           updated_at?: string
           username?: string
+        }
+        Relationships: []
+      }
+      user_progress: {
+        Row: {
+          category: string
+          created_at: string | null
+          id: string
+          period_month: number
+          period_year: number
+          updated_at: string | null
+          user_id: string
+          value: number
+        }
+        Insert: {
+          category: string
+          created_at?: string | null
+          id?: string
+          period_month: number
+          period_year: number
+          updated_at?: string | null
+          user_id: string
+          value?: number
+        }
+        Update: {
+          category?: string
+          created_at?: string | null
+          id?: string
+          period_month?: number
+          period_year?: number
+          updated_at?: string | null
+          user_id?: string
+          value?: number
+        }
+        Relationships: []
+      }
+      user_skills_assessment: {
+        Row: {
+          created_at: string | null
+          id: string
+          skill_category: string
+          skill_level: number
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          skill_category: string
+          skill_level: number
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          skill_category?: string
+          skill_level?: number
+          updated_at?: string | null
+          user_id?: string
         }
         Relationships: []
       }
