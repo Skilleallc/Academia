@@ -28,8 +28,7 @@ import {
 } from "@/components/ui/table";
 
 const Admin = () => {
-  const { isAuthenticated, user } = useAuth();
-  const isAdmin = user?.isAdmin;
+  const { isAuthenticated, isAdmin } = useAuth();
   
   const [stats] = useState({
     recruitment: {
@@ -68,7 +67,7 @@ const Admin = () => {
     return <Navigate to="/login" replace />;
   }
   
-  if (!isAdmin) {
+  if (!isAdmin()) {
     return <Navigate to="/" replace />;
   }
 

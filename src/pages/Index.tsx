@@ -8,16 +8,17 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { Cog } from "lucide-react";
+import ChatBot from "@/components/ChatBot";
 
 const Index = () => {
-  const { user } = useAuth();
+  const { isAdmin } = useAuth();
   
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
       
       {/* Admin Quick Access Button - Only visible for admins */}
-      {user?.isAdmin && (
+      {isAdmin() && (
         <div className="container mx-auto px-4 py-4">
           <Button asChild variant="outline" className="flex items-center gap-2">
             <Link to="/admin">
@@ -100,6 +101,9 @@ const Index = () => {
       </section>
       
       <Footer />
+      
+      {/* ChatBot Component */}
+      <ChatBot />
     </div>
   );
 };

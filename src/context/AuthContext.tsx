@@ -22,7 +22,12 @@ type AuthContextType = {
   signUp: (email: string, password: string, username: string) => Promise<{ error: any }>;
   signIn: (email: string, password: string) => Promise<{ error: any }>;
   signOut: () => Promise<void>;
+  logout: () => Promise<void>; // Alias for signOut
   resetPassword: (email: string) => Promise<{ error: any }>;
+  updateUserStatus: (status: 'standard' | 'premium' | 'admin') => Promise<void>;
+  isAdmin: () => boolean;
+  isPremium: () => boolean;
+  getUserName: () => string;
 };
 
 // Create context with default values
@@ -35,7 +40,12 @@ const AuthContext = createContext<AuthContextType>({
   signUp: async () => ({ error: null }),
   signIn: async () => ({ error: null }),
   signOut: async () => {},
+  logout: async () => {},
   resetPassword: async () => ({ error: null }),
+  updateUserStatus: async () => {},
+  isAdmin: () => false,
+  isPremium: () => false,
+  getUserName: () => '',
 });
 
 // Custom hook to use the auth context
@@ -48,6 +58,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isLoading, setIsLoading] = useState(true);
 
   const isAuthenticated = !!user;
+
+  // Helper functions
+  const isAdmin = () => userProfile?.account_type === 'admin';
+  const isPremium = () => userProfile?.account_type === 'premium' || userProfile?.account_type === 'admin';
+  const getUserName = () => userProfile?.username || user?.email?.split('@')[0] || 'Usuario';
 
   // Fetch user profile from our profiles table
   const fetchUserProfile = async (userId: string) => {
@@ -62,6 +77,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setUserProfile(data);
     } catch (error) {
       console.error('Error fetching user profile:', error);
+    }
+  };
+
+  // Update user status
+  const updateUserStatus = async (status: 'standard' | 'premium' | 'admin') => {
+    if (!user) return;
+    
+    try {
+      const { error } = await supabase
+        .from('profiles')
+        .update({ account_type: status })
+        .eq('id', user.id);
+      
+      if (error) throw error;
+      
+      // Refresh user profile
+      await fetchUserProfile(user.id);
+    } catch (error) {
+      console.error('Error updating user status:', error);
     }
   };
 
@@ -143,6 +177,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  // Alias for signOut
+  const logout = signOut;
+
   // Reset password function
   const resetPassword = async (email: string) => {
     try {
@@ -167,8 +204,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       isLoading,
       signUp, 
       signIn, 
-      signOut, 
-      resetPassword 
+      signOut,
+      logout,
+      resetPassword,
+      updateUserStatus,
+      isAdmin,
+      isPremium,
+      getUserName
     }}>
       {children}
     </AuthContext.Provider>
