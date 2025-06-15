@@ -1,7 +1,7 @@
 
 import React from "react";
 import { Button } from "@/components/ui/button";
-import { Plus, RefreshCw } from "lucide-react";
+import { Plus, Trash2, RefreshCw } from "lucide-react";
 import { useSkillsData } from "./hooks/useSkillsData";
 import SkillsRadarVisualization from "./components/SkillsRadarVisualization";
 import SkillsLevelDisplay from "./components/SkillsLevelDisplay";
@@ -15,16 +15,15 @@ const SkillsRadarChart = () => {
     isLoading,
     isSampleData,
     generateSampleData,
-    clearSampleData
+    clearAllData,
+    syncWithDatabase
   } = useSkillsData();
 
   if (isLoading) {
     return <div className="flex items-center justify-center h-64">Cargando evaluación...</div>;
   }
 
-  const hasRealData = skillsData.some(skill => skill.value > 0) && !isSampleData;
   const hasAnyData = skillsData.some(skill => skill.value > 0);
-  console.log("Has real data:", hasRealData);
   console.log("Has any data:", hasAnyData);
   console.log("Is sample data:", isSampleData);
   console.log("Current skillsData:", skillsData);
@@ -38,29 +37,35 @@ const SkillsRadarChart = () => {
             Los valores se calculan automáticamente a partir de las pruebas completadas en los cursos
           </p>
         </div>
-        <div className="flex gap-2">
-          {!hasRealData && !isSampleData && (
-            <Button
-              onClick={generateSampleData}
-              variant="outline"
-              size="sm"
-              className="shadow-soft hover:shadow-medium"
-            >
-              <Plus className="h-4 w-4 mr-2" />
-              Datos de Ejemplo
-            </Button>
-          )}
-          {isSampleData && (
-            <Button
-              onClick={clearSampleData}
-              variant="outline"
-              size="sm"
-              className="shadow-soft hover:shadow-medium"
-            >
-              <RefreshCw className="h-4 w-4 mr-2" />
-              Limpiar Ejemplo
-            </Button>
-          )}
+        <div className="flex gap-2 flex-wrap">
+          <Button
+            onClick={generateSampleData}
+            variant="outline"
+            size="sm"
+            className="shadow-soft hover:shadow-medium"
+          >
+            <Plus className="h-4 w-4 mr-2" />
+            Mostrar Ejemplo
+          </Button>
+          <Button
+            onClick={clearAllData}
+            variant="outline"
+            size="sm"
+            className="shadow-soft hover:shadow-medium"
+          >
+            <Trash2 className="h-4 w-4 mr-2" />
+            Limpiar
+          </Button>
+          <Button
+            onClick={syncWithDatabase}
+            variant="outline"
+            size="sm"
+            className="shadow-soft hover:shadow-medium"
+            disabled={isLoading}
+          >
+            <RefreshCw className="h-4 w-4 mr-2" />
+            Sincronizar
+          </Button>
         </div>
       </div>
 

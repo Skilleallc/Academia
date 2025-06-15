@@ -16,16 +16,16 @@ export const useSkillsData = () => {
 
   useEffect(() => {
     if (user) {
-      fetchSkillsData();
+      syncWithDatabase();
     }
   }, [user]);
 
-  const fetchSkillsData = async () => {
+  const syncWithDatabase = async () => {
     if (!user) return;
 
-    console.log("Fetching skills data for user:", user.id);
+    console.log("Syncing skills data from database for user:", user.id);
     setIsLoading(true);
-    setIsSampleData(false); // Reset sample data flag when fetching real data
+    setIsSampleData(false);
     
     try {
       const { data, error } = await supabase
@@ -53,7 +53,6 @@ export const useSkillsData = () => {
 
       setSkillsData(formattedData);
 
-      // Set skill values for display - Reset to empty object first, then populate
       const values: Record<string, number> = {};
       skillCategories.forEach(category => {
         const skillData = data?.find(d => d.skill_category === category.key);
@@ -63,36 +62,27 @@ export const useSkillsData = () => {
       
       console.log("Updated skillsData:", formattedData);
       console.log("Updated skillValues:", values);
+
+      toast({
+        title: "Datos sincronizados",
+        description: "Datos actualizados desde la base de datos.",
+      });
     } catch (error) {
-      console.error("Error fetching skills data:", error);
+      console.error("Error syncing skills data:", error);
+      clearAllData();
       toast({
         title: "Error",
         description: "No se pudieron cargar los datos de habilidades.",
         variant: "destructive",
       });
-      
-      // Reset to empty state on error
-      const emptyData: SkillData[] = skillCategories.map(category => ({
-        skill: category.label,
-        value: 0,
-        fullMark: 100 as const,
-      }));
-      const emptyValues: Record<string, number> = {};
-      skillCategories.forEach(category => {
-        emptyValues[category.key] = 0;
-      });
-      
-      setSkillsData(emptyData);
-      setSkillValues(emptyValues);
     } finally {
       setIsLoading(false);
     }
   };
 
   const generateSampleData = () => {
-    console.log("Generating temporary sample data");
+    console.log("Generating sample data");
     
-    // Generate random values between 40 and 95 for each skill
     const sampleValues: Record<string, number> = {};
     skillCategories.forEach(category => {
       sampleValues[category.key] = Math.floor(Math.random() * 56) + 40; // Random between 40-95
@@ -100,31 +90,43 @@ export const useSkillsData = () => {
 
     console.log("Generated sample values:", sampleValues);
 
-    // Create formatted data for the chart
     const formattedData: SkillData[] = skillCategories.map(category => ({
       skill: category.label,
       value: sampleValues[category.key] || 0,
       fullMark: 100 as const,
     }));
 
-    // Update state with sample data
     setSkillsData(formattedData);
     setSkillValues(sampleValues);
     setIsSampleData(true);
 
     toast({
       title: "Datos de ejemplo generados",
-      description: "Valores temporales creados para demostración. Se perderán al refrescar la página.",
+      description: "Valores temporales creados para demostración.",
     });
   };
 
-  const clearSampleData = () => {
-    console.log("Clearing sample data, returning to real data");
+  const clearAllData = () => {
+    console.log("Clearing all data");
+    
+    const emptyData: SkillData[] = skillCategories.map(category => ({
+      skill: category.label,
+      value: 0,
+      fullMark: 100 as const,
+    }));
+    
+    const emptyValues: Record<string, number> = {};
+    skillCategories.forEach(category => {
+      emptyValues[category.key] = 0;
+    });
+
+    setSkillsData(emptyData);
+    setSkillValues(emptyValues);
     setIsSampleData(false);
-    fetchSkillsData();
+
     toast({
-      title: "Datos de ejemplo eliminados",
-      description: "Mostrando datos reales de las evaluaciones.",
+      title: "Datos limpiados",
+      description: "Todos los valores han sido restablecidos a cero.",
     });
   };
 
@@ -134,7 +136,7 @@ export const useSkillsData = () => {
     isLoading,
     isSampleData,
     generateSampleData,
-    clearSampleData,
-    fetchSkillsData
+    clearAllData,
+    syncWithDatabase
   };
 };
