@@ -25,7 +25,7 @@ export const useSkillsData = () => {
 
     console.log("Fetching skills data for user:", user.id);
     setIsLoading(true);
-    setIsSampleData(false);
+    setIsSampleData(false); // Reset sample data flag when fetching real data
     
     try {
       const { data, error } = await supabase
@@ -106,6 +106,7 @@ export const useSkillsData = () => {
 
   const clearSampleData = () => {
     console.log("Clearing sample data, returning to real data");
+    setIsSampleData(false);
     fetchSkillsData();
     toast({
       title: "Datos de ejemplo eliminados",
