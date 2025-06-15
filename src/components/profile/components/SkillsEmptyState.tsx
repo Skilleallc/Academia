@@ -1,7 +1,7 @@
 
 import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
-import { BookOpen } from "lucide-react";
+import { BookOpen, Target, Award } from "lucide-react";
 
 const SkillsEmptyState: React.FC = () => {
   return (
@@ -13,14 +13,38 @@ const SkillsEmptyState: React.FC = () => {
         <h4 className="text-lg font-semibold text-slate-800 mb-2">
           No hay datos de evaluación disponibles
         </h4>
-        <p className="text-slate-600 mb-4">
-          Completa las pruebas en los cursos para ver tu evaluación de habilidades aquí.
+        <p className="text-slate-600 mb-6">
+          Tus habilidades se calcularán automáticamente cuando completes las evaluaciones en los cursos.
         </p>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div className="flex items-start gap-3 p-4 bg-blue-50 rounded-lg">
+            <Target className="h-5 w-5 text-blue-600 mt-0.5 flex-shrink-0" />
+            <div className="text-left">
+              <h5 className="font-medium text-blue-900 mb-1">Cursos Disponibles</h5>
+              <p className="text-sm text-blue-700">
+                • Desarrollo de Software<br/>
+                • Gestión de Proyectos
+              </p>
+            </div>
+          </div>
+          
+          <div className="flex items-start gap-3 p-4 bg-green-50 rounded-lg">
+            <Award className="h-5 w-5 text-green-600 mt-0.5 flex-shrink-0" />
+            <div className="text-left">
+              <h5 className="font-medium text-green-900 mb-1">Habilidades Evaluadas</h5>
+              <p className="text-sm text-green-700">
+                6 áreas diferentes que forman tu perfil profesional
+              </p>
+            </div>
+          </div>
+        </div>
+        
         <p className="text-sm text-slate-500 mb-4">
-          Los valores se actualizarán automáticamente según tu desempeño en las evaluaciones.
+          Cada evaluación completada actualizará automáticamente tu diagrama de radar.
         </p>
         <p className="text-xs text-slate-400">
-          Usa el botón "Datos de Ejemplo" para generar valores temporales y ver cómo funcionará la visualización.
+          Usa el botón "Mostrar Ejemplo" para ver cómo funcionará la visualización.
         </p>
       </CardContent>
     </Card>

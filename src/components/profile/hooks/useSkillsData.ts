@@ -28,6 +28,7 @@ export const useSkillsData = () => {
     setIsSampleData(false);
     
     try {
+      // Obtener solo las habilidades que tienen resultados de evaluaciones reales
       const { data, error } = await supabase
         .from("user_skills_assessment")
         .select("*")
@@ -38,12 +39,33 @@ export const useSkillsData = () => {
         throw error;
       }
 
-      console.log("Fetched skills data:", data);
+      console.log("Fetched real skills data:", data);
 
+      // Si no hay datos reales, establecer todo en 0 (estado vacío)
+      if (!data || data.length === 0) {
+        console.log("No real assessment data found, setting empty state");
+        const emptyData: SkillData[] = skillCategories.map(category => ({
+          skill: category.label,
+          value: 0,
+          fullMark: 100 as const,
+        }));
+        
+        const emptyValues: Record<string, number> = {};
+        skillCategories.forEach(category => {
+          emptyValues[category.key] = 0;
+        });
+
+        setSkillsData(emptyData);
+        setSkillValues(emptyValues);
+        setIsLoading(false);
+        return;
+      }
+
+      // Formatear datos reales de evaluaciones
       const formattedData: SkillData[] = skillCategories.map(category => {
-        const skillData = data?.find(d => d.skill_category === category.key);
+        const skillData = data.find(d => d.skill_category === category.key);
         const value = skillData?.skill_level || 0;
-        console.log(`Category ${category.key}: ${value}`);
+        console.log(`Category ${category.key}: ${value} (from real assessment)`);
         return {
           skill: category.label,
           value: value,
@@ -51,28 +73,44 @@ export const useSkillsData = () => {
         };
       });
 
-      setSkillsData(formattedData);
-
       const values: Record<string, number> = {};
       skillCategories.forEach(category => {
-        const skillData = data?.find(d => d.skill_category === category.key);
+        const skillData = data.find(d => d.skill_category === category.key);
         values[category.key] = skillData?.skill_level || 0;
       });
+
+      setSkillsData(formattedData);
       setSkillValues(values);
       
-      console.log("Updated skillsData:", formattedData);
-      console.log("Updated skillValues:", values);
+      console.log("Updated skillsData from real assessments:", formattedData);
+      console.log("Updated skillValues from real assessments:", values);
 
       toast({
         title: "Datos sincronizados",
-        description: "Datos actualizados desde la base de datos.",
+        description: "Datos actualizados desde evaluaciones completadas.",
       });
     } catch (error) {
       console.error("Error syncing skills data:", error);
-      clearAllData();
+      
+      // En caso de error, establecer estado vacío
+      const emptyData: SkillData[] = skillCategories.map(category => ({
+        skill: category.label,
+        value: 0,
+        fullMark: 100 as const,
+      }));
+      
+      const emptyValues: Record<string, number> = {};
+      skillCategories.forEach(category => {
+        emptyValues[category.key] = 0;
+      });
+
+      setSkillsData(emptyData);
+      setSkillValues(emptyValues);
+      setIsSampleData(false);
+
       toast({
-        title: "Error",
-        description: "No se pudieron cargar los datos de habilidades.",
+        title: "Sin datos de evaluación",
+        description: "No se encontraron resultados de evaluaciones completadas.",
         variant: "destructive",
       });
     } finally {
@@ -126,7 +164,7 @@ export const useSkillsData = () => {
 
     toast({
       title: "Datos limpiados",
-      description: "Todos los valores han sido restablecidos a cero.",
+      description: "Visualización restablecida a estado vacío.",
     });
   };
 
