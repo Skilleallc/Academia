@@ -53,7 +53,7 @@ export const useSkillsData = () => {
 
       setSkillsData(formattedData);
 
-      // Set skill values for display
+      // Set skill values for display - Reset to empty object first, then populate
       const values: Record<string, number> = {};
       skillCategories.forEach(category => {
         const skillData = data?.find(d => d.skill_category === category.key);
@@ -70,6 +70,20 @@ export const useSkillsData = () => {
         description: "No se pudieron cargar los datos de habilidades.",
         variant: "destructive",
       });
+      
+      // Reset to empty state on error
+      const emptyData: SkillData[] = skillCategories.map(category => ({
+        skill: category.label,
+        value: 0,
+        fullMark: 100 as const,
+      }));
+      const emptyValues: Record<string, number> = {};
+      skillCategories.forEach(category => {
+        emptyValues[category.key] = 0;
+      });
+      
+      setSkillsData(emptyData);
+      setSkillValues(emptyValues);
     } finally {
       setIsLoading(false);
     }
