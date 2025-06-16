@@ -13,6 +13,8 @@ interface ProgressDetailItem {
   completedDate: string;
   period: string;
   courseName?: string; // Added for lessons to show which course they belong to
+  courseId?: string; // Add course ID for navigation
+  lessonId?: string; // Add lesson ID for navigation
 }
 
 const ProgressPipeline = () => {
