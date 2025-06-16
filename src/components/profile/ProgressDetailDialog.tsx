@@ -4,15 +4,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Card, CardContent } from "@/components/ui/card";
 import { BookOpen, GraduationCap, Calendar, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
-
-interface ProgressDetailItem {
-  name: string;
-  completedDate: string;
-  period: string;
-  courseName?: string; // Added for lessons to show which course they belong to
-  courseId?: string; // Add course ID for navigation
-  lessonId?: string; // Add lesson ID for navigation
-}
+import { ProgressDetailItem } from "./types/progressTypes";
 
 interface ProgressDetailDialogProps {
   isOpen: boolean;
