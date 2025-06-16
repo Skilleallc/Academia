@@ -1,15 +1,17 @@
 
-
 import React from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Card, CardContent } from "@/components/ui/card";
-import { BookOpen, GraduationCap, Calendar } from "lucide-react";
+import { BookOpen, GraduationCap, Calendar, ExternalLink } from "lucide-react";
+import { Link } from "react-router-dom";
 
 interface ProgressDetailItem {
   name: string;
   completedDate: string;
   period: string;
   courseName?: string; // Added for lessons to show which course they belong to
+  courseId?: string; // Add course ID for navigation
+  lessonId?: string; // Add lesson ID for navigation
 }
 
 interface ProgressDetailDialogProps {
@@ -36,6 +38,18 @@ const ProgressDetailDialog: React.FC<ProgressDetailDialogProps> = ({
 
   const totalCount = data.length;
   const hasData = totalCount > 0;
+
+  const getNavigationUrl = (item: ProgressDetailItem) => {
+    if (isCourses && item.courseId) {
+      // Navigate to training materials with course filter
+      return `/training-materials?course=${item.courseId}`;
+    } else if (!isCourses && item.courseId) {
+      // Navigate to training materials with course filter for lessons
+      return `/training-materials?course=${item.courseId}`;
+    }
+    // Fallback to general training page
+    return "/training";
+  };
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -67,13 +81,25 @@ const ProgressDetailDialog: React.FC<ProgressDetailDialogProps> = ({
                   <Card key={index} className="border-0 bg-slate-50">
                     <CardContent className="p-3">
                       <div className="space-y-1">
-                        <div className="text-sm font-medium text-slate-800">
-                          {item.name}
+                        <div className="flex items-start justify-between gap-2">
+                          <Link 
+                            to={getNavigationUrl(item)}
+                            className="text-sm font-medium text-slate-800 hover:text-primary transition-colors flex-1 hover:underline flex items-center gap-1"
+                            onClick={() => onClose()}
+                          >
+                            {item.name}
+                            <ExternalLink className="h-3 w-3 opacity-60" />
+                          </Link>
                         </div>
                         {!isCourses && item.courseName && (
-                          <div className="text-xs text-slate-600 bg-slate-200 px-2 py-1 rounded-md w-fit">
+                          <Link 
+                            to={getNavigationUrl(item)}
+                            className="text-xs text-slate-600 bg-slate-200 px-2 py-1 rounded-md w-fit hover:bg-slate-300 transition-colors inline-flex items-center gap-1"
+                            onClick={() => onClose()}
+                          >
                             Curso: {item.courseName}
-                          </div>
+                            <ExternalLink className="h-2 w-2 opacity-60" />
+                          </Link>
                         )}
                         <div className="text-xs text-slate-500">
                           Completado: {item.completedDate}
@@ -100,4 +126,3 @@ const ProgressDetailDialog: React.FC<ProgressDetailDialogProps> = ({
 };
 
 export default ProgressDetailDialog;
-

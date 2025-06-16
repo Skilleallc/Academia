@@ -77,17 +77,20 @@ const ProgressPipeline = () => {
         {
           name: "Fundamentos de React",
           completedDate: "15 de marzo, 2024",
-          period: "marzo"
+          period: "marzo",
+          courseId: "11111111-1111-1111-1111-111111111111"
         },
         {
           name: "JavaScript Avanzado",
           completedDate: "8 de febrero, 2024",
-          period: "febrero"
+          period: "febrero",
+          courseId: "22222222-2222-2222-2222-222222222222"
         },
         {
           name: "TypeScript Esencial",
           completedDate: "22 de enero, 2024",
-          period: "enero"
+          period: "enero",
+          courseId: "11111111-1111-1111-1111-111111111111"
         }
       ];
 
@@ -96,43 +99,57 @@ const ProgressPipeline = () => {
           name: "Introducción a los Hooks",
           completedDate: "18 de marzo, 2024",
           period: "marzo",
-          courseName: "Fundamentos de React"
+          courseName: "Fundamentos de React",
+          courseId: "11111111-1111-1111-1111-111111111111",
+          lessonId: "lesson-1"
         },
         {
           name: "useState en Profundidad",
           completedDate: "16 de marzo, 2024",
           period: "marzo",
-          courseName: "Fundamentos de React"
+          courseName: "Fundamentos de React",
+          courseId: "11111111-1111-1111-1111-111111111111",
+          lessonId: "lesson-2"
         },
         {
           name: "useEffect y Ciclo de Vida",
           completedDate: "14 de marzo, 2024",
           period: "marzo",
-          courseName: "Fundamentos de React"
+          courseName: "Fundamentos de React",
+          courseId: "11111111-1111-1111-1111-111111111111",
+          lessonId: "lesson-3"
         },
         {
           name: "Promesas y Async/Await",
           completedDate: "10 de febrero, 2024",
           period: "febrero",
-          courseName: "JavaScript Avanzado"
+          courseName: "JavaScript Avanzado",
+          courseId: "22222222-2222-2222-2222-222222222222",
+          lessonId: "lesson-4"
         },
         {
           name: "Manejo de Errores",
           completedDate: "6 de febrero, 2024",
           period: "febrero",
-          courseName: "JavaScript Avanzado"
+          courseName: "JavaScript Avanzado",
+          courseId: "22222222-2222-2222-2222-222222222222",
+          lessonId: "lesson-5"
         },
         {
           name: "Tipos Básicos en TypeScript",
           completedDate: "25 de enero, 2024",
           period: "enero",
-          courseName: "TypeScript Esencial"
+          courseName: "TypeScript Esencial",
+          courseId: "11111111-1111-1111-1111-111111111111",
+          lessonId: "lesson-6"
         },
         {
           name: "Interfaces y Tipos",
           completedDate: "23 de enero, 2024",
           period: "enero",
-          courseName: "TypeScript Esencial"
+          courseName: "TypeScript Esencial",
+          courseId: "11111111-1111-1111-1111-111111111111",
+          lessonId: "lesson-7"
         }
       ];
 
