@@ -69,7 +69,7 @@ const Footer = () => {
         
         <div className="border-t border-gray-800 pt-8">
           <p className="text-center text-gray-500">
-            &copy; {currentYear} CareerLaunchpad. Todos los derechos reservados.
+            &copy; Skillea 2025. Todos los derechos reservados.
           </p>
         </div>
       </div>
