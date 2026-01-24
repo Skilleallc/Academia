@@ -2,7 +2,7 @@
 import { ReactNode } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
-  BarChart, BriefcaseBusiness, Users, 
+  BarChart, Target, Users, 
   GraduationCap, Video, Settings, Home 
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -18,8 +18,8 @@ export const DashboardTabContent = ({ children }: TabContentProps) => (
   </TabsContent>
 );
 
-export const RecruitmentTabContent = ({ children }: TabContentProps) => (
-  <TabsContent value="recruitment">
+export const CoachingTabContent = ({ children }: TabContentProps) => (
+  <TabsContent value="coaching">
     {children}
   </TabsContent>
 );
@@ -72,9 +72,9 @@ const AdminTabs = ({ defaultTab = "videos", children }: AdminTabsProps) => {
             <BarChart size={18} className="mr-2" />
             Estadísticas
           </TabsTrigger>
-          <TabsTrigger value="recruitment">
-            <BriefcaseBusiness size={18} className="mr-2" />
-            Reclutamiento
+          <TabsTrigger value="coaching">
+            <Target size={18} className="mr-2" />
+            Coaching
           </TabsTrigger>
           <TabsTrigger value="training">
             <Users size={18} className="mr-2" />

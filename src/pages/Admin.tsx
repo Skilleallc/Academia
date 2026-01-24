@@ -5,7 +5,7 @@ import { useAuth } from "@/context/AuthContext";
 
 import AdminTabs, { 
   DashboardTabContent, 
-  RecruitmentTabContent,
+  CoachingTabContent,
   TrainingTabContent,
   AcademiaTabContent,
   VideosTabContent,
@@ -31,7 +31,7 @@ const Admin = () => {
   const { isAuthenticated, isAdmin } = useAuth();
   
   const [stats] = useState({
-    recruitment: {
+    coaching: {
       views: 1245,
       applications: 89,
       conversions: 32,
@@ -77,57 +77,57 @@ const Admin = () => {
         <DashboardStats stats={stats} />
       </DashboardTabContent>
       
-      <RecruitmentTabContent>
-        <TabContentCard title="Gestionar Servicios de Reclutamiento">
+      <CoachingTabContent>
+        <TabContentCard title="Gestionar Servicios de Coaching">
           <div className="space-y-6">
             <div className="grid gap-4">
               <div className="space-y-2">
-                <Label>Título de la oferta</Label>
-                <Input placeholder="Ej: Especialista en desarrollo frontend" />
+                <Label>Título del programa</Label>
+                <Input placeholder="Ej: Coaching para transición de carrera" />
               </div>
               
               <div className="space-y-2">
                 <Label>Descripción</Label>
-                <Textarea placeholder="Descripción detallada del puesto..." className="min-h-[120px]" />
+                <Textarea placeholder="Descripción detallada del programa..." className="min-h-[120px]" />
               </div>
               
               <div className="space-y-2">
-                <Label>Requerimientos</Label>
-                <Textarea placeholder="Experiencia, habilidades requeridas..." className="min-h-[120px]" />
+                <Label>Resultados esperados</Label>
+                <Textarea placeholder="Metas, entregables y enfoque..." className="min-h-[120px]" />
               </div>
               
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>Ubicación</Label>
-                  <Input placeholder="Ej: Ciudad, País o Remoto" />
+                  <Label>Modalidad</Label>
+                  <Input placeholder="Ej: Virtual, Presencial, Híbrido" />
                 </div>
                 <div className="space-y-2">
-                  <Label>Tipo de Contrato</Label>
-                  <Input placeholder="Ej: Tiempo completo, Medio tiempo" />
+                  <Label>Duración</Label>
+                  <Input placeholder="Ej: 6 semanas" />
                 </div>
               </div>
               
               <div className="flex justify-end">
-                <Button>Publicar Oferta</Button>
+                <Button>Publicar Programa</Button>
               </div>
             </div>
             
             <div className="mt-8">
-              <h3 className="text-lg font-medium mb-4">Ofertas Activas</h3>
+              <h3 className="text-lg font-medium mb-4">Programas Activos</h3>
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Título</TableHead>
-                    <TableHead>Ubicación</TableHead>
-                    <TableHead>Aplicaciones</TableHead>
+                    <TableHead>Programa</TableHead>
+                    <TableHead>Modalidad</TableHead>
+                    <TableHead>Sesiones</TableHead>
                     <TableHead>Estado</TableHead>
                     <TableHead>Acciones</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   <TableRow>
-                    <TableCell className="font-medium">Desarrollador Full Stack</TableCell>
-                    <TableCell>Ciudad de México</TableCell>
+                    <TableCell className="font-medium">Coaching Ejecutivo</TableCell>
+                    <TableCell>Virtual</TableCell>
                     <TableCell>12</TableCell>
                     <TableCell>
                       <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
@@ -146,7 +146,7 @@ const Admin = () => {
             </div>
           </div>
         </TabContentCard>
-      </RecruitmentTabContent>
+      </CoachingTabContent>
       
       <TrainingTabContent>
         <TabContentCard title="Gestionar Servicios de Formación">
