@@ -1,13 +1,13 @@
 
-import { BriefcaseBusiness, GraduationCap, Users } from "lucide-react";
+import { GraduationCap, Target, Users } from "lucide-react";
 import ServiceCard from "./ServiceCard";
 
 const services = [
   {
-    title: "Servicios de Reclutamiento",
-    description: "Conectamos talento de alto nivel con empresas líderes. Ayudamos a clientes a encontrar candidatos ideales y a los buscadores de empleo a encontrar sus trabajos soñados.",
-    icon: BriefcaseBusiness,
-    link: "/recruitment",
+    title: "Coaching Profesional",
+    description: "Acompañamiento personalizado para definir objetivos, fortalecer tu perfil y avanzar con claridad en tu crecimiento profesional.",
+    icon: Target,
+    link: "/coaching",
     linkText: "Más información",
   },
   {
@@ -33,7 +33,7 @@ const ServiceSection = () => {
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Nuestros Servicios</h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            Soluciones integrales para impulsar tu carrera a nuevas alturas a través del reclutamiento, la formación y el desarrollo de habilidades.
+            Soluciones integrales para impulsar tu carrera a nuevas alturas con coaching, formación y desarrollo de habilidades.
           </p>
         </div>
         
