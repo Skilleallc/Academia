@@ -20,7 +20,7 @@ const Navbar = () => {
       <div className="container mx-auto px-4 py-4">
         <div className="flex justify-between items-center">
           <Link to="/" className="text-2xl font-bold text-primary">
-            CareerLaunchpad
+            Skillea
           </Link>
 
           {/* Desktop Navigation */}
@@ -28,11 +28,8 @@ const Navbar = () => {
             <Link to="/" className="text-gray-700 hover:text-primary font-medium">
               Inicio
             </Link>
-            <Link to="/about" className="text-gray-700 hover:text-primary font-medium">
-              Sobre Nosotros
-            </Link>
-            <Link to="/recruitment" className="text-gray-700 hover:text-primary font-medium">
-              Reclutamiento
+            <Link to="/coaching" className="text-gray-700 hover:text-primary font-medium">
+              Coaching
             </Link>
             <Link to="/training" className="text-gray-700 hover:text-primary font-medium">
               Formación
@@ -91,18 +88,11 @@ const Navbar = () => {
                 Inicio
               </Link>
               <Link 
-                to="/about" 
+                to="/coaching" 
                 className="text-gray-700 hover:text-primary font-medium py-2"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Sobre Nosotros
-              </Link>
-              <Link 
-                to="/recruitment" 
-                className="text-gray-700 hover:text-primary font-medium py-2"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Reclutamiento
+                Coaching
               </Link>
               <Link 
                 to="/training" 
