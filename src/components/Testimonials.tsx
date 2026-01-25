@@ -6,7 +6,7 @@ const testimonials = [
     name: "Sara Jiménez",
     position: "Desarrolladora de Software",
     company: "TechCorp",
-    testimonial: "Gracias al programa de Academia de CareerLaunchpad, mejoré mis habilidades de programación y mi nivel de inglés, lo que me ayudó a conseguir mi trabajo ideal en una empresa tecnológica líder.",
+    testimonial: "Gracias al programa de Academia de Skillea, mejoré mis habilidades de programación y mi nivel de inglés, lo que me ayudó a conseguir mi trabajo ideal en una empresa tecnológica líder.",
     image: "https://randomuser.me/api/portraits/women/32.jpg",
   },
   {
@@ -20,7 +20,7 @@ const testimonials = [
     name: "Elena Chen",
     position: "Directora de RR.HH.",
     company: "Innovate Inc",
-    testimonial: "Como empleadora, he encontrado candidatos excepcionales a través del servicio de reclutamiento de CareerLaunchpad. Los graduados de su academia están particularmente bien preparados y tienen habilidades profesionales destacadas.",
+    testimonial: "Como empleadora, he encontrado talento excepcional a través del servicio de coaching de Skillea. Los graduados de su academia están particularmente bien preparados y tienen habilidades profesionales destacadas.",
     image: "https://randomuser.me/api/portraits/women/56.jpg",
   },
 ];
