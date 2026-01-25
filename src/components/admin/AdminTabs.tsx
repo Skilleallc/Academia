@@ -3,7 +3,7 @@ import { ReactNode } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   BarChart, Target, Users, 
-  GraduationCap, Video, Settings, Home 
+  GraduationCap, Video, Settings, Home, DollarSign 
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -38,6 +38,12 @@ export const AcademiaTabContent = ({ children }: TabContentProps) => (
 
 export const VideosTabContent = ({ children }: TabContentProps) => (
   <TabsContent value="videos">
+    {children}
+  </TabsContent>
+);
+
+export const PricingTabContent = ({ children }: TabContentProps) => (
+  <TabsContent value="pricing">
     {children}
   </TabsContent>
 );
@@ -87,6 +93,10 @@ const AdminTabs = ({ defaultTab = "videos", children }: AdminTabsProps) => {
           <TabsTrigger value="videos">
             <Video size={18} className="mr-2" />
             Videos
+          </TabsTrigger>
+          <TabsTrigger value="pricing">
+            <DollarSign size={18} className="mr-2" />
+            Pricing
           </TabsTrigger>
           <TabsTrigger value="account">
             <Settings size={18} className="mr-2" />
