@@ -62,25 +62,25 @@ const Contact = () => {
     {
       name: "Facebook",
       icon: Facebook,
-      url: "https://facebook.com/careerlaunchpad",
+      url: "https://facebook.com/skillea",
       color: "text-blue-600 hover:text-blue-700"
     },
     {
       name: "Instagram", 
       icon: Instagram,
-      url: "https://instagram.com/careerlaunchpad",
+      url: "https://instagram.com/skillea",
       color: "text-pink-600 hover:text-pink-700"
     },
     {
       name: "LinkedIn",
       icon: Linkedin,
-      url: "https://linkedin.com/company/careerlaunchpad",
+      url: "https://linkedin.com/company/skillea",
       color: "text-blue-700 hover:text-blue-800"
     },
     {
       name: "Twitter",
       icon: Twitter,
-      url: "https://twitter.com/careerlaunchpad",
+      url: "https://twitter.com/skillea",
       color: "text-blue-500 hover:text-blue-600"
     }
   ];
@@ -92,8 +92,8 @@ const Contact = () => {
       <Hero
         title="Contáctanos"
         subtitle="Estamos aquí para ayudarte a impulsar tu carrera profesional. Ponte en contacto con nosotros."
-        ctaLink="/about"
-        ctaText="Conoce más sobre nosotros"
+        ctaLink="/coaching"
+        ctaText="Conoce nuestro coaching"
         bgClass="gradient-bg-primary"
       />
 
@@ -117,7 +117,7 @@ const Contact = () => {
                 <div className="p-6 bg-gradient-to-br from-white to-slate-50 rounded-2xl shadow-soft border border-slate-100">
                   <h3 className="text-xl font-semibold mb-3 text-slate-800">Contacto</h3>
                   <p className="text-slate-600 leading-relaxed">
-                    Email: info@careerlaunchpad.com<br />
+                    Email: info@skillea.com<br />
                     Teléfono: +58 123 456 789
                   </p>
                 </div>
