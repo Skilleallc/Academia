@@ -34,8 +34,8 @@ const Index = () => {
         subtitle="Ya sea que estés buscando un nuevo puesto, preparándote para entrevistas o desarrollando nuevas habilidades, tenemos los recursos para ayudarte a tener éxito."
         ctaLink="/contact"
         ctaText="Comenzar"
-        secondaryCTALink="/about"
-        secondaryCTAText="Conocer Más"
+        secondaryCTALink="/coaching"
+        secondaryCTAText="Conoce el Coaching"
       />
       
       <ServiceSection />
@@ -51,7 +51,7 @@ const Index = () => {
               />
             </div>
             <div className="lg:w-1/2 space-y-8">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-800">¿Por qué elegir CareerLaunchpad?</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-800">¿Por qué elegir Skillea?</h2>
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
                   <div className="bg-gradient-to-br from-primary to-primary/80 rounded-full p-2 mt-1 shadow-soft">
@@ -61,7 +61,7 @@ const Index = () => {
                   </div>
                   <div>
                     <h3 className="font-bold text-slate-800 text-lg mb-2">Servicios Integrales</h3>
-                    <p className="text-slate-600 leading-relaxed">Ofrecemos soluciones completas de desarrollo profesional, desde el reclutamiento hasta la formación.</p>
+                    <p className="text-slate-600 leading-relaxed">Ofrecemos soluciones completas de desarrollo profesional, desde el coaching hasta la formación.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -72,7 +72,7 @@ const Index = () => {
                   </div>
                   <div>
                     <h3 className="font-bold text-slate-800 text-lg mb-2">Experiencia en la Industria</h3>
-                    <p className="text-slate-600 leading-relaxed">Nuestro equipo está formado por profesionales en reclutamiento y desarrollo de carrera con años de experiencia.</p>
+                    <p className="text-slate-600 leading-relaxed">Nuestro equipo está formado por profesionales en coaching y desarrollo de carrera con años de experiencia.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -88,7 +88,7 @@ const Index = () => {
                 </div>
               </div>
               <Button asChild size="lg" className="bg-gradient-to-r from-accent to-accent/80 hover:from-accent/90 hover:to-accent/70 text-white shadow-medium hover:shadow-strong transition-all duration-300 hover:scale-105">
-                <Link to="/about">Sobre Nuestro Enfoque</Link>
+                <Link to="/coaching">Explorar Coaching</Link>
               </Button>
             </div>
           </div>
@@ -101,7 +101,7 @@ const Index = () => {
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-8 text-white">¿Listo para Llevar Tu Carrera al Siguiente Nivel?</h2>
           <p className="text-lg text-white/90 max-w-3xl mx-auto mb-12 leading-relaxed">
-            Únete a miles de profesionales que han transformado sus carreras con CareerLaunchpad.
+            Únete a miles de profesionales que han transformado sus carreras con Skillea.
           </p>
           <Button asChild size="lg" className="bg-white text-primary hover:bg-gray-50 shadow-strong hover:shadow-medium transition-all duration-300 hover:scale-105 px-10 py-7 text-lg font-semibold">
             <Link to="/contact">Comienza Hoy</Link>
