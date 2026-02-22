@@ -225,10 +225,11 @@ const StudyCatalog = () => {
 
   const nodeMap = useMemo(() => Object.fromEntries(nodes.map((n) => [n.id, n])), [nodes]);
   const selectedNode = nodeMap[selectedNodeId] ?? nodes[0];
-  const highlightedPath = hasInteractedMap ? selectedPath ?? selectedNode.branch : null;
-  const pathNodes = nodes.filter((n) => n.branch === selectedNode.branch).sort((a, b) => a.videoNumber - b.videoNumber);
+  const activeBranch = selectedPath ?? selectedNode.branch;
+  const highlightedPath = hasInteractedMap ? activeBranch : null;
+  const pathNodes = nodes.filter((n) => n.branch === activeBranch).sort((a, b) => a.videoNumber - b.videoNumber);
   const completedCount = pathNodes.filter((n) => n.status === "completed").length;
-  const pathProgress = Math.round((completedCount / pathNodes.length) * 100);
+  const pathProgress = Math.round((completedCount / Math.max(pathNodes.length, 1)) * 100);
   const nextAvailableNode = pathNodes.find((n) => n.status === "available") ?? null;
 
   const unlockNode = (nodeId: string) => {
@@ -377,43 +378,6 @@ const StudyCatalog = () => {
                       <path d={`M ${sphereCenter.x - 360} ${sphereCenter.y} L ${sphereCenter.x + 360} ${sphereCenter.y}`} stroke="rgba(109,165,255,0.22)" strokeWidth="1" />
                       <path d={`M ${sphereCenter.x} ${sphereCenter.y - 360} L ${sphereCenter.x} ${sphereCenter.y + 360}`} stroke="rgba(109,165,255,0.22)" strokeWidth="1" />
 
-                      {LINKS.map((link) => {
-                        const from = nodeMap[link.from];
-                        const to = nodeMap[link.to];
-                        if (!from || !to) return null;
-
-                        const enabled = to.status !== "locked";
-                        const focused = highlightedPath === link.branch;
-                        const gradientId = `g-${link.from}-${link.to}`;
-
-                        return (
-                          <g key={gradientId}>
-                            <defs>
-                              <linearGradient id={gradientId} x1={from.x} y1={from.y} x2={to.x} y2={to.y} gradientUnits="userSpaceOnUse">
-                                <stop stopColor={enabled ? BRANCH_STYLES[link.branch].glow : "#3a404f"} />
-                                <stop offset="1" stopColor={enabled ? "#f8fafc" : "#3a404f"} />
-                              </linearGradient>
-                            </defs>
-                            <path
-                              d={`M ${from.x} ${from.y} L ${to.x} ${to.y}`}
-                              stroke={`url(#${gradientId})`}
-                              strokeWidth={focused ? 3.2 : 1.8}
-                              fill="none"
-                              strokeLinecap="round"
-                              opacity={highlightedPath ? (focused ? 1 : 0.12) : enabled ? 0.8 : 0.3}
-                            />
-                          </g>
-                        );
-                      })}
-                    </svg>
-
-                    {nodes.map((node) => {
-                      const Icon = node.icon;
-                      const style = BRANCH_STYLES[node.branch];
-                      const selected = selectedNode.id === node.id;
-                      const faded = highlightedPath ? node.branch !== highlightedPath : false;
-                      const isBoss = node.kind === "boss";
-
       <main className="flex-1 max-w-[1800px] mx-auto w-full px-4 lg:px-10 py-8">
         <div className="grid grid-cols-1 xl:grid-cols-[1fr_460px] gap-6">
           <section className="rounded-[2rem] border border-white/10 deep-space overflow-hidden relative">
@@ -537,8 +501,8 @@ const StudyCatalog = () => {
 
             <div className="rounded-xl border border-white/10 p-3">
               <p className="text-xs text-slate-400 mb-1">Progreso path</p>
-              <p className="text-3xl font-black" style={{ color: BRANCH_STYLES[selectedNode.branch].glow }}>{pathProgress}%</p>
-              <div className="h-2 bg-slate-800 rounded mt-2"><div className="h-full rounded" style={{ width: `${pathProgress}%`, backgroundColor: BRANCH_STYLES[selectedNode.branch].glow }} /></div>
+              <p className="text-3xl font-black" style={{ color: BRANCH_STYLES[activeBranch].glow }}>{pathProgress}%</p>
+              <div className="h-2 bg-slate-800 rounded mt-2"><div className="h-full rounded" style={{ width: `${pathProgress}%`, backgroundColor: BRANCH_STYLES[activeBranch].glow }} /></div>
               <p className="text-xs text-slate-400 mt-2">{completedCount}/{pathNodes.length} completados</p>
             </div>
 
@@ -552,6 +516,42 @@ const StudyCatalog = () => {
           </aside>
         </div>
       </main>
+
+      {videoNode && (
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-6">
+          <div className="w-full max-w-4xl rounded-3xl border border-white/20 bg-[#0b0f18] p-6 animate-in zoom-in-95 duration-300">
+            <h3 className="text-xl font-bold mb-3">{videoNode.title}</h3>
+            <video controls autoPlay onEnded={onVideoEnded} className="w-full rounded-xl border border-white/10" src={videoNode.videoUrl} />
+            <div className="mt-4 flex justify-end gap-2">
+              <Button variant="outline" onClick={() => setVideoNode(null)}>Cerrar</Button>
+              <Button onClick={onVideoEnded}>Simular fin y desbloquear</Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {bossNode && (
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-6">
+          <div className="w-full max-w-2xl rounded-3xl border border-violet-400/40 bg-[#0b0f18] p-6">
+            <h3 className="text-xl font-bold">Boss Room · {bossNode.title}</h3>
+            <p className="text-sm text-slate-300 mt-2">Escenario In-Basket: prioriza incidentes de producto con impacto técnico y humano.</p>
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              <Button onClick={() => submitBossChallenge(true)}>Resolver misión (PASS)</Button>
+              <Button variant="secondary" onClick={() => submitBossChallenge(false)}>Resolver misión (FAIL)</Button>
+            </div>
+            <Button variant="outline" className="mt-4" onClick={() => setBossNode(null)}>Cerrar</Button>
+          </div>
+        </div>
+      )}
+
+      {missionResult && (
+        <div className="fixed bottom-6 right-6 z-50 rounded-2xl border border-emerald-400/30 bg-black/80 p-4 text-sm">
+          <p className="font-bold text-emerald-300">Misión Cumplida</p>
+          <p>Tech +{missionResult.tech} · Soft +{missionResult.soft} · Strategy +{missionResult.strategy} · Execution +{missionResult.execution}</p>
+          <p className="text-xs text-slate-400 mt-1">Estado: {missionResult.status.toUpperCase()}</p>
+          <Button variant="outline" className="mt-2" onClick={() => setMissionResult(null)}>Ok</Button>
+        </div>
+      )}
 
       {videoNode && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-6">
