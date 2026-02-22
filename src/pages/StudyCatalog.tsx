@@ -333,6 +333,86 @@ const StudyCatalog = () => {
         }
       `}</style>
       <Navbar />
+      <main className="flex-1 max-w-[1800px] mx-auto w-full px-4 lg:px-10 py-8">
+        <div className="grid grid-cols-1 xl:grid-cols-[1fr_480px] gap-6">
+          <section className="rounded-[2rem] border border-white/10 bg-[#0b0b0e] overflow-hidden">
+            <div className="p-6 border-b border-white/5 flex items-start justify-between">
+              <div>
+                <h1 className="text-3xl md:text-4xl font-extrabold">Evolution Sphere</h1>
+                <p className="text-xs mt-2 tracking-[0.2em] text-slate-500">4 PATHS · 7 NODES EACH · 1 BOSS PER PATH</p>
+              </div>
+              <div className="flex flex-col gap-2">
+                <button
+                  type="button"
+                  onClick={() => setZoom((z) => Math.min(1.8, Number((z + 0.1).toFixed(2))))}
+                  className="h-10 w-10 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center hover:bg-white/10"
+                >
+                  <ZoomIn className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setZoom((z) => Math.max(0.8, Number((z - 0.1).toFixed(2))))}
+                  className="h-10 w-10 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center hover:bg-white/10"
+                >
+                  <ZoomOut className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="overflow-auto">
+              <div className="min-w-[980px] h-[920px] relative">
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="relative w-[920px] h-[920px]" style={{ transform: `scale(${zoom})`, transformOrigin: "50% 50%" }}>
+                    <svg className="absolute inset-0 w-full h-full" viewBox="0 0 920 920" fill="none">
+                      <defs>
+                        <radialGradient id="sphere-bg" cx="50%" cy="50%" r="50%">
+                          <stop offset="0%" stopColor="#0f1730" stopOpacity="0.9" />
+                          <stop offset="70%" stopColor="#0c1328" stopOpacity="0.75" />
+                          <stop offset="100%" stopColor="#090d1c" stopOpacity="0.95" />
+                        </radialGradient>
+                      </defs>
+                      <circle cx={sphereCenter.x} cy={sphereCenter.y} r="360" fill="url(#sphere-bg)" stroke="rgba(109,165,255,0.25)" strokeWidth="1.2" />
+                      <circle cx={sphereCenter.x} cy={sphereCenter.y} r="260" stroke="rgba(109,165,255,0.12)" strokeWidth="1" />
+                      <circle cx={sphereCenter.x} cy={sphereCenter.y} r="170" stroke="rgba(109,165,255,0.08)" strokeWidth="1" strokeDasharray="4 10" />
+                      <path d={`M ${sphereCenter.x - 360} ${sphereCenter.y} L ${sphereCenter.x + 360} ${sphereCenter.y}`} stroke="rgba(109,165,255,0.22)" strokeWidth="1" />
+                      <path d={`M ${sphereCenter.x} ${sphereCenter.y - 360} L ${sphereCenter.x} ${sphereCenter.y + 360}`} stroke="rgba(109,165,255,0.22)" strokeWidth="1" />
+
+                      {LINKS.map((link) => {
+                        const from = nodeMap[link.from];
+                        const to = nodeMap[link.to];
+                        if (!from || !to) return null;
+
+                        const enabled = to.status !== "locked";
+                        const focused = highlightedPath === link.branch;
+                        const gradientId = `g-${link.from}-${link.to}`;
+
+                        return (
+                          <g key={gradientId}>
+                            <defs>
+                              <linearGradient id={gradientId} x1={from.x} y1={from.y} x2={to.x} y2={to.y} gradientUnits="userSpaceOnUse">
+                                <stop stopColor={enabled ? BRANCH_STYLES[link.branch].glow : "#3a404f"} />
+                                <stop offset="1" stopColor={enabled ? "#f8fafc" : "#3a404f"} />
+                              </linearGradient>
+                            </defs>
+                            <path
+                              d={`M ${from.x} ${from.y} L ${to.x} ${to.y}`}
+                              stroke={`url(#${gradientId})`}
+                              strokeWidth={focused ? 3.2 : 1.8}
+                              fill="none"
+                              strokeLinecap="round"
+                              opacity={highlightedPath ? (focused ? 1 : 0.12) : enabled ? 0.8 : 0.3}
+                            />
+                          </g>
+                        );
+                      })}
+                    </svg>
+
+                    {nodes.map((node) => {
+                      const Icon = node.icon;
+                      const style = BRANCH_STYLES[node.branch];
+                      const selected = selectedNode.id === node.id;
+                      const faded = highlightedPath ? node.branch !== highlightedPath : false;
+                      const isBoss = node.kind === "boss";
 
       <main className="flex-1 max-w-[1800px] mx-auto w-full px-4 lg:px-10 py-8">
         <div className="grid grid-cols-1 xl:grid-cols-[1fr_460px] gap-6">
@@ -444,6 +524,7 @@ const StudyCatalog = () => {
                   })}
                 </div>
               </div>
+              <p className="text-xs text-slate-400 mt-2">{completedCount}/{pathNodes.length} nodos completados</p>
             </div>
           </section>
 
@@ -508,6 +589,29 @@ const StudyCatalog = () => {
         </div>
       )}
 
+            <Button onClick={startOrContinuePath} disabled={completedCount >= pathNodes.length} className="w-full">
+              {pathActionLabel}
+            </Button>
+
+            <Button onClick={() => completeNode(selectedNode.id)} disabled={selectedNode.status !== "available"} className="w-full" variant="secondary">
+              {selectedNode.status === "completed" ? "Nodo completado" : selectedNode.status === "locked" ? "Nodo bloqueado" : "Marcar nodo como completado"}
+            </Button>
+
+            <div className="rounded-xl border border-white/10 p-4 text-sm">
+              <p className="font-semibold mb-2">Prerequisitos del nodo</p>
+              {prerequisites.length > 0 ? (
+                <ul className="list-disc pl-4 text-slate-300 space-y-1">
+                  {prerequisites.map((node) => (
+                    <li key={node.id}>{node.title} ({node.status})</li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-slate-400">Este nodo es inicio de path.</p>
+              )}
+            </div>
+          </aside>
+        </div>
+      </main>
       <Footer />
     </div>
   );
