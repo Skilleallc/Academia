@@ -334,6 +334,31 @@ const StudyCatalog = () => {
         }
       `}</style>
       <Navbar />
+      <main className="flex-1 max-w-[1800px] mx-auto w-full px-4 lg:px-10 py-8">
+        <div className="grid grid-cols-1 xl:grid-cols-[1fr_480px] gap-6">
+          <section className="rounded-[2rem] border border-white/10 bg-[#0b0b0e] overflow-hidden">
+            <div className="p-6 border-b border-white/5 flex items-start justify-between">
+              <div>
+                <h1 className="text-3xl md:text-4xl font-extrabold">Evolution Sphere</h1>
+                <p className="text-xs mt-2 tracking-[0.2em] text-slate-500">4 PATHS · 7 NODES EACH · 1 BOSS PER PATH</p>
+              </div>
+              <div className="flex flex-col gap-2">
+                <button
+                  type="button"
+                  onClick={() => setZoom((z) => Math.min(1.8, Number((z + 0.1).toFixed(2))))}
+                  className="h-10 w-10 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center hover:bg-white/10"
+                >
+                  <ZoomIn className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setZoom((z) => Math.max(0.8, Number((z - 0.1).toFixed(2))))}
+                  className="h-10 w-10 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center hover:bg-white/10"
+                >
+                  <ZoomOut className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
 
       <main className="flex-1 max-w-[1800px] mx-auto w-full px-4 lg:px-10 py-8">
         <div className="grid grid-cols-1 xl:grid-cols-[1fr_460px] gap-6">
@@ -445,6 +470,128 @@ const StudyCatalog = () => {
                   })}
                 </div>
               </div>
+              <p className="text-xs text-slate-400 mt-2">{completedCount}/{pathNodes.length} nodos completados</p>
+            </div>
+          </section>
+
+          <aside className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-6 space-y-4">
+            <h2 className="text-xl font-extrabold wide-title">NODE BRIEF</h2>
+            <p className="text-lg font-bold">{selectedNode.title}</p>
+            <p className="text-sm text-slate-300">{selectedNode.description}</p>
+            <p className="text-xs text-slate-400">Hint: {selectedNode.hint}</p>
+            <p className="text-xs">Estado: <span className="font-semibold capitalize">{selectedNode.status}</span></p>
+
+            <div className="rounded-xl border border-white/10 p-3">
+              <p className="text-xs text-slate-400 mb-1">Progreso path</p>
+              <p className="text-3xl font-black" style={{ color: BRANCH_STYLES[activeBranch].glow }}>{pathProgress}%</p>
+              <div className="h-2 bg-slate-800 rounded mt-2"><div className="h-full rounded" style={{ width: `${pathProgress}%`, backgroundColor: BRANCH_STYLES[activeBranch].glow }} /></div>
+              <p className="text-xs text-slate-400 mt-2">{completedCount}/{pathNodes.length} completados</p>
+            </div>
+
+            <Button onClick={startOrContinuePath} disabled={!nextAvailableNode} className="w-full">
+              {completedCount === 0 ? "Empezar path" : completedCount >= pathNodes.length ? "Path completado" : "Continuar path"}
+            </Button>
+
+            <Button onClick={() => selectedNode.kind === "boss" ? setBossNode(selectedNode) : selectedNode.status === "available" ? setVideoNode(selectedNode) : null} className="w-full" variant="secondary" disabled={selectedNode.status === "locked"}>
+              {selectedNode.kind === "boss" ? "Abrir Boss Room" : "Abrir Video"}
+            </Button>
+          </aside>
+        </div>
+      </main>
+
+      {videoNode && (
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-6">
+          <div className="w-full max-w-4xl rounded-3xl border border-white/20 bg-[#0b0f18] p-6 animate-in zoom-in-95 duration-300">
+            <h3 className="text-xl font-bold mb-3">{videoNode.title}</h3>
+            <video controls autoPlay onEnded={onVideoEnded} className="w-full rounded-xl border border-white/10" src={videoNode.videoUrl} />
+            <div className="mt-4 flex justify-end gap-2">
+              <Button variant="outline" onClick={() => setVideoNode(null)}>Cerrar</Button>
+              <Button onClick={onVideoEnded}>Simular fin y desbloquear</Button>
+            </div>
+          </section>
+
+          <aside className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-6 space-y-4">
+            <h2 className="text-xl font-extrabold wide-title">NODE BRIEF</h2>
+            <p className="text-lg font-bold">{selectedNode.title}</p>
+            <p className="text-sm text-slate-300">{selectedNode.description}</p>
+            <p className="text-xs text-slate-400">Hint: {selectedNode.hint}</p>
+            <p className="text-xs">Estado: <span className="font-semibold capitalize">{selectedNode.status}</span></p>
+
+            <div className="rounded-xl border border-white/10 p-3">
+              <p className="text-xs text-slate-400 mb-1">Progreso path</p>
+              <p className="text-3xl font-black" style={{ color: BRANCH_STYLES[activeBranch].glow }}>{pathProgress}%</p>
+              <div className="h-2 bg-slate-800 rounded mt-2"><div className="h-full rounded" style={{ width: `${pathProgress}%`, backgroundColor: BRANCH_STYLES[activeBranch].glow }} /></div>
+              <p className="text-xs text-slate-400 mt-2">{completedCount}/{pathNodes.length} completados</p>
+            </div>
+
+            <Button onClick={startOrContinuePath} disabled={!nextAvailableNode} className="w-full">
+              {completedCount === 0 ? "Empezar path" : completedCount >= pathNodes.length ? "Path completado" : "Continuar path"}
+            </Button>
+
+            <Button onClick={() => selectedNode.kind === "boss" ? setBossNode(selectedNode) : selectedNode.status === "available" ? setVideoNode(selectedNode) : null} className="w-full" variant="secondary" disabled={selectedNode.status === "locked"}>
+              {selectedNode.kind === "boss" ? "Abrir Boss Room" : "Abrir Video"}
+            </Button>
+          </aside>
+        </div>
+      </main>
+
+      {videoNode && (
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-6">
+          <div className="w-full max-w-4xl rounded-3xl border border-white/20 bg-[#0b0f18] p-6 animate-in zoom-in-95 duration-300">
+            <h3 className="text-xl font-bold mb-3">{videoNode.title}</h3>
+            <video controls autoPlay onEnded={onVideoEnded} className="w-full rounded-xl border border-white/10" src={videoNode.videoUrl} />
+            <div className="mt-4 flex justify-end gap-2">
+              <Button variant="outline" onClick={() => setVideoNode(null)}>Cerrar</Button>
+              <Button onClick={onVideoEnded}>Simular fin y desbloquear</Button>
+            </div>
+          </section>
+
+          <aside className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-6 space-y-4">
+            <h2 className="text-xl font-extrabold wide-title">NODE BRIEF</h2>
+            <p className="text-lg font-bold">{selectedNode.title}</p>
+            <p className="text-sm text-slate-300">{selectedNode.description}</p>
+            <p className="text-xs text-slate-400">Hint: {selectedNode.hint}</p>
+            <p className="text-xs">Estado: <span className="font-semibold capitalize">{selectedNode.status}</span></p>
+
+            <div className="rounded-xl border border-white/10 p-3">
+              <p className="text-xs text-slate-400 mb-1">Progreso path</p>
+              <p className="text-3xl font-black" style={{ color: BRANCH_STYLES[activeBranch].glow }}>{pathProgress}%</p>
+              <div className="h-2 bg-slate-800 rounded mt-2"><div className="h-full rounded" style={{ width: `${pathProgress}%`, backgroundColor: BRANCH_STYLES[activeBranch].glow }} /></div>
+              <p className="text-xs text-slate-400 mt-2">{completedCount}/{pathNodes.length} completados</p>
+            </div>
+
+            <Button onClick={startOrContinuePath} disabled={!nextAvailableNode} className="w-full">
+              {completedCount === 0 ? "Empezar path" : completedCount >= pathNodes.length ? "Path completado" : "Continuar path"}
+            </Button>
+
+            <Button onClick={() => selectedNode.kind === "boss" ? setBossNode(selectedNode) : selectedNode.status === "available" ? setVideoNode(selectedNode) : null} className="w-full" variant="secondary" disabled={selectedNode.status === "locked"}>
+              {selectedNode.kind === "boss" ? "Abrir Boss Room" : "Abrir Video"}
+            </Button>
+          </aside>
+        </div>
+      </main>
+
+      {videoNode && (
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-6">
+          <div className="w-full max-w-4xl rounded-3xl border border-white/20 bg-[#0b0f18] p-6 animate-in zoom-in-95 duration-300">
+            <h3 className="text-xl font-bold mb-3">{videoNode.title}</h3>
+            <video controls autoPlay onEnded={onVideoEnded} className="w-full rounded-xl border border-white/10" src={videoNode.videoUrl} />
+            <div className="mt-4 flex justify-end gap-2">
+              <Button variant="outline" onClick={() => setVideoNode(null)}>Cerrar</Button>
+              <Button onClick={onVideoEnded}>Simular fin y desbloquear</Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {bossNode && (
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-6">
+          <div className="w-full max-w-2xl rounded-3xl border border-violet-400/40 bg-[#0b0f18] p-6">
+            <h3 className="text-xl font-bold">Boss Room · {bossNode.title}</h3>
+            <p className="text-sm text-slate-300 mt-2">Escenario In-Basket: prioriza incidentes de producto con impacto técnico y humano.</p>
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              <Button onClick={() => submitBossChallenge(true)}>Resolver misión (PASS)</Button>
+              <Button variant="secondary" onClick={() => submitBossChallenge(false)}>Resolver misión (FAIL)</Button>
             </div>
           </section>
 
@@ -509,6 +656,155 @@ const StudyCatalog = () => {
         </div>
       )}
 
+      {missionResult && (
+        <div className="fixed bottom-6 right-6 z-50 rounded-2xl border border-emerald-400/30 bg-black/80 p-4 text-sm">
+          <p className="font-bold text-emerald-300">Misión Cumplida</p>
+          <p>Tech +{missionResult.tech} · Soft +{missionResult.soft} · Strategy +{missionResult.strategy} · Execution +{missionResult.execution}</p>
+          <p className="text-xs text-slate-400 mt-1">Estado: {missionResult.status.toUpperCase()}</p>
+          <Button variant="outline" className="mt-2" onClick={() => setMissionResult(null)}>Ok</Button>
+        </div>
+      )}
+
+      {bossNode && (
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-6">
+          <div className="w-full max-w-2xl rounded-3xl border border-violet-400/40 bg-[#0b0f18] p-6">
+            <h3 className="text-xl font-bold">Boss Room · {bossNode.title}</h3>
+            <p className="text-sm text-slate-300 mt-2">Escenario In-Basket: prioriza incidentes de producto con impacto técnico y humano.</p>
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              <Button onClick={() => submitBossChallenge(true)}>Resolver misión (PASS)</Button>
+              <Button variant="secondary" onClick={() => submitBossChallenge(false)}>Resolver misión (FAIL)</Button>
+            </div>
+            <Button variant="outline" className="mt-4" onClick={() => setBossNode(null)}>Cerrar</Button>
+          </div>
+        </div>
+      )}
+
+      {missionResult && (
+        <div className="fixed bottom-6 right-6 z-50 rounded-2xl border border-emerald-400/30 bg-black/80 p-4 text-sm">
+          <p className="font-bold text-emerald-300">Misión Cumplida</p>
+          <p>Tech +{missionResult.tech} · Soft +{missionResult.soft} · Strategy +{missionResult.strategy} · Execution +{missionResult.execution}</p>
+          <p className="text-xs text-slate-400 mt-1">Estado: {missionResult.status.toUpperCase()}</p>
+          <Button variant="outline" className="mt-2" onClick={() => setMissionResult(null)}>Ok</Button>
+        </div>
+      )}
+
+      {videoNode && (
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-6">
+          <div className="w-full max-w-4xl rounded-3xl border border-white/20 bg-[#0b0f18] p-6 animate-in zoom-in-95 duration-300">
+            <h3 className="text-xl font-bold mb-3">{videoNode.title}</h3>
+            <video controls autoPlay onEnded={onVideoEnded} className="w-full rounded-xl border border-white/10" src={videoNode.videoUrl} />
+            <div className="mt-4 flex justify-end gap-2">
+              <Button variant="outline" onClick={() => setVideoNode(null)}>Cerrar</Button>
+              <Button onClick={onVideoEnded}>Simular fin y desbloquear</Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {bossNode && (
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-6">
+          <div className="w-full max-w-2xl rounded-3xl border border-violet-400/40 bg-[#0b0f18] p-6">
+            <h3 className="text-xl font-bold">Boss Room · {bossNode.title}</h3>
+            <p className="text-sm text-slate-300 mt-2">Escenario In-Basket: prioriza incidentes de producto con impacto técnico y humano.</p>
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              <Button onClick={() => submitBossChallenge(true)}>Resolver misión (PASS)</Button>
+              <Button variant="secondary" onClick={() => submitBossChallenge(false)}>Resolver misión (FAIL)</Button>
+            </div>
+          </section>
+
+          <aside className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-6 space-y-4">
+            <h2 className="text-xl font-extrabold wide-title">NODE BRIEF</h2>
+            <p className="text-lg font-bold">{selectedNode.title}</p>
+            <p className="text-sm text-slate-300">{selectedNode.description}</p>
+            <p className="text-xs text-slate-400">Hint: {selectedNode.hint}</p>
+            <p className="text-xs">Estado: <span className="font-semibold capitalize">{selectedNode.status}</span></p>
+
+            <div className="rounded-xl border border-white/10 p-3">
+              <p className="text-xs text-slate-400 mb-1">Progreso path</p>
+              <p className="text-3xl font-black" style={{ color: BRANCH_STYLES[activeBranch].glow }}>{pathProgress}%</p>
+              <div className="h-2 bg-slate-800 rounded mt-2"><div className="h-full rounded" style={{ width: `${pathProgress}%`, backgroundColor: BRANCH_STYLES[activeBranch].glow }} /></div>
+              <p className="text-xs text-slate-400 mt-2">{completedCount}/{pathNodes.length} completados</p>
+            </div>
+
+            <Button onClick={startOrContinuePath} disabled={!nextAvailableNode} className="w-full">
+              {completedCount === 0 ? "Empezar path" : completedCount >= pathNodes.length ? "Path completado" : "Continuar path"}
+            </Button>
+
+            <Button onClick={() => selectedNode.kind === "boss" ? setBossNode(selectedNode) : selectedNode.status === "available" ? setVideoNode(selectedNode) : null} className="w-full" variant="secondary" disabled={selectedNode.status === "locked"}>
+              {selectedNode.kind === "boss" ? "Abrir Boss Room" : "Abrir Video"}
+            </Button>
+          </aside>
+        </div>
+      </main>
+
+      {videoNode && (
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-6">
+          <div className="w-full max-w-4xl rounded-3xl border border-white/20 bg-[#0b0f18] p-6 animate-in zoom-in-95 duration-300">
+            <h3 className="text-xl font-bold mb-3">{videoNode.title}</h3>
+            <video controls autoPlay onEnded={onVideoEnded} className="w-full rounded-xl border border-white/10" src={videoNode.videoUrl} />
+            <div className="mt-4 flex justify-end gap-2">
+              <Button variant="outline" onClick={() => setVideoNode(null)}>Cerrar</Button>
+              <Button onClick={onVideoEnded}>Simular fin y desbloquear</Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {bossNode && (
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-6">
+          <div className="w-full max-w-2xl rounded-3xl border border-violet-400/40 bg-[#0b0f18] p-6">
+            <h3 className="text-xl font-bold">Boss Room · {bossNode.title}</h3>
+            <p className="text-sm text-slate-300 mt-2">Escenario In-Basket: prioriza incidentes de producto con impacto técnico y humano.</p>
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              <Button onClick={() => submitBossChallenge(true)}>Resolver misión (PASS)</Button>
+              <Button variant="secondary" onClick={() => submitBossChallenge(false)}>Resolver misión (FAIL)</Button>
+            </div>
+            <Button variant="outline" className="mt-4" onClick={() => setBossNode(null)}>Cerrar</Button>
+          </div>
+        </div>
+      )}
+
+      {missionResult && (
+        <div className="fixed bottom-6 right-6 z-50 rounded-2xl border border-emerald-400/30 bg-black/80 p-4 text-sm">
+          <p className="font-bold text-emerald-300">Misión Cumplida</p>
+          <p>Tech +{missionResult.tech} · Soft +{missionResult.soft} · Strategy +{missionResult.strategy} · Execution +{missionResult.execution}</p>
+          <p className="text-xs text-slate-400 mt-1">Estado: {missionResult.status.toUpperCase()}</p>
+          <Button variant="outline" className="mt-2" onClick={() => setMissionResult(null)}>Ok</Button>
+        </div>
+      )}
+
+      {missionResult && (
+        <div className="fixed bottom-6 right-6 z-50 rounded-2xl border border-emerald-400/30 bg-black/80 p-4 text-sm">
+          <p className="font-bold text-emerald-300">Misión Cumplida</p>
+          <p>Tech +{missionResult.tech} · Soft +{missionResult.soft} · Strategy +{missionResult.strategy} · Execution +{missionResult.execution}</p>
+          <p className="text-xs text-slate-400 mt-1">Estado: {missionResult.status.toUpperCase()}</p>
+          <Button variant="outline" className="mt-2" onClick={() => setMissionResult(null)}>Ok</Button>
+        </div>
+      )}
+
+            <Button onClick={startOrContinuePath} disabled={completedCount >= pathNodes.length} className="w-full">
+              {pathActionLabel}
+            </Button>
+
+            <Button onClick={() => completeNode(selectedNode.id)} disabled={selectedNode.status !== "available"} className="w-full" variant="secondary">
+              {selectedNode.status === "completed" ? "Nodo completado" : selectedNode.status === "locked" ? "Nodo bloqueado" : "Marcar nodo como completado"}
+            </Button>
+
+            <div className="rounded-xl border border-white/10 p-4 text-sm">
+              <p className="font-semibold mb-2">Prerequisitos del nodo</p>
+              {prerequisites.length > 0 ? (
+                <ul className="list-disc pl-4 text-slate-300 space-y-1">
+                  {prerequisites.map((node) => (
+                    <li key={node.id}>{node.title} ({node.status})</li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-slate-400">Este nodo es inicio de path.</p>
+              )}
+            </div>
+          </aside>
+        </div>
+      </main>
       <Footer />
     </div>
   );
