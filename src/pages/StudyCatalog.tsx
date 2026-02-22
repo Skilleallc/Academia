@@ -64,40 +64,40 @@ const BRANCH_STYLES: Record<BranchKey, BranchMeta> = {
 
 const PATH_COORDS: Record<BranchKey, Array<{ x: number; y: number }>> = {
   hunter: [
-    { x: 220, y: 360 },
-    { x: 280, y: 330 },
-    { x: 340, y: 300 },
-    { x: 400, y: 280 },
-    { x: 455, y: 300 },
-    { x: 510, y: 330 },
-    { x: 560, y: 360 },
+    { x: 120, y: 460 },
+    { x: 170, y: 460 },
+    { x: 220, y: 460 },
+    { x: 270, y: 460 },
+    { x: 320, y: 460 },
+    { x: 370, y: 460 },
+    { x: 420, y: 460 },
   ],
   mindset: [
-    { x: 500, y: 80 },
-    { x: 520, y: 145 },
-    { x: 535, y: 210 },
-    { x: 525, y: 270 },
-    { x: 500, y: 320 },
-    { x: 480, y: 350 },
-    { x: 460, y: 380 },
+    { x: 460, y: 120 },
+    { x: 460, y: 170 },
+    { x: 460, y: 220 },
+    { x: 460, y: 270 },
+    { x: 460, y: 320 },
+    { x: 460, y: 370 },
+    { x: 460, y: 420 },
   ],
   architect: [
-    { x: 780, y: 360 },
-    { x: 720, y: 330 },
-    { x: 660, y: 300 },
-    { x: 600, y: 280 },
-    { x: 545, y: 300 },
-    { x: 500, y: 330 },
-    { x: 460, y: 360 },
+    { x: 800, y: 460 },
+    { x: 750, y: 460 },
+    { x: 700, y: 460 },
+    { x: 650, y: 460 },
+    { x: 600, y: 460 },
+    { x: 550, y: 460 },
+    { x: 500, y: 460 },
   ],
   connector: [
-    { x: 500, y: 640 },
-    { x: 480, y: 575 },
-    { x: 465, y: 510 },
-    { x: 475, y: 450 },
-    { x: 500, y: 400 },
-    { x: 525, y: 370 },
-    { x: 550, y: 340 },
+    { x: 460, y: 800 },
+    { x: 460, y: 750 },
+    { x: 460, y: 700 },
+    { x: 460, y: 650 },
+    { x: 460, y: 600 },
+    { x: 460, y: 550 },
+    { x: 460, y: 500 },
   ],
 };
 
@@ -179,6 +179,7 @@ const StudyCatalog = () => {
   const [selectedNodeId, setSelectedNodeId] = useState<string>("hunter-v1");
   const [selectedPath, setSelectedPath] = useState<BranchKey | null>(null);
   const [zoom, setZoom] = useState(1);
+  const sphereCenter = { x: 460, y: 460 };
   const [hasInteractedMap, setHasInteractedMap] = useState(false);
 
   if (!isAuthenticated) {
@@ -258,13 +259,22 @@ const StudyCatalog = () => {
             </div>
 
             <div className="overflow-auto">
-              <div className="min-w-[980px] h-[720px] relative">
+              <div className="min-w-[980px] h-[920px] relative">
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="relative w-[920px] h-[700px]" style={{ transform: `scale(${zoom})`, transformOrigin: "50% 50%" }}>
-                    <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1000 720" fill="none">
-                      <circle cx="500" cy="360" r="280" stroke="rgba(255,255,255,0.16)" strokeWidth="1.4" />
-                      <circle cx="500" cy="360" r="220" stroke="rgba(255,255,255,0.08)" strokeWidth="1" strokeDasharray="5 7" />
-                      <circle cx="500" cy="360" r="150" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
+                  <div className="relative w-[920px] h-[920px]" style={{ transform: `scale(${zoom})`, transformOrigin: "50% 50%" }}>
+                    <svg className="absolute inset-0 w-full h-full" viewBox="0 0 920 920" fill="none">
+                      <defs>
+                        <radialGradient id="sphere-bg" cx="50%" cy="50%" r="50%">
+                          <stop offset="0%" stopColor="#0f1730" stopOpacity="0.9" />
+                          <stop offset="70%" stopColor="#0c1328" stopOpacity="0.75" />
+                          <stop offset="100%" stopColor="#090d1c" stopOpacity="0.95" />
+                        </radialGradient>
+                      </defs>
+                      <circle cx={sphereCenter.x} cy={sphereCenter.y} r="360" fill="url(#sphere-bg)" stroke="rgba(109,165,255,0.25)" strokeWidth="1.2" />
+                      <circle cx={sphereCenter.x} cy={sphereCenter.y} r="260" stroke="rgba(109,165,255,0.12)" strokeWidth="1" />
+                      <circle cx={sphereCenter.x} cy={sphereCenter.y} r="170" stroke="rgba(109,165,255,0.08)" strokeWidth="1" strokeDasharray="4 10" />
+                      <path d={`M ${sphereCenter.x - 360} ${sphereCenter.y} L ${sphereCenter.x + 360} ${sphereCenter.y}`} stroke="rgba(109,165,255,0.22)" strokeWidth="1" />
+                      <path d={`M ${sphereCenter.x} ${sphereCenter.y - 360} L ${sphereCenter.x} ${sphereCenter.y + 360}`} stroke="rgba(109,165,255,0.22)" strokeWidth="1" />
 
                       {LINKS.map((link) => {
                         const from = nodeMap[link.from];
@@ -284,12 +294,12 @@ const StudyCatalog = () => {
                               </linearGradient>
                             </defs>
                             <path
-                              d={`M ${from.x} ${from.y} Q ${(from.x + to.x) / 2} ${(from.y + to.y) / 2 - 18}, ${to.x} ${to.y}`}
+                              d={`M ${from.x} ${from.y} L ${to.x} ${to.y}`}
                               stroke={`url(#${gradientId})`}
                               strokeWidth={focused ? 3.2 : 1.8}
                               fill="none"
                               strokeLinecap="round"
-                              opacity={highlightedPath ? (focused ? 1 : 0.14) : enabled ? 0.85 : 0.4}
+                              opacity={highlightedPath ? (focused ? 1 : 0.12) : enabled ? 0.8 : 0.3}
                             />
                           </g>
                         );
@@ -316,15 +326,16 @@ const StudyCatalog = () => {
                           style={{
                             left: node.x,
                             top: node.y,
-                            width: isBoss ? 36 : 22,
-                            height: isBoss ? 36 : 22,
+                            width: isBoss ? 40 : 18,
+                            height: isBoss ? 40 : 18,
                             borderColor: node.status === "locked" ? "rgba(255,255,255,0.35)" : style.glow,
                             backgroundColor: node.status === "completed" ? style.glow : node.status === "available" ? "rgba(255,255,255,0.08)" : "rgba(15,23,42,0.8)",
-                            boxShadow: node.status === "completed" || isBoss ? `0 0 ${isBoss ? 28 : 14}px ${style.glow}` : "none",
+                            boxShadow: node.status === "completed" || isBoss ? `0 0 ${isBoss ? 30 : 12}px ${style.glow}` : "none",
                           }}
                         >
                           {node.status === "locked" ? <Lock className="h-3 w-3 text-white/60" /> : <Icon className="h-3 w-3 text-black" />}
                           {isBoss && <span className="absolute -top-3 text-[9px] rounded bg-rose-500 px-1 py-0.5 font-bold">BOSS</span>}
+                          {selected && <span className="absolute -inset-2 rounded-full border border-white/40" />}
                         </button>
                       );
                     })}
