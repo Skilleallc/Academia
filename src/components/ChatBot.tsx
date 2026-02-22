@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { MessageCircle, X, Send, RefreshCw } from "lucide-react";
+import { MessageCircle, X, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -21,10 +21,10 @@ const ChatBot = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 1,
-      text: "¡Hola! Soy tu asistente virtual de CareerLaunchpad. ¿En qué puedo ayudarte hoy?",
+      text: "¡Hola! Soy tu asistente virtual de Skillea. ¿En qué puedo ayudarte hoy?",
       isBot: true,
       options: [
-        { text: "Servicios de Reclutamiento", action: "message", value: "reclutamiento" },
+        { text: "Coaching Profesional", action: "message", value: "coaching" },
         { text: "Servicios de Formación", action: "message", value: "formacion" },
         { text: "Precios y Planes", action: "message", value: "precios" },
         { text: "Contacto", action: "link", value: "/contact" }
@@ -33,10 +33,10 @@ const ChatBot = () => {
   ]);
 
   const predefinedResponses: Record<string, PredefinedResponse> = {
-    reclutamiento: {
-      text: "Ofrecemos servicios completos de reclutamiento para ayudar a las empresas a encontrar el talento perfecto. Nuestros servicios incluyen búsqueda de candidatos, evaluación de perfiles y proceso de selección.",
+    coaching: {
+      text: "Nuestro coaching profesional te ayuda a definir metas claras, mejorar tu perfil y preparar un plan de acción con acompañamiento experto.",
       options: [
-        { text: "Ver más sobre Reclutamiento", action: "link", value: "/recruitment" },
+        { text: "Ver más sobre Coaching", action: "link", value: "/coaching" },
         { text: "Contactar para más info", action: "link", value: "/contact" },
         { text: "Volver al menú principal", action: "message", value: "inicio" }
       ]
@@ -61,7 +61,7 @@ const ChatBot = () => {
     inicio: {
       text: "¿En qué más puedo ayudarte?",
       options: [
-        { text: "Servicios de Reclutamiento", action: "message", value: "reclutamiento" },
+        { text: "Coaching Profesional", action: "message", value: "coaching" },
         { text: "Servicios de Formación", action: "message", value: "formacion" },
         { text: "Precios y Planes", action: "message", value: "precios" },
         { text: "Contacto", action: "link", value: "/contact" }
@@ -90,10 +90,10 @@ const ChatBot = () => {
     setMessages([
       {
         id: 1,
-        text: "¡Hola! Soy tu asistente virtual de CareerLaunchpad. ¿En qué puedo ayudarte hoy?",
+        text: "¡Hola! Soy tu asistente virtual de Skillea. ¿En qué puedo ayudarte hoy?",
         isBot: true,
         options: [
-          { text: "Servicios de Reclutamiento", action: "message", value: "reclutamiento" },
+          { text: "Coaching Profesional", action: "message", value: "coaching" },
           { text: "Servicios de Formación", action: "message", value: "formacion" },
           { text: "Precios y Planes", action: "message", value: "precios" },
           { text: "Contacto", action: "link", value: "/contact" }
