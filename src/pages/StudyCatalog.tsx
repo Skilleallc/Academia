@@ -545,6 +545,42 @@ const StudyCatalog = () => {
               <Button variant="outline" onClick={() => setVideoNode(null)}>Cerrar</Button>
               <Button onClick={onVideoEnded}>Simular fin y desbloquear</Button>
             </div>
+          </section>
+
+          <aside className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-6 space-y-4">
+            <h2 className="text-xl font-extrabold wide-title">NODE BRIEF</h2>
+            <p className="text-lg font-bold">{selectedNode.title}</p>
+            <p className="text-sm text-slate-300">{selectedNode.description}</p>
+            <p className="text-xs text-slate-400">Hint: {selectedNode.hint}</p>
+            <p className="text-xs">Estado: <span className="font-semibold capitalize">{selectedNode.status}</span></p>
+
+            <div className="rounded-xl border border-white/10 p-3">
+              <p className="text-xs text-slate-400 mb-1">Progreso path</p>
+              <p className="text-3xl font-black" style={{ color: BRANCH_STYLES[activeBranch].glow }}>{pathProgress}%</p>
+              <div className="h-2 bg-slate-800 rounded mt-2"><div className="h-full rounded" style={{ width: `${pathProgress}%`, backgroundColor: BRANCH_STYLES[activeBranch].glow }} /></div>
+              <p className="text-xs text-slate-400 mt-2">{completedCount}/{pathNodes.length} completados</p>
+            </div>
+
+            <Button onClick={startOrContinuePath} disabled={!nextAvailableNode} className="w-full">
+              {completedCount === 0 ? "Empezar path" : completedCount >= pathNodes.length ? "Path completado" : "Continuar path"}
+            </Button>
+
+            <Button onClick={() => selectedNode.kind === "boss" ? setBossNode(selectedNode) : selectedNode.status === "available" ? setVideoNode(selectedNode) : null} className="w-full" variant="secondary" disabled={selectedNode.status === "locked"}>
+              {selectedNode.kind === "boss" ? "Abrir Boss Room" : "Abrir Video"}
+            </Button>
+          </aside>
+        </div>
+      </main>
+
+      {videoNode && (
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-6">
+          <div className="w-full max-w-4xl rounded-3xl border border-white/20 bg-[#0b0f18] p-6 animate-in zoom-in-95 duration-300">
+            <h3 className="text-xl font-bold mb-3">{videoNode.title}</h3>
+            <video controls autoPlay onEnded={onVideoEnded} className="w-full rounded-xl border border-white/10" src={videoNode.videoUrl} />
+            <div className="mt-4 flex justify-end gap-2">
+              <Button variant="outline" onClick={() => setVideoNode(null)}>Cerrar</Button>
+              <Button onClick={onVideoEnded}>Simular fin y desbloquear</Button>
+            </div>
           </div>
         </div>
       )}
