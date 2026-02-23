@@ -1,6 +1,6 @@
 import { ComponentType, useEffect, useMemo, useRef, useState } from "react";
 import { Navigate } from "react-router-dom";
-import { Radar, RadarChart, PolarGrid, PolarAngleAxis, ResponsiveContainer } from "recharts";
+import { Radar, RadarChart, PolarAngleAxis, PolarGrid, ResponsiveContainer } from "recharts";
 import {
   Brain,
   Coins,
@@ -43,20 +43,21 @@ type SkillNode = {
   videoUrl?: string;
 };
 
+type RadarScore = { tech: number; soft: number; strategy: number; execution: number };
+type BossResult = RadarScore & { status: "pass" | "fail" };
 type LinkPath = { from: string; to: string; branch: BranchKey };
 
-type BossResult = { tech: number; soft: number; strategy: number; execution: number; status: "pass" | "fail" };
-type RadarScore = { tech: number; soft: number; strategy: number; execution: number };
-
-const BRANCH_STYLES: Record<BranchKey, { name: string; glow: string }> = {
-  hunter: { name: "Hunter", glow: "#22d3ee" },
-  mindset: { name: "Mindset", glow: "#a855f7" },
-  architect: { name: "Architect", glow: "#10b981" },
-  connector: { name: "Connector", glow: "#f59e0b" },
-};
-
-const BRANCH_ORDER: BranchKey[] = ["hunter", "mindset", "architect", "connector"];
 const CENTER = { x: 460, y: 460 };
+const BRANCHES: BranchKey[] = ["hunter", "mindset", "architect", "connector"];
+const STORAGE_KEY = "study-catalog-progress-v3";
+const RADAR_KEY = "study-catalog-radar-v3";
+
+const BRANCH_STYLES: Record<BranchKey, { glow: string }> = {
+  hunter: { glow: "#22d3ee" },
+  mindset: { glow: "#a855f7" },
+  architect: { glow: "#10b981" },
+  connector: { glow: "#f59e0b" },
+};
 
 const PATH_COORDS: Record<BranchKey, Array<{ x: number; y: number }>> = {
   hunter: [
@@ -136,11 +137,8 @@ const NODE_META: Record<BranchKey, Array<{ title: string; hint: string; descript
   ],
 };
 
-const STORAGE_KEY = "study-catalog-progress-v2";
-const RADAR_STORAGE_KEY = "study-catalog-radar-v2";
-
-const buildInitialNodes = (): SkillNode[] =>
-  BRANCH_ORDER.flatMap((branch) =>
+const createNodes = (): SkillNode[] =>
+  BRANCHES.flatMap((branch) =>
     PATH_COORDS[branch].map((point, index) => ({
       id: `${branch}-v${index + 1}`,
       title: NODE_META[branch][index].title,
@@ -158,20 +156,24 @@ const buildInitialNodes = (): SkillNode[] =>
     })),
   );
 
-const LINKS: LinkPath[] = BRANCH_ORDER.flatMap((branch) =>
+const LINKS: LinkPath[] = BRANCHES.flatMap((branch) =>
   PATH_COORDS[branch].slice(0, -1).map((_, idx) => ({ from: `${branch}-v${idx + 1}`, to: `${branch}-v${idx + 2}`, branch })),
 );
 
 const bezierPath = (from: { x: number; y: number }, to: { x: number; y: number }) => {
   const cx = (from.x + to.x) / 2;
   const cy = (from.y + to.y) / 2;
-  const bend = from.x === to.x ? 0 : from.y === to.y ? 0 : 14;
+  const bend = from.x === to.x || from.y === to.y ? 0 : 14;
   return `M ${from.x} ${from.y} Q ${cx} ${cy - bend}, ${to.x} ${to.y}`;
 };
 
 const postProgressToAws = async (payload: unknown) => {
   const endpoint = import.meta.env.VITE_SKILLTREE_PROGRESS_ENDPOINT;
-  if (!endpoint) return;
+  if (!endpoint) {
+    console.log("Modo Local: RDS no configurada", payload);
+    return;
+  }
+
   try {
     await fetch(endpoint, {
       method: "POST",
@@ -179,38 +181,38 @@ const postProgressToAws = async (payload: unknown) => {
       body: JSON.stringify(payload),
     });
   } catch {
-    // keep local-only fallback when endpoint unavailable
+    // silent fallback
   }
 };
 
 const StudyCatalog = () => {
   const { isAuthenticated } = useAuth();
   const [nodes, setNodes] = useState<SkillNode[]>(() => {
-    const local = localStorage.getItem(STORAGE_KEY);
-    if (!local) return buildInitialNodes();
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return createNodes();
     try {
-      const parsed = JSON.parse(local) as SkillNode[];
-      return parsed.length ? parsed : buildInitialNodes();
+      const parsed = JSON.parse(raw) as SkillNode[];
+      return parsed.length ? parsed : createNodes();
     } catch {
-      return buildInitialNodes();
+      return createNodes();
     }
   });
 
   const [radarScore, setRadarScore] = useState<RadarScore>(() => {
-    const local = localStorage.getItem(RADAR_STORAGE_KEY);
-    return local ? JSON.parse(local) : { tech: 12, soft: 9, strategy: 8, execution: 10 };
+    const raw = localStorage.getItem(RADAR_KEY);
+    return raw ? JSON.parse(raw) : { tech: 12, soft: 9, strategy: 8, execution: 10 };
   });
 
   const [selectedNodeId, setSelectedNodeId] = useState("hunter-v1");
   const [selectedPath, setSelectedPath] = useState<BranchKey | null>(null);
+  const [hasInteractedMap, setHasInteractedMap] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [bgShift, setBgShift] = useState({ x: 0, y: 0 });
-  const [hasInteractedMap, setHasInteractedMap] = useState(false);
   const [videoNode, setVideoNode] = useState<SkillNode | null>(null);
   const [bossNode, setBossNode] = useState<SkillNode | null>(null);
   const [missionResult, setMissionResult] = useState<BossResult | null>(null);
-  const dragRef = useRef<{ x: number; y: number; panning: boolean } | null>(null);
+  const dragRef = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(nodes));
@@ -218,7 +220,7 @@ const StudyCatalog = () => {
   }, [nodes]);
 
   useEffect(() => {
-    localStorage.setItem(RADAR_STORAGE_KEY, JSON.stringify(radarScore));
+    localStorage.setItem(RADAR_KEY, JSON.stringify(radarScore));
     postProgressToAws({ type: "radar", radarScore });
   }, [radarScore]);
 
@@ -228,25 +230,26 @@ const StudyCatalog = () => {
   const selectedNode = nodeMap[selectedNodeId] ?? nodes[0];
   const activeBranch = selectedPath ?? selectedNode.branch;
   const highlightedPath = hasInteractedMap ? activeBranch : null;
+
   const pathNodes = nodes.filter((n) => n.branch === activeBranch).sort((a, b) => a.videoNumber - b.videoNumber);
   const completedCount = pathNodes.filter((n) => n.status === "completed").length;
-  const pathProgress = Math.round((completedCount / Math.max(pathNodes.length, 1)) * 100);
   const nextAvailableNode = pathNodes.find((n) => n.status === "available") ?? null;
+  const pathProgress = Math.round((completedCount / Math.max(pathNodes.length, 1)) * 100);
 
   const unlockNode = (nodeId: string) => {
     setNodes((prev) => {
       const node = prev.find((n) => n.id === nodeId);
       if (!node || node.status !== "available") return prev;
-      const unlockSet = new Set(node.unlocks ?? []);
+      const toUnlock = new Set(node.unlocks ?? []);
       return prev.map((n) => {
         if (n.id === nodeId) return { ...n, status: "completed" as NodeStatus };
-        if (unlockSet.has(n.id) && n.status === "locked") return { ...n, status: "available" as NodeStatus };
+        if (toUnlock.has(n.id) && n.status === "locked") return { ...n, status: "available" as NodeStatus };
         return n;
       });
     });
   };
 
-  const onNodeClick = (node: SkillNode) => {
+  const handleNodeClick = (node: SkillNode) => {
     setSelectedNodeId(node.id);
     setSelectedPath(node.branch);
     setHasInteractedMap(true);
@@ -254,36 +257,33 @@ const StudyCatalog = () => {
       setBossNode(node);
       return;
     }
-    if (node.status === "available") {
-      setVideoNode(node);
-    }
+    if (node.status === "available") setVideoNode(node);
   };
 
-  const startOrContinuePath = () => {
+  const handleStartOrContinue = () => {
     if (!nextAvailableNode) return;
     setSelectedNodeId(nextAvailableNode.id);
     setSelectedPath(nextAvailableNode.branch);
     setHasInteractedMap(true);
-    if (nextAvailableNode.kind === "video") {
-      setVideoNode(nextAvailableNode);
-    }
+    if (nextAvailableNode.kind === "video") setVideoNode(nextAvailableNode);
   };
 
-  const onVideoEnded = () => {
+  const handleVideoEnded = () => {
     if (!videoNode) return;
     unlockNode(videoNode.id);
     setVideoNode(null);
   };
 
-  const submitBossChallenge = (passed: boolean) => {
+  const submitBoss = (pass: boolean) => {
     if (!bossNode) return;
     const result: BossResult = {
-      tech: passed ? 10 : 4,
-      soft: passed ? 8 : 5,
-      strategy: passed ? 9 : 4,
-      execution: passed ? 10 : 3,
-      status: passed ? "pass" : "fail",
+      tech: pass ? 10 : 4,
+      soft: pass ? 8 : 5,
+      strategy: pass ? 9 : 4,
+      execution: pass ? 10 : 3,
+      status: pass ? "pass" : "fail",
     };
+
     setMissionResult(result);
     setRadarScore((prev) => ({
       tech: prev.tech + result.tech,
@@ -291,9 +291,8 @@ const StudyCatalog = () => {
       strategy: prev.strategy + result.strategy,
       execution: prev.execution + result.execution,
     }));
-    if (passed && bossNode.status === "available") {
-      unlockNode(bossNode.id);
-    }
+
+    if (pass && bossNode.status === "available") unlockNode(bossNode.id);
     setBossNode(null);
   };
 
@@ -307,32 +306,16 @@ const StudyCatalog = () => {
   return (
     <div className="min-h-screen bg-[#090b12] text-slate-100 flex flex-col">
       <style>{`
-        .deep-space {
-          background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #0a0a0a 65%, #06070b 100%);
-        }
-        .dot-grid {
-          background-image: radial-gradient(rgba(255,255,255,0.12) 0.7px, transparent 0.7px);
-          background-size: 24px 24px;
-          transition: transform .15s ease-out;
-        }
-        .glass-node {
-          backdrop-filter: blur(9px);
-          background: rgba(255,255,255,0.06);
-          border: 1px solid rgba(255,255,255,0.18);
-        }
+        .deep-space { background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #0a0a0a 65%, #06070b 100%); }
+        .dot-grid { background-image: radial-gradient(rgba(255,255,255,0.12) 0.7px, transparent 0.7px); background-size: 24px 24px; transition: transform .15s ease-out; }
+        .glass-node { backdrop-filter: blur(9px); background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18); }
         .locked-node { filter: grayscale(1); opacity: .4; }
         .pulse-glow { animation: pulseGlow 1.6s infinite ease-in-out; }
-        .energy-flow {
-          stroke-dasharray: 8 18;
-          animation: flow 2.3s linear infinite;
-        }
-        .wide-title { letter-spacing: .18em; }
+        .energy-flow { stroke-dasharray: 8 18; animation: flow 2.3s linear infinite; }
         @keyframes flow { from { stroke-dashoffset: 48; } to { stroke-dashoffset: 0; } }
-        @keyframes pulseGlow {
-          0%,100%{ box-shadow: 0 0 10px var(--glow); }
-          50% { box-shadow: 0 0 25px var(--glow), 0 0 40px var(--glow); }
-        }
+        @keyframes pulseGlow { 0%,100%{ box-shadow: 0 0 10px var(--glow); } 50% { box-shadow: 0 0 25px var(--glow), 0 0 40px var(--glow); } }
       `}</style>
+
       <Navbar />
       <main className="flex-1 max-w-[1800px] mx-auto w-full px-4 lg:px-10 py-8">
         <div className="grid grid-cols-1 xl:grid-cols-[1fr_480px] gap-6">
@@ -377,7 +360,7 @@ const StudyCatalog = () => {
             <div className="p-6 border-b border-white/10 flex items-start justify-between">
               <div>
                 <h1 className="text-3xl font-extrabold">SkillTree Atlas</h1>
-                <p className="wide-title text-[10px] text-slate-400 mt-2">DEEP SPACE • INTERACTIVE PATHS</p>
+                <p className="text-[10px] tracking-[0.18em] text-slate-400 mt-2">DEEP SPACE • INTERACTIVE PATHS</p>
               </div>
               <div className="flex flex-col gap-2">
                 <button onClick={() => setZoom((z) => Math.min(1.8, Number((z + 0.1).toFixed(2))))} className="h-10 w-10 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center"><ZoomIn className="h-4 w-4" /></button>
@@ -387,25 +370,21 @@ const StudyCatalog = () => {
             </div>
 
             <div
-              className="relative overflow-hidden h-[920px] cursor-grab active:cursor-grabbing"
+              className="relative overflow-hidden h-[920px]"
               onMouseMove={(e) => {
                 const rect = e.currentTarget.getBoundingClientRect();
                 const dx = (e.clientX - rect.left - rect.width / 2) / rect.width;
                 const dy = (e.clientY - rect.top - rect.height / 2) / rect.height;
                 setBgShift({ x: dx * 18, y: dy * 18 });
-                if (dragRef.current?.panning) {
-                  const deltaX = e.clientX - dragRef.current.x;
-                  const deltaY = e.clientY - dragRef.current.y;
-                  setPan((p) => ({ x: p.x + deltaX, y: p.y + deltaY }));
-                  dragRef.current = { x: e.clientX, y: e.clientY, panning: true };
-                }
+                if (!dragRef.current) return;
+                setPan((p) => ({ x: p.x + (e.clientX - dragRef.current!.x), y: p.y + (e.clientY - dragRef.current!.y) }));
+                dragRef.current = { x: e.clientX, y: e.clientY };
               }}
-              onMouseDown={(e) => { dragRef.current = { x: e.clientX, y: e.clientY, panning: true }; }}
+              onMouseDown={(e) => { dragRef.current = { x: e.clientX, y: e.clientY }; }}
               onMouseUp={() => { dragRef.current = null; }}
               onMouseLeave={() => { dragRef.current = null; }}
             >
               <div className="dot-grid absolute inset-0" style={{ transform: `translate(${bgShift.x}px, ${bgShift.y}px)` }} />
-
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="relative w-[920px] h-[920px]" style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`, transformOrigin: "50% 50%" }}>
                   <svg className="absolute inset-0 w-full h-full" viewBox="0 0 920 920" fill="none">
@@ -429,7 +408,7 @@ const StudyCatalog = () => {
                       const focused = highlightedPath ? highlightedPath === link.branch : true;
                       const d = bezierPath(from, to);
                       return (
-                        <g key={link.from + link.to} opacity={focused ? 1 : 0.15}>
+                        <g key={`${link.from}-${link.to}`} opacity={focused ? 1 : 0.15}>
                           <path d={d} stroke="rgba(148,163,184,.35)" strokeWidth="1.4" fill="none" />
                           {unlocked && <path d={d} className="energy-flow" stroke={BRANCH_STYLES[link.branch].glow} strokeWidth="2.2" fill="none" />}
                         </g>
@@ -438,19 +417,18 @@ const StudyCatalog = () => {
                   </svg>
 
                   {nodes.map((node) => {
-                    const Icon = node.icon;
                     const style = BRANCH_STYLES[node.branch];
-                    const selected = selectedNode.id === node.id;
+                    const Icon = node.icon;
                     const faded = highlightedPath ? node.branch !== highlightedPath : false;
+                    const selected = selectedNode.id === node.id;
                     const isBoss = node.kind === "boss";
-                    const isAvailable = node.status === "available";
 
                     return (
                       <button
                         key={node.id}
                         type="button"
-                        onClick={() => onNodeClick(node)}
-                        className={`absolute -translate-x-1/2 -translate-y-1/2 glass-node flex items-center justify-center transition-all ${faded ? "opacity-20" : "opacity-100"} ${node.status === "locked" ? "locked-node" : ""} ${isAvailable ? "pulse-glow" : ""}`}
+                        onClick={() => handleNodeClick(node)}
+                        className={`absolute -translate-x-1/2 -translate-y-1/2 glass-node flex items-center justify-center transition-all ${faded ? "opacity-20" : "opacity-100"} ${node.status === "locked" ? "locked-node" : ""} ${node.status === "available" ? "pulse-glow" : ""}`}
                         style={{
                           left: node.x,
                           top: node.y,
@@ -674,6 +652,54 @@ const StudyCatalog = () => {
               <Button onClick={() => submitBossChallenge(true)}>Resolver misión (PASS)</Button>
               <Button variant="secondary" onClick={() => submitBossChallenge(false)}>Resolver misión (FAIL)</Button>
             </div>
+          </section>
+
+          <aside className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-6 space-y-4">
+            <h2 className="text-xl font-extrabold tracking-[0.18em]">NODE BRIEF</h2>
+            <p className="text-lg font-bold">{selectedNode.title}</p>
+            <p className="text-sm text-slate-300">{selectedNode.description}</p>
+            <p className="text-xs text-slate-400">Hint: {selectedNode.hint}</p>
+            <p className="text-xs">Estado: <span className="font-semibold capitalize">{selectedNode.status}</span></p>
+
+            <div className="rounded-xl border border-white/10 p-3">
+              <p className="text-xs text-slate-400 mb-1">Progreso path</p>
+              <p className="text-3xl font-black" style={{ color: BRANCH_STYLES[activeBranch].glow }}>{pathProgress}%</p>
+              <div className="h-2 bg-slate-800 rounded mt-2"><div className="h-full rounded" style={{ width: `${pathProgress}%`, backgroundColor: BRANCH_STYLES[activeBranch].glow }} /></div>
+              <p className="text-xs text-slate-400 mt-2">{completedCount}/{pathNodes.length} completados</p>
+            </div>
+
+            <Button onClick={handleStartOrContinue} disabled={!nextAvailableNode} className="w-full">
+              {completedCount === 0 ? "Empezar path" : completedCount >= pathNodes.length ? "Path completado" : "Continuar path"}
+            </Button>
+            <Button onClick={() => (selectedNode.kind === "boss" ? setBossNode(selectedNode) : selectedNode.status === "available" ? setVideoNode(selectedNode) : null)} className="w-full" variant="secondary" disabled={selectedNode.status === "locked"}>
+              {selectedNode.kind === "boss" ? "Abrir Boss Room" : "Abrir Video"}
+            </Button>
+          </aside>
+        </div>
+      </main>
+
+      {videoNode && (
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-6">
+          <div className="w-full max-w-4xl rounded-3xl border border-white/20 bg-[#0b0f18] p-6">
+            <h3 className="text-xl font-bold mb-3">{videoNode.title}</h3>
+            <video controls autoPlay onEnded={handleVideoEnded} className="w-full rounded-xl border border-white/10" src={videoNode.videoUrl} />
+            <div className="mt-4 flex justify-end gap-2">
+              <Button variant="outline" onClick={() => setVideoNode(null)}>Cerrar</Button>
+              <Button onClick={handleVideoEnded}>Simular fin y desbloquear</Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {bossNode && (
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-6">
+          <div className="w-full max-w-2xl rounded-3xl border border-violet-400/40 bg-[#0b0f18] p-6">
+            <h3 className="text-xl font-bold">Boss Room · {bossNode.title}</h3>
+            <p className="text-sm text-slate-300 mt-2">Escenario In-Basket: prioriza incidentes críticos con impacto técnico y humano.</p>
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              <Button onClick={() => submitBoss(true)}>Resolver misión (PASS)</Button>
+              <Button variant="secondary" onClick={() => submitBoss(false)}>Resolver misión (FAIL)</Button>
+            </div>
             <Button variant="outline" className="mt-4" onClick={() => setBossNode(null)}>Cerrar</Button>
           </div>
         </div>
@@ -687,55 +713,6 @@ const StudyCatalog = () => {
           <Button variant="outline" className="mt-2" onClick={() => setMissionResult(null)}>Ok</Button>
         </div>
       )}
-
-      {videoNode && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-6">
-          <div className="w-full max-w-4xl rounded-3xl border border-white/20 bg-[#0b0f18] p-6 animate-in zoom-in-95 duration-300">
-            <h3 className="text-xl font-bold mb-3">{videoNode.title}</h3>
-            <video controls autoPlay onEnded={onVideoEnded} className="w-full rounded-xl border border-white/10" src={videoNode.videoUrl} />
-            <div className="mt-4 flex justify-end gap-2">
-              <Button variant="outline" onClick={() => setVideoNode(null)}>Cerrar</Button>
-              <Button onClick={onVideoEnded}>Simular fin y desbloquear</Button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {bossNode && (
-        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-6">
-          <div className="w-full max-w-2xl rounded-3xl border border-violet-400/40 bg-[#0b0f18] p-6">
-            <h3 className="text-xl font-bold">Boss Room · {bossNode.title}</h3>
-            <p className="text-sm text-slate-300 mt-2">Escenario In-Basket: prioriza incidentes de producto con impacto técnico y humano.</p>
-            <div className="mt-6 grid grid-cols-2 gap-3">
-              <Button onClick={() => submitBossChallenge(true)}>Resolver misión (PASS)</Button>
-              <Button variant="secondary" onClick={() => submitBossChallenge(false)}>Resolver misión (FAIL)</Button>
-            </div>
-          </section>
-
-          <aside className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-6 space-y-4">
-            <h2 className="text-xl font-extrabold wide-title">NODE BRIEF</h2>
-            <p className="text-lg font-bold">{selectedNode.title}</p>
-            <p className="text-sm text-slate-300">{selectedNode.description}</p>
-            <p className="text-xs text-slate-400">Hint: {selectedNode.hint}</p>
-            <p className="text-xs">Estado: <span className="font-semibold capitalize">{selectedNode.status}</span></p>
-
-            <div className="rounded-xl border border-white/10 p-3">
-              <p className="text-xs text-slate-400 mb-1">Progreso path</p>
-              <p className="text-3xl font-black" style={{ color: BRANCH_STYLES[activeBranch].glow }}>{pathProgress}%</p>
-              <div className="h-2 bg-slate-800 rounded mt-2"><div className="h-full rounded" style={{ width: `${pathProgress}%`, backgroundColor: BRANCH_STYLES[activeBranch].glow }} /></div>
-              <p className="text-xs text-slate-400 mt-2">{completedCount}/{pathNodes.length} completados</p>
-            </div>
-
-            <Button onClick={startOrContinuePath} disabled={!nextAvailableNode} className="w-full">
-              {completedCount === 0 ? "Empezar path" : completedCount >= pathNodes.length ? "Path completado" : "Continuar path"}
-            </Button>
-
-            <Button onClick={() => selectedNode.kind === "boss" ? setBossNode(selectedNode) : selectedNode.status === "available" ? setVideoNode(selectedNode) : null} className="w-full" variant="secondary" disabled={selectedNode.status === "locked"}>
-              {selectedNode.kind === "boss" ? "Abrir Boss Room" : "Abrir Video"}
-            </Button>
-          </aside>
-        </div>
-      </main>
 
       {videoNode && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-6">
