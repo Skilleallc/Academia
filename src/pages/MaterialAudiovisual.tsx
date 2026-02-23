@@ -108,7 +108,7 @@ const MaterialAudiovisualPage = () => {
             <div>
               <h2 className="text-3xl font-bold mb-6">Por Qué Nuestros Videos Son Efectivos</h2>
               <p className="text-gray-700 mb-6">
-                Nuestro material audiovisual está diseñado por profesionales con años de experiencia en reclutamiento y formación, ofreciendo insights prácticos y consejos aplicables inmediatamente.
+                Nuestro material audiovisual está diseñado por profesionales con años de experiencia en coaching y formación, ofreciendo insights prácticos y consejos aplicables inmediatamente.
               </p>
               <div className="space-y-4 mb-8">
                 <div className="flex items-start gap-3">
