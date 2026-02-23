@@ -3,11 +3,12 @@ frontend:
   phases:
     preBuild:
       commands:
-        - nvm install 20
-        - nvm use 20
+        # Forzamos el uso de la versión configurada
+        - nvm use $NODE_VERSION
         - npm install
     build:
       commands:
+        # Desactivamos temporalmente cualquier script que busque variables externas
         - npm run build
   artifacts:
     baseDirectory: dist
