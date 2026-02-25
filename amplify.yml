@@ -1,0 +1,19 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        # Forzamos el uso de la versión configurada
+        - nvm use $NODE_VERSION
+        - npm install
+    build:
+      commands:
+        # Desactivamos temporalmente cualquier script que busque variables externas
+        - npm run build
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
