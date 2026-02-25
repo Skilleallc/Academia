@@ -173,6 +173,18 @@ const postProgressToAws = async (payload: unknown) => {
     console.log("Modo Local: RDS no configurada", payload);
     return;
   }
+};
+
+  try {
+    await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+  } catch {
+    // silent fallback
+  }
+};
 
   try {
     await fetch(endpoint, {
