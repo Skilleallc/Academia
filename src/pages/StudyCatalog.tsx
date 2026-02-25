@@ -24,7 +24,7 @@ import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
 
 type NodeStatus = "locked" | "available" | "completed";
-type NodeKind = "video" | "boss";
+type NodeKind = "mission" | "boss";
 type BranchKey = "hunter" | "mindset" | "architect" | "connector";
 
 type SkillNode = {
@@ -40,7 +40,7 @@ type SkillNode = {
   y: number;
   unlocks?: string[];
   status: NodeStatus;
-  videoUrl?: string;
+  assetType?: "checklist" | "template" | "playbook";
 };
 
 type RadarScore = { tech: number; soft: number; strategy: number; execution: number };
@@ -173,13 +173,13 @@ const createNodes = (): SkillNode[] =>
       description: NODE_META[branch][index].description,
       hint: NODE_META[branch][index].hint,
       branch,
-      kind: index === 6 ? "boss" : "video",
+      kind: index === 6 ? "boss" : "mission",
       icon: NODE_META[branch][index].icon,
       x: point.x,
       y: point.y,
       unlocks: index < 6 ? [`${branch}-v${index + 2}`] : undefined,
       status: index === 0 ? "available" : "locked",
-      videoUrl: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+      assetType: index % 3 === 0 ? "checklist" : index % 3 === 1 ? "template" : "playbook",
     })),
   );
 
@@ -200,60 +200,6 @@ const postProgressToAws = async (payload: unknown) => {
     console.log("Modo Local: RDS no configurada", payload);
     return;
   }
-};
-
-const StudyCatalog = () => {
-  const { isAuthenticated } = useAuth();
-  const [nodes, setNodes] = useState<SkillNode[]>(() => {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : createNodes();
-  });
-
-  const [radarScore, setRadarScore] = useState<RadarScore>(() => {
-    const raw = localStorage.getItem(RADAR_KEY);
-    return raw ? JSON.parse(raw) : { tech: 12, soft: 9, strategy: 8, execution: 10 };
-  });
-
-  const [selectedNodeId, setSelectedNodeId] = useState("hunter-v1");
-  const [zoom, setZoom] = useState(1);
-  const [pan, setPan] = useState({ x: 0, y: 0 });
-  const [videoNode, setVideoNode] = useState<SkillNode | null>(null);
-  const [bossNode, setBossNode] = useState<SkillNode | null>(null);
-  const [missionResult, setMissionResult] = useState<BossResult | null>(null);
-  const dragRef = useRef<{ x: number; y: number } | null>(null);
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(nodes));
-    postProgressToAws({ type: "nodes", data: nodes });
-  }, [nodes]);
-
-  useEffect(() => {
-    localStorage.setItem(RADAR_KEY, JSON.stringify(radarScore));
-    postProgressToAws({ type: "radar", data: radarScore });
-  }, [radarScore]);
-
-  if (!isAuthenticated) return <Navigate to="/login" replace />;
-
-  const nodeMap = useMemo(() => Object.fromEntries(nodes.map((n) => [n.id, n])), [nodes]);
-  const selectedNode = nodeMap[selectedNodeId] ?? nodes[0];
-  const activeBranch = selectedNode.branch;
-  const pathNodes = nodes.filter((n) => n.branch === activeBranch).sort((a, b) => a.videoNumber - b.videoNumber);
-  const completedCount = pathNodes.filter((n) => n.status === "completed").length;
-  const pathProgress = Math.round((completedCount / pathNodes.length) * 100);
-  const nextAvailableNode = pathNodes.find((n) => n.status === "available") ?? null;
-
-  const unlockNode = (nodeId: string) => {
-    setNodes((prev) => {
-      const current = prev.find((n) => n.id === nodeId);
-      if (!current) return prev;
-      const unlocks = new Set(current.unlocks ?? []);
-      return prev.map((n) => {
-        if (n.id === nodeId) return { ...n, status: "completed" as NodeStatus };
-        if (unlocks.has(n.id) && n.status === "locked") return { ...n, status: "available" as NodeStatus };
-        return n;
-      });
-    });
-  };
 
   try {
     await fetch(endpoint, {
@@ -290,7 +236,7 @@ const StudyCatalog = () => {
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [bgShift, setBgShift] = useState({ x: 0, y: 0 });
-  const [videoNode, setVideoNode] = useState<SkillNode | null>(null);
+  const [missionNode, setMissionNode] = useState<SkillNode | null>(null);
   const [bossNode, setBossNode] = useState<SkillNode | null>(null);
   const [missionResult, setMissionResult] = useState<BossResult | null>(null);
   const dragRef = useRef<{ x: number; y: number } | null>(null);
@@ -338,7 +284,7 @@ const StudyCatalog = () => {
       setBossNode(node);
       return;
     }
-    if (node.status === "available") setVideoNode(node);
+    if (node.status === "available") setMissionNode(node);
   };
 
   const startOrContinuePath = () => {
@@ -346,15 +292,15 @@ const StudyCatalog = () => {
     setSelectedNodeId(nextAvailableNode.id);
     setSelectedPath(nextAvailableNode.branch);
     setHasInteractedMap(true);
-    if (nextAvailableNode.kind === "video") setVideoNode(nextAvailableNode);
+    if (nextAvailableNode.kind === "mission") setMissionNode(nextAvailableNode);
   };
 
   const handleStartOrContinue = startOrContinuePath;
 
-  const handleVideoEnded = () => {
-    if (!videoNode) return;
-    unlockNode(videoNode.id);
-    setVideoNode(null);
+  const handleMissionComplete = () => {
+    if (!missionNode) return;
+    unlockNode(missionNode.id);
+    setMissionNode(null);
   };
 
   const submitBoss = (pass: boolean) => {
@@ -409,7 +355,7 @@ const StudyCatalog = () => {
             <div className="p-6 border-b border-white/10 flex items-start justify-between">
               <div>
                 <h1 className="text-4xl font-extrabold">Evolution Map</h1>
-                <p className="text-[10px] tracking-[0.2em] text-slate-400 mt-2">PROGRESS HEATMAP • GLOBAL NETWORK</p>
+                <p className="text-[10px] tracking-[0.2em] text-slate-400 mt-2">TACTICAL PROGRESSION • MISSION NETWORK</p>
               </div>
               <div className="flex flex-col gap-2">
                 <button onClick={() => setZoom((z) => Math.min(1.8, Number((z + 0.1).toFixed(2))))} className="h-10 w-10 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center"><ZoomIn className="h-4 w-4" /></button>
@@ -562,33 +508,43 @@ const StudyCatalog = () => {
             <div className="rounded-xl border border-white/10 p-4 space-y-2">
               <p className="text-sm font-semibold">Descripción breve del path</p>
               <p className="text-sm text-slate-300">{BRANCH_META[activeBranch].name} ({BRANCH_META[activeBranch].subtitle}): {BRANCH_META[activeBranch].summary}</p>
-              <p className="text-xs text-slate-400">Regla: debes completar el nodo anterior para desbloquear el siguiente.</p>
+              <p className="text-xs text-slate-400">Regla: cada nodo exige una misión aplicada antes de desbloquear el siguiente.</p>
             </div>
 
             <Button onClick={handleStartOrContinue} disabled={!nextAvailableNode} className="w-full" style={{ backgroundColor: BRANCH_META[activeBranch].glow, color: "#0b1020" }}>
-              {completedCount === 0 ? "Empezar Path" : completedCount >= pathNodes.length ? "Path completado" : "Continuar evolución"}
+              {completedCount === 0 ? "Iniciar ruta" : completedCount >= pathNodes.length ? "Ruta completada" : "Continuar misión"}
             </Button>
             <Button
-              onClick={() => (selectedNode.kind === "boss" ? setBossNode(selectedNode) : selectedNode.status === "available" ? setVideoNode(selectedNode) : null)}
+              onClick={() => (selectedNode.kind === "boss" ? setBossNode(selectedNode) : selectedNode.status === "available" ? setMissionNode(selectedNode) : null)}
               className="w-full"
               variant="secondary"
               disabled={selectedNode.status === "locked"}
             >
-              {selectedNode.kind === "boss" ? "Abrir Boss Room" : "Abrir video del nodo"}
+              {selectedNode.kind === "boss" ? "Abrir Boss Room" : "Abrir misión"}
             </Button>
           </aside>
         </div>
       </main>
 
-      {videoNode && (
+      {missionNode && (
         <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-6">
           <div className="w-full max-w-4xl rounded-3xl border border-white/20 bg-[#0b0f18] p-6">
-            <h3 className="text-xl font-bold mb-1">{videoNode.title}</h3>
-            <p className="text-sm text-slate-300 mb-3">{videoNode.description} · {videoNode.hint}</p>
-            <video controls autoPlay onEnded={handleVideoEnded} className="w-full rounded-xl border border-white/10" src={videoNode.videoUrl} />
+            <h3 className="text-xl font-bold mb-1">{missionNode.title}</h3>
+            <p className="text-sm text-slate-300 mb-4">{missionNode.description} · {missionNode.hint}</p>
+            <div className="rounded-xl border border-white/10 bg-black/30 p-4 space-y-3">
+              <p className="text-sm text-slate-200">Objetivo táctico: entrega una evidencia breve de aplicación real antes de marcar esta etapa como completada.</p>
+              <ul className="text-xs text-slate-300 space-y-2 list-disc list-inside">
+                <li>Define una micro-meta medible para este nodo.</li>
+                <li>Ejecuta la acción en menos de 25 minutos.</li>
+                <li>Registra resultado y aprendizaje clave.</li>
+              </ul>
+              <div className="inline-flex rounded-full border border-white/20 px-3 py-1 text-xs uppercase tracking-widest text-slate-300">
+                Recurso sugerido: {missionNode.assetType ?? "playbook"}
+              </div>
+            </div>
             <div className="mt-4 flex justify-end gap-2">
-              <Button variant="outline" onClick={() => setVideoNode(null)}>Cerrar</Button>
-              <Button onClick={handleVideoEnded}>Simular fin y desbloquear</Button>
+              <Button variant="outline" onClick={() => setMissionNode(null)}>Cerrar</Button>
+              <Button onClick={handleMissionComplete}>Completar misión y desbloquear</Button>
             </div>
           </div>
         </div>
