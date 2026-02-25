@@ -8,7 +8,7 @@ import {
   TableRow,
   TableCell
 } from "@/components/ui/table";
-import { BriefcaseBusiness, Users, GraduationCap } from "lucide-react";
+import { Target, Users, GraduationCap } from "lucide-react";
 
 interface Stats {
   views: number;
@@ -23,7 +23,7 @@ interface Stats {
 
 interface DashboardStatsProps {
   stats: {
-    recruitment: Stats;
+    coaching: Stats;
     training: Stats;
     academy: Stats;
   };
@@ -41,8 +41,8 @@ const DashboardStats = ({ stats }: DashboardStatsProps) => {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center">
-              <BriefcaseBusiness size={20} className="mr-2 text-primary" />
-              Reclutamiento
+              <Target size={20} className="mr-2 text-primary" />
+              Coaching
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -51,19 +51,19 @@ const DashboardStats = ({ stats }: DashboardStatsProps) => {
                 <div className="flex justify-between items-center mb-1">
                   <span className="text-sm text-gray-500">Visitas</span>
                   <span className="text-sm text-green-600">
-                    +{calculateGrowth(stats.recruitment.views, stats.recruitment.lastMonth.views)}%
+                    +{calculateGrowth(stats.coaching.views, stats.coaching.lastMonth.views)}%
                   </span>
                 </div>
-                <div className="text-2xl font-bold">{stats.recruitment.views}</div>
+                <div className="text-2xl font-bold">{stats.coaching.views}</div>
               </div>
               <div>
                 <div className="flex justify-between items-center mb-1">
                   <span className="text-sm text-gray-500">Aplicaciones</span>
                   <span className="text-sm text-green-600">
-                    +{calculateGrowth(stats.recruitment.applications, stats.recruitment.lastMonth.applications)}%
+                    +{calculateGrowth(stats.coaching.applications, stats.coaching.lastMonth.applications)}%
                   </span>
                 </div>
-                <div className="text-2xl font-bold">{stats.recruitment.applications}</div>
+                <div className="text-2xl font-bold">{stats.coaching.applications}</div>
               </div>
             </div>
           </CardContent>
@@ -149,12 +149,12 @@ const DashboardStats = ({ stats }: DashboardStatsProps) => {
             </TableHeader>
             <TableBody>
               <TableRow>
-                <TableCell className="font-medium">Reclutamiento</TableCell>
-                <TableCell>{stats.recruitment.views}</TableCell>
-                <TableCell>{stats.recruitment.applications}</TableCell>
-                <TableCell>{stats.recruitment.conversions}</TableCell>
+                <TableCell className="font-medium">Coaching</TableCell>
+                <TableCell>{stats.coaching.views}</TableCell>
+                <TableCell>{stats.coaching.applications}</TableCell>
+                <TableCell>{stats.coaching.conversions}</TableCell>
                 <TableCell>
-                  {((stats.recruitment.conversions / stats.recruitment.views) * 100).toFixed(1)}%
+                  {((stats.coaching.conversions / stats.coaching.views) * 100).toFixed(1)}%
                 </TableCell>
               </TableRow>
               <TableRow>
