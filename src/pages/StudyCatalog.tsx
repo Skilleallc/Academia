@@ -186,6 +186,17 @@ const postProgressToAws = async (payload: unknown) => {
   }
 };
 
+  try {
+    await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+  } catch {
+    // silent fallback
+  }
+};
+
 const StudyCatalog = () => {
   const { isAuthenticated } = useAuth();
   const [nodes, setNodes] = useState<SkillNode[]>(() => {
