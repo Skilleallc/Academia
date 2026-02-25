@@ -3,18 +3,15 @@ frontend:
   phases:
     preBuild:
       commands:
-        # Aseguramos la versión 20 directamente para evitar fallos de variables
+        # Forzamos la instalación de Node 20 para asegurar compatibilidad con Recharts
         - nvm install 20
         - nvm use 20
-        - node -v
-        - npm -v
-        # Cambiamos 'npm ci' por 'npm install' para que sea más flexible con los cambios de código
-        - npm install --cache .npm --prefer-offline
+        # Reemplazamos 'ci' por 'install' para recalcular el árbol de dependencias
+        - npm install --prefer-offline --no-audit
     build:
       commands:
-        # Mantenemos el aumento de memoria para las animaciones y el Radar
+        # Mantenemos el aumento de memoria para el renderizado del mapa estelar
         - NODE_OPTIONS=--max-old-space-size=4096 npm run build
-        - echo "Frontend build completed"
   artifacts:
     baseDirectory: dist
     files:
