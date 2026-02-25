@@ -173,6 +173,7 @@ const postProgressToAws = async (payload: unknown) => {
     console.log("Modo Local: RDS no configurada", payload);
     return;
   }
+};
 
   try {
     await fetch(endpoint, {
@@ -268,6 +269,8 @@ const StudyCatalog = () => {
     if (nextAvailableNode.kind === "video") setVideoNode(nextAvailableNode);
   };
 
+
+  const handleStartOrContinue = startOrContinuePath;
   const handleVideoEnded = () => {
     if (!videoNode) return;
     unlockNode(videoNode.id);
@@ -440,7 +443,7 @@ const StudyCatalog = () => {
               <p className="text-xs text-slate-400 mt-2">{completedCount}/{pathNodes.length} completados</p>
             </div>
 
-            <Button onClick={startOrContinuePath} disabled={!nextAvailableNode} className="w-full">
+            <Button onClick={handleStartOrContinue} disabled={!nextAvailableNode} className="w-full">
               {completedCount === 0 ? "Empezar path" : completedCount >= pathNodes.length ? "Path completado" : "Continuar path"}
             </Button>
             <Button onClick={() => (selectedNode.kind === "boss" ? setBossNode(selectedNode) : selectedNode.status === "available" ? setVideoNode(selectedNode) : null)} className="w-full" variant="secondary" disabled={selectedNode.status === "locked"}>
