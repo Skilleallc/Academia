@@ -200,6 +200,60 @@ const postProgressToAws = async (payload: unknown) => {
     console.log("Modo Local: RDS no configurada", payload);
     return;
   }
+};
+
+const StudyCatalog = () => {
+  const { isAuthenticated } = useAuth();
+  const [nodes, setNodes] = useState<SkillNode[]>(() => {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : createNodes();
+  });
+
+  const [radarScore, setRadarScore] = useState<RadarScore>(() => {
+    const raw = localStorage.getItem(RADAR_KEY);
+    return raw ? JSON.parse(raw) : { tech: 12, soft: 9, strategy: 8, execution: 10 };
+  });
+
+  const [selectedNodeId, setSelectedNodeId] = useState("hunter-v1");
+  const [zoom, setZoom] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [videoNode, setVideoNode] = useState<SkillNode | null>(null);
+  const [bossNode, setBossNode] = useState<SkillNode | null>(null);
+  const [missionResult, setMissionResult] = useState<BossResult | null>(null);
+  const dragRef = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(nodes));
+    postProgressToAws({ type: "nodes", data: nodes });
+  }, [nodes]);
+
+  useEffect(() => {
+    localStorage.setItem(RADAR_KEY, JSON.stringify(radarScore));
+    postProgressToAws({ type: "radar", data: radarScore });
+  }, [radarScore]);
+
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+
+  const nodeMap = useMemo(() => Object.fromEntries(nodes.map((n) => [n.id, n])), [nodes]);
+  const selectedNode = nodeMap[selectedNodeId] ?? nodes[0];
+  const activeBranch = selectedNode.branch;
+  const pathNodes = nodes.filter((n) => n.branch === activeBranch).sort((a, b) => a.videoNumber - b.videoNumber);
+  const completedCount = pathNodes.filter((n) => n.status === "completed").length;
+  const pathProgress = Math.round((completedCount / pathNodes.length) * 100);
+  const nextAvailableNode = pathNodes.find((n) => n.status === "available") ?? null;
+
+  const unlockNode = (nodeId: string) => {
+    setNodes((prev) => {
+      const current = prev.find((n) => n.id === nodeId);
+      if (!current) return prev;
+      const unlocks = new Set(current.unlocks ?? []);
+      return prev.map((n) => {
+        if (n.id === nodeId) return { ...n, status: "completed" as NodeStatus };
+        if (unlocks.has(n.id) && n.status === "locked") return { ...n, status: "available" as NodeStatus };
+        return n;
+      });
+    });
+  };
 
   try {
     await fetch(endpoint, {
