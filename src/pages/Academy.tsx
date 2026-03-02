@@ -17,7 +17,7 @@ const AcademyPage = () => {
       duration: "12 semanas",
       icon: Book,
       isPremium: true,
-      videoCount: 10,
+      moduleCount: 10,
       level: "Intermedio a Avanzado",
       rating: 4.8,
       students: "1.2k",
@@ -75,7 +75,7 @@ const AcademyPage = () => {
       duration: "16 semanas",
       icon: GraduationCap,
       isPremium: true,
-      videoCount: 12,
+      moduleCount: 12,
       level: "Principiante a Intermedio",
       rating: 4.7,
       students: "980",
@@ -133,7 +133,7 @@ const AcademyPage = () => {
       duration: "8 semanas",
       icon: School,
       isPremium: true,
-      videoCount: 7,
+      moduleCount: 7,
       level: "Todos los niveles",
       rating: 4.9,
       students: "760",
@@ -283,7 +283,7 @@ const AcademyPage = () => {
                       </div>
                       <div className="flex items-center gap-1">
                         <Play size={16} />
-                        <span>{program.videoCount} videos</span>
+                        <span>{program.moduleCount} etapas guiadas</span>
                       </div>
                       <div className="flex items-center gap-1">
                         <GraduationCap size={16} />
@@ -339,7 +339,7 @@ const AcademyPage = () => {
                     <div className="mb-6">
                       <h4 className="font-semibold mb-3 flex items-center gap-2">
                         <Layers className="h-4 w-4 text-primary" />
-                        Cursos del programa (estilo Coursera)
+                        Rutas del programa por etapas
                       </h4>
                       <div className="space-y-3">
                         {program.courses.map((course, idx) => (
