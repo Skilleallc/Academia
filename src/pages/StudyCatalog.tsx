@@ -40,7 +40,8 @@ type SkillNode = {
   y: number;
   unlocks?: string[];
   status: NodeStatus;
-  assetType?: "checklist" | "template" | "playbook";
+  contentType?: "video" | "lectura" | "prueba";
+  contentUrl?: string;
 };
 
 type RadarScore = { tech: number; soft: number; strategy: number; execution: number };
@@ -179,7 +180,8 @@ const createNodes = (): SkillNode[] =>
       y: point.y,
       unlocks: index < 6 ? [`${branch}-v${index + 2}`] : undefined,
       status: index === 0 ? "available" : "locked",
-      assetType: index % 3 === 0 ? "checklist" : index % 3 === 1 ? "template" : "playbook",
+      contentType: index % 3 === 0 ? "video" : index % 3 === 1 ? "lectura" : "prueba",
+      contentUrl: index % 3 === 0 ? "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" : undefined,
     })),
   );
 
@@ -197,6 +199,7 @@ const hydrateStoredNodes = (stored: unknown): SkillNode[] => {
     if (!candidate.status || !STATUS_VALUES.includes(candidate.status)) continue;
     statusById.set(candidate.id, candidate.status);
   }
+};
 
   return baseNodes.map((node) => ({
     ...node,
@@ -355,6 +358,20 @@ const StudyCatalog = () => {
   ];
 
   const ActiveIcon = BRANCH_META[activeBranch].icon;
+  const missionContentMeta = {
+    video: {
+      title: "Contenido en video",
+      description: "Mira el video breve del nodo y toma nota de 2 aprendizajes aplicables.",
+    },
+    lectura: {
+      title: "Lectura guiada",
+      description: "Lee el material del nodo y resume la idea central en una frase accionable.",
+    },
+    prueba: {
+      title: "Prueba práctica",
+      description: "Resuelve la mini-prueba del nodo para validar comprensión antes de avanzar.",
+    },
+  } as const;
 
   return (
     <div className="min-h-screen bg-[#090b12] text-slate-100 flex flex-col">
@@ -376,8 +393,8 @@ const StudyCatalog = () => {
           <section className="rounded-[2rem] border border-white/10 deep-space overflow-hidden relative">
             <div className="p-6 border-b border-white/10 flex items-start justify-between">
               <div>
-                <h1 className="text-4xl font-extrabold">Evolution Map</h1>
-                <p className="text-[10px] tracking-[0.2em] text-slate-400 mt-2">TACTICAL PROGRESSION • MISSION NETWORK</p>
+                <h1 className="text-4xl font-extrabold">Árbol de Progreso</h1>
+                <p className="text-[10px] tracking-[0.2em] text-slate-400 mt-2">PROGRESIÓN TÁCTICA • RED DE MISIONES</p>
               </div>
               <div className="flex flex-col gap-2">
                 <button onClick={() => setZoom((z) => Math.min(1.8, Number((z + 0.1).toFixed(2))))} className="h-10 w-10 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center"><ZoomIn className="h-4 w-4" /></button>
@@ -504,9 +521,9 @@ const StudyCatalog = () => {
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
-              <p className="text-xs text-slate-400">ELITE TIER</p>
+              <p className="text-xs text-slate-400">NIVEL ÉLITE</p>
               <h2 className="text-4xl font-extrabold mt-1">
-                Tactical <span style={{ color: BRANCH_META[activeBranch].glow }}>{BRANCH_META[activeBranch].name.replace("The ", "")}</span>
+                Ruta <span style={{ color: BRANCH_META[activeBranch].glow }}>{BRANCH_META[activeBranch].name.replace("The ", "")}</span>
               </h2>
               <p className="text-sm text-slate-300 mt-3">{BRANCH_META[activeBranch].summary}</p>
               <div className="mt-4 flex items-center gap-3">
@@ -523,7 +540,7 @@ const StudyCatalog = () => {
               </div>
               <div className="rounded-2xl border border-white/10 p-3 text-center">
                 <p className="text-3xl font-black" style={{ color: BRANCH_META[activeBranch].glow }}>{pathProgress}%</p>
-                <p className="text-[10px] text-slate-400">Path Mastery</p>
+                <p className="text-[10px] text-slate-400">Dominio de ruta</p>
               </div>
             </div>
 
@@ -553,16 +570,36 @@ const StudyCatalog = () => {
           <div className="w-full max-w-4xl rounded-3xl border border-white/20 bg-[#0b0f18] p-6">
             <h3 className="text-xl font-bold mb-1">{missionNode.title}</h3>
             <p className="text-sm text-slate-300 mb-4">{missionNode.description} · {missionNode.hint}</p>
-            <div className="rounded-xl border border-white/10 bg-black/30 p-4 space-y-3">
-              <p className="text-sm text-slate-200">Objetivo táctico: entrega una evidencia breve de aplicación real antes de marcar esta etapa como completada.</p>
+            <div className="rounded-xl border border-white/10 bg-black/30 p-4 space-y-4">
+              <div>
+                <p className="text-xs uppercase tracking-widest text-slate-400">{missionContentMeta[missionNode.contentType ?? "lectura"].title}</p>
+                <p className="text-sm text-slate-200 mt-1">{missionContentMeta[missionNode.contentType ?? "lectura"].description}</p>
+              </div>
+
+              {missionNode.contentType === "video" && missionNode.contentUrl ? (
+                <video controls className="w-full rounded-xl border border-white/10" src={missionNode.contentUrl} />
+              ) : missionNode.contentType === "prueba" ? (
+                <div className="rounded-lg border border-white/10 bg-slate-950/50 p-4 text-sm text-slate-200 space-y-2">
+                  <p className="font-semibold">Mini-prueba del nodo</p>
+                  <p>¿Cuál es la acción más crítica para completar este nodo con impacto real?</p>
+                  <ul className="list-disc list-inside text-xs text-slate-300">
+                    <li>Definir objetivo y métrica de éxito.</li>
+                    <li>Ejecutar una acción concreta en tu contexto.</li>
+                    <li>Registrar evidencia del resultado.</li>
+                  </ul>
+                </div>
+              ) : (
+                <div className="rounded-lg border border-white/10 bg-slate-950/50 p-4 text-sm text-slate-200">
+                  <p className="font-semibold mb-2">Lectura breve del nodo</p>
+                  <p>Este contenido explica el contexto, un marco de decisión y un ejemplo de aplicación para llevar la teoría a práctica inmediata.</p>
+                </div>
+              )}
+
               <ul className="text-xs text-slate-300 space-y-2 list-disc list-inside">
                 <li>Define una micro-meta medible para este nodo.</li>
-                <li>Ejecuta la acción en menos de 25 minutos.</li>
-                <li>Registra resultado y aprendizaje clave.</li>
+                <li>Completa el contenido (video, lectura o prueba) y toma nota.</li>
+                <li>Registra el aprendizaje clave antes de desbloquear.</li>
               </ul>
-              <div className="inline-flex rounded-full border border-white/20 px-3 py-1 text-xs uppercase tracking-widest text-slate-300">
-                Recurso sugerido: {missionNode.assetType ?? "playbook"}
-              </div>
             </div>
             <div className="mt-4 flex justify-end gap-2">
               <Button variant="outline" onClick={() => setMissionNode(null)}>Cerrar</Button>
