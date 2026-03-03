@@ -3,10 +3,12 @@ frontend:
   phases:
     preBuild:
       commands:
-        - nvm use $NODE_VERSION || nvm install $NODE_VERSION
+        - export NODE_VERSION=${NODE_VERSION:-20}
+        - nvm install "$NODE_VERSION"
+        - nvm use "$NODE_VERSION"
         - node -v
         - npm -v
-        - npm ci --cache .npm --prefer-offline --no-audit --no-fund
+        - npm ci --cache .npm --prefer-offline --no-audit --no-fund || npm install --cache .npm --prefer-offline --no-audit --no-fund
     build:
       commands:
         - NODE_OPTIONS=--max-old-space-size=4096 npm run build
