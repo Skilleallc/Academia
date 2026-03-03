@@ -199,6 +199,7 @@ const hydrateStoredNodes = (stored: unknown): SkillNode[] => {
     if (!candidate.status || !STATUS_VALUES.includes(candidate.status)) continue;
     statusById.set(candidate.id, candidate.status);
   }
+};
 
   return baseNodes.map((node) => ({
     ...node,
