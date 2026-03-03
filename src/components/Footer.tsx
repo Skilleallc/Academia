@@ -9,9 +9,9 @@ const Footer = () => {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
           <div>
-            <h3 className="text-xl font-bold mb-4">CareerLaunchpad</h3>
+            <h3 className="text-xl font-bold mb-4">Skillea</h3>
             <p className="text-gray-400 mb-4">
-              Ayudando a profesionales a alcanzar su máximo potencial a través del reclutamiento, formación y desarrollo de habilidades.
+              Ayudando a profesionales a alcanzar su máximo potencial a través del coaching, formación y desarrollo de habilidades.
             </p>
           </div>
           
@@ -19,8 +19,8 @@ const Footer = () => {
             <h4 className="text-lg font-semibold mb-4">Servicios</h4>
             <ul className="space-y-2">
               <li>
-                <Link to="/recruitment" className="text-gray-400 hover:text-white transition-colors">
-                  Reclutamiento
+                <Link to="/coaching" className="text-gray-400 hover:text-white transition-colors">
+                  Coaching
                 </Link>
               </li>
               <li>
@@ -40,11 +40,6 @@ const Footer = () => {
             <h4 className="text-lg font-semibold mb-4">Empresa</h4>
             <ul className="space-y-2">
               <li>
-                <Link to="/about" className="text-gray-400 hover:text-white transition-colors">
-                  Sobre Nosotros
-                </Link>
-              </li>
-              <li>
                 <Link to="/contact" className="text-gray-400 hover:text-white transition-colors">
                   Contacto
                 </Link>
@@ -61,7 +56,7 @@ const Footer = () => {
             <h4 className="text-lg font-semibold mb-4">Contáctanos</h4>
             <address className="text-gray-400 not-italic">
               <p className="mb-2">Caracas, Venezuela</p>
-              <p className="mb-2">Email: info@careerlaunchpad.com</p>
+              <p className="mb-2">Email: info@skillea.com</p>
               <p>Teléfono: +58 123 456 789</p>
             </address>
           </div>

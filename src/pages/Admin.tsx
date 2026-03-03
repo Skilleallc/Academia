@@ -5,10 +5,11 @@ import { useAuth } from "@/context/AuthContext";
 
 import AdminTabs, { 
   DashboardTabContent, 
-  RecruitmentTabContent,
+  CoachingTabContent,
   TrainingTabContent,
   AcademiaTabContent,
   VideosTabContent,
+  PricingTabContent,
   AccountTabContent
 } from "@/components/admin/AdminTabs";
 import AdminVideoManager from "@/components/admin/AdminVideoManager";
@@ -18,6 +19,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from "@/components/ui/select";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { 
   Table,
   TableBody,
@@ -31,7 +41,7 @@ const Admin = () => {
   const { isAuthenticated, isAdmin } = useAuth();
   
   const [stats] = useState({
-    recruitment: {
+    coaching: {
       views: 1245,
       applications: 89,
       conversions: 32,
@@ -63,6 +73,30 @@ const Admin = () => {
     }
   });
 
+  const pricingPlans = [
+    {
+      name: "Starter",
+      price: "$19",
+      cadence: "mensual",
+      description: "Ideal para comenzar con coaching y recursos base.",
+      features: ["Acceso a cursos introductorios", "1 sesión grupal/mes", "Soporte por correo"]
+    },
+    {
+      name: "Pro",
+      price: "$49",
+      cadence: "mensual",
+      description: "Para profesionales que buscan avanzar rápido.",
+      features: ["Todas las rutas de Academia", "2 sesiones 1:1/mes", "Feedback de CV"]
+    },
+    {
+      name: "Executive",
+      price: "$99",
+      cadence: "mensual",
+      description: "Experiencia premium con acompañamiento dedicado.",
+      features: ["Coaching semanal", "Mentoría estratégica", "Acceso prioritario a eventos"]
+    }
+  ];
+
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
   }
@@ -77,57 +111,57 @@ const Admin = () => {
         <DashboardStats stats={stats} />
       </DashboardTabContent>
       
-      <RecruitmentTabContent>
-        <TabContentCard title="Gestionar Servicios de Reclutamiento">
+      <CoachingTabContent>
+        <TabContentCard title="Gestionar Servicios de Coaching">
           <div className="space-y-6">
             <div className="grid gap-4">
               <div className="space-y-2">
-                <Label>Título de la oferta</Label>
-                <Input placeholder="Ej: Especialista en desarrollo frontend" />
+                <Label>Título del programa</Label>
+                <Input placeholder="Ej: Coaching para transición de carrera" />
               </div>
               
               <div className="space-y-2">
                 <Label>Descripción</Label>
-                <Textarea placeholder="Descripción detallada del puesto..." className="min-h-[120px]" />
+                <Textarea placeholder="Descripción detallada del programa..." className="min-h-[120px]" />
               </div>
               
               <div className="space-y-2">
-                <Label>Requerimientos</Label>
-                <Textarea placeholder="Experiencia, habilidades requeridas..." className="min-h-[120px]" />
+                <Label>Resultados esperados</Label>
+                <Textarea placeholder="Metas, entregables y enfoque..." className="min-h-[120px]" />
               </div>
               
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>Ubicación</Label>
-                  <Input placeholder="Ej: Ciudad, País o Remoto" />
+                  <Label>Modalidad</Label>
+                  <Input placeholder="Ej: Virtual, Presencial, Híbrido" />
                 </div>
                 <div className="space-y-2">
-                  <Label>Tipo de Contrato</Label>
-                  <Input placeholder="Ej: Tiempo completo, Medio tiempo" />
+                  <Label>Duración</Label>
+                  <Input placeholder="Ej: 6 semanas" />
                 </div>
               </div>
               
               <div className="flex justify-end">
-                <Button>Publicar Oferta</Button>
+                <Button>Publicar Programa</Button>
               </div>
             </div>
             
             <div className="mt-8">
-              <h3 className="text-lg font-medium mb-4">Ofertas Activas</h3>
+              <h3 className="text-lg font-medium mb-4">Programas Activos</h3>
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Título</TableHead>
-                    <TableHead>Ubicación</TableHead>
-                    <TableHead>Aplicaciones</TableHead>
+                    <TableHead>Programa</TableHead>
+                    <TableHead>Modalidad</TableHead>
+                    <TableHead>Sesiones</TableHead>
                     <TableHead>Estado</TableHead>
                     <TableHead>Acciones</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   <TableRow>
-                    <TableCell className="font-medium">Desarrollador Full Stack</TableCell>
-                    <TableCell>Ciudad de México</TableCell>
+                    <TableCell className="font-medium">Coaching Ejecutivo</TableCell>
+                    <TableCell>Virtual</TableCell>
                     <TableCell>12</TableCell>
                     <TableCell>
                       <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
@@ -146,7 +180,7 @@ const Admin = () => {
             </div>
           </div>
         </TabContentCard>
-      </RecruitmentTabContent>
+      </CoachingTabContent>
       
       <TrainingTabContent>
         <TabContentCard title="Gestionar Servicios de Formación">
@@ -190,6 +224,36 @@ const Admin = () => {
       <VideosTabContent>
         <AdminVideoManager />
       </VideosTabContent>
+
+      <PricingTabContent>
+        <TabContentCard title="Planes y Costos">
+          <div className="grid gap-6 md:grid-cols-3">
+            {pricingPlans.map((plan) => (
+              <Card key={plan.name} className="shadow-soft border border-slate-100">
+                <CardHeader>
+                  <CardTitle className="text-xl">{plan.name}</CardTitle>
+                  <p className="text-3xl font-bold text-primary">
+                    {plan.price}
+                    <span className="text-base font-medium text-slate-500">/{plan.cadence}</span>
+                  </p>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-slate-600">{plan.description}</p>
+                  <ul className="space-y-2 text-sm text-slate-600">
+                    {plan.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-2">
+                        <span className="mt-1 h-2 w-2 rounded-full bg-primary/70" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Button variant="outline" className="w-full">Editar plan</Button>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </TabContentCard>
+      </PricingTabContent>
       
       <AccountTabContent>
         <TabContentCard title="Configuración de Cuenta">
@@ -217,6 +281,86 @@ const Admin = () => {
             <div className="space-y-2">
               <Label>Rol</Label>
               <Input defaultValue="Administrador" disabled />
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2">
+              <div className="space-y-2">
+                <Label>Idioma</Label>
+                <Select defaultValue="es">
+                  <SelectTrigger>
+                    <SelectValue placeholder="Selecciona un idioma" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="es">Español</SelectItem>
+                    <SelectItem value="en">English</SelectItem>
+                    <SelectItem value="pt">Português</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label>Zona Horaria</Label>
+                <Select defaultValue="america-caracas">
+                  <SelectTrigger>
+                    <SelectValue placeholder="Selecciona una zona horaria" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="america-caracas">América/Caracas</SelectItem>
+                    <SelectItem value="america-bogota">América/Bogotá</SelectItem>
+                    <SelectItem value="america-mexico">América/Ciudad de México</SelectItem>
+                    <SelectItem value="europe-madrid">Europa/Madrid</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              <Label>Preferencias estándar</Label>
+              <div className="flex items-center justify-between gap-4 rounded-lg border border-slate-200 p-4">
+                <div>
+                  <p className="font-medium text-slate-800">Notificaciones por correo</p>
+                  <p className="text-sm text-slate-600">Recibe novedades y recordatorios importantes.</p>
+                </div>
+                <Switch defaultChecked />
+              </div>
+              <div className="flex items-center justify-between gap-4 rounded-lg border border-slate-200 p-4">
+                <div>
+                  <p className="font-medium text-slate-800">Resumen semanal</p>
+                  <p className="text-sm text-slate-600">Un resumen con métricas y avances clave.</p>
+                </div>
+                <Switch defaultChecked />
+              </div>
+              <div className="flex items-center justify-between gap-4 rounded-lg border border-slate-200 p-4">
+                <div>
+                  <p className="font-medium text-slate-800">Modo oscuro</p>
+                  <p className="text-sm text-slate-600">Activa la interfaz en tonos oscuros.</p>
+                </div>
+                <Switch />
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              <Label>Manejar suscripción</Label>
+              <div className="rounded-lg border border-slate-200 p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <p className="text-sm text-slate-500">Plan actual</p>
+                    <p className="text-lg font-semibold text-slate-800">Pro</p>
+                  </div>
+                  <div>
+                    <p className="text-sm text-slate-500">Fecha de corte</p>
+                    <p className="text-lg font-semibold text-slate-800">15 de marzo, 2025</p>
+                  </div>
+                  <div>
+                    <p className="text-sm text-slate-500">Próximo cobro</p>
+                    <p className="text-lg font-semibold text-slate-800">$49</p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  <Button>Mejorar plan</Button>
+                  <Button variant="outline">Ver historial</Button>
+                  <Button variant="destructive">Cancelar suscripción</Button>
+                </div>
+              </div>
             </div>
             
             <div className="flex justify-end">
