@@ -183,6 +183,27 @@ const createNodes = (): SkillNode[] =>
     })),
   );
 
+const STATUS_VALUES: NodeStatus[] = ["locked", "available", "completed"];
+
+const hydrateStoredNodes = (stored: unknown): SkillNode[] => {
+  const baseNodes = createNodes();
+  if (!Array.isArray(stored)) return baseNodes;
+
+  const statusById = new Map<string, NodeStatus>();
+  for (const rawNode of stored) {
+    if (!rawNode || typeof rawNode !== "object") continue;
+    const candidate = rawNode as Partial<SkillNode>;
+    if (!candidate.id || typeof candidate.id !== "string") continue;
+    if (!candidate.status || !STATUS_VALUES.includes(candidate.status)) continue;
+    statusById.set(candidate.id, candidate.status);
+  }
+
+  return baseNodes.map((node) => ({
+    ...node,
+    status: statusById.get(node.id) ?? node.status,
+  }));
+};
+
 const LINKS: LinkPath[] = BRANCHES.flatMap((branch) =>
   PATH_COORDS[branch].slice(0, -1).map((_, idx) => ({ from: `${branch}-v${idx + 1}`, to: `${branch}-v${idx + 2}`, branch })),
 );
@@ -217,9 +238,10 @@ const StudyCatalog = () => {
   const [nodes, setNodes] = useState<SkillNode[]>(() => {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return createNodes();
+
     try {
-      const parsed = JSON.parse(raw) as SkillNode[];
-      return parsed.length ? parsed : createNodes();
+      const parsed = JSON.parse(raw) as unknown;
+      return hydrateStoredNodes(parsed);
     } catch {
       return createNodes();
     }
