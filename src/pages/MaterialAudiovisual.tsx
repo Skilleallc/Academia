@@ -17,18 +17,18 @@ const MaterialAudiovisualPage = () => {
       
       <Hero
         title="Material Audiovisual"
-        subtitle="Accede a nuestra biblioteca de videos formativos para mejorar tus habilidades y prepararte para entrevistas de trabajo."
+        subtitle="Accede a nuestra biblioteca de playbooks, plantillas y ejercicios guiados para fortalecer habilidades profesionales con práctica real."
         ctaLink={isAuthenticated ? "/training-materials" : "/login"}
-        ctaText={isAuthenticated ? "Acceder a los videos" : "Iniciar sesión para acceder"}
+        ctaText={isAuthenticated ? "Acceder al toolkit" : "Iniciar sesión para acceder"}
         bgClass="bg-gradient-to-r from-indigo-50 to-purple-50"
       />
       
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Aprende a Tu Propio Ritmo</h2>
+            <h2 className="text-3xl font-bold mb-4">Entrena con Misiones Aplicadas</h2>
             <p className="text-gray-700 max-w-3xl mx-auto">
-              Nuestra biblioteca de material audiovisual te ofrece contenido de alta calidad para que puedas aprender a tu ritmo y mejorar tus habilidades profesionales.
+              Nuestra biblioteca práctica te ayuda a ejecutar tareas reales con guías accionables, en lugar de consumir clases en formato académico tradicional.
             </p>
           </div>
           
@@ -40,16 +40,16 @@ const MaterialAudiovisualPage = () => {
                 </div>
                 <CardTitle>Material Gratuito</CardTitle>
                 <CardDescription>
-                  Videos introductorios a los que puedes acceder sin costo
+                  Recursos base para empezar sin costo
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <p className="text-gray-700 mb-6">
-                  Comienza tu formación con nuestros videos introductorios sobre preparación para entrevistas, creación de CV y más.
+                  Empieza con plantillas de diagnóstico, ejercicios de enfoque y rutinas tácticas para avanzar desde el primer día.
                 </p>
                 <Button asChild variant="outline" className="w-full">
                   <Link to="/training-materials">
-                    Explorar Material Gratuito
+                    Explorar recursos base
                   </Link>
                 </Button>
               </CardContent>
@@ -62,12 +62,12 @@ const MaterialAudiovisualPage = () => {
                 </div>
                 <CardTitle>Material Premium</CardTitle>
                 <CardDescription>
-                  Acceso completo a todo nuestro material formativo
+                  Acceso completo a playbooks y simulaciones
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <p className="text-gray-700 mb-6">
-                  Desbloquea acceso completo a nuestra biblioteca premium con contenido avanzado, ejercicios prácticos y recursos descargables.
+                  Desbloquea casos guiados, tableros de seguimiento, simulaciones de retos y recursos descargables para ejecución semanal.
                 </p>
                 <Button asChild className="w-full">
                   <Link to="/checkout">
@@ -84,12 +84,12 @@ const MaterialAudiovisualPage = () => {
                 </div>
                 <CardTitle>Formación Personalizada</CardTitle>
                 <CardDescription>
-                  Entrenamiento individual con expertos
+                  Acompañamiento personalizado
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <p className="text-gray-700 mb-6">
-                  Complementa tu aprendizaje con sesiones personalizadas con nuestros formadores para resolver dudas específicas.
+                  Complementa tu progreso con sesiones 1:1 para revisar evidencia, resolver bloqueos y redefinir tu plan de acción.
                 </p>
                 <Button asChild variant="outline" className="w-full">
                   <Link to="/contact">
@@ -106,9 +106,9 @@ const MaterialAudiovisualPage = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl font-bold mb-6">Por Qué Nuestros Videos Son Efectivos</h2>
+              <h2 className="text-3xl font-bold mb-6">Por Qué Nuestro Sistema Práctico Funciona</h2>
               <p className="text-gray-700 mb-6">
-                Nuestro material audiovisual está diseñado por profesionales con años de experiencia en reclutamiento y formación, ofreciendo insights prácticos y consejos aplicables inmediatamente.
+                Nuestro toolkit fue diseñado por coaches y líderes de producto para transformar teoría en ejecución con resultados visibles semana a semana.
               </p>
               <div className="space-y-4 mb-8">
                 <div className="flex items-start gap-3">
@@ -117,7 +117,7 @@ const MaterialAudiovisualPage = () => {
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
                   </div>
-                  <p className="text-gray-700">Contenido estructurado por niveles de dificultad</p>
+                  <p className="text-gray-700">Rutas estructuradas por nivel y objetivo</p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="bg-primary/10 rounded-full p-1 mt-1">
@@ -133,14 +133,14 @@ const MaterialAudiovisualPage = () => {
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
                   </div>
-                  <p className="text-gray-700">Acceso ilimitado para revisar el contenido cuantas veces necesites</p>
+                  <p className="text-gray-700">Plantillas reutilizables para ciclos continuos de mejora</p>
                 </div>
               </div>
             </div>
             <div>
               <img 
                 src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" 
-                alt="Material audiovisual" 
+                alt="Toolkit de aprendizaje aplicado" 
                 className="rounded-lg shadow-lg w-full h-auto object-cover"
               />
             </div>
@@ -150,13 +150,13 @@ const MaterialAudiovisualPage = () => {
       
       <section className="py-16 bg-primary">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">¿Listo para Comenzar a Aprender?</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">¿Listo para Empezar a Ejecutar?</h2>
           <p className="text-lg text-white/90 max-w-3xl mx-auto mb-10">
-            Accede ahora a nuestra biblioteca de videos formativos y mejora tus habilidades profesionales.
+            Accede ahora al toolkit de misiones aplicadas y convierte el aprendizaje en resultados concretos.
           </p>
           <Button asChild size="lg" variant="secondary">
             <Link to={isAuthenticated ? "/training-materials" : "/login"}>
-              {isAuthenticated ? "Ver Videos" : "Iniciar Sesión"}
+              {isAuthenticated ? "Entrar al toolkit" : "Iniciar Sesión"}
             </Link>
           </Button>
         </div>
