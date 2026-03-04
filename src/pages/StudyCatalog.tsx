@@ -9,7 +9,7 @@ import Footer from "@/components/Footer";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
 
-// --- CONFIGURACIÓN DE RUTAS ---
+// --- CONFIGURACIÓN TÉCNICA ---
 type NodeStatus = "locked" | "available" | "completed";
 type BranchKey = "hunter" | "mindset" | "architect" | "connector";
 
@@ -23,70 +23,73 @@ const BRANCH_META: Record<BranchKey, { name: string; label: string; glow: string
   connector: { name: "NOMAD", label: "HR & Engagement", glow: "#10b981", icon: Globe },
 };
 
-// --- COMPONENTE PRINCIPAL ---
+// Coordenadas fijas para que los nodos no desaparezcan
+const PATH_COORDS: Record<BranchKey, Array<{ x: number; y: number }>> = {
+  hunter: [{ x: -300, y: 0 }, { x: -200, y: -50 }, { x: -100, y: -20 }, { x: 0, y: -80 }, { x: 120, y: -30 }, { x: 250, y: 0 }, { x: 400, y: 20 }],
+  mindset: [{ x: 0, y: -300 }, { x: 50, y: -200 }, { x: -30, y: -100 }, { x: 70, y: 0 }, { x: -20, y: 120 }, { x: 40, y: 250 }, { x: 0, y: 400 }],
+  architect: [{ x: 300, y: 0 }, { x: 200, y: 50 }, { x: 100, y: 20 }, { x: 0, y: 80 }, { x: -120, y: 30 }, { x: -250, y: 0 }, { x: -400, y: -20 }],
+  connector: [{ x: 0, y: 300 }, { x: -50, y: 200 }, { x: 30, y: 100 }, { x: -70, y: 0 }, { x: 20, y: -120 }, { x: -40, y: -250 }, { x: 0, y: -400 }],
+};
+
 const StudyCatalog = () => {
   const { isAuthenticated } = useAuth();
   
-  // Estado de los nodos (Recuperado de tu lógica anterior)
+  // 1. Generación de datos iniciales para que siempre haya nodos
   const [nodes, setNodes] = useState(() => {
     const raw = localStorage.getItem(STORAGE_KEY);
-    // Aquí asumo que tienes tu función createNodes() o similar para los datos iniciales
-    return raw ? JSON.parse(raw) : []; 
+    if (raw) return JSON.parse(raw);
+
+    return BRANCHES.flatMap((branch) => 
+      PATH_COORDS[branch].map((pt, i) => ({
+        id: `${branch}-${i}`,
+        branch,
+        x: pt.x,
+        y: pt.y,
+        status: i === 0 ? "available" : "locked",
+        kind: i === 6 ? "boss" : "mission",
+        icon: i === 6 ? Skull : [Globe, Layers, Coins, Heart, PlayCircle, Target][i % 6]
+      }))
+    );
   });
 
   const [selectedPath, setSelectedPath] = useState<BranchKey>("hunter");
-  const [zoom, setZoom] = useState(0.8);
+  const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const dragStart = useRef({ x: 0, y: 0 });
 
-  // Sincronización con LocalStorage
   useEffect(() => {
-    if (nodes.length > 0) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(nodes));
-    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(nodes));
   }, [nodes]);
 
-  // Filtrado de nodos y conexiones para la vista PoE
   const activeNodes = useMemo(() => nodes.filter((n: any) => n.branch === selectedPath), [nodes, selectedPath]);
 
   if (!isAuthenticated) return <Navigate to="/login" replace />;
 
   return (
     <div className="min-h-screen bg-[#050505] text-slate-100 flex flex-col font-sans overflow-hidden">
-      {/* Estilos PoE Custom */}
       <style>{`
-        .poe-bg {
+        .poe-container {
           background-color: #050505;
-          background-image: 
-            radial-gradient(circle at 2px 2px, rgba(255,255,255,0.03) 1px, transparent 0);
-          background-size: 32px 32px;
+          background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+          background-size: 40px 40px;
         }
-        .node-glow {
-          filter: drop-shadow(0 0 12px var(--glow-color));
-        }
-        .connection-line {
-          stroke-dasharray: 1000;
-          stroke-dashoffset: 1000;
-          animation: draw 2s forwards ease-in-out;
-        }
-        @keyframes draw { to { stroke-dashoffset: 0; } }
+        .node-active-glow { filter: drop-shadow(0 0 15px var(--glow)); }
+        .poe-card { background: rgba(10, 10, 10, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
       `}</style>
 
       <Navbar />
 
-      <main className="flex-1 flex flex-col p-6 relative">
-        {/* ENCABEZADO: Título a la izquierda, Selector a la derecha (Imagen 1 & 3) */}
-        <div className="flex justify-between items-start mb-6 z-10">
-          <div>
-            <h1 className="text-4xl font-black tracking-tighter text-white uppercase">Árbol de Progreso</h1>
-            <p className="text-slate-500 text-[10px] tracking-[0.4em] font-bold mt-1">
-              PROGRESS HEATMAP • GLOBAL NETWORK
-            </p>
+      <main className="flex-1 flex flex-col p-8 relative">
+        {/* ENCABEZADO: Título y Selector de Paths (Recuperado de Imagen 1) */}
+        <div className="flex flex-col md:flex-row justify-between items-center mb-10 z-20 gap-6">
+          <div className="text-center md:text-left">
+            <h1 className="text-5xl font-black tracking-tighter text-white uppercase italic">Árbol de Progreso</h1>
+            <p className="text-amber-500/60 text-[10px] tracking-[0.5em] font-bold mt-2">SKILL TREE • SEASON 2026</p>
           </div>
 
-          {/* Selector de Rutas - Posicionado según imagen_d88b06.png */}
-          <div className="flex bg-black/40 backdrop-blur-md p-1.5 rounded-xl border border-white/10 shadow-2xl">
+          {/* Selector de Ruta Superior */}
+          <div className="poe-card p-1.5 rounded-2xl flex shadow-2xl">
             {BRANCHES.map((branch) => {
               const Icon = BRANCH_META[branch].icon;
               const isActive = selectedPath === branch;
@@ -94,12 +97,12 @@ const StudyCatalog = () => {
                 <button
                   key={branch}
                   onClick={() => setSelectedPath(branch)}
-                  className={`flex flex-col items-center justify-center w-20 py-2 rounded-lg transition-all duration-300 ${
-                    isActive ? 'bg-white/10 ring-1 ring-white/20 shadow-inner' : 'opacity-30 hover:opacity-100'
+                  className={`flex flex-col items-center justify-center w-24 py-3 rounded-xl transition-all duration-300 ${
+                    isActive ? 'bg-white/10 ring-1 ring-white/20' : 'opacity-30 hover:opacity-100'
                   }`}
                 >
-                  <Icon size={18} style={{ color: BRANCH_META[branch].glow }} className={isActive ? 'node-glow' : ''} />
-                  <span className="text-[9px] font-black tracking-widest mt-1" style={{ color: isActive ? '#fff' : BRANCH_META[branch].glow }}>
+                  <Icon size={22} style={{ color: BRANCH_META[branch].glow }} />
+                  <span className="text-[10px] font-black tracking-widest mt-1.5 uppercase" style={{ color: isActive ? '#fff' : BRANCH_META[branch].glow }}>
                     {BRANCH_META[branch].name}
                   </span>
                 </button>
@@ -108,81 +111,72 @@ const StudyCatalog = () => {
           </div>
         </div>
 
-        {/* ÁREA DEL MAPA (Estética PoE) */}
+        {/* CONTENEDOR DEL MAPA TIPO PATH OF EXILE */}
         <div 
-          className="flex-1 poe-bg rounded-[2.5rem] border border-white/5 relative overflow-hidden shadow-[inset_0_0_150px_rgba(0,0,0,0.9)]"
-          onMouseDown={(e) => { 
-            setIsDragging(true); 
-            dragStart.current = { x: e.clientX - pan.x, y: e.clientY - pan.y }; 
-          }}
-          onMouseMove={(e) => { 
-            if (isDragging) setPan({ x: e.clientX - dragStart.current.x, y: e.clientY - dragStart.current.y }); 
-          }}
+          className="flex-1 poe-container rounded-[3rem] border border-white/5 relative overflow-hidden shadow-[inset_0_0_120px_rgba(0,0,0,1)]"
+          onMouseDown={(e) => { setIsDragging(true); dragStart.current = { x: e.clientX - pan.x, y: e.clientY - pan.y }; }}
+          onMouseMove={(e) => { if(isDragging) setPan({ x: e.clientX - dragStart.current.x, y: e.clientY - dragStart.current.y }); }}
           onMouseUp={() => setIsDragging(false)}
-          onMouseLeave={() => setIsDragging(false)}
         >
-          {/* Controles de navegación */}
-          <div className="absolute left-6 top-6 flex flex-col gap-2 z-20">
-             <button onClick={() => setZoom(z => Math.min(2, z + 0.1))} className="w-9 h-9 bg-black/80 border border-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition"><ZoomIn size={16}/></button>
-             <button onClick={() => setZoom(z => Math.max(0.3, z - 0.1))} className="w-9 h-9 bg-black/80 border border-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition"><ZoomOut size={16}/></button>
-             <button onClick={() => { setPan({x:0, y:0}); setZoom(0.8); }} className="w-9 h-9 bg-black/80 border border-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition"><MapIcon size={16}/></button>
+          {/* Zoom Controls */}
+          <div className="absolute right-10 bottom-10 flex flex-col gap-3 z-30">
+             <button onClick={() => setZoom(z => Math.min(2, z + 0.2))} className="w-12 h-12 poe-card rounded-full flex items-center justify-center hover:bg-white/10 transition shadow-xl"><ZoomIn size={20}/></button>
+             <button onClick={() => setZoom(z => Math.max(0.4, z - 0.2))} className="w-12 h-12 poe-card rounded-full flex items-center justify-center hover:bg-white/10 transition shadow-xl"><ZoomOut size={20}/></button>
           </div>
 
-          {/* Lienzo de Nodos */}
+          {/* Map Content */}
           <div 
-            className="w-full h-full"
+            className="w-full h-full flex items-center justify-center"
             style={{ 
               transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
-              transition: isDragging ? 'none' : 'transform 0.15s ease-out',
-              transformOrigin: 'center'
+              transition: isDragging ? 'none' : 'transform 0.2s cubic-bezier(0.2, 0, 0.2, 1)'
             }}
           >
-            <div className="relative w-full h-full flex items-center justify-center">
-              
-              {/* Texto de Fondo Dinámico */}
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <span className="text-white/[0.02] text-[15vw] font-black uppercase tracking-[0.2em]">
-                  {selectedPath}
-                </span>
+            <div className="relative">
+              {/* Marca de agua de fondo */}
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03] select-none">
+                <span className="text-[300px] font-black uppercase tracking-tighter">{selectedPath}</span>
               </div>
 
-              {/* Renderizado de Nodos y Conexiones */}
-              <svg className="absolute inset-0 w-full h-full overflow-visible pointer-events-none">
-                <defs>
-                  <filter id="poe-glow">
-                    <feGaussianBlur stdDeviation="3" result="blur" />
-                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                  </filter>
-                </defs>
-                {/* Aquí se dibujan las líneas de conexión (Lógica de tu código anterior) */}
-              </svg>
+              {/* Render de Nodos */}
+              {activeNodes.map((node: any) => {
+                const Icon = node.icon;
+                const isBoss = node.kind === "boss";
+                const isCompleted = node.status === "completed";
+                const isLocked = node.status === "locked";
 
-              {/* Mapeo Real de Nodos */}
-              <div className="relative">
-                {activeNodes.map((node: any) => {
-                  const Icon = node.icon;
-                  return (
+                return (
+                  <div
+                    key={node.id}
+                    className="absolute -translate-x-1/2 -translate-y-1/2"
+                    style={{ left: node.x, top: node.y }}
+                  >
                     <button
-                      key={node.id}
-                      className={`absolute -translate-x-1/2 -translate-y-1/2 transition-all duration-500 rounded-full border-2 flex items-center justify-center
-                        ${node.status === 'locked' ? 'opacity-20 grayscale' : 'hover:scale-110 cursor-pointer shadow-lg'}
+                      className={`
+                        relative flex items-center justify-center rounded-full border-2 transition-all duration-500
+                        ${isLocked ? 'grayscale opacity-30 border-white/10' : 'node-active-glow hover:scale-125'}
                       `}
-                      style={{
-                        left: node.x, 
-                        top: node.y,
-                        width: node.kind === 'boss' ? 50 : 35,
-                        height: node.kind === 'boss' ? 50 : 35,
-                        borderColor: BRANCH_META[selectedPath].glow,
-                        backgroundColor: node.status === 'completed' ? BRANCH_META[selectedPath].glow : '#0a0a0a',
-                        boxShadow: node.status !== 'locked' ? `0 0 20px ${BRANCH_META[selectedPath].glow}40` : 'none'
+                      style={{ 
+                        width: isBoss ? 64 : 42, 
+                        height: isBoss ? 64 : 42,
+                        backgroundColor: isCompleted ? BRANCH_META[selectedPath].glow : '#0a0a0a',
+                        borderColor: isLocked ? 'rgba(255,255,255,0.1)' : BRANCH_META[selectedPath].glow,
+                        ['--glow' as any]: BRANCH_META[selectedPath].glow
                       }}
                     >
-                      <Icon size={node.kind === 'boss' ? 24 : 16} color={node.status === 'completed' ? '#000' : '#fff'} />
+                      <Icon size={isBoss ? 30 : 18} color={isCompleted ? '#000' : '#fff'} />
+                      
+                      {/* Aura para Bosses */}
+                      {isBoss && !isLocked && (
+                        <div className="absolute inset-[-8px] border border-white/10 rounded-full animate-pulse" />
+                      )}
                     </button>
-                  );
-                })}
-              </div>
-
+                    <p className="absolute top-full mt-2 left-1/2 -translate-x-1/2 text-[9px] font-bold tracking-widest text-white/40 whitespace-nowrap uppercase">
+                      {isBoss ? 'Final Boss' : `Misión ${node.id.split('-')[1]}`}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
