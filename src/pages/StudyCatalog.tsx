@@ -631,6 +631,146 @@ const StudyCatalog = () => {
         </div>
       )}
 
+        {/* PANEL HUD DERECHO */}
+        <aside className="w-[420px] hud-panel flex flex-col p-10 z-30">
+          <div className="flex-1 space-y-10">
+            {currentInfo ? (
+              <div className="animate-in fade-in slide-in-from-right-8 duration-500">
+                <div className="flex items-center gap-4 mb-8">
+                  <div className="p-4 rounded-2xl bg-white/5 border border-white/10" style={{ color: BRANCH_META[currentInfo.branch].glow }}>
+                    {(() => { const Ico = BRANCH_META[currentInfo.branch].icon; return <Ico size={28} /> })()}
+                  </div>
+                  <div>
+                    <h3 className="text-[10px] font-black tracking-[0.4em] text-white/30 uppercase">Protocolo {currentInfo.branch}</h3>
+                    <h2 className="text-3xl font-black text-white italic tracking-tighter uppercase">{currentInfo.title}</h2>
+                  </div>
+                </div>
+
+                <div className="space-y-8">
+                  <section className="relative">
+                    <h4 className="flex items-center gap-2 text-[11px] font-bold text-amber-500 tracking-[0.2em] uppercase mb-3">
+                      <Info size={14}/> Datos de Misión
+                    </h4>
+                    <p className="text-slate-300 text-sm leading-relaxed border-l-2 border-amber-500/30 pl-5 italic">
+                      "{currentInfo.description}"
+                    </p>
+                  </section>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="bg-white/5 p-4 rounded-2xl border border-white/5">
+                      <div className="flex items-center gap-2 text-[10px] font-bold text-slate-500 uppercase mb-1"><Clock size={12}/> Duración</div>
+                      <p className="text-lg font-black text-white">{currentInfo.duration}</p>
+                    </div>
+                    <div className="bg-white/5 p-4 rounded-2xl border border-white/5">
+                      <div className="flex items-center gap-2 text-[10px] font-bold text-slate-500 uppercase mb-1"><Flame size={12}/> Dificultad</div>
+                      <p className="text-lg font-black text-white uppercase">{currentInfo.difficulty}</p>
+                    </div>
+                  </div>
+
+                  <section className="bg-white/5 p-5 rounded-2xl border border-white/5">
+                    <h4 className="text-[10px] font-bold text-white/50 tracking-widest uppercase mb-3 flex items-center gap-2">
+                      <Zap size={13} className="text-yellow-500"/> Efectos de Rama
+                    </h4>
+                    <p className="text-[11px] text-slate-400 leading-relaxed font-medium">
+                      {BRANCH_META[currentInfo.branch].lore}
+                    </p>
+                  </section>
+
+                  <div className="pt-2">
+                    <div className="flex justify-between text-[10px] font-black mb-2 uppercase tracking-widest">
+                      <span className="text-slate-500">Estado de Acceso</span>
+                      <span style={{ color: currentInfo.status === 'locked' ? '#ef4444' : BRANCH_META[currentInfo.branch].glow }}>
+                        {currentInfo.status === 'locked' ? 'Bloqueado por Red' : 'Sincronizado'}
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+                      <div className="h-full transition-all duration-700" 
+                        style={{ 
+                          width: currentInfo.status === 'completed' ? '100%' : currentInfo.status === 'available' ? '50%' : '5%',
+                          backgroundColor: currentInfo.status === 'locked' ? '#ef4444' : BRANCH_META[currentInfo.branch].glow 
+                        }} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="h-full flex flex-col">
+                <div className="mb-12">
+                  <h2 className="text-4xl font-black italic mb-3 tracking-tighter">ESTADO GLOBAL</h2>
+                  <p className="text-[11px] text-slate-500 font-bold tracking-[0.4em] uppercase">Visualización de Dominio</p>
+                </div>
+                
+                <div className="space-y-5">
+                  <div className="p-8 rounded-[2.5rem] bg-white/5 border border-white/5 flex items-center gap-8 shadow-2xl">
+                    <div className="h-16 w-16 rounded-2xl bg-amber-500/10 flex items-center justify-center text-amber-500">
+                      <BarChart3 size={32} />
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Total Nodos</p>
+                      <p className="text-4xl font-black">{completedCount} <span className="text-base text-slate-600">/ 25</span></p>
+                    </div>
+                  </div>
+
+                  <div className="p-8 rounded-[2.5rem] bg-white/5 border border-white/5">
+                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-6">Progresión por Rama</p>
+                    <div className="space-y-6">
+                      {BRANCHES.map(b => {
+                        const branchCompleted = nodes.filter(n => n.branch === b && n.status === 'completed').length;
+                        const percentage = Math.round((branchCompleted / 6) * 100);
+                        return (
+                          <div key={b} className="group">
+                            <div className="flex justify-between items-end mb-2">
+                              <span className="text-[11px] font-black text-slate-400 group-hover:text-white transition-colors uppercase tracking-widest">{BRANCH_META[b].name}</span>
+                              <span className="text-[11px] font-black" style={{ color: BRANCH_META[b].glow }}>{percentage}%</span>
+                            </div>
+                            <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+                              <div className="h-full transition-all duration-1000" style={{ width: `${percentage}%`, backgroundColor: BRANCH_META[b].glow }} />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-auto p-8 bg-amber-500/5 rounded-[2.5rem] border border-amber-500/10">
+                  <p className="text-[11px] font-black text-amber-500 uppercase tracking-[0.3em] mb-3 flex items-center gap-2">
+                    <Zap size={14} /> Transmisión Activa
+                  </p>
+                  <p className="text-xs text-slate-500 leading-relaxed italic">"Pasa el cursor sobre los nodos bloqueados para analizar sus requisitos de acceso y tiempo estimado de conquista."</p>
+                </div>
+              </div>
+            )}
+          </div>
+        </aside>
+      </main>
+
+      {/* MODAL DE CONTENIDO */}
+      {activeNode && activeNode.status !== "locked" && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-black/95 backdrop-blur-3xl">
+          <div className="bg-[#050508] border border-white/10 max-w-6xl w-full rounded-[3.5rem] overflow-hidden shadow-2xl animate-in zoom-in-95">
+            <div className="p-12 border-b border-white/5 flex justify-between items-center bg-white/5">
+              <h2 className="text-5xl font-black italic tracking-tighter text-white uppercase">{activeNode.title}</h2>
+              <button onClick={() => setActiveNode(null)} className="h-14 w-14 flex items-center justify-center hover:bg-white/10 rounded-full transition text-white/50"><X size={32} /></button>
+            </div>
+            <div className="p-12 grid lg:grid-cols-2 gap-16 items-center">
+              <div className="space-y-8">
+                <p className="text-slate-300 text-xl font-medium leading-relaxed italic">"{activeNode.description}"</p>
+                {activeNode.status !== "completed" ? (
+                   <Button className="w-full h-20 rounded-[2rem] font-black text-2xl tracking-tighter shadow-xl hover:scale-[1.02] transition-transform" 
+                     style={{ backgroundColor: BRANCH_META[activeNode.branch].glow, color: '#000' }} 
+                     onClick={() => completeNode(activeNode.id)}>
+                     CONQUISTAR ESTA FASE
+                   </Button>
+                ) : <div className="h-20 flex items-center justify-center bg-green-500/10 text-green-500 rounded-[2rem] font-black uppercase tracking-[0.3em]">Acceso Concedido</div>}
+              </div>
+              <div className="aspect-video bg-black rounded-[3rem] border border-white/10 flex items-center justify-center overflow-hidden shadow-2xl">
+                {activeNode.type === 'video' ? <video src={activeNode.content} controls className="w-full h-full object-cover" /> : <Layers size={80} className="text-white/5" />}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
       <Footer />
     </div>
   );
