@@ -123,6 +123,33 @@ export type Database = {
         }
         Relationships: []
       }
+      dimension_events: {
+        Row: {
+          created_at: string
+          delta: number
+          dimension: string
+          id: string
+          source: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          delta: number
+          dimension: string
+          id?: string
+          source: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          delta?: number
+          dimension?: string
+          id?: string
+          source?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       lessons: {
         Row: {
           content: string | null
@@ -164,45 +191,147 @@ export type Database = {
       profiles: {
         Row: {
           account_type: Database["public"]["Enums"]["account_type"]
+          archetype: string | null
+          behavioral_report_unlocked: boolean
           bio: string | null
           birth_date: string | null
+          chosen_class: string | null
           created_at: string
+          current_phase: number
+          dim_consistency: number
+          dim_execution_capital: number
+          dim_global_fluency: number
+          dim_market_readiness: number
+          dim_ownership: number
+          dim_resilience: number
+          dim_self_knowledge: number
+          dim_specialization_depth: number
+          dim_tc_it_foundations: number
+          dim_tc_stack_relevance: number
+          dim_tc_tool_stack: number
+          dim_technical_capital: number
+          dimensions_updated_at: string | null
           email: string
           github_url: string | null
           id: string
+          last_activity_at: string | null
           linkedin_url: string | null
           location: string | null
           phone: string | null
+          streak_current: number
+          streak_longest: number
+          streak_multiplier: number
+          target_role_id: string | null
+          tc_quiz_completed: boolean
+          tc_quiz_completed_at: string | null
+          tool_proficiency: Json
+          total_xp: number
           updated_at: string
           username: string
         }
         Insert: {
           account_type?: Database["public"]["Enums"]["account_type"]
+          archetype?: string | null
+          behavioral_report_unlocked?: boolean
           bio?: string | null
           birth_date?: string | null
+          chosen_class?: string | null
           created_at?: string
+          current_phase?: number
+          dim_consistency?: number
+          dim_execution_capital?: number
+          dim_global_fluency?: number
+          dim_market_readiness?: number
+          dim_ownership?: number
+          dim_resilience?: number
+          dim_self_knowledge?: number
+          dim_specialization_depth?: number
+          dim_tc_it_foundations?: number
+          dim_tc_stack_relevance?: number
+          dim_tc_tool_stack?: number
+          dim_technical_capital?: number
+          dimensions_updated_at?: string | null
           email: string
           github_url?: string | null
           id: string
+          last_activity_at?: string | null
           linkedin_url?: string | null
           location?: string | null
           phone?: string | null
+          streak_current?: number
+          streak_longest?: number
+          streak_multiplier?: number
+          target_role_id?: string | null
+          tc_quiz_completed?: boolean
+          tc_quiz_completed_at?: string | null
+          tool_proficiency?: Json
+          total_xp?: number
           updated_at?: string
           username: string
         }
         Update: {
           account_type?: Database["public"]["Enums"]["account_type"]
+          archetype?: string | null
+          behavioral_report_unlocked?: boolean
           bio?: string | null
           birth_date?: string | null
+          chosen_class?: string | null
           created_at?: string
+          current_phase?: number
+          dim_consistency?: number
+          dim_execution_capital?: number
+          dim_global_fluency?: number
+          dim_market_readiness?: number
+          dim_ownership?: number
+          dim_resilience?: number
+          dim_self_knowledge?: number
+          dim_specialization_depth?: number
+          dim_tc_it_foundations?: number
+          dim_tc_stack_relevance?: number
+          dim_tc_tool_stack?: number
+          dim_technical_capital?: number
+          dimensions_updated_at?: string | null
           email?: string
           github_url?: string | null
           id?: string
+          last_activity_at?: string | null
           linkedin_url?: string | null
           location?: string | null
           phone?: string | null
+          streak_current?: number
+          streak_longest?: number
+          streak_multiplier?: number
+          target_role_id?: string | null
+          tc_quiz_completed?: boolean
+          tc_quiz_completed_at?: string | null
+          tool_proficiency?: Json
+          total_xp?: number
           updated_at?: string
           username?: string
+        }
+        Relationships: []
+      }
+      role_market_benchmarks: {
+        Row: {
+          created_at: string
+          id: string
+          label: string
+          required_tools: Json
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id: string
+          label: string
+          required_tools: Json
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          label?: string
+          required_tools?: Json
+          updated_at?: string
         }
         Relationships: []
       }
@@ -246,6 +375,111 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      user_boss_progress: {
+        Row: {
+          attempts: number
+          boss_id: string
+          completed: boolean
+          completed_at: string | null
+          created_at: string
+          first_attempt_success: boolean
+          id: string
+          side_quest_completed: boolean
+          updated_at: string
+          user_id: string
+          xp_earned: number
+        }
+        Insert: {
+          attempts?: number
+          boss_id: string
+          completed?: boolean
+          completed_at?: string | null
+          created_at?: string
+          first_attempt_success?: boolean
+          id?: string
+          side_quest_completed?: boolean
+          updated_at?: string
+          user_id: string
+          xp_earned?: number
+        }
+        Update: {
+          attempts?: number
+          boss_id?: string
+          completed?: boolean
+          completed_at?: string | null
+          created_at?: string
+          first_attempt_success?: boolean
+          id?: string
+          side_quest_completed?: boolean
+          updated_at?: string
+          user_id?: string
+          xp_earned?: number
+        }
+        Relationships: []
+      }
+      user_node_progress: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          id: string
+          node_id: string
+          status: string
+          updated_at: string
+          user_id: string
+          xp_earned: number
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          node_id: string
+          status: string
+          updated_at?: string
+          user_id: string
+          xp_earned?: number
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          node_id?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+          xp_earned?: number
+        }
+        Relationships: []
+      }
+      user_phase_progress: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          id: string
+          phase: number
+          unlocked_at: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          phase: number
+          unlocked_at?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          phase?: number
+          unlocked_at?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       user_progress: {
         Row: {
