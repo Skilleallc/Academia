@@ -6,7 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { Book, BookOpen, GraduationCap, School, Users, Play, Clock, CheckCircle } from "lucide-react";
+import { Book, BookOpen, GraduationCap, School, Users, Play, Clock, CheckCircle, Star, Award, Layers } from "lucide-react";
 
 const AcademyPage = () => {
   const programs = [
@@ -17,14 +17,19 @@ const AcademyPage = () => {
       duration: "12 semanas",
       icon: Book,
       isPremium: true,
-      videoCount: 10,
+      moduleCount: 10,
       level: "Intermedio a Avanzado",
+      rating: 4.8,
+      students: "1.2k",
+      instructor: "María Fernanda Ruiz",
+      certificate: "Certificado profesional",
       features: [
         "Vocabulario empresarial y terminología",
         "Correos electrónicos y escritura profesional", 
         "Presentaciones y hablar en público",
         "Habilidades lingüísticas para entrevistas de trabajo"
       ],
+      skills: ["Comunicación ejecutiva", "Business English", "Presentaciones"],
       modules: [
         {
           title: "Fundamentos de Comunicación Empresarial",
@@ -44,6 +49,23 @@ const AcademyPage = () => {
           duration: "50 min",
           lessons: 3
         }
+      ],
+      courses: [
+        {
+          title: "Fundamentos de Business English",
+          weeks: 3,
+          lessons: 12
+        },
+        {
+          title: "Escritura y Comunicación Profesional",
+          weeks: 4,
+          lessons: 14
+        },
+        {
+          title: "Presentaciones y Negotiation Skills",
+          weeks: 5,
+          lessons: 16
+        }
       ]
     },
     {
@@ -53,14 +75,19 @@ const AcademyPage = () => {
       duration: "16 semanas",
       icon: GraduationCap,
       isPremium: true,
-      videoCount: 12,
+      moduleCount: 12,
       level: "Principiante a Intermedio",
+      rating: 4.7,
+      students: "980",
+      instructor: "Carlos Méndez",
+      certificate: "Certificado de habilidades técnicas",
       features: [
         "Fundamentos de programación",
         "Conceptos básicos de análisis de datos",
         "Habilidades de marketing digital",
         "Metodologías de gestión de proyectos"
       ],
+      skills: ["Programación", "Data insights", "Marketing digital"],
       modules: [
         {
           title: "Introducción a la Programación",
@@ -80,6 +107,23 @@ const AcademyPage = () => {
           duration: "60 min",
           lessons: 3
         }
+      ],
+      courses: [
+        {
+          title: "Fundamentos de Programación",
+          weeks: 6,
+          lessons: 18
+        },
+        {
+          title: "Análisis de Datos para Negocios",
+          weeks: 5,
+          lessons: 15
+        },
+        {
+          title: "Marketing Digital y Growth",
+          weeks: 5,
+          lessons: 14
+        }
       ]
     },
     {
@@ -89,14 +133,19 @@ const AcademyPage = () => {
       duration: "8 semanas",
       icon: School,
       isPremium: true,
-      videoCount: 7,
+      moduleCount: 7,
       level: "Todos los niveles",
+      rating: 4.9,
+      students: "760",
+      instructor: "Paula Gómez",
+      certificate: "Certificado de preparación profesional",
       features: [
         "Creación de CV y portafolio",
         "Networking profesional",
         "Planificación de carrera y establecimiento de objetivos",
         "Cultura laboral y etiqueta profesional"
       ],
+      skills: ["Networking", "Marca personal", "Planificación"],
       modules: [
         {
           title: "Construcción de CV Profesional",
@@ -115,6 +164,23 @@ const AcademyPage = () => {
           description: "Herramientas para definir objetivos profesionales y crear un plan de carrera.",
           duration: "50 min",
           lessons: 2
+        }
+      ],
+      courses: [
+        {
+          title: "Marca Personal y CV",
+          weeks: 2,
+          lessons: 6
+        },
+        {
+          title: "Networking y entrevistas",
+          weeks: 3,
+          lessons: 8
+        },
+        {
+          title: "Estrategia de carrera",
+          weeks: 3,
+          lessons: 7
         }
       ]
     },
@@ -210,18 +276,36 @@ const AcademyPage = () => {
                     </div>
                     <CardTitle className="text-2xl">{program.title}</CardTitle>
                     <CardDescription className="mb-4">{program.description}</CardDescription>
-                    <div className="flex gap-6 text-sm text-gray-600 mb-4">
+                    <div className="flex flex-wrap gap-6 text-sm text-gray-600 mb-4">
                       <div className="flex items-center gap-1">
                         <Clock size={16} />
                         <span>{program.duration}</span>
                       </div>
                       <div className="flex items-center gap-1">
                         <Play size={16} />
-                        <span>{program.videoCount} videos</span>
+                        <span>{program.moduleCount} etapas guiadas</span>
                       </div>
                       <div className="flex items-center gap-1">
                         <GraduationCap size={16} />
                         <span>{program.level}</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Star size={16} />
+                        <span>{program.rating}</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Users size={16} />
+                        <span>{program.students} estudiantes</span>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-3 text-sm text-gray-600">
+                      <div className="flex items-center gap-2">
+                        <Award size={16} />
+                        <span>{program.certificate}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <School size={16} />
+                        <span>Instructor: {program.instructor}</span>
                       </div>
                     </div>
                   </CardHeader>
@@ -236,6 +320,43 @@ const AcademyPage = () => {
                           </li>
                         ))}
                       </ul>
+                    </div>
+
+                    <div className="mb-6">
+                      <h4 className="font-semibold mb-3">Habilidades que desarrollarás:</h4>
+                      <div className="flex flex-wrap gap-2">
+                        {program.skills.map((skill) => (
+                          <span
+                            key={skill}
+                            className="bg-slate-100 text-slate-700 text-sm px-3 py-1 rounded-full"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="mb-6">
+                      <h4 className="font-semibold mb-3 flex items-center gap-2">
+                        <Layers className="h-4 w-4 text-primary" />
+                        Rutas del programa por etapas
+                      </h4>
+                      <div className="space-y-3">
+                        {program.courses.map((course, idx) => (
+                          <div key={course.title} className="border rounded-lg p-4 bg-white shadow-soft">
+                            <div className="flex flex-wrap items-center justify-between gap-4">
+                              <div>
+                                <p className="text-sm text-slate-500">Curso {idx + 1}</p>
+                                <h5 className="font-semibold text-lg">{course.title}</h5>
+                              </div>
+                              <div className="flex items-center gap-4 text-sm text-gray-600">
+                                <span>{course.weeks} semanas</span>
+                                <span>{course.lessons} lecciones</span>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
                     </div>
 
                     <div className="mb-6">
