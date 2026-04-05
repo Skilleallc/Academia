@@ -1,434 +1,691 @@
-import { ComponentType, useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Navigate } from "react-router-dom";
-import { 
-  Brain, 
-  Coins, 
-  Cpu, 
-  Diamond, 
-  Globe, 
-  Heart, 
-  Layers, 
-  Lock, 
-  MessageCircle, 
-  PlayCircle, 
-  Skull, 
-  Target, 
-  Users, 
-  ZoomIn, 
-  ZoomOut,
-  Clock,
-  Flame,
-  Zap,
-  Info,
-  X,
-  BarChart3
-} from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import { useAuth } from "@/context/AuthContext";
+import { supabase } from "@/integrations/supabase/client";
+import {
+  ALL_NODES, NODE_MAP, ALL_PATHS, PATH_MAP, PHASES, PHASE_COLORS, PATH_COLORS,
+  DIMENSION_META, DIMENSION_MAP, SYNERGY_BONUSES, SAGE_PASSIVE_NODE,
+  TreeNode, NodeStatus, PhaseKey, PathId, ClassChoice,
+} from "@/data/careerTreeData";
+import { onNodeCompleted, onBossCompleted, onBossFailed, onSideQuestCompleted, onSessionStarted } from "@/services/dimensionScoreService";
+import Navbar from "@/components/Navbar";
+import { Lock, X, ChevronRight, ZoomIn, ZoomOut, Crosshair, Flame, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-type NodeStatus = "locked" | "available" | "completed";
-type NodeKind = "mission" | "boss";
-type BranchKey = "hunter" | "mindset" | "architect" | "connector";
-
-type SkillNode = {
-  id: string;
-  title: string;
-  videoNumber: number;
-  description: string;
-  hint: string;
-  branch: BranchKey;
-  kind: NodeKind;
-  icon: ComponentType<{ className?: string }>;
-  x: number;
-  y: number;
-  unlocks?: string[];
+// ─── Types ───
+interface NodeProgress {
+  nodeId: string;
   status: NodeStatus;
-  contentType?: "video" | "lectura" | "prueba";
-  contentUrl?: string;
-};
+}
 
-type RadarScore = { tech: number; soft: number; strategy: number; execution: number };
-type BossResult = RadarScore & { status: "pass" | "fail" };
-type LinkPath = { from: string; to: string; branch: BranchKey };
+// ─── Canvas Constants ───
+const CANVAS_W = 1200;
+const CANVAS_H = 1400;
+const CENTER_X = CANVAS_W / 2;
+const CENTER_Y = 400;
 
-const CENTER = { x: 460, y: 460 };
-const BRANCHES: BranchKey[] = ["hunter", "mindset", "architect", "connector"];
-const STORAGE_KEY = "study-catalog-progress-v4";
-const RADAR_KEY = "study-catalog-radar-v4";
+// ─── Helpers ───
+function getNodeScreenPos(node: TreeNode) {
+  return { x: CENTER_X + node.x, y: CENTER_Y + node.y };
+}
 
-const BRANCH_META: Record<
-  BranchKey,
-  { name: string; subtitle: string; summary: string; glow: string; icon: ComponentType<{ className?: string }>; lore: string }
-> = {
-  hunter: {
-    name: "The Hunter",
-    subtitle: "Mercado & Web3",
-    summary: "Legalidad, pagos internacionales y contratos.",
-    glow: "#f59e0b",
-    icon: Target,
-    lore: "Dominio de la infraestructura legal y financiera global."
-  },
-  mindset: {
-    name: "The Mindset",
-    subtitle: "Psicología & Coach",
-    summary: "Autoconocimiento y resiliencia.",
-    glow: "#a855f7",
-    icon: Brain,
-    lore: "Fortaleza mental y sistemas de alto rendimiento personal."
-  },
-  architect: {
-    name: "The Architect",
-    subtitle: "IT & Product",
-    summary: "Agilidad y fundamentos técnicos.",
-    glow: "#22d3ee",
-    icon: Cpu,
-    lore: "Construcción de productos escalables y mentalidad técnica."
-  },
-  connector: {
-    name: "The Connector",
-    subtitle: "HR & Engagement",
-    summary: "Networking y cultura remota.",
-    glow: "#10b981",
-    icon: MessageCircle,
-    lore: "Liderazgo asíncrono y expansión de capital social."
-  },
-};
+function hexToRgba(hex: string, alpha: number) {
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
 
-const PATH_COORDS: Record<BranchKey, Array<{ x: number; y: number }>> = {
-  hunter: [{ x: 120, y: 460 }, { x: 175, y: 452 }, { x: 230, y: 446 }, { x: 285, y: 438 }, { x: 340, y: 445 }, { x: 395, y: 452 }, { x: 430, y: 460 }],
-  mindset: [{ x: 460, y: 120 }, { x: 460, y: 175 }, { x: 460, y: 230 }, { x: 460, y: 285 }, { x: 460, y: 340 }, { x: 460, y: 395 }, { x: 460, y: 430 }],
-  architect: [{ x: 800, y: 460 }, { x: 745, y: 468 }, { x: 690, y: 474 }, { x: 635, y: 482 }, { x: 580, y: 475 }, { x: 525, y: 468 }, { x: 490, y: 460 }],
-  connector: [{ x: 460, y: 800 }, { x: 460, y: 745 }, { x: 460, y: 690 }, { x: 460, y: 635 }, { x: 460, y: 580 }, { x: 460, y: 525 }, { x: 460, y: 490 }],
-};
+// ─── Main Component ───
+const StudyCatalog: React.FC = () => {
+  const { isAuthenticated, isLoading: authLoading, user } = useAuth();
+  const canvasRef = useRef<HTMLDivElement>(null);
 
-const NODE_META: Record<BranchKey, Array<{ title: string; hint: string; description: string; icon: ComponentType<{ className?: string }> }>> = {
-  hunter: [
-    { title: "V1 Contexto", hint: "Marco legal global.", description: "Punto de partida Hunter.", icon: Globe },
-    { title: "V2 Contratos", hint: "Cláusulas esenciales.", description: "Contratos para servicios remotos.", icon: Layers },
-    { title: "V3 Pagos", hint: "Cuentas y compliance.", description: "Pagos internacionales sin fricción.", icon: Coins },
-    { title: "V4 Riesgo", hint: "Prevención de disputas.", description: "Mitiga riesgos legales.", icon: Heart },
-    { title: "V5 Operación", hint: "Procesos estandarizados.", description: "Escala operaciones Web3.", icon: PlayCircle },
-    { title: "V6 Caso", hint: "Resolución guiada.", description: "Caso real de cierre internacional.", icon: Target },
-    { title: "Boss Hunter", hint: "Evaluación integral.", description: "Misión final de The Hunter.", icon: Skull },
-  ],
-  mindset: [
-    { title: "V1 Autoconocimiento", hint: "Mapa de fortalezas.", description: "Punto de partida Mindset.", icon: Brain },
-    { title: "V2 Hábitos", hint: "Rutinas sostenibles.", description: "Diseña sistema de alto rendimiento.", icon: Heart },
-    { title: "V3 Foco", hint: "Deep work aplicado.", description: "Reducción de ruido mental.", icon: Layers },
-    { title: "V4 Resiliencia", hint: "Respuesta al estrés.", description: "Recuperación y constancia.", icon: Target },
-    { title: "V5 Coach", hint: "Preguntas poderosas.", description: "Auto-coaching en decisiones.", icon: Users },
-    { title: "V6 Integración", hint: "Plan de continuidad.", description: "Integra método en tu semana.", icon: PlayCircle },
-    { title: "Boss Mindset", hint: "Escenario presión.", description: "Misión final de The Mindset.", icon: Skull },
-  ],
-  architect: [
-    { title: "V1 Producto", hint: "Problema y valor.", description: "Punto de partida Architect.", icon: Cpu },
-    { title: "V2 Agilidad", hint: "Scrum/Kanban útil.", description: "Flujo y priorización.", icon: Layers },
-    { title: "V3 Técnica", hint: "Fundamentos de stack.", description: "Arquitectura base robusta.", icon: PlayCircle },
-    { title: "V4 Métricas", hint: "Producto orientado a datos.", description: "Mide impacto real.", icon: Coins },
-    { title: "V5 Delivery", hint: "Entrega incremental.", description: "Calidad sin frenar velocidad.", icon: Heart },
-    { title: "V6 Escala", hint: "De MVP a operación.", description: "Escalado técnico organizado.", icon: Target },
-    { title: "Boss Architect", hint: "Reto técnico+negocio.", description: "Misión final de The Architect.", icon: Skull },
-  ],
-  connector: [
-    { title: "V1 Networking", hint: "Conexiones clave.", description: "Punto de partida Connector.", icon: MessageCircle },
-    { title: "V2 Marca", hint: "Propuesta profesional.", description: "Posicionamiento en comunidades.", icon: Users },
-    { title: "V3 Cultura", hint: "Trabajo remoto saludable.", description: "Normas y rituales efectivos.", icon: Heart },
-    { title: "V4 Comunicación", hint: "Asíncrona y clara.", description: "Colaboración entre zonas horarias.", icon: Layers },
-    { title: "V5 Feedback", hint: "Ciclos de mejora.", description: "Feedback que acelera equipos.", icon: PlayCircle },
-    { title: "V6 Liderazgo", hint: "Influencia sin autoridad.", description: "Construcción de confianza.", icon: Target },
-    { title: "Boss Connector", hint: "Simulación de crisis.", description: "Misión final de The Connector.", icon: Skull },
-  ],
-};
-
-const createNodes = (): SkillNode[] =>
-  BRANCHES.flatMap((branch) =>
-    PATH_COORDS[branch].map((point, index) => ({
-      id: `${branch}-v${index + 1}`,
-      title: NODE_META[branch][index].title,
-      videoNumber: index + 1,
-      description: NODE_META[branch][index].description,
-      hint: NODE_META[branch][index].hint,
-      branch,
-      kind: index === 6 ? "boss" : "mission",
-      icon: NODE_META[branch][index].icon,
-      x: point.x,
-      y: point.y,
-      unlocks: index < 6 ? [`${branch}-v${index + 2}`] : undefined,
-      status: index === 0 ? "available" : "locked",
-      contentType: index % 3 === 0 ? "video" : index % 3 === 1 ? "lectura" : "prueba",
-      contentUrl: index % 3 === 0 ? "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" : undefined,
-    }))
-  );
-
-const LINKS: LinkPath[] = BRANCHES.flatMap((branch) =>
-  PATH_COORDS[branch].slice(0, -1).map((_, idx) => ({ from: `${branch}-v${idx + 1}`, to: `${branch}-v${idx + 2}`, branch }))
-);
-
-const bezierPath = (from: { x: number; y: number }, to: { x: number; y: number }) => {
-  const cx = (from.x + to.x) / 2;
-  const cy = (from.y + to.y) / 2;
-  const bend = from.x === to.x || from.y === to.y ? 0 : 16;
-  return `M ${from.x} ${from.y} Q ${cx} ${cy - bend}, ${to.x} ${to.y}`;
-};
-
-const restoreIcons = (saved: SkillNode[]): SkillNode[] =>
-  saved.map((n) => {
-    const branchMeta = NODE_META[n.branch];
-    const idx = n.videoNumber - 1;
-    return { ...n, icon: branchMeta?.[idx]?.icon ?? Lock };
-  });
-
-const StudyCatalog = () => {
-  const { isAuthenticated } = useAuth();
-  const [nodes, setNodes] = useState<SkillNode[]>(() => {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? restoreIcons(JSON.parse(raw)) : createNodes();
-  });
-
-  const [radarScore, setRadarScore] = useState<RadarScore>(() => {
-    const raw = localStorage.getItem(RADAR_KEY);
-    return raw ? JSON.parse(raw) : { tech: 12, soft: 9, strategy: 8, execution: 10 };
-  });
-
-  const [selectedNodeId, setSelectedNodeId] = useState("hunter-v1");
-  const [selectedPath, setSelectedPath] = useState<BranchKey | null>(null);
-  const [zoom, setZoom] = useState(1);
+  // State
+  const [zoom, setZoom] = useState(0.7);
   const [pan, setPan] = useState({ x: 0, y: 0 });
-  const [bgShift, setBgShift] = useState({ x: 0, y: 0 });
-  const [missionNode, setMissionNode] = useState<SkillNode | null>(null);
-  const [bossNode, setBossNode] = useState<SkillNode | null>(null);
-  const [missionResult, setMissionResult] = useState<BossResult | null>(null);
-  const dragRef = useRef<{ x: number; y: number } | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
+  const [selectedNode, setSelectedNode] = useState<TreeNode | null>(null);
+  const [hoveredNode, setHoveredNode] = useState<string | null>(null);
+
+  // Progress state
+  const [nodeStatuses, setNodeStatuses] = useState<Record<string, NodeStatus>>({});
+  const [profile, setProfile] = useState<Record<string, unknown> | null>(null);
+  const [unlockedPhases, setUnlockedPhases] = useState<Set<number>>(new Set([0]));
+  const [chosenClass, setChosenClass] = useState<ClassChoice | null>(null);
+
+  // Load progress from Supabase
+  useEffect(() => {
+    if (!user) return;
+    loadProgress();
+    onSessionStarted(user.id);
+  }, [user]);
+
+  const loadProgress = async () => {
+    if (!user) return;
+
+    // Load profile
+    const { data: prof } = await supabase.from("profiles").select("*").eq("id", user.id).single();
+    if (prof) {
+      setProfile(prof as Record<string, unknown>);
+      setChosenClass(prof.chosen_class as ClassChoice | null);
+    }
+
+    // Load node progress
+    const { data: nodes } = await supabase.from("user_node_progress").select("node_id, status").eq("user_id", user.id);
+    const statuses: Record<string, NodeStatus> = {};
+
+    // Set hub-0 as available by default
+    statuses["hub-0"] = "available";
+
+    if (nodes) {
+      for (const n of nodes) {
+        statuses[n.node_id] = n.status as NodeStatus;
+      }
+    }
+
+    // Load boss progress
+    const { data: bosses } = await supabase.from("user_boss_progress").select("boss_id, completed").eq("user_id", user.id);
+    if (bosses) {
+      for (const b of bosses) {
+        if (b.completed) statuses[b.boss_id] = "completed";
+      }
+    }
+
+    // Load phase progress
+    const { data: phases } = await supabase.from("user_phase_progress").select("phase").eq("user_id", user.id);
+    const uPhases = new Set([0]);
+    if (phases) {
+      for (const p of phases) uPhases.add(p.phase);
+    }
+    setUnlockedPhases(uPhases);
+
+    // Calculate available nodes
+    for (const node of ALL_NODES) {
+      if (statuses[node.id]) continue; // Already has status
+
+      // Check if phase is unlocked
+      if (!uPhases.has(node.phase)) {
+        statuses[node.id] = "locked";
+        continue;
+      }
+
+      // Check if all requires are completed
+      const allReqsMet = node.requires.every((r) => statuses[r] === "completed" || statuses[r] === "available");
+      const allReqsCompleted = node.requires.length === 0 || node.requires.every((r) => statuses[r] === "completed");
+
+      if (allReqsCompleted) {
+        statuses[node.id] = "available";
+      } else {
+        statuses[node.id] = "locked";
+      }
+    }
+
+    setNodeStatuses(statuses);
+  };
+
+  // Node click handler
+  const handleNodeClick = (node: TreeNode) => {
+    const status = nodeStatuses[node.id] || "locked";
+    if (status === "locked" && node.type !== "phase_hub") return;
+    setSelectedNode(node);
+  };
+
+  // Complete node action
+  const handleCompleteNode = async (node: TreeNode) => {
+    if (!user) return;
+
+    if (node.type === "boss") {
+      await onBossCompleted(user.id, node.id, true);
+    } else {
+      await onNodeCompleted(user.id, node.id, node.pathId, node.phase);
+    }
+
+    // If this is node 0-3 (archetype assignment), set archetype
+    if (node.id === "0-3") {
+      await supabase.from("profiles").update({ archetype: "navigator" }).eq("id", user.id);
+    }
+
+    setSelectedNode(null);
+    await loadProgress();
+  };
+
+  // Pan/zoom handlers
+  const handleMouseDown = (e: React.MouseEvent) => {
+    if ((e.target as HTMLElement).closest(".node-element")) return;
+    setIsDragging(true);
+    setDragStart({ x: e.clientX - pan.x, y: e.clientY - pan.y });
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isDragging) return;
+    setPan({ x: e.clientX - dragStart.x, y: e.clientY - dragStart.y });
+  };
+
+  const handleMouseUp = () => setIsDragging(false);
+
+  const handleWheel = useCallback((e: WheelEvent) => {
+    e.preventDefault();
+    setZoom((z) => Math.max(0.3, Math.min(2.5, z - e.deltaY * 0.001)));
+  }, []);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(nodes));
-  }, [nodes]);
+    const el = canvasRef.current;
+    if (el) el.addEventListener("wheel", handleWheel, { passive: false });
+    return () => { if (el) el.removeEventListener("wheel", handleWheel); };
+  }, [handleWheel]);
 
-  useEffect(() => {
-    localStorage.setItem(RADAR_KEY, JSON.stringify(radarScore));
-  }, [radarScore]);
+  const centerView = () => {
+    setPan({ x: 0, y: 0 });
+    setZoom(0.7);
+  };
 
-  const nodeMap = useMemo(() => Object.fromEntries(nodes.map((n) => [n.id, n])), [nodes]);
-  const selectedNode = nodeMap[selectedNodeId] ?? nodes[0];
-  const activeBranch = selectedPath ?? selectedNode.branch;
+  // ─── Render Node ───
+  const renderNode = (node: TreeNode) => {
+    const pos = getNodeScreenPos(node);
+    const status = nodeStatuses[node.id] || "locked";
+    const isHovered = hoveredNode === node.id;
+    const pathColor = PATH_COLORS[node.pathId] || "#666";
 
+    // Phase 2 class filtering
+    if (node.phase === 2 && chosenClass) {
+      const path = ALL_PATHS.find((p) => p.nodeIds.includes(node.id) || p.bossId === node.id);
+      if (path?.classReq && path.classReq !== chosenClass) {
+        return (
+          <g key={node.id} opacity={0.15}>
+            <circle cx={pos.x} cy={pos.y} r={14} fill="#0A0A14" stroke="#1E1E35" strokeWidth={1} />
+          </g>
+        );
+      }
+    }
+
+    let shape: React.ReactNode;
+    const r = node.type === "boss" ? 28 : node.type === "phase_hub" ? 34 : node.type === "keystone" ? 22 : 16;
+
+    // Colors based on status
+    let fill = "#0A0A14";
+    let stroke = "#1E1E35";
+    let strokeW = 1;
+    let glowFilter = "";
+    let opacity = status === "locked" ? 0.5 : 1;
+
+    if (status === "available") {
+      fill = hexToRgba(pathColor, 0.15);
+      stroke = hexToRgba(pathColor, 0.7);
+      strokeW = 1.5;
+      glowFilter = `drop-shadow(0 0 8px ${hexToRgba(pathColor, 0.4)})`;
+    } else if (status === "completed") {
+      fill = hexToRgba(pathColor, 0.3);
+      stroke = pathColor;
+      strokeW = 2;
+      glowFilter = `drop-shadow(0 0 14px ${hexToRgba(pathColor, 0.7)}) drop-shadow(0 0 28px ${hexToRgba(pathColor, 0.25)})`;
+    }
+
+    if (node.type === "boss") {
+      if (status === "available") {
+        stroke = "#FF9800";
+        glowFilter = `drop-shadow(0 0 16px rgba(255,152,0,0.5)) drop-shadow(0 0 32px rgba(255,152,0,0.2))`;
+      } else if (status === "completed") {
+        stroke = "#FF9800";
+        glowFilter = `drop-shadow(0 0 20px rgba(255,152,0,0.8)) drop-shadow(0 0 40px rgba(255,152,0,0.3))`;
+      }
+      // Octagon
+      const points = Array.from({ length: 8 }, (_, i) => {
+        const angle = (Math.PI * 2 * i) / 8 - Math.PI / 8;
+        return `${pos.x + r * Math.cos(angle)},${pos.y + r * Math.sin(angle)}`;
+      }).join(" ");
+      shape = (
+        <polygon
+          points={points}
+          fill={fill}
+          stroke={stroke}
+          strokeWidth={strokeW}
+          strokeDasharray={status === "locked" ? "4 3" : "none"}
+          style={{ filter: glowFilter }}
+        />
+      );
+    } else if (node.type === "phase_hub") {
+      // Diamond
+      const s = r;
+      const points = `${pos.x},${pos.y - s} ${pos.x + s},${pos.y} ${pos.x},${pos.y + s} ${pos.x - s},${pos.y}`;
+      shape = (
+        <polygon
+          points={points}
+          fill={status === "locked" ? "none" : fill}
+          stroke={stroke}
+          strokeWidth={status === "locked" ? 1 : 2.5}
+          strokeDasharray={status === "locked" ? "3 5" : "none"}
+          style={{ filter: glowFilter }}
+        />
+      );
+    } else if (node.type === "keystone") {
+      // Hexagon
+      const points = Array.from({ length: 6 }, (_, i) => {
+        const angle = (Math.PI * 2 * i) / 6 - Math.PI / 6;
+        return `${pos.x + r * Math.cos(angle)},${pos.y + r * Math.sin(angle)}`;
+      }).join(" ");
+      shape = (
+        <polygon
+          points={points}
+          fill={fill}
+          stroke={stroke}
+          strokeWidth={strokeW}
+          style={{ filter: glowFilter }}
+        />
+      );
+    } else {
+      shape = (
+        <circle
+          cx={pos.x}
+          cy={pos.y}
+          r={r}
+          fill={fill}
+          stroke={stroke}
+          strokeWidth={strokeW}
+          style={{ filter: glowFilter }}
+        />
+      );
+    }
+
+    // Icon text
+    let iconChar = "";
+    if (status === "locked") iconChar = "🔒";
+    else if (status === "completed") iconChar = "✓";
+    else if (node.type === "boss") iconChar = "💀";
+
+    return (
+      <g
+        key={node.id}
+        className="node-element"
+        style={{ cursor: status === "locked" ? "not-allowed" : "pointer", opacity }}
+        onClick={() => handleNodeClick(node)}
+        onMouseEnter={() => setHoveredNode(node.id)}
+        onMouseLeave={() => setHoveredNode(null)}
+      >
+        {/* Pulse animation for available nodes */}
+        {status === "available" && (
+          <circle
+            cx={pos.x}
+            cy={pos.y}
+            r={r + 6}
+            fill="none"
+            stroke={node.type === "boss" ? "#FF9800" : pathColor}
+            strokeWidth={1}
+            opacity={0.5}
+          >
+            <animate attributeName="r" from={r + 2} to={r + 12} dur="2.5s" repeatCount="indefinite" />
+            <animate attributeName="opacity" from="0.6" to="0" dur="2.5s" repeatCount="indefinite" />
+          </circle>
+        )}
+
+        {shape}
+
+        {/* Icon/text */}
+        <text
+          x={pos.x}
+          y={pos.y + 4}
+          textAnchor="middle"
+          fontSize={status === "completed" ? 12 : 10}
+          fill={status === "completed" ? "#fff" : "#666"}
+          style={{ pointerEvents: "none" }}
+        >
+          {iconChar}
+        </text>
+
+        {/* Label for keystones and bosses */}
+        {(node.type === "keystone" || node.type === "boss" || node.type === "phase_hub") && (
+          <text
+            x={pos.x}
+            y={pos.y + r + 14}
+            textAnchor="middle"
+            fontSize={node.type === "phase_hub" ? 11 : 9}
+            fill={node.type === "boss" ? "#FF9800" : pathColor}
+            fontWeight={700}
+            style={{ pointerEvents: "none" }}
+          >
+            {node.type === "boss" ? "BOSS" : node.title}
+          </text>
+        )}
+
+        {/* Hover tooltip */}
+        {isHovered && (
+          <foreignObject x={pos.x + r + 8} y={pos.y - 40} width={220} height={120} style={{ pointerEvents: "none" }}>
+            <div
+              style={{
+                background: "#0D0D1A",
+                border: `1px solid ${hexToRgba(pathColor, 0.4)}`,
+                borderRadius: 8,
+                padding: "10px 12px",
+                backdropFilter: "blur(12px)",
+                color: "#E8E8F0",
+              }}
+            >
+              <div style={{ fontWeight: 700, fontSize: 13, marginBottom: 2 }}>{node.title}</div>
+              <div style={{ fontSize: 9, color: pathColor, marginBottom: 4 }}>{node.pathId.toUpperCase()}</div>
+              <div style={{ fontSize: 11, color: "#6666AA", lineHeight: 1.3 }}>
+                {node.description.slice(0, 80)}
+              </div>
+              <div style={{ fontSize: 11, color: "#69F0AE", marginTop: 4 }}>+{node.xp} XP</div>
+            </div>
+          </foreignObject>
+        )}
+      </g>
+    );
+  };
+
+  // ─── Render Connections ───
+  const renderConnections = () => {
+    const lines: React.ReactNode[] = [];
+
+    for (const node of ALL_NODES) {
+      for (const targetId of node.unlocks) {
+        const target = NODE_MAP[targetId];
+        if (!target) continue;
+
+        const from = getNodeScreenPos(node);
+        const to = getNodeScreenPos(target);
+        const fromStatus = nodeStatuses[node.id] || "locked";
+        const toStatus = nodeStatuses[targetId] || "locked";
+        const pathColor = PATH_COLORS[node.pathId] || "#666";
+
+        let strokeColor = "#1A1A2E";
+        let strokeWidth = 1;
+        let dashArray = "4 6";
+        let opacity = 0.3;
+
+        if (fromStatus === "completed" && toStatus === "available") {
+          strokeColor = hexToRgba(pathColor, 0.6);
+          strokeWidth = 1.5;
+          dashArray = "none";
+          opacity = 1;
+        } else if (fromStatus === "completed" && toStatus === "completed") {
+          strokeColor = hexToRgba(pathColor, 0.9);
+          strokeWidth = 2;
+          dashArray = "none";
+          opacity = 1;
+        }
+
+        if (target.type === "boss") {
+          strokeColor = fromStatus === "completed" ? hexToRgba("#FF9800", 0.5) : strokeColor;
+          strokeWidth = Math.max(strokeWidth, 2);
+        }
+
+        // Bezier curve
+        const dx = to.x - from.x;
+        const dy = to.y - from.y;
+        const cx1 = from.x + dx * 0.3;
+        const cy1 = from.y + dy * 0.1;
+        const cx2 = from.x + dx * 0.7;
+        const cy2 = to.y - dy * 0.1;
+
+        lines.push(
+          <path
+            key={`${node.id}-${targetId}`}
+            d={`M ${from.x} ${from.y} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${to.x} ${to.y}`}
+            fill="none"
+            stroke={strokeColor}
+            strokeWidth={strokeWidth}
+            strokeDasharray={dashArray}
+            opacity={opacity}
+          />
+        );
+      }
+    }
+    return lines;
+  };
+
+  // ─── Side Panel ───
+  const renderSidePanel = () => {
+    const totalXp = (profile?.total_xp as number) ?? 0;
+    const streak = (profile?.streak_current as number) ?? 0;
+    const currentPhase = (profile?.current_phase as number) ?? 0;
+
+    return (
+      <div className="w-80 flex-shrink-0 flex flex-col" style={{ background: "#0A0A14", borderLeft: "1px solid #1A1A2E" }}>
+        {/* Global state */}
+        <div className="p-4 border-b" style={{ borderColor: "#1A1A2E" }}>
+          <div className="flex items-center justify-between mb-3">
+            <span style={{ color: "#6666AA", fontSize: 11, textTransform: "uppercase", letterSpacing: 1 }}>XP Total</span>
+            <span style={{ color: "#C8A96E", fontSize: 24, fontFamily: "monospace", fontWeight: 700 }}>{totalXp}</span>
+          </div>
+          <div className="flex items-center justify-between mb-3">
+            <span className="flex items-center gap-1" style={{ color: "#6666AA", fontSize: 11 }}>
+              <Flame className="h-3 w-3" style={{ color: "#FF9800" }} /> Streak
+            </span>
+            <span style={{ color: "#FF9800", fontSize: 16, fontWeight: 600 }}>{streak} días</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span style={{ color: "#6666AA", fontSize: 11 }}>Fase actual</span>
+            <span
+              className="px-2 py-0.5 rounded text-xs font-bold"
+              style={{ background: hexToRgba(PHASE_COLORS[currentPhase as PhaseKey] || "#666", 0.2), color: PHASE_COLORS[currentPhase as PhaseKey] || "#666" }}
+            >
+              FASE {currentPhase}
+            </span>
+          </div>
+        </div>
+
+        {/* Selected node detail */}
+        {selectedNode ? (
+          <div className="flex-1 overflow-y-auto p-4">
+            <div className="flex items-center justify-between mb-4">
+              <div
+                className="h-1 w-full rounded"
+                style={{ background: PATH_COLORS[selectedNode.pathId] || "#666" }}
+              />
+              <button onClick={() => setSelectedNode(null)} className="ml-2">
+                <X className="h-4 w-4" style={{ color: "#6666AA" }} />
+              </button>
+            </div>
+
+            <h3 style={{ color: "#E8E8F0", fontSize: 18, fontWeight: 700, marginBottom: 4 }}>
+              {selectedNode.title}
+            </h3>
+            <div className="flex gap-2 mb-3">
+              <span className="text-xs px-2 py-0.5 rounded" style={{ background: hexToRgba(PATH_COLORS[selectedNode.pathId], 0.2), color: PATH_COLORS[selectedNode.pathId] }}>
+                {selectedNode.pathId.toUpperCase()}
+              </span>
+              <span className="text-xs px-2 py-0.5 rounded" style={{ background: "rgba(255,255,255,0.05)", color: "#6666AA" }}>
+                FASE {selectedNode.phase}
+              </span>
+            </div>
+
+            <p style={{ color: "#6666AA", fontSize: 13, lineHeight: 1.5, marginBottom: 16 }}>
+              {selectedNode.description}
+            </p>
+
+            {selectedNode.activityType && (
+              <div className="mb-3">
+                <span style={{ color: "#6666AA", fontSize: 11 }}>Tipo: </span>
+                <span style={{ color: "#E8E8F0", fontSize: 12 }}>{selectedNode.activityType}</span>
+              </div>
+            )}
+
+            <div className="mb-4" style={{ color: "#69F0AE", fontSize: 14, fontWeight: 600 }}>
+              +{selectedNode.xp} XP
+            </div>
+
+            {selectedNode.dimensionDeltas.length > 0 && (
+              <div className="mb-4 space-y-1">
+                <span style={{ color: "#6666AA", fontSize: 11 }}>Dimensiones que alimenta:</span>
+                {selectedNode.dimensionDeltas.map((d, i) => (
+                  <div key={i} style={{ color: "#69F0AE", fontSize: 12 }}>
+                    ↑ {DIMENSION_MAP[d.dimension]?.label || d.dimension} +{d.delta}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {nodeStatuses[selectedNode.id] === "available" && (
+              <Button
+                className="w-full"
+                style={{
+                  background: selectedNode.type === "boss" ? "#FF9800" : PATH_COLORS[selectedNode.pathId],
+                  color: "#fff",
+                }}
+                onClick={() => handleCompleteNode(selectedNode)}
+              >
+                {selectedNode.type === "boss" ? "Enfrentar Boss" : "Comenzar"}
+                <ChevronRight className="h-4 w-4 ml-1" />
+              </Button>
+            )}
+
+            {nodeStatuses[selectedNode.id] === "completed" && (
+              <div className="text-center py-3 rounded" style={{ background: "rgba(105,240,174,0.1)", color: "#69F0AE" }}>
+                ✓ Completado
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="flex-1 flex items-center justify-center p-6">
+            <div className="text-center" style={{ color: "#6666AA" }}>
+              <Star className="h-8 w-8 mx-auto mb-3 opacity-30" />
+              <p className="text-sm">Selecciona un nodo para ver su detalle</p>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  // ─── Auth check ───
+  if (authLoading) return <div className="min-h-screen flex items-center justify-center" style={{ background: "#050508", color: "#E8E8F0" }}>Cargando...</div>;
   if (!isAuthenticated) return <Navigate to="/login" replace />;
 
-  const pathNodes = nodes.filter((n) => n.branch === activeBranch).sort((a, b) => a.videoNumber - b.videoNumber);
-  const completedCount = pathNodes.filter((n) => n.status === "completed").length;
-  const nextAvailableNode = pathNodes.find((n) => n.status === "available") ?? null;
-  const pathProgress = Math.round((completedCount / Math.max(pathNodes.length, 1)) * 100);
-
-  const unlockNode = (nodeId: string) => {
-    setNodes((prev) => {
-      const node = prev.find((n) => n.id === nodeId);
-      if (!node) return prev;
-      const toUnlock = new Set(node.unlocks ?? []);
-      return prev.map((n) => {
-        if (n.id === nodeId) return { ...n, status: "completed" as NodeStatus };
-        if (toUnlock.has(n.id) && n.status === "locked") return { ...n, status: "available" as NodeStatus };
-        return n;
-      });
-    });
-  };
-
-  const handleNodeClick = (node: SkillNode) => {
-    setSelectedNodeId(node.id);
-    setSelectedPath(node.branch);
-    if (node.kind === "boss") { setBossNode(node); return; }
-    if (node.status === "available") setMissionNode(node);
-  };
-
-  const handleMissionComplete = () => {
-    if (!missionNode) return;
-    unlockNode(missionNode.id);
-    setMissionNode(null);
-  };
-
-  const submitBoss = (pass: boolean) => {
-    if (!bossNode) return;
-    const result: BossResult = {
-      tech: pass ? 10 : 4, soft: pass ? 8 : 5, strategy: pass ? 9 : 4, execution: pass ? 10 : 3,
-      status: pass ? "pass" : "fail",
-    };
-    setMissionResult(result);
-    if (pass && bossNode.status === "available") unlockNode(bossNode.id);
-    setBossNode(null);
-  };
-
-  const missionContentMeta = {
-    video: { title: "Contenido en video", description: "Mira el video breve y toma nota." },
-    lectura: { title: "Lectura guiada", description: "Lee el material y resume la idea." },
-    prueba: { title: "Prueba práctica", description: "Resuelve la mini-prueba técnica." },
-  } as const;
-
   return (
-    <div className="min-h-screen bg-[#090b12] text-slate-100 flex flex-col">
-      <style>{`
-        .deep-space { background: radial-gradient(circle at 50% 45%, #101827 0%, #080b14 55%, #05070d 100%); }
-        .dot-grid { background-image: radial-gradient(rgba(255,255,255,0.10) .7px, transparent .7px); background-size: 24px 24px; }
-        .glass-node { backdrop-filter: blur(9px); background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18); }
-        .locked-node { filter: grayscale(1); opacity: .4; }
-        .pulse-glow { animation: pulseGlow 1.6s infinite ease-in-out; }
-        @keyframes pulseGlow { 0%,100%{ box-shadow: 0 0 10px var(--glow); } 50% { box-shadow: 0 0 25px var(--glow); } }
-      `}</style>
-
+    <div className="h-screen flex flex-col" style={{ background: "#050508" }}>
       <Navbar />
 
-      <main className="flex-1 max-w-[1800px] mx-auto w-full px-4 lg:px-10 py-8">
-        <div className="grid grid-cols-1 xl:grid-cols-[1fr_520px] gap-6">
-          <section className="rounded-[2rem] border border-white/10 deep-space overflow-hidden relative">
-            <div className="p-6 border-b border-white/10 flex items-start justify-between">
-              <div>
-                <h1 className="text-4xl font-extrabold">Árbol de Progreso</h1>
-                <p className="text-[10px] tracking-[0.2em] text-slate-400 mt-2 uppercase">Infraestructura de Carrera</p>
-              </div>
-              <div className="flex gap-2">
-                <Button variant="ghost" onClick={() => setZoom(z => Math.min(1.8, z + 0.1))}><ZoomIn className="h-4 w-4" /></Button>
-                <Button variant="ghost" onClick={() => setZoom(z => Math.max(0.7, z - 0.1))}><ZoomOut className="h-4 w-4" /></Button>
-              </div>
-            </div>
+      <div className="flex-1 flex overflow-hidden">
+        {/* Canvas area */}
+        <div
+          className="flex-1 relative overflow-hidden"
+          style={{ cursor: isDragging ? "grabbing" : "crosshair" }}
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={handleMouseUp}
+          onMouseLeave={handleMouseUp}
+          ref={canvasRef}
+        >
+          {/* Background vignette */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background: "radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.85) 100%)",
+            }}
+          />
 
-            <div 
-              className="relative overflow-hidden h-[800px]"
-              onMouseDown={(e) => { dragRef.current = { x: e.clientX, y: e.clientY }; }}
-              onMouseMove={(e) => {
-                if (!dragRef.current) return;
-                setPan(p => ({ x: p.x + (e.clientX - dragRef.current!.x), y: p.y + (e.clientY - dragRef.current!.y) }));
-                dragRef.current = { x: e.clientX, y: e.clientY };
-              }}
-              onMouseUp={() => { dragRef.current = null; }}
+          {/* Ambient glows */}
+          {PHASES.map((phase) => {
+            const hub = NODE_MAP[phase.hubId];
+            if (!hub) return null;
+            const pos = getNodeScreenPos(hub);
+            return (
+              <div
+                key={phase.phase}
+                className="absolute pointer-events-none"
+                style={{
+                  left: pos.x * zoom + pan.x - 200,
+                  top: pos.y * zoom + pan.y - 200,
+                  width: 400,
+                  height: 400,
+                  borderRadius: "50%",
+                  background: `radial-gradient(circle, ${hexToRgba(phase.color, 0.06)} 0%, transparent 70%)`,
+                  filter: "blur(60px)",
+                  transform: `scale(${zoom})`,
+                }}
+              />
+            );
+          })}
+
+          {/* SVG Canvas */}
+          <svg
+            width={CANVAS_W}
+            height={CANVAS_H}
+            style={{
+              transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
+              transformOrigin: "0 0",
+              transition: isDragging ? "none" : "transform 0.15s ease",
+            }}
+          >
+            {/* Connections */}
+            {renderConnections()}
+
+            {/* Nodes */}
+            {ALL_NODES.map(renderNode)}
+          </svg>
+
+          {/* Zoom controls */}
+          <div className="absolute bottom-4 right-4 flex flex-col gap-2">
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={() => setZoom((z) => Math.min(2.5, z + 0.15))}
+              style={{ background: "#0A0A14", borderColor: "#1A1A2E", color: "#E8E8F0" }}
             >
-              <div className="dot-grid absolute inset-0" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="relative w-[920px] h-[920px]" style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`, transformOrigin: "50% 50%" }}>
-                  <svg className="absolute inset-0 w-full h-full" viewBox="0 0 920 920">
-                    {LINKS.map((link) => {
-                      const from = nodeMap[link.from]; const to = nodeMap[link.to];
-                      if (!from || !to) return null;
-                      return <path key={`${link.from}-${link.to}`} d={bezierPath(from, to)} stroke="rgba(148,163,184,0.2)" strokeWidth="2" fill="none" />;
-                    })}
-                  </svg>
+              <ZoomIn className="h-4 w-4" />
+            </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={() => setZoom((z) => Math.max(0.3, z - 0.15))}
+              style={{ background: "#0A0A14", borderColor: "#1A1A2E", color: "#E8E8F0" }}
+            >
+              <ZoomOut className="h-4 w-4" />
+            </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={centerView}
+              style={{ background: "#0A0A14", borderColor: "#1A1A2E", color: "#E8E8F0" }}
+            >
+              <Crosshair className="h-4 w-4" />
+            </Button>
+          </div>
 
-                  {nodes.map((node) => {
-                    const meta = BRANCH_META[node.branch]; const Icon = node.icon;
-                    const isBoss = node.kind === "boss";
-                    return (
-                      <button
-                        key={node.id}
-                        onClick={() => handleNodeClick(node)}
-                        className={`absolute -translate-x-1/2 -translate-y-1/2 glass-node flex items-center justify-center transition-all ${node.status === "locked" ? "locked-node" : ""} ${node.status === "available" ? "pulse-glow" : ""}`}
-                        style={{
-                          left: node.x, top: node.y, width: isBoss ? 44 : 28, height: isBoss ? 44 : 28,
-                          borderColor: meta.glow, color: node.status === "completed" ? "#000" : "#fff",
-                          background: node.status === "completed" ? meta.glow : "rgba(255,255,255,0.05)",
-                          ["--glow" as any]: meta.glow
-                        }}
-                      >
-                        {node.status === "locked" ? <Lock className="h-3 w-3" /> : <Icon className="h-4 w-4" />}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <aside className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-6 space-y-6">
-            <header>
-              <p className="text-[11px] tracking-[0.4em] text-slate-500 uppercase font-bold">Path Selection</p>
-              <h2 className="text-3xl font-black mt-2">The {BRANCH_META[activeBranch].name}</h2>
-            </header>
-
-            <div className="grid grid-cols-2 gap-3">
-              {BRANCHES.map(b => (
-                <button key={b} onClick={() => setSelectedPath(b)} className={`p-4 rounded-2xl border transition ${activeBranch === b ? "bg-white/10" : "bg-transparent border-white/5"}`} style={{ borderColor: activeBranch === b ? BRANCH_META[b].glow : "" }}>
-                  <p className="text-xs font-bold uppercase">{BRANCH_META[b].name}</p>
-                </button>
-              ))}
-            </div>
-
-            <div className="bg-white/5 p-5 rounded-2xl border border-white/10">
-              <h4 className="text-sm font-bold flex items-center gap-2"><Zap className="h-4 w-4 text-yellow-400"/> {selectedNode.title}</h4>
-              <p className="text-xs text-slate-400 mt-2 leading-relaxed">{selectedNode.description}</p>
-            </div>
-
-            <div className="pt-4">
-              <div className="flex justify-between text-xs mb-2">
-                <span className="text-slate-500">Progreso</span>
-                <span style={{ color: BRANCH_META[activeBranch].glow }}>{pathProgress}%</span>
-              </div>
-              <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
-                <div className="h-full transition-all duration-700" style={{ width: `${pathProgress}%`, backgroundColor: BRANCH_META[activeBranch].glow }} />
-              </div>
-            </div>
-
-            <div className="space-y-3 pt-4">
-              <Button onClick={() => nextAvailableNode && handleNodeClick(nextAvailableNode)} disabled={!nextAvailableNode} className="w-full h-12 rounded-xl font-bold" style={{ backgroundColor: BRANCH_META[activeBranch].glow, color: "#000" }}>
-                Continuar Misión
-              </Button>
-              <Button variant="outline" onClick={() => handleNodeClick(selectedNode)} className="w-full h-12 rounded-xl border-white/10">
-                Ver Detalles Nodo
-              </Button>
-            </div>
-          </aside>
-        </div>
-      </main>
-
-      {/* MODALES DE INTERACCIÓN */}
-      {missionNode && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-6">
-          <div className="w-full max-w-4xl rounded-[2.5rem] border border-white/10 bg-[#0b0f18] p-10">
-            <div className="flex justify-between items-start mb-8">
-              <div>
-                <h3 className="text-3xl font-black uppercase italic">{missionNode.title}</h3>
-                <p className="text-slate-400 mt-2">{missionNode.description}</p>
-              </div>
-              <button onClick={() => setMissionNode(null)} className="p-2 hover:bg-white/5 rounded-full"><X /></button>
-            </div>
-            
-            <div className="bg-white/5 rounded-3xl p-8 border border-white/5">
-              <p className="text-[10px] font-bold text-amber-500 uppercase tracking-widest mb-4">{missionContentMeta[missionNode.contentType ?? "lectura"].title}</p>
-              <p className="text-lg text-slate-200">{missionContentMeta[missionNode.contentType ?? "lectura"].description}</p>
-              <div className="mt-8 aspect-video bg-black rounded-2xl border border-white/10 flex items-center justify-center">
-                {missionNode.contentType === "video" ? <PlayCircle className="h-12 w-12 text-white/20" /> : <Layers className="h-12 w-12 text-white/20" />}
-              </div>
-            </div>
-
-            <div className="mt-8 flex justify-end gap-4">
-              <Button variant="ghost" onClick={() => setMissionNode(null)}>Cancelar</Button>
-              <Button onClick={handleMissionComplete} style={{ backgroundColor: BRANCH_META[missionNode.branch].glow, color: "#000" }}>Completar y Desbloquear</Button>
-            </div>
+          {/* Minimap */}
+          <div
+            className="absolute bottom-4 left-4 rounded-lg overflow-hidden"
+            style={{
+              width: 160,
+              height: 120,
+              background: "rgba(5,5,10,0.9)",
+              border: "1px solid rgba(255,255,255,0.1)",
+            }}
+          >
+            <svg width={160} height={120} viewBox={`0 0 ${CANVAS_W} ${CANVAS_H}`}>
+              {ALL_NODES.map((node) => {
+                const pos = getNodeScreenPos(node);
+                const status = nodeStatuses[node.id] || "locked";
+                const color = status === "completed" ? PATH_COLORS[node.pathId] : status === "available" ? "#444" : "#222";
+                return (
+                  <circle
+                    key={node.id}
+                    cx={pos.x}
+                    cy={pos.y}
+                    r={node.type === "boss" ? 8 : 4}
+                    fill={color}
+                  />
+                );
+              })}
+              {/* Viewport rectangle */}
+              <rect
+                x={-pan.x / zoom}
+                y={-pan.y / zoom}
+                width={(canvasRef.current?.clientWidth ?? 800) / zoom}
+                height={(canvasRef.current?.clientHeight ?? 600) / zoom}
+                fill="none"
+                stroke="rgba(255,255,255,0.3)"
+                strokeWidth={4}
+              />
+            </svg>
           </div>
         </div>
-      )}
 
-      {bossNode && (
-        <div className="fixed inset-0 bg-black/90 backdrop-blur-xl z-50 flex items-center justify-center p-6">
-          <div className="w-full max-w-2xl rounded-[3rem] border border-violet-500/30 bg-[#0b0f18] p-12 text-center">
-            <Diamond className="h-16 w-16 mx-auto mb-6 text-violet-400 animate-pulse" />
-            <h3 className="text-4xl font-black uppercase italic italic">Boss Room: {bossNode.title}</h3>
-            <p className="text-slate-400 mt-4 text-lg">Esta es la evaluación final de la ruta. Debes demostrar dominio total de los conceptos previos.</p>
-            
-            <div className="mt-10 grid grid-cols-2 gap-4">
-              <Button onClick={() => submitBoss(true)} className="h-16 rounded-2xl bg-violet-600 hover:bg-violet-500 text-white font-bold">Superar Desafío</Button>
-              <Button onClick={() => submitBoss(false)} variant="outline" className="h-16 rounded-2xl border-white/10">Fallar Misión</Button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {missionResult && (
-        <div className="fixed bottom-10 right-10 z-[60] bg-emerald-500 text-black p-6 rounded-2xl shadow-2xl animate-in slide-in-from-bottom-10">
-          <p className="font-black uppercase tracking-tighter text-xl">Misión Completada</p>
-          <p className="text-sm font-bold opacity-80">Has desbloqueado el siguiente nodo de la infraestructura.</p>
-          <Button variant="secondary" size="sm" className="mt-4 bg-black text-white border-none" onClick={() => setMissionResult(null)}>Entendido</Button>
-        </div>
-      )}
-
-      <Footer />
+        {/* Side panel */}
+        {renderSidePanel()}
+      </div>
     </div>
   );
 };
