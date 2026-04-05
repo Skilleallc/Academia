@@ -424,6 +424,8 @@ export type Database = {
           created_at: string
           id: string
           node_id: string
+          path_id: string
+          phase: number
           status: string
           updated_at: string
           user_id: string
@@ -434,6 +436,8 @@ export type Database = {
           created_at?: string
           id?: string
           node_id: string
+          path_id?: string
+          phase?: number
           status: string
           updated_at?: string
           user_id: string
@@ -444,6 +448,8 @@ export type Database = {
           created_at?: string
           id?: string
           node_id?: string
+          path_id?: string
+          phase?: number
           status?: string
           updated_at?: string
           user_id?: string
