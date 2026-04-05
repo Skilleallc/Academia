@@ -173,11 +173,18 @@ const bezierPath = (from: { x: number; y: number }, to: { x: number; y: number }
   return `M ${from.x} ${from.y} Q ${cx} ${cy - bend}, ${to.x} ${to.y}`;
 };
 
+const restoreIcons = (saved: SkillNode[]): SkillNode[] =>
+  saved.map((n) => {
+    const branchMeta = NODE_META[n.branch];
+    const idx = n.videoNumber - 1;
+    return { ...n, icon: branchMeta?.[idx]?.icon ?? Lock };
+  });
+
 const StudyCatalog = () => {
   const { isAuthenticated } = useAuth();
   const [nodes, setNodes] = useState<SkillNode[]>(() => {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : createNodes();
+    return raw ? restoreIcons(JSON.parse(raw)) : createNodes();
   });
 
   const [radarScore, setRadarScore] = useState<RadarScore>(() => {
