@@ -164,6 +164,13 @@ export async function onBossFailed(userId: string, bossId: string) {
   }, { onConflict: "user_id,boss_id" });
 }
 
+export async function onBossAbandoned(userId: string, bossId: string) {
+  // Triggered if 7+ days pass since boss failure without retry
+  await applyDeltas(userId, [
+    { dimension: "dim_resilience", delta: -10 },
+  ], `abandon:${bossId}`);
+}
+
 export async function onSideQuestCompleted(userId: string, _questId: string, bossId: string) {
   const deltas = [
     { dimension: "dim_resilience", delta: 20 },

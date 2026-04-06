@@ -5,13 +5,15 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { User, BarChart3, Radar, Lock, DollarSign, Crown } from "lucide-react";
+import { User, BarChart3, Radar, Lock, DollarSign, Crown, Cpu, Brain } from "lucide-react";
 import PersonalInfoForm from "@/components/profile/PersonalInfoForm";
 import PasswordChangeForm from "@/components/profile/PasswordChangeForm";
 import ProgressPipeline from "@/components/profile/ProgressPipeline";
 import SkillsRadarChart from "@/components/profile/SkillsRadarChart";
 import { Button } from "@/components/ui/button";
 import { Navigate } from "react-router-dom";
+import TechnicalCapitalQuiz from "@/components/profile/TechnicalCapitalQuiz";
+import BehavioralReport from "@/components/profile/BehavioralReport";
 
 const Profile = () => {
   const { isAuthenticated, isLoading } = useAuth();
@@ -59,7 +61,7 @@ const Profile = () => {
           </div>
 
           <Tabs defaultValue="personal" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-5 bg-white/80 backdrop-blur-sm shadow-soft rounded-xl">
+            <TabsList className="grid w-full grid-cols-7 bg-white/80 backdrop-blur-sm shadow-soft rounded-xl">
               <TabsTrigger value="personal" className="flex items-center gap-2 data-[state=active]:bg-primary data-[state=active]:text-white">
                 <User className="h-4 w-4" />
                 Datos Personales
@@ -75,6 +77,14 @@ const Profile = () => {
               <TabsTrigger value="skills" className="flex items-center gap-2 data-[state=active]:bg-primary data-[state=active]:text-white">
                 <Radar className="h-4 w-4" />
                 Fortalezas
+              </TabsTrigger>
+              <TabsTrigger value="tc-quiz" className="flex items-center gap-2 data-[state=active]:bg-primary data-[state=active]:text-white">
+                <Cpu className="h-4 w-4" />
+                Capital Técnico
+              </TabsTrigger>
+              <TabsTrigger value="report" className="flex items-center gap-2 data-[state=active]:bg-primary data-[state=active]:text-white">
+                <Brain className="h-4 w-4" />
+                Reporte
               </TabsTrigger>
               <TabsTrigger value="plans" className="flex items-center gap-2 data-[state=active]:bg-primary data-[state=active]:text-white">
                 <DollarSign className="h-4 w-4" />
@@ -148,6 +158,27 @@ const Profile = () => {
                   <SkillsRadarChart />
                 </CardContent>
               </Card>
+            </TabsContent>
+
+            <TabsContent value="tc-quiz" className="space-y-6">
+              <Card className="shadow-medium border-0">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Cpu className="h-5 w-5 text-primary" />
+                    Quiz de Capital Técnico
+                  </CardTitle>
+                  <CardDescription>
+                    Evalúa tus fundamentos técnicos y dominio de herramientas. No bloquea tu progresión.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <TechnicalCapitalQuiz />
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="report" className="space-y-6">
+              <BehavioralReport />
             </TabsContent>
 
             <TabsContent value="plans" className="space-y-6">
