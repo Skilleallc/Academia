@@ -249,7 +249,7 @@ const StudyCatalog: React.FC = () => {
       glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 1 : 0.7)}) drop-shadow(0 0 ${glowSize * 2}px ${hexToRgba(pathColor, 0.25)})`;
     }
 
-    if (selectedPath && inPath && status === "locked") {
+    if (selectedPath && inPath && (nodeStatuses[node.id] || "locked") === "locked") {
       opacity = 0.65;
       stroke = hexToRgba(pathColor, 0.3);
     }
