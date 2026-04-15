@@ -289,7 +289,7 @@ const StudyCatalog: React.FC = () => {
               fill="none"
               stroke={hexToRgba(bossColor, status === "completed" ? 0.9 : 0.6)}
               strokeWidth={1}
-              strokeDasharray={status === "locked" ? "3 4" : "none"}
+              strokeDasharray="none"
               style={{ transformOrigin: `${pos.x}px ${pos.y}px` }}
             >
               <animateTransform
