@@ -815,6 +815,14 @@ const StudyCatalog: React.FC = () => {
               Comenzar
             </Button>
           )}
+          {nodeStatuses[selectedNode.id] === "locked" && (
+            <div className="rounded p-2 text-xs" style={{ background: "rgba(102,102,170,0.08)", color: "#9999BB", border: "1px dashed rgba(102,102,170,0.3)" }}>
+              <Lock className="h-3 w-3 inline mr-1" /> Nodo bloqueado — completa los requisitos para acceder.
+            </div>
+          )}
+          {nodeStatuses[selectedNode.id] === "completed" && (
+            <div className="text-center py-2 rounded text-xs" style={{ background: "rgba(105,240,174,0.1)", color: "#69F0AE" }}>✓ Completado</div>
+          )}
         </div>
       </div>
     );
