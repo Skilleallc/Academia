@@ -999,6 +999,7 @@ const StudyCatalog: React.FC = () => {
         <BossModal
           node={bossModalNode}
           status={(nodeStatuses[bossModalNode.id] || "locked") as "locked" | "available" | "completed"}
+          missingRequirements={getMissingRequirements(bossModalNode)}
           onEngage={() => handleCompleteNode(bossModalNode)}
           onClose={() => setBossModalNode(null)}
         />
