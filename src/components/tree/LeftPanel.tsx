@@ -138,7 +138,7 @@ const LeftPanel: React.FC<LeftPanelProps> = ({
             </button>
 
             {/* Paths */}
-            {unlocked && !collapsed && (
+            {!collapsed && (
               <div>
                 {phasePaths.map((path) => {
                   const progress = getPathProgress(path);
