@@ -158,7 +158,9 @@ const LeftPanel: React.FC<LeftPanelProps> = ({
                           borderLeft: isSelected
                             ? `3px solid ${pathColor}`
                             : "3px solid transparent",
+                          opacity: unlocked ? 1 : 0.55,
                         }}
+                        title={!unlocked ? `Disponible en Fase ${phase.phase} — selecciona para ver detalles` : undefined}
                         onClick={() => onSelectPath(isSelected ? null : path.id)}
                         onMouseEnter={(e) => {
                           if (!isSelected) {
