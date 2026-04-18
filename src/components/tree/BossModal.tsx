@@ -139,12 +139,55 @@ const BossModal: React.FC<BossModalProps> = ({ node, status, sideQuestPending, m
             </div>
           )}
 
+          {/* Locked: requisitos faltantes */}
+          {isLocked && missingRequirements && (
+            <div
+              className="mb-4 p-3 rounded"
+              style={{
+                background: "rgba(102,102,170,0.08)",
+                border: "1px dashed rgba(102,102,170,0.3)",
+              }}
+            >
+              <span style={{ fontSize: 9, color: "#9999BB", letterSpacing: 2, fontWeight: 700 }}>
+                REQUISITOS PARA DESBLOQUEAR
+              </span>
+              {missingRequirements.phaseLocked && (
+                <p style={{ fontSize: 12, color: "#9999BB", marginTop: 6 }}>
+                  • La Fase aún no está desbloqueada
+                </p>
+              )}
+              {missingRequirements.missingNodes.length > 0 && (
+                <ul className="mt-2 space-y-1">
+                  {missingRequirements.missingNodes.map((m) => (
+                    <li key={m.id} style={{ fontSize: 12, color: "#E8E8F0" }}>
+                      • {m.title}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {!missingRequirements.phaseLocked && missingRequirements.missingNodes.length === 0 && (
+                <p style={{ fontSize: 12, color: "#9999BB", marginTop: 6 }}>
+                  Aún no cumples las condiciones para enfrentar este Boss.
+                </p>
+              )}
+            </div>
+          )}
+
           {/* Buttons */}
           {isCompleted ? (
             <Button
               className="w-full"
               variant="outline"
               style={{ borderColor: "rgba(255,152,0,0.3)", color: "#FF9800" }}
+              onClick={onClose}
+            >
+              Volver al mapa
+            </Button>
+          ) : isLocked ? (
+            <Button
+              className="w-full"
+              variant="outline"
+              style={{ borderColor: "rgba(102,102,170,0.4)", color: "#9999BB" }}
               onClick={onClose}
             >
               Volver al mapa
