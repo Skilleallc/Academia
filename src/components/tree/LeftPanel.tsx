@@ -106,7 +106,8 @@ const LeftPanel: React.FC<LeftPanelProps> = ({
               style={{
                 background: hexToRgba(phase.color, 0.08),
               }}
-              onClick={() => unlocked && togglePhase(phase.phase)}
+              onClick={() => togglePhase(phase.phase)}
+              title={!unlocked ? "Fase bloqueada — explorable pero no accesible" : undefined}
             >
               <div className="flex items-center gap-2">
                 {!unlocked ? (
