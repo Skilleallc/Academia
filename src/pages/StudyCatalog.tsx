@@ -101,11 +101,9 @@ const StudyCatalog: React.FC = () => {
     setNodeStatuses(statuses);
   };
 
-  // Node click
+  // Node click — selección informativa permitida en cualquier estado.
+  // El acceso real (completar/enfrentar) se valida en handleCompleteNode.
   const handleNodeClick = (node: TreeNode) => {
-    const status = nodeStatuses[node.id] || "locked";
-    if (status === "locked" && node.type !== "phase_hub") return;
-
     if (node.type === "boss") {
       setBossModalNode(node);
       return;
@@ -114,9 +112,11 @@ const StudyCatalog: React.FC = () => {
     setMobileDrawerOpen(true);
   };
 
-  // Complete node
+  // Complete node — solo si está disponible
   const handleCompleteNode = async (node: TreeNode) => {
     if (!user) return;
+    const status = nodeStatuses[node.id] || "locked";
+    if (status !== "available") return; // guardia: bloqueado o ya completado
     if (node.type === "boss") {
       await onBossCompleted(user.id, node.id, true);
     } else {
@@ -129,6 +129,16 @@ const StudyCatalog: React.FC = () => {
     setBossModalNode(null);
     setMobileDrawerOpen(false);
     await loadProgress();
+  };
+
+  // Helper: requisitos faltantes para desbloquear un nodo
+  const getMissingRequirements = (node: TreeNode): { phaseLocked: boolean; missingNodes: TreeNode[] } => {
+    const phaseLocked = !unlockedPhases.has(node.phase);
+    const missingNodes = node.requires
+      .filter((r) => nodeStatuses[r] !== "completed")
+      .map((r) => NODE_MAP[r])
+      .filter(Boolean);
+    return { phaseLocked, missingNodes };
   };
 
   // Path selection with auto-pan
@@ -412,7 +422,7 @@ const StudyCatalog: React.FC = () => {
         key={node.id}
         className="node-element"
         style={{
-          cursor: status === "locked" ? "not-allowed" : "pointer",
+          cursor: "pointer",
           opacity,
           transition: "opacity 0.3s ease",
         }}
@@ -719,6 +729,50 @@ const StudyCatalog: React.FC = () => {
             {nodeStatuses[selectedNode.id] === "completed" && (
               <div className="text-center py-3 rounded" style={{ background: "rgba(105,240,174,0.1)", color: "#69F0AE" }}>✓ Completado</div>
             )}
+
+            {nodeStatuses[selectedNode.id] === "locked" && (() => {
+              const { phaseLocked, missingNodes } = getMissingRequirements(selectedNode);
+              return (
+                <div
+                  className="rounded p-3"
+                  style={{
+                    background: "rgba(102,102,170,0.08)",
+                    border: "1px dashed rgba(102,102,170,0.3)",
+                  }}
+                >
+                  <div className="flex items-center gap-2 mb-2">
+                    <Lock className="h-3.5 w-3.5" style={{ color: "#9999BB" }} />
+                    <span style={{ color: "#9999BB", fontSize: 12, fontWeight: 600, letterSpacing: 1 }}>
+                      NODO BLOQUEADO
+                    </span>
+                  </div>
+                  {phaseLocked && (
+                    <p style={{ color: "#9999BB", fontSize: 12, marginBottom: 8 }}>
+                      Esta Fase aún no está desbloqueada. Completa la Fase anterior para acceder.
+                    </p>
+                  )}
+                  {missingNodes.length > 0 && (
+                    <>
+                      <p style={{ color: "#6666AA", fontSize: 11, marginBottom: 6 }}>
+                        Requisitos pendientes:
+                      </p>
+                      <ul className="space-y-1">
+                        {missingNodes.map((m) => (
+                          <li key={m.id} style={{ color: "#E8E8F0", fontSize: 12 }}>
+                            • {m.title}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                  {!phaseLocked && missingNodes.length === 0 && (
+                    <p style={{ color: "#9999BB", fontSize: 12 }}>
+                      Aún no cumples las condiciones para acceder a este nodo.
+                    </p>
+                  )}
+                </div>
+              );
+            })()}
           </div>
         ) : (
           <div className="flex-1 flex items-center justify-center p-6">
@@ -760,6 +814,14 @@ const StudyCatalog: React.FC = () => {
               onClick={() => handleCompleteNode(selectedNode)}>
               Comenzar
             </Button>
+          )}
+          {nodeStatuses[selectedNode.id] === "locked" && (
+            <div className="rounded p-2 text-xs" style={{ background: "rgba(102,102,170,0.08)", color: "#9999BB", border: "1px dashed rgba(102,102,170,0.3)" }}>
+              <Lock className="h-3 w-3 inline mr-1" /> Nodo bloqueado — completa los requisitos para acceder.
+            </div>
+          )}
+          {nodeStatuses[selectedNode.id] === "completed" && (
+            <div className="text-center py-2 rounded text-xs" style={{ background: "rgba(105,240,174,0.1)", color: "#69F0AE" }}>✓ Completado</div>
           )}
         </div>
       </div>
@@ -937,6 +999,7 @@ const StudyCatalog: React.FC = () => {
         <BossModal
           node={bossModalNode}
           status={(nodeStatuses[bossModalNode.id] || "locked") as "locked" | "available" | "completed"}
+          missingRequirements={getMissingRequirements(bossModalNode)}
           onEngage={() => handleCompleteNode(bossModalNode)}
           onClose={() => setBossModalNode(null)}
         />

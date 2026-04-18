@@ -106,7 +106,8 @@ const LeftPanel: React.FC<LeftPanelProps> = ({
               style={{
                 background: hexToRgba(phase.color, 0.08),
               }}
-              onClick={() => unlocked && togglePhase(phase.phase)}
+              onClick={() => togglePhase(phase.phase)}
+              title={!unlocked ? "Fase bloqueada — explorable pero no accesible" : undefined}
             >
               <div className="flex items-center gap-2">
                 {!unlocked ? (
@@ -137,7 +138,7 @@ const LeftPanel: React.FC<LeftPanelProps> = ({
             </button>
 
             {/* Paths */}
-            {unlocked && !collapsed && (
+            {!collapsed && (
               <div>
                 {phasePaths.map((path) => {
                   const progress = getPathProgress(path);
@@ -157,7 +158,9 @@ const LeftPanel: React.FC<LeftPanelProps> = ({
                           borderLeft: isSelected
                             ? `3px solid ${pathColor}`
                             : "3px solid transparent",
+                          opacity: unlocked ? 1 : 0.55,
                         }}
+                        title={!unlocked ? `Disponible en Fase ${phase.phase} — selecciona para ver detalles` : undefined}
                         onClick={() => onSelectPath(isSelected ? null : path.id)}
                         onMouseEnter={(e) => {
                           if (!isSelected) {

@@ -1,12 +1,13 @@
 import React from "react";
 import { TreeNode, PATH_COLORS, DIMENSION_MAP } from "@/data/careerTreeData";
-import { X, Crown, Swords } from "lucide-react";
+import { X, Crown, Swords, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface BossModalProps {
   node: TreeNode;
   status: "locked" | "available" | "completed";
   sideQuestPending?: boolean;
+  missingRequirements?: { phaseLocked: boolean; missingNodes: { id: string; title: string }[] };
   onEngage: () => void;
   onClose: () => void;
 }
@@ -18,9 +19,10 @@ const hexToRgba = (hex: string, a: number) => {
   return `rgba(${r},${g},${b},${a})`;
 };
 
-const BossModal: React.FC<BossModalProps> = ({ node, status, sideQuestPending, onEngage, onClose }) => {
+const BossModal: React.FC<BossModalProps> = ({ node, status, sideQuestPending, missingRequirements, onEngage, onClose }) => {
   const pathColor = PATH_COLORS[node.pathId] || "#FF9800";
   const isCompleted = status === "completed";
+  const isLocked = status === "locked";
 
   return (
     <div
@@ -32,7 +34,7 @@ const BossModal: React.FC<BossModalProps> = ({ node, status, sideQuestPending, o
         className="relative w-full max-w-[520px] mx-4 rounded-lg overflow-hidden animate-scale-in"
         style={{
           background: "#0A0005",
-          border: `1px solid ${isCompleted ? "#FFD700" : "#FF9800"}`,
+          border: `1px solid ${isCompleted ? "#FFD700" : isLocked ? "#444466" : "#FF9800"}`,
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -52,11 +54,15 @@ const BossModal: React.FC<BossModalProps> = ({ node, status, sideQuestPending, o
               width: 56, height: 56,
               background: isCompleted
                 ? "radial-gradient(circle, rgba(255,215,0,0.3), transparent)"
+                : isLocked
+                ? "radial-gradient(circle, rgba(102,102,170,0.25), transparent)"
                 : "radial-gradient(circle, rgba(255,152,0,0.3), transparent)",
             }}
           >
             {isCompleted ? (
               <Crown className="h-8 w-8" style={{ color: "#FFD700" }} />
+            ) : isLocked ? (
+              <Lock className="h-7 w-7" style={{ color: "#9999BB" }} />
             ) : (
               <Swords className="h-8 w-8" style={{ color: "#FF9800" }} />
             )}
@@ -66,12 +72,12 @@ const BossModal: React.FC<BossModalProps> = ({ node, status, sideQuestPending, o
               fontSize: 9,
               fontFamily: "Syne, sans-serif",
               fontWeight: 700,
-              color: isCompleted ? "#FFD700" : "#FF9800",
+              color: isCompleted ? "#FFD700" : isLocked ? "#9999BB" : "#FF9800",
               letterSpacing: 3,
               textTransform: "uppercase" as const,
             }}
           >
-            {isCompleted ? "BOSS DERROTADO" : "BOSS ENCOUNTER"}
+            {isCompleted ? "BOSS DERROTADO" : isLocked ? "BOSS BLOQUEADO" : "BOSS ENCOUNTER"}
           </span>
         </div>
 
@@ -133,12 +139,55 @@ const BossModal: React.FC<BossModalProps> = ({ node, status, sideQuestPending, o
             </div>
           )}
 
+          {/* Locked: requisitos faltantes */}
+          {isLocked && missingRequirements && (
+            <div
+              className="mb-4 p-3 rounded"
+              style={{
+                background: "rgba(102,102,170,0.08)",
+                border: "1px dashed rgba(102,102,170,0.3)",
+              }}
+            >
+              <span style={{ fontSize: 9, color: "#9999BB", letterSpacing: 2, fontWeight: 700 }}>
+                REQUISITOS PARA DESBLOQUEAR
+              </span>
+              {missingRequirements.phaseLocked && (
+                <p style={{ fontSize: 12, color: "#9999BB", marginTop: 6 }}>
+                  • La Fase aún no está desbloqueada
+                </p>
+              )}
+              {missingRequirements.missingNodes.length > 0 && (
+                <ul className="mt-2 space-y-1">
+                  {missingRequirements.missingNodes.map((m) => (
+                    <li key={m.id} style={{ fontSize: 12, color: "#E8E8F0" }}>
+                      • {m.title}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {!missingRequirements.phaseLocked && missingRequirements.missingNodes.length === 0 && (
+                <p style={{ fontSize: 12, color: "#9999BB", marginTop: 6 }}>
+                  Aún no cumples las condiciones para enfrentar este Boss.
+                </p>
+              )}
+            </div>
+          )}
+
           {/* Buttons */}
           {isCompleted ? (
             <Button
               className="w-full"
               variant="outline"
               style={{ borderColor: "rgba(255,152,0,0.3)", color: "#FF9800" }}
+              onClick={onClose}
+            >
+              Volver al mapa
+            </Button>
+          ) : isLocked ? (
+            <Button
+              className="w-full"
+              variant="outline"
+              style={{ borderColor: "rgba(102,102,170,0.4)", color: "#9999BB" }}
               onClick={onClose}
             >
               Volver al mapa
