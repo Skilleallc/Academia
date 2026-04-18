@@ -101,11 +101,9 @@ const StudyCatalog: React.FC = () => {
     setNodeStatuses(statuses);
   };
 
-  // Node click
+  // Node click — selección informativa permitida en cualquier estado.
+  // El acceso real (completar/enfrentar) se valida en handleCompleteNode.
   const handleNodeClick = (node: TreeNode) => {
-    const status = nodeStatuses[node.id] || "locked";
-    if (status === "locked" && node.type !== "phase_hub") return;
-
     if (node.type === "boss") {
       setBossModalNode(node);
       return;
@@ -114,9 +112,11 @@ const StudyCatalog: React.FC = () => {
     setMobileDrawerOpen(true);
   };
 
-  // Complete node
+  // Complete node — solo si está disponible
   const handleCompleteNode = async (node: TreeNode) => {
     if (!user) return;
+    const status = nodeStatuses[node.id] || "locked";
+    if (status !== "available") return; // guardia: bloqueado o ya completado
     if (node.type === "boss") {
       await onBossCompleted(user.id, node.id, true);
     } else {
@@ -129,6 +129,16 @@ const StudyCatalog: React.FC = () => {
     setBossModalNode(null);
     setMobileDrawerOpen(false);
     await loadProgress();
+  };
+
+  // Helper: requisitos faltantes para desbloquear un nodo
+  const getMissingRequirements = (node: TreeNode): { phaseLocked: boolean; missingNodes: TreeNode[] } => {
+    const phaseLocked = !unlockedPhases.has(node.phase);
+    const missingNodes = node.requires
+      .filter((r) => nodeStatuses[r] !== "completed")
+      .map((r) => NODE_MAP[r])
+      .filter(Boolean);
+    return { phaseLocked, missingNodes };
   };
 
   // Path selection with auto-pan
