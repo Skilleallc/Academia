@@ -19,9 +19,10 @@ const hexToRgba = (hex: string, a: number) => {
   return `rgba(${r},${g},${b},${a})`;
 };
 
-const BossModal: React.FC<BossModalProps> = ({ node, status, sideQuestPending, onEngage, onClose }) => {
+const BossModal: React.FC<BossModalProps> = ({ node, status, sideQuestPending, missingRequirements, onEngage, onClose }) => {
   const pathColor = PATH_COLORS[node.pathId] || "#FF9800";
   const isCompleted = status === "completed";
+  const isLocked = status === "locked";
 
   return (
     <div
