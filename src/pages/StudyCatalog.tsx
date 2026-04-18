@@ -422,7 +422,7 @@ const StudyCatalog: React.FC = () => {
         key={node.id}
         className="node-element"
         style={{
-          cursor: status === "locked" ? "not-allowed" : "pointer",
+          cursor: "pointer",
           opacity,
           transition: "opacity 0.3s ease",
         }}
