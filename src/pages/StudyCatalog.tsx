@@ -11,6 +11,7 @@ import { onNodeCompleted, onBossCompleted, onBossFailed, onSideQuestCompleted, o
 import Navbar from "@/components/Navbar";
 import LeftPanel from "@/components/tree/LeftPanel";
 import BossModal from "@/components/tree/BossModal";
+import PathEmblem from "@/components/tree/PathEmblem";
 import { Lock, X, ChevronRight, ZoomIn, ZoomOut, Crosshair, Flame, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -943,6 +944,29 @@ const StudyCatalog: React.FC = () => {
 
             {renderConnections()}
             {ALL_NODES.map(renderNode)}
+
+            {/* ─── Path Emblems — al final de cada path, después del BOSS ─── */}
+            {ALL_PATHS.map((p) => {
+              const bossNode = NODE_MAP[p.bossId];
+              if (!bossNode) return null;
+              // Phase 2 class filter: hide if user has chosen a class and path doesn't match
+              if (p.phase === 2 && chosenClass && p.classReq && p.classReq !== chosenClass) return null;
+              const bossStatus = (nodeStatuses[p.bossId] || "locked") as NodeStatus;
+              const inPath = !selectedPath || selectedPath === p.id;
+              return (
+                <PathEmblem
+                  key={`emblem-${p.id}`}
+                  pathId={p.id}
+                  pathName={p.name}
+                  bossNode={bossNode}
+                  status={bossStatus}
+                  isInSelectedPath={inPath}
+                  selectedPath={selectedPath}
+                  centerX={CENTER_X}
+                  centerY={CENTER_Y}
+                />
+              );
+            })}
           </svg>
 
           {/* Zoom controls */}
