@@ -34,7 +34,7 @@ const BossModal: React.FC<BossModalProps> = ({ node, status, sideQuestPending, m
         className="relative w-full max-w-[520px] mx-4 rounded-lg overflow-hidden animate-scale-in"
         style={{
           background: "#0A0005",
-          border: `1px solid ${isCompleted ? "#FFD700" : "#FF9800"}`,
+          border: `1px solid ${isCompleted ? "#FFD700" : isLocked ? "#444466" : "#FF9800"}`,
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -54,11 +54,15 @@ const BossModal: React.FC<BossModalProps> = ({ node, status, sideQuestPending, m
               width: 56, height: 56,
               background: isCompleted
                 ? "radial-gradient(circle, rgba(255,215,0,0.3), transparent)"
+                : isLocked
+                ? "radial-gradient(circle, rgba(102,102,170,0.25), transparent)"
                 : "radial-gradient(circle, rgba(255,152,0,0.3), transparent)",
             }}
           >
             {isCompleted ? (
               <Crown className="h-8 w-8" style={{ color: "#FFD700" }} />
+            ) : isLocked ? (
+              <Lock className="h-7 w-7" style={{ color: "#9999BB" }} />
             ) : (
               <Swords className="h-8 w-8" style={{ color: "#FF9800" }} />
             )}
@@ -68,12 +72,12 @@ const BossModal: React.FC<BossModalProps> = ({ node, status, sideQuestPending, m
               fontSize: 9,
               fontFamily: "Syne, sans-serif",
               fontWeight: 700,
-              color: isCompleted ? "#FFD700" : "#FF9800",
+              color: isCompleted ? "#FFD700" : isLocked ? "#9999BB" : "#FF9800",
               letterSpacing: 3,
               textTransform: "uppercase" as const,
             }}
           >
-            {isCompleted ? "BOSS DERROTADO" : "BOSS ENCOUNTER"}
+            {isCompleted ? "BOSS DERROTADO" : isLocked ? "BOSS BLOQUEADO" : "BOSS ENCOUNTER"}
           </span>
         </div>
 
