@@ -1,12 +1,13 @@
 import React from "react";
 import { TreeNode, PATH_COLORS, DIMENSION_MAP } from "@/data/careerTreeData";
-import { X, Crown, Swords } from "lucide-react";
+import { X, Crown, Swords, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface BossModalProps {
   node: TreeNode;
   status: "locked" | "available" | "completed";
   sideQuestPending?: boolean;
+  missingRequirements?: { phaseLocked: boolean; missingNodes: { id: string; title: string }[] };
   onEngage: () => void;
   onClose: () => void;
 }
