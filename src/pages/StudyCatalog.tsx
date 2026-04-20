@@ -722,14 +722,7 @@ const StudyCatalog: React.FC = () => {
       {renderMobilePathTabs()}
 
       <div className="flex-1 flex overflow-hidden">
-        {/* LEFT PANEL — Desktop only */}
-        <LeftPanel
-          nodeStatuses={nodeStatuses}
-          unlockedPhases={unlockedPhases}
-          selectedPath={selectedPath}
-          onSelectPath={handleSelectPath}
-          currentPhase={currentPhase}
-        />
+        {/* LEFT space removed — todo el panel ahora va a la derecha */}
 
         {/* CENTER — Canvas */}
         <div
