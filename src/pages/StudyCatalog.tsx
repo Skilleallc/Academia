@@ -9,10 +9,10 @@ import {
 } from "@/data/careerTreeData";
 import { onNodeCompleted, onBossCompleted, onBossFailed, onSideQuestCompleted, onSessionStarted } from "@/services/dimensionScoreService";
 import Navbar from "@/components/Navbar";
-import LeftPanel from "@/components/tree/LeftPanel";
+import RightPanel from "@/components/tree/RightPanel";
 import BossModal from "@/components/tree/BossModal";
 import PathEmblem from "@/components/tree/PathEmblem";
-import { Lock, X, ChevronRight, ZoomIn, ZoomOut, Crosshair, Flame, Star } from "lucide-react";
+import { Lock, X, ZoomIn, ZoomOut, Crosshair } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 // ─── Canvas Constants ───
@@ -640,152 +640,7 @@ const StudyCatalog: React.FC = () => {
     return lines;
   };
 
-  // ─── Side Panel (Right) ───
-  const renderSidePanel = () => {
-    const totalXp = (profile?.total_xp as number) ?? 0;
-    const streak = (profile?.streak_current as number) ?? 0;
-    const currentPhase = (profile?.current_phase as number) ?? 0;
-
-    return (
-      <div
-        className="hidden lg:flex flex-col flex-shrink-0"
-        style={{ width: 320, background: "#0A0A14", borderLeft: "1px solid #1A1A2E" }}
-      >
-        {/* Global state */}
-        <div className="p-4 border-b" style={{ borderColor: "#1A1A2E" }}>
-          <div className="flex items-center justify-between mb-3">
-            <span style={{ color: "#6666AA", fontSize: 11, textTransform: "uppercase", letterSpacing: 1 }}>XP Total</span>
-            <span style={{ color: "#C8A96E", fontSize: 24, fontFamily: "monospace", fontWeight: 700 }}>{totalXp}</span>
-          </div>
-          <div className="flex items-center justify-between mb-3">
-            <span className="flex items-center gap-1" style={{ color: "#6666AA", fontSize: 11 }}>
-              <Flame className="h-3 w-3" style={{ color: "#FF9800" }} /> Streak
-            </span>
-            <span style={{ color: "#FF9800", fontSize: 16, fontWeight: 600 }}>{streak} días</span>
-          </div>
-          <div className="flex items-center justify-between">
-            <span style={{ color: "#6666AA", fontSize: 11 }}>Fase actual</span>
-            <span
-              className="px-2 py-0.5 rounded text-xs font-bold"
-              style={{
-                background: hexToRgba(PHASE_COLORS[currentPhase as PhaseKey] || "#666", 0.2),
-                color: PHASE_COLORS[currentPhase as PhaseKey] || "#666",
-              }}
-            >
-              FASE {currentPhase}
-            </span>
-          </div>
-        </div>
-
-        {/* Selected node detail */}
-        {selectedNode ? (
-          <div className="flex-1 overflow-y-auto p-4">
-            <div className="flex items-center justify-between mb-4">
-              <div className="h-1 w-full rounded" style={{ background: PATH_COLORS[selectedNode.pathId] || "#666" }} />
-              <button onClick={() => setSelectedNode(null)} className="ml-2">
-                <X className="h-4 w-4" style={{ color: "#6666AA" }} />
-              </button>
-            </div>
-
-            <h3 style={{ color: "#E8E8F0", fontSize: 18, fontWeight: 700, marginBottom: 4 }}>{selectedNode.title}</h3>
-            <div className="flex gap-2 mb-3">
-              <span className="text-xs px-2 py-0.5 rounded" style={{ background: hexToRgba(PATH_COLORS[selectedNode.pathId], 0.2), color: PATH_COLORS[selectedNode.pathId] }}>
-                {selectedNode.pathId.toUpperCase()}
-              </span>
-              <span className="text-xs px-2 py-0.5 rounded" style={{ background: "rgba(255,255,255,0.05)", color: "#6666AA" }}>
-                FASE {selectedNode.phase}
-              </span>
-            </div>
-
-            <p style={{ color: "#6666AA", fontSize: 13, lineHeight: 1.5, marginBottom: 16 }}>{selectedNode.description}</p>
-
-            {selectedNode.activityType && (
-              <div className="mb-3">
-                <span style={{ color: "#6666AA", fontSize: 11 }}>Tipo: </span>
-                <span style={{ color: "#E8E8F0", fontSize: 12 }}>{selectedNode.activityType}</span>
-              </div>
-            )}
-
-            <div className="mb-4" style={{ color: "#69F0AE", fontSize: 14, fontWeight: 600 }}>+{selectedNode.xp} XP</div>
-
-            {selectedNode.dimensionDeltas.length > 0 && (
-              <div className="mb-4 space-y-1">
-                <span style={{ color: "#6666AA", fontSize: 11 }}>Dimensiones que alimenta:</span>
-                {selectedNode.dimensionDeltas.map((d, i) => (
-                  <div key={i} style={{ color: "#69F0AE", fontSize: 12 }}>↑ {DIMENSION_MAP[d.dimension]?.label || d.dimension} +{d.delta}</div>
-                ))}
-              </div>
-            )}
-
-            {nodeStatuses[selectedNode.id] === "available" && (
-              <Button
-                className="w-full"
-                style={{ background: PATH_COLORS[selectedNode.pathId], color: "#fff" }}
-                onClick={() => handleCompleteNode(selectedNode)}
-              >
-                Comenzar <ChevronRight className="h-4 w-4 ml-1" />
-              </Button>
-            )}
-
-            {nodeStatuses[selectedNode.id] === "completed" && (
-              <div className="text-center py-3 rounded" style={{ background: "rgba(105,240,174,0.1)", color: "#69F0AE" }}>✓ Completado</div>
-            )}
-
-            {nodeStatuses[selectedNode.id] === "locked" && (() => {
-              const { phaseLocked, missingNodes } = getMissingRequirements(selectedNode);
-              return (
-                <div
-                  className="rounded p-3"
-                  style={{
-                    background: "rgba(102,102,170,0.08)",
-                    border: "1px dashed rgba(102,102,170,0.3)",
-                  }}
-                >
-                  <div className="flex items-center gap-2 mb-2">
-                    <Lock className="h-3.5 w-3.5" style={{ color: "#9999BB" }} />
-                    <span style={{ color: "#9999BB", fontSize: 12, fontWeight: 600, letterSpacing: 1 }}>
-                      NODO BLOQUEADO
-                    </span>
-                  </div>
-                  {phaseLocked && (
-                    <p style={{ color: "#9999BB", fontSize: 12, marginBottom: 8 }}>
-                      Esta Fase aún no está desbloqueada. Completa la Fase anterior para acceder.
-                    </p>
-                  )}
-                  {missingNodes.length > 0 && (
-                    <>
-                      <p style={{ color: "#6666AA", fontSize: 11, marginBottom: 6 }}>
-                        Requisitos pendientes:
-                      </p>
-                      <ul className="space-y-1">
-                        {missingNodes.map((m) => (
-                          <li key={m.id} style={{ color: "#E8E8F0", fontSize: 12 }}>
-                            • {m.title}
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
-                  {!phaseLocked && missingNodes.length === 0 && (
-                    <p style={{ color: "#9999BB", fontSize: 12 }}>
-                      Aún no cumples las condiciones para acceder a este nodo.
-                    </p>
-                  )}
-                </div>
-              );
-            })()}
-          </div>
-        ) : (
-          <div className="flex-1 flex items-center justify-center p-6">
-            <div className="text-center" style={{ color: "#6666AA" }}>
-              <Star className="h-8 w-8 mx-auto mb-3 opacity-30" />
-              <p className="text-sm">Selecciona un nodo para ver su detalle</p>
-            </div>
-          </div>
-        )}
-      </div>
-    );
-  };
+  // Side panel ahora se renderiza vía <RightPanel /> directamente en el JSX final.
 
   // ─── Mobile Drawer ───
   const renderMobileDrawer = () => {
@@ -867,14 +722,7 @@ const StudyCatalog: React.FC = () => {
       {renderMobilePathTabs()}
 
       <div className="flex-1 flex overflow-hidden">
-        {/* LEFT PANEL — Desktop only */}
-        <LeftPanel
-          nodeStatuses={nodeStatuses}
-          unlockedPhases={unlockedPhases}
-          selectedPath={selectedPath}
-          onSelectPath={handleSelectPath}
-          currentPhase={currentPhase}
-        />
+        {/* LEFT space removed — todo el panel ahora va a la derecha */}
 
         {/* CENTER — Canvas */}
         <div
@@ -1011,8 +859,20 @@ const StudyCatalog: React.FC = () => {
           </div>
         </div>
 
-        {/* RIGHT PANEL — Desktop only */}
-        {renderSidePanel()}
+        {/* RIGHT PANEL UNIFICADO — Paths + Brief del nodo + Stats */}
+        <RightPanel
+          nodeStatuses={nodeStatuses}
+          unlockedPhases={unlockedPhases}
+          selectedPath={selectedPath}
+          onSelectPath={handleSelectPath}
+          selectedNode={selectedNode}
+          onClearSelectedNode={() => setSelectedNode(null)}
+          onCompleteNode={handleCompleteNode}
+          getMissingRequirements={getMissingRequirements}
+          totalXp={(profile?.total_xp as number) ?? 0}
+          streak={(profile?.streak_current as number) ?? 0}
+          currentPhase={currentPhase}
+        />
       </div>
 
       {/* Mobile drawer */}
