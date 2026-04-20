@@ -9,10 +9,10 @@ import {
 } from "@/data/careerTreeData";
 import { onNodeCompleted, onBossCompleted, onBossFailed, onSideQuestCompleted, onSessionStarted } from "@/services/dimensionScoreService";
 import Navbar from "@/components/Navbar";
-import LeftPanel from "@/components/tree/LeftPanel";
+import RightPanel from "@/components/tree/RightPanel";
 import BossModal from "@/components/tree/BossModal";
 import PathEmblem from "@/components/tree/PathEmblem";
-import { Lock, X, ChevronRight, ZoomIn, ZoomOut, Crosshair, Flame, Star } from "lucide-react";
+import { Lock, X, ZoomIn, ZoomOut, Crosshair } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 // ─── Canvas Constants ───
