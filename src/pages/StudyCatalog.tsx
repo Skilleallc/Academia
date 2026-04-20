@@ -38,7 +38,7 @@ const StudyCatalog: React.FC = () => {
   const canvasRef = useRef<HTMLDivElement>(null);
 
   // State
-  const [zoom, setZoom] = useState(0.7);
+  const [zoom, setZoom] = useState(0.85);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
@@ -176,7 +176,7 @@ const StudyCatalog: React.FC = () => {
 
   const handleWheel = useCallback((e: WheelEvent) => {
     e.preventDefault();
-    setZoom((z) => Math.max(0.3, Math.min(2.5, z - e.deltaY * 0.001)));
+    setZoom((z) => Math.max(0.6, Math.min(2.5, z - e.deltaY * 0.001)));
   }, []);
 
   useEffect(() => {
@@ -185,7 +185,7 @@ const StudyCatalog: React.FC = () => {
     return () => { if (el) el.removeEventListener("wheel", handleWheel); };
   }, [handleWheel]);
 
-  const centerView = () => { setPan({ x: 0, y: 0 }); setZoom(0.7); };
+  const centerView = () => { setPan({ x: 0, y: 0 }); setZoom(0.85); };
 
   // Canvas click deselect
   const handleCanvasClick = (e: React.MouseEvent) => {
@@ -823,7 +823,7 @@ const StudyCatalog: React.FC = () => {
               style={{ background: "#0A0A14", borderColor: "#1A1A2E", color: "#E8E8F0" }}>
               <ZoomIn className="h-4 w-4" />
             </Button>
-            <Button variant="outline" size="icon" onClick={() => setZoom((z) => Math.max(0.3, z - 0.15))}
+            <Button variant="outline" size="icon" onClick={() => setZoom((z) => Math.max(0.6, z - 0.15))}
               style={{ background: "#0A0A14", borderColor: "#1A1A2E", color: "#E8E8F0" }}>
               <ZoomOut className="h-4 w-4" />
             </Button>
