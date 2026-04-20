@@ -859,8 +859,20 @@ const StudyCatalog: React.FC = () => {
           </div>
         </div>
 
-        {/* RIGHT PANEL — Desktop only */}
-        {renderSidePanel()}
+        {/* RIGHT PANEL UNIFICADO — Paths + Brief del nodo + Stats */}
+        <RightPanel
+          nodeStatuses={nodeStatuses}
+          unlockedPhases={unlockedPhases}
+          selectedPath={selectedPath}
+          onSelectPath={handleSelectPath}
+          selectedNode={selectedNode}
+          onClearSelectedNode={() => setSelectedNode(null)}
+          onCompleteNode={handleCompleteNode}
+          getMissingRequirements={getMissingRequirements}
+          totalXp={(profile?.total_xp as number) ?? 0}
+          streak={(profile?.streak_current as number) ?? 0}
+          currentPhase={currentPhase}
+        />
       </div>
 
       {/* Mobile drawer */}
