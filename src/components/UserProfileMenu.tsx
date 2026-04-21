@@ -1,5 +1,5 @@
 
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import {
   DropdownMenu,
@@ -16,15 +16,17 @@ import { Button } from "./ui/button";
 
 const UserProfileMenu = () => {
   const { user, userProfile, signOut, isAdmin } = useAuth();
-  
+  const navigate = useNavigate();
+
   // Get user initials for avatar
   const getInitials = () => {
     if (!userProfile?.username) return "U";
     return userProfile.username.charAt(0).toUpperCase();
   };
 
-  const handleLogout = () => {
-    signOut();
+  const handleLogout = async () => {
+    navigate("/", { replace: true });
+    await signOut();
   };
 
   return (
