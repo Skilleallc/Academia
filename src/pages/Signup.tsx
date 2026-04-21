@@ -19,6 +19,8 @@ import { UserPlus, ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/context/AuthContext";
 import { useEffect } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { applyDiagnosticBaselineForUser } from "@/lib/applyDiagnosticBaseline";
 
 const formSchema = z.object({
   username: z.string().min(3, "El nombre de usuario debe tener al menos 3 caracteres"),
@@ -73,8 +75,25 @@ const Signup = () => {
           toast.error("Error al registrar usuario: " + error.message);
         }
       } else {
-        toast.success("¡Registro exitoso! Revisa tu correo para confirmar tu cuenta.");
-        navigate("/login");
+        // Si Supabase devolvió sesión inmediata (sin confirmación de email),
+        // intentamos aplicar los baselines del diagnóstico.
+        const { data: sessionData } = await supabase.auth.getSession();
+        const userId = sessionData?.session?.user?.id;
+        let appliedBaseline = false;
+        if (userId) {
+          appliedBaseline = await applyDiagnosticBaselineForUser(userId);
+        }
+
+        if (appliedBaseline) {
+          toast.success("¡Cuenta creada! Tu perfil de partida fue guardado.");
+          navigate("/study-catalog");
+        } else if (userId) {
+          toast.success("¡Registro exitoso! Bienvenid@.");
+          navigate("/study-catalog");
+        } else {
+          toast.success("¡Registro exitoso! Revisa tu correo para confirmar tu cuenta.");
+          navigate("/login");
+        }
       }
     } catch (error) {
       console.error("Unexpected error:", error);
