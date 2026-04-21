@@ -198,6 +198,15 @@ export type Database = {
           chosen_class: string | null
           created_at: string
           current_phase: number
+          diagnostic_baseline_consistency: number | null
+          diagnostic_baseline_execution_capital: number | null
+          diagnostic_baseline_global_fluency: number | null
+          diagnostic_baseline_market_readiness: number | null
+          diagnostic_baseline_ownership: number | null
+          diagnostic_baseline_resilience: number | null
+          diagnostic_baseline_saved_at: string | null
+          diagnostic_baseline_self_knowledge: number | null
+          diagnostic_baseline_technical_capital: number | null
           dim_consistency: number
           dim_execution_capital: number
           dim_global_fluency: number
@@ -238,6 +247,15 @@ export type Database = {
           chosen_class?: string | null
           created_at?: string
           current_phase?: number
+          diagnostic_baseline_consistency?: number | null
+          diagnostic_baseline_execution_capital?: number | null
+          diagnostic_baseline_global_fluency?: number | null
+          diagnostic_baseline_market_readiness?: number | null
+          diagnostic_baseline_ownership?: number | null
+          diagnostic_baseline_resilience?: number | null
+          diagnostic_baseline_saved_at?: string | null
+          diagnostic_baseline_self_knowledge?: number | null
+          diagnostic_baseline_technical_capital?: number | null
           dim_consistency?: number
           dim_execution_capital?: number
           dim_global_fluency?: number
@@ -278,6 +296,15 @@ export type Database = {
           chosen_class?: string | null
           created_at?: string
           current_phase?: number
+          diagnostic_baseline_consistency?: number | null
+          diagnostic_baseline_execution_capital?: number | null
+          diagnostic_baseline_global_fluency?: number | null
+          diagnostic_baseline_market_readiness?: number | null
+          diagnostic_baseline_ownership?: number | null
+          diagnostic_baseline_resilience?: number | null
+          diagnostic_baseline_saved_at?: string | null
+          diagnostic_baseline_self_knowledge?: number | null
+          diagnostic_baseline_technical_capital?: number | null
           dim_consistency?: number
           dim_execution_capital?: number
           dim_global_fluency?: number
