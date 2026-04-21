@@ -22,7 +22,7 @@ interface Props {
 const DiagnosticRadarPreview: React.FC<Props> = ({ baselines, color }) => {
   const data = skillCategories.map((c) => ({
     skill: c.label,
-    value: Math.round((baselines as Record<string, number>)[c.key] ?? 0),
+    value: Math.round((baselines as unknown as Record<string, number>)[c.key] ?? 0),
     fullMark: 100,
   }));
 
