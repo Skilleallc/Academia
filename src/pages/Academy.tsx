@@ -193,8 +193,8 @@ const AcademyPage = () => {
       <Hero
         title="Academia Profesional"
         subtitle="Programas intensivos para desarrollar habilidades y mejorar el dominio del inglés, aumentando significativamente tu empleabilidad en el mercado laboral global."
-        ctaLink="/study-catalog"
-        ctaText="Ver Catálogo de Estudios"
+        ctaLink="/diagnostic"
+        ctaText="Hacer Prueba Diagnóstico"
         bgClass="bg-gradient-to-r from-green-50 to-blue-50"
       />
       
@@ -458,7 +458,7 @@ const AcademyPage = () => {
             Explora nuestro catálogo completo de estudios y comienza tu viaje de aprendizaje.
           </p>
           <Button asChild size="lg" variant="secondary">
-            <Link to="/study-catalog">Ver Catálogo Completo</Link>
+            <Link to="/diagnostic">Hacer Prueba Diagnóstico</Link>
           </Button>
         </div>
       </section>
