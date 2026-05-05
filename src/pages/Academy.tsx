@@ -6,9 +6,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { useAuth } from "@/context/AuthContext";
 import { Book, BookOpen, GraduationCap, School, Users, Play, Clock, CheckCircle, Star, Award, Layers } from "lucide-react";
 
 const AcademyPage = () => {
+  const { isAuthenticated } = useAuth();
+  const academyTarget = isAuthenticated ? "/study-catalog" : "/login?redirect=/study-catalog";
   const programs = [
     {
       id: "english-professional",
