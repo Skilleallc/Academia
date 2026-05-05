@@ -1,4 +1,4 @@
-
+import React from "react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
@@ -10,6 +10,7 @@ interface HeroProps {
   secondaryCTALink?: string;
   secondaryCTAText?: string;
   bgClass?: string;
+  customCTAs?: React.ReactNode;
 }
 
 const Hero = ({
@@ -20,6 +21,7 @@ const Hero = ({
   secondaryCTALink,
   secondaryCTAText,
   bgClass = "gradient-bg-hero",
+  customCTAs,
 }: HeroProps) => {
   return (
     <section className={`py-24 lg:py-32 ${bgClass} relative overflow-hidden`}>
@@ -35,16 +37,20 @@ const Hero = ({
         <p className="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto mb-12 leading-relaxed">
           {subtitle}
         </p>
-        <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
-          <Button asChild size="lg" className="px-10 py-7 text-lg shadow-medium hover:shadow-strong transition-all duration-300 hover:scale-105 bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70">
-            <Link to={ctaLink}>{ctaText}</Link>
-          </Button>
-          {secondaryCTALink && secondaryCTAText && (
-            <Button asChild variant="outline" size="lg" className="px-10 py-7 text-lg border-2 border-slate-300 hover:border-secondary hover:bg-secondary/5 transition-all duration-300 hover:scale-105">
-              <Link to={secondaryCTALink}>{secondaryCTAText}</Link>
+        {customCTAs ? (
+          customCTAs
+        ) : (
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
+            <Button asChild size="lg" className="px-10 py-7 text-lg shadow-medium hover:shadow-strong transition-all duration-300 hover:scale-105 bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70">
+              <Link to={ctaLink}>{ctaText}</Link>
             </Button>
-          )}
-        </div>
+            {secondaryCTALink && secondaryCTAText && (
+              <Button asChild variant="outline" size="lg" className="px-10 py-7 text-lg border-2 border-slate-300 hover:border-secondary hover:bg-secondary/5 transition-all duration-300 hover:scale-105">
+                <Link to={secondaryCTALink}>{secondaryCTAText}</Link>
+              </Button>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );

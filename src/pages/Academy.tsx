@@ -6,9 +6,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { useAuth } from "@/context/AuthContext";
 import { Book, BookOpen, GraduationCap, School, Users, Play, Clock, CheckCircle, Star, Award, Layers } from "lucide-react";
 
 const AcademyPage = () => {
+  const { isAuthenticated } = useAuth();
+  const academyTarget = isAuthenticated ? "/study-catalog" : "/login?redirect=/study-catalog";
   const programs = [
     {
       id: "english-professional",
@@ -194,8 +197,29 @@ const AcademyPage = () => {
         title="Academia Profesional"
         subtitle="Programas intensivos para desarrollar habilidades y mejorar el dominio del inglés, aumentando significativamente tu empleabilidad en el mercado laboral global."
         ctaLink="/diagnostic"
-        ctaText="Hacer Prueba Diagnóstico"
+        ctaText="Descubrir mi clase"
         bgClass="bg-gradient-to-r from-green-50 to-blue-50"
+        customCTAs={
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4 w-full max-w-xl mx-auto">
+            <Button
+              asChild
+              size="lg"
+              className="w-full sm:w-auto px-10 py-7 text-lg shadow-medium hover:shadow-strong transition-all duration-300 hover:scale-105 bg-primary text-primary-foreground hover:bg-primary/90"
+              style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}
+            >
+              <Link to="/diagnostic">Descubrir mi clase</Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="w-full sm:w-auto px-10 py-7 text-lg bg-transparent border-2 border-primary text-primary hover:bg-primary/[0.08] hover:border-primary transition-all duration-300 hover:scale-105"
+              style={{ fontFamily: "Syne, sans-serif", fontWeight: 600 }}
+            >
+              <Link to={academyTarget}>Ir a la Academia</Link>
+            </Button>
+          </div>
+        }
       />
       
       <section className="py-16 bg-white">
@@ -457,9 +481,14 @@ const AcademyPage = () => {
           <p className="text-lg text-white/90 max-w-3xl mx-auto mb-10">
             Explora nuestro catálogo completo de estudios y comienza tu viaje de aprendizaje.
           </p>
-          <Button asChild size="lg" variant="secondary">
-            <Link to="/diagnostic">Hacer Prueba Diagnóstico</Link>
-          </Button>
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4 max-w-xl mx-auto">
+            <Button asChild size="lg" variant="secondary" className="w-full sm:w-auto" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>
+              <Link to="/diagnostic">Descubrir mi clase</Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="w-full sm:w-auto bg-transparent border-2 border-white text-white hover:bg-white/10 hover:text-white" style={{ fontFamily: "Syne, sans-serif", fontWeight: 600 }}>
+              <Link to={academyTarget}>Ir a la Academia</Link>
+            </Button>
+          </div>
         </div>
       </section>
       
