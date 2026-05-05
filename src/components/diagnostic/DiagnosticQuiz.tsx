@@ -1,8 +1,9 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Card } from "@/components/ui/card";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { DIAGNOSTIC_QUESTIONS, type Answer, type DiagnosticResult } from "./diagnosticData";
 import { calculateDimensionBaselines, calculateClassScores } from "./calculateBaselines";
 
@@ -11,16 +12,19 @@ interface Props {
 }
 
 const DiagnosticQuiz: React.FC<Props> = ({ onComplete }) => {
+  const navigate = useNavigate();
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState<Array<Answer | null>>(
     Array(DIAGNOSTIC_QUESTIONS.length).fill(null)
   );
+  const [showExitModal, setShowExitModal] = useState(false);
 
   const total = DIAGNOSTIC_QUESTIONS.length;
   const progress = ((currentIdx + (answers[currentIdx] ? 1 : 0)) / total) * 100;
   const q = DIAGNOSTIC_QUESTIONS[currentIdx];
   const selected = answers[currentIdx];
   const isLast = currentIdx === total - 1;
+  const hasAnswered = answers.some((a) => a !== null);
 
   const handleSelect = (value: Answer) => {
     const next = [...answers];
@@ -58,8 +62,46 @@ const DiagnosticQuiz: React.FC<Props> = ({ onComplete }) => {
     setCurrentIdx((i) => i - 1);
   };
 
+  const exitNow = () => {
+    if (window.history.length > 1) navigate(-1);
+    else navigate("/");
+  };
+
+  const handleClose = () => {
+    if (!hasAnswered) {
+      exitNow();
+    } else {
+      setShowExitModal(true);
+    }
+  };
+
   return (
-    <div className="max-w-2xl mx-auto">
+    <div className="max-w-2xl mx-auto relative">
+      {/* Botón de cerrar */}
+      <button
+        type="button"
+        onClick={handleClose}
+        title="Volver al inicio"
+        aria-label="Volver al inicio"
+        className="absolute -top-2 right-0 sm:top-4 sm:right-4 z-10 flex items-center justify-center rounded-full transition-all duration-150 hover:scale-105"
+        style={{
+          width: 36,
+          height: 36,
+          minWidth: 44,
+          minHeight: 44,
+          background: "rgba(255,255,255,0.08)",
+          border: "1px solid rgba(255,255,255,0.15)",
+        }}
+        onMouseEnter={(e) => {
+          (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.15)";
+        }}
+        onMouseLeave={(e) => {
+          (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.08)";
+        }}
+      >
+        <X size={16} className="text-foreground" />
+      </button>
+
       {/* Header de progreso */}
       <div className="mb-6">
         <div className="flex justify-between items-center mb-2 text-sm text-muted-foreground">
@@ -77,73 +119,95 @@ const DiagnosticQuiz: React.FC<Props> = ({ onComplete }) => {
         </h2>
 
         <div className="space-y-3">
-          <button
-            type="button"
-            onClick={() => handleSelect("A")}
-            className={`w-full text-left p-4 rounded-lg border-2 transition-all ${
-              selected === "A"
-                ? "border-primary bg-primary/5 shadow-soft"
-                : "border-border hover:border-primary/40 hover:bg-muted/50"
-            }`}
-          >
-            <div className="flex items-start gap-3">
-              <span
-                className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center font-semibold text-sm ${
-                  selected === "A"
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-muted text-muted-foreground"
-                }`}
-              >
-                A
-              </span>
-              <span className="text-foreground pt-0.5">{q.optionA}</span>
-            </div>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleSelect("B")}
-            className={`w-full text-left p-4 rounded-lg border-2 transition-all ${
-              selected === "B"
-                ? "border-primary bg-primary/5 shadow-soft"
-                : "border-border hover:border-primary/40 hover:bg-muted/50"
-            }`}
-          >
-            <div className="flex items-start gap-3">
-              <span
-                className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center font-semibold text-sm ${
-                  selected === "B"
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-muted text-muted-foreground"
-                }`}
-              >
-                B
-              </span>
-              <span className="text-foreground pt-0.5">{q.optionB}</span>
-            </div>
-          </button>
+          {(["A", "B"] as const).map((opt) => (
+            <button
+              key={opt}
+              type="button"
+              onClick={() => handleSelect(opt)}
+              className={`w-full text-left p-4 rounded-lg border-2 transition-all ${
+                selected === opt
+                  ? "border-primary bg-primary/5 shadow-soft"
+                  : "border-border hover:border-primary/40 hover:bg-muted/50"
+              }`}
+            >
+              <div className="flex items-start gap-3">
+                <span
+                  className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center font-semibold text-sm ${
+                    selected === opt
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-muted text-muted-foreground"
+                  }`}
+                >
+                  {opt}
+                </span>
+                <span className="text-foreground pt-0.5">
+                  {opt === "A" ? q.optionA : q.optionB}
+                </span>
+              </div>
+            </button>
+          ))}
         </div>
 
         <div className="flex justify-between items-center mt-8">
-          <Button
-            variant="ghost"
-            onClick={handleBack}
-            disabled={currentIdx === 0}
-            className="flex items-center gap-1"
-          >
+          <Button variant="ghost" onClick={handleBack} disabled={currentIdx === 0} className="flex items-center gap-1">
             <ArrowLeft size={16} />
             Anterior
           </Button>
-          <Button
-            onClick={handleNext}
-            disabled={!selected}
-            className="flex items-center gap-1"
-          >
+          <Button onClick={handleNext} disabled={!selected} className="flex items-center gap-1">
             {isLast ? "Ver mi resultado" : "Siguiente"}
             <ArrowRight size={16} />
           </Button>
         </div>
       </Card>
+
+      {/* Modal de confirmación de salida */}
+      {showExitModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={{ background: "rgba(0,0,0,0.6)", backdropFilter: "blur(4px)" }}
+          onClick={() => setShowExitModal(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              background: "#0F0F1C",
+              border: "1px solid #2A2A45",
+              borderRadius: 10,
+              padding: 24,
+              maxWidth: 320,
+              width: "100%",
+            }}
+          >
+            <h3 className="text-white" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700, fontSize: 16 }}>
+              ¿Salir del diagnóstico?
+            </h3>
+            <p className="text-gray-400" style={{ fontSize: 13, marginTop: 8 }}>
+              Tu progreso no se guardará.
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowExitModal(false)}
+              className="w-full mt-5 py-2.5 rounded-md transition-opacity hover:opacity-90"
+              style={{
+                background: "hsl(var(--primary))",
+                color: "#000",
+                fontFamily: "Syne, sans-serif",
+                fontWeight: 700,
+              }}
+            >
+              Continuar diagnóstico
+            </button>
+            <button
+              type="button"
+              onClick={exitNow}
+              className="w-full mt-2 py-2.5 rounded-md bg-transparent text-gray-400 hover:text-white transition-colors"
+              style={{ border: "1px solid #2A2A45" }}
+            >
+              Sí, salir
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
