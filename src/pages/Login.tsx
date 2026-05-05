@@ -29,6 +29,8 @@ type FormValues = z.infer<typeof formSchema>;
 const Login = () => {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const redirectTo = searchParams.get("redirect");
   const { signIn, isAuthenticated, userProfile, isLoading: authLoading } = useAuth();
 
   const form = useForm<FormValues>({
@@ -42,13 +44,15 @@ const Login = () => {
   // Redirect if already authenticated
   useEffect(() => {
     if (isAuthenticated && !authLoading) {
-      if (userProfile?.account_type === 'admin') {
+      if (redirectTo) {
+        navigate(redirectTo);
+      } else if (userProfile?.account_type === 'admin') {
         navigate("/admin");
       } else {
         navigate("/");
       }
     }
-  }, [isAuthenticated, userProfile, navigate, authLoading]);
+  }, [isAuthenticated, userProfile, navigate, authLoading, redirectTo]);
 
   const onSubmit = async (data: FormValues) => {
     setIsLoading(true);
