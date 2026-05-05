@@ -197,8 +197,29 @@ const AcademyPage = () => {
         title="Academia Profesional"
         subtitle="Programas intensivos para desarrollar habilidades y mejorar el dominio del inglés, aumentando significativamente tu empleabilidad en el mercado laboral global."
         ctaLink="/diagnostic"
-        ctaText="Hacer Prueba Diagnóstico"
+        ctaText="Descubrir mi clase"
         bgClass="bg-gradient-to-r from-green-50 to-blue-50"
+        customCTAs={
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4 w-full max-w-xl mx-auto">
+            <Button
+              asChild
+              size="lg"
+              className="w-full sm:w-auto px-10 py-7 text-lg shadow-medium hover:shadow-strong transition-all duration-300 hover:scale-105 bg-primary text-primary-foreground hover:bg-primary/90"
+              style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}
+            >
+              <Link to="/diagnostic">Descubrir mi clase</Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="w-full sm:w-auto px-10 py-7 text-lg bg-transparent border-2 border-primary text-primary hover:bg-primary/[0.08] hover:border-primary transition-all duration-300 hover:scale-105"
+              style={{ fontFamily: "Syne, sans-serif", fontWeight: 600 }}
+            >
+              <Link to={academyTarget}>Ir a la Academia</Link>
+            </Button>
+          </div>
+        }
       />
       
       <section className="py-16 bg-white">
