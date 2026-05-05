@@ -1,4 +1,4 @@
-
+import React from "react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
@@ -10,6 +10,7 @@ interface HeroProps {
   secondaryCTALink?: string;
   secondaryCTAText?: string;
   bgClass?: string;
+  customCTAs?: React.ReactNode;
 }
 
 const Hero = ({
@@ -20,6 +21,7 @@ const Hero = ({
   secondaryCTALink,
   secondaryCTAText,
   bgClass = "gradient-bg-hero",
+  customCTAs,
 }: HeroProps) => {
   return (
     <section className={`py-24 lg:py-32 ${bgClass} relative overflow-hidden`}>
