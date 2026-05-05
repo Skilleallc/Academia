@@ -481,9 +481,14 @@ const AcademyPage = () => {
           <p className="text-lg text-white/90 max-w-3xl mx-auto mb-10">
             Explora nuestro catálogo completo de estudios y comienza tu viaje de aprendizaje.
           </p>
-          <Button asChild size="lg" variant="secondary">
-            <Link to="/diagnostic">Hacer Prueba Diagnóstico</Link>
-          </Button>
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4 max-w-xl mx-auto">
+            <Button asChild size="lg" variant="secondary" className="w-full sm:w-auto" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}>
+              <Link to="/diagnostic">Descubrir mi clase</Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="w-full sm:w-auto bg-transparent border-2 border-white text-white hover:bg-white/10 hover:text-white" style={{ fontFamily: "Syne, sans-serif", fontWeight: 600 }}>
+              <Link to={academyTarget}>Ir a la Academia</Link>
+            </Button>
+          </div>
         </div>
       </section>
       
