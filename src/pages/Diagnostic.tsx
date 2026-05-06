@@ -1,4 +1,7 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { ArrowLeft } from "lucide-react";
 import DiagnosticQuiz from "@/components/diagnostic/DiagnosticQuiz";
 import DiagnosticResult from "@/components/diagnostic/DiagnosticResult";
 import type { DiagnosticResult as DiagResult } from "@/components/diagnostic/diagnosticData";
