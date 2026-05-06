@@ -7,7 +7,13 @@ import DiagnosticResult from "@/components/diagnostic/DiagnosticResult";
 import type { DiagnosticResult as DiagResult } from "@/components/diagnostic/diagnosticData";
 
 const Diagnostic = () => {
+  const navigate = useNavigate();
   const [result, setResult] = useState<DiagResult | null>(null);
+
+  const handleBack = () => {
+    if (window.history.length > 1) navigate(-1);
+    else navigate("/");
+  };
 
   // Si ya hay un diagnóstico previo en localStorage, mostrarlo directamente
   useEffect(() => {
