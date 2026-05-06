@@ -457,8 +457,8 @@ const StudyCatalog: React.FC = () => {
           <>
             <g>
               <rect
-                x={pos.x - 22} y={pos.y - 42}
-                width={44} height={16}
+                x={pos.x - 28} y={pos.y - 44}
+                width={56} height={18}
                 rx={3}
                 fill="rgba(0,0,0,0.6)"
               />
