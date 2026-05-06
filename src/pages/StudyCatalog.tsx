@@ -477,7 +477,7 @@ const StudyCatalog: React.FC = () => {
             <text
               x={pos.x} y={pos.y + 42}
               textAnchor="middle"
-              fontSize={9}
+              fontSize={12}
               fill="rgba(232,232,240,0.8)"
               fontWeight={600}
               style={{ pointerEvents: "none", fontFamily: "Syne, sans-serif" }}
