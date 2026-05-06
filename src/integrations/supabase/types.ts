@@ -576,10 +576,53 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      assessment_questions_safe: {
+        Row: {
+          assessment_id: string | null
+          created_at: string | null
+          id: string | null
+          options: Json | null
+          points: number | null
+          question_order: number | null
+          question_text: string | null
+          question_type: string | null
+        }
+        Insert: {
+          assessment_id?: string | null
+          created_at?: string | null
+          id?: string | null
+          options?: Json | null
+          points?: number | null
+          question_order?: number | null
+          question_text?: string | null
+          question_type?: string | null
+        }
+        Update: {
+          assessment_id?: string | null
+          created_at?: string | null
+          id?: string | null
+          options?: Json | null
+          points?: number | null
+          question_order?: number | null
+          question_text?: string | null
+          question_type?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "assessment_questions_assessment_id_fkey"
+            columns: ["assessment_id"]
+            isOneToOne: false
+            referencedRelation: "assessments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
-      [_ in never]: never
+      check_assessment_answer: {
+        Args: { _answer: string; _question_id: string }
+        Returns: boolean
+      }
     }
     Enums: {
       account_type: "standard" | "premium" | "admin"
