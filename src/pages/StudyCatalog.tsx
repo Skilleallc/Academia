@@ -465,7 +465,7 @@ const StudyCatalog: React.FC = () => {
               <text
                 x={pos.x} y={pos.y - 30}
                 textAnchor="middle"
-                fontSize={8}
+                fontSize={11}
                 fill={status === "completed" ? "#FFD700" : status === "available" ? "#FF9800" : "#444"}
                 fontWeight={700}
                 letterSpacing={3}
