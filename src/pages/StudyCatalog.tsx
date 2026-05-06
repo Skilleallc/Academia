@@ -176,7 +176,7 @@ const StudyCatalog: React.FC = () => {
 
   const handleWheel = useCallback((e: WheelEvent) => {
     e.preventDefault();
-    setZoom((z) => Math.max(0.6, Math.min(2.5, z - e.deltaY * 0.001)));
+    setZoom((z) => Math.max(0.85, Math.min(2.5, z - e.deltaY * 0.001)));
   }, []);
 
   useEffect(() => {
