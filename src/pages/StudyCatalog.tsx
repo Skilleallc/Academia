@@ -176,7 +176,7 @@ const StudyCatalog: React.FC = () => {
 
   const handleWheel = useCallback((e: WheelEvent) => {
     e.preventDefault();
-    setZoom((z) => Math.max(0.6, Math.min(2.5, z - e.deltaY * 0.001)));
+    setZoom((z) => Math.max(0.85, Math.min(2.5, z - e.deltaY * 0.001)));
   }, []);
 
   useEffect(() => {
@@ -457,15 +457,15 @@ const StudyCatalog: React.FC = () => {
           <>
             <g>
               <rect
-                x={pos.x - 22} y={pos.y - 42}
-                width={44} height={16}
+                x={pos.x - 28} y={pos.y - 44}
+                width={56} height={18}
                 rx={3}
                 fill="rgba(0,0,0,0.6)"
               />
               <text
                 x={pos.x} y={pos.y - 30}
                 textAnchor="middle"
-                fontSize={8}
+                fontSize={11}
                 fill={status === "completed" ? "#FFD700" : status === "available" ? "#FF9800" : "#444"}
                 fontWeight={700}
                 letterSpacing={3}
@@ -477,7 +477,7 @@ const StudyCatalog: React.FC = () => {
             <text
               x={pos.x} y={pos.y + 42}
               textAnchor="middle"
-              fontSize={9}
+              fontSize={12}
               fill="rgba(232,232,240,0.8)"
               fontWeight={600}
               style={{ pointerEvents: "none", fontFamily: "Syne, sans-serif" }}
@@ -492,7 +492,7 @@ const StudyCatalog: React.FC = () => {
           <text
             x={pos.x} y={pos.y + r + 14}
             textAnchor="middle"
-            fontSize={node.type === "phase_hub" ? 11 : 9}
+            fontSize={node.type === "phase_hub" ? 14 : 12}
             fill={pathColor}
             fontWeight={700}
             style={{ pointerEvents: "none" }}
