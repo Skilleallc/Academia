@@ -492,7 +492,7 @@ const StudyCatalog: React.FC = () => {
           <text
             x={pos.x} y={pos.y + r + 14}
             textAnchor="middle"
-            fontSize={node.type === "phase_hub" ? 11 : 9}
+            fontSize={node.type === "phase_hub" ? 14 : 12}
             fill={pathColor}
             fontWeight={700}
             style={{ pointerEvents: "none" }}
