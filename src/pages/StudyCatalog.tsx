@@ -735,22 +735,26 @@ const StudyCatalog: React.FC = () => {
   const renderMobilePathTabs = () => {
     const availablePaths = ALL_PATHS.filter((p) => unlockedPhases.has(p.phase));
     return (
-      <div className="lg:hidden flex overflow-x-auto gap-1 px-2 py-1.5" style={{ background: "#08080F", borderBottom: "1px solid #1A1A2E" }}>
-        {availablePaths.map((p) => (
-          <button
-            key={p.id}
-            className="flex-shrink-0 rounded-full"
-            style={{
-              width: 32, height: 32,
-              background: selectedPath === p.id ? hexToRgba(PATH_COLORS[p.id], 0.2) : "transparent",
-              border: selectedPath === p.id ? `2px solid ${PATH_COLORS[p.id]}` : "2px solid transparent",
-              display: "flex", alignItems: "center", justifyContent: "center",
-            }}
-            onClick={() => handleSelectPath(selectedPath === p.id ? null : p.id)}
-          >
-            <div className="rounded-full" style={{ width: 10, height: 10, background: PATH_COLORS[p.id] }} />
-          </button>
-        ))}
+      <div className="lg:hidden flex overflow-x-auto gap-2 px-2 py-2" style={{ background: "#08080F", borderBottom: "1px solid #1A1A2E" }}>
+        {availablePaths.map((p) => {
+          const active = selectedPath === p.id;
+          return (
+            <button
+              key={p.id}
+              className="flex-shrink-0 rounded-full flex items-center gap-1.5 px-2.5 py-1.5"
+              style={{
+                background: active ? hexToRgba(PATH_COLORS[p.id], 0.18) : "rgba(255,255,255,0.03)",
+                border: active ? `1.5px solid ${PATH_COLORS[p.id]}` : "1.5px solid transparent",
+              }}
+              onClick={() => handleSelectPath(active ? null : p.id)}
+            >
+              <span className="rounded-full" style={{ width: 8, height: 8, background: PATH_COLORS[p.id] }} />
+              <span style={{ color: active ? PATH_COLORS[p.id] : "#9999BB", fontSize: 11, fontWeight: 600, whiteSpace: "nowrap" }}>
+                {p.name}
+              </span>
+            </button>
+          );
+        })}
       </div>
     );
   };
