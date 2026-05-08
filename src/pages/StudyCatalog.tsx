@@ -712,24 +712,24 @@ const StudyCatalog: React.FC = () => {
     if (!mobileDrawerOpen || !selectedNode) return null;
     return (
       <div
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 animate-slide-in-right"
+        className="lg:hidden fixed top-0 right-0 bottom-0 z-40"
         style={{
-          height: "60vh",
+          width: "min(78vw, 320px)",
           background: "#0A0A14",
-          borderTop: "1px solid #1A1A2E",
-          borderRadius: "16px 16px 0 0",
+          borderLeft: "1px solid #1A1A2E",
+          boxShadow: "-8px 0 24px rgba(0,0,0,0.5)",
           overflowY: "auto",
         }}
       >
         <div className="p-4">
-          <div className="flex justify-between items-center mb-3">
-            <h3 style={{ color: "#E8E8F0", fontSize: 16, fontWeight: 700 }}>{selectedNode.title}</h3>
-            <button onClick={() => { setSelectedNode(null); setMobileDrawerOpen(false); }}>
+          <div className="flex justify-between items-start mb-3 gap-2">
+            <h3 style={{ color: "#E8E8F0", fontSize: 15, fontWeight: 700, lineHeight: 1.3 }}>{selectedNode.title}</h3>
+            <button onClick={() => { setSelectedNode(null); setMobileDrawerOpen(false); }} className="flex-shrink-0">
               <X className="h-4 w-4" style={{ color: "#6666AA" }} />
             </button>
           </div>
-          <p style={{ color: "#6666AA", fontSize: 13, marginBottom: 12 }}>{selectedNode.description}</p>
-          <div style={{ color: "#69F0AE", fontSize: 14, fontWeight: 600, marginBottom: 12 }}>+{selectedNode.xp} XP</div>
+          <p style={{ color: "#6666AA", fontSize: 12, marginBottom: 12, lineHeight: 1.4 }}>{selectedNode.description}</p>
+          <div style={{ color: "#69F0AE", fontSize: 13, fontWeight: 600, marginBottom: 12 }}>+{selectedNode.xp} XP</div>
           {nodeStatuses[selectedNode.id] === "available" && (
             <Button className="w-full" style={{ background: PATH_COLORS[selectedNode.pathId], color: "#fff" }}
               onClick={() => handleCompleteNode(selectedNode)}>
