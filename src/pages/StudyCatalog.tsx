@@ -16,6 +16,24 @@ import { Lock, X, ZoomIn, ZoomOut, Crosshair } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
 
+// Descripciones breves de cada path (contenido, no estructura)
+const PATH_DESCRIPTIONS: Record<string, string> = {
+  archetype: "Descubre tu arquetipo profesional: Navigator o Architect.",
+  identity: "Define quién eres profesionalmente y qué te diferencia.",
+  vanguard: "Prepárate para el mercado global e internacional.",
+  ghost: "Construye tu presencia digital y reputación pública.",
+  oracle: "Aprende a anticipar tendencias y leer el mercado.",
+  nav_productivity: "Sistemas y hábitos de productividad de alto rendimiento.",
+  nav_communication: "Comunicación efectiva en equipos remotos y multiculturales.",
+  nav_collaboration: "Trabajo en equipo y dinámicas colaborativas.",
+  nav_sage: "Mentoría y transferencia de conocimiento.",
+  arch_hunter: "Detecta oportunidades y problemas de alto impacto.",
+  arch_synthesizer: "Sintetiza información compleja en decisiones claras.",
+  arch_protocol: "Diseña protocolos y procesos escalables.",
+  arch_strategy: "Estrategia de carrera a largo plazo.",
+  guild: "Únete a una guild y construye tu red profesional.",
+};
+
 // ─── Canvas Constants ───
 const CANVAS_W = 1200;
 const CANVAS_H = 1400;
