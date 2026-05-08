@@ -181,10 +181,42 @@ const StudyCatalog: React.FC = () => {
   };
   const handleMouseUp = () => setIsDragging(false);
 
+  // Touch handlers — pan + pinch zoom
+  const touchStateRef = useRef<{ pinchDist: number; pinchZoom: number } | null>(null);
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if ((e.target as HTMLElement).closest(".node-element")) return;
+    if (e.touches.length === 1) {
+      const t = e.touches[0];
+      setIsDragging(true);
+      setDragStart({ x: t.clientX - pan.x, y: t.clientY - pan.y });
+    } else if (e.touches.length === 2) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      touchStateRef.current = { pinchDist: Math.hypot(dx, dy), pinchZoom: zoom };
+      setIsDragging(false);
+    }
+  };
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (e.touches.length === 1 && isDragging) {
+      const t = e.touches[0];
+      setPan({ x: t.clientX - dragStart.x, y: t.clientY - dragStart.y });
+    } else if (e.touches.length === 2 && touchStateRef.current) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dist = Math.hypot(dx, dy);
+      const ratio = dist / touchStateRef.current.pinchDist;
+      setZoom(Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, touchStateRef.current.pinchZoom * ratio)));
+    }
+  };
+  const handleTouchEnd = () => {
+    setIsDragging(false);
+    touchStateRef.current = null;
+  };
+
   const handleWheel = useCallback((e: WheelEvent) => {
     e.preventDefault();
-    setZoom((z) => Math.max(0.85, Math.min(2.5, z - e.deltaY * 0.001)));
-  }, []);
+    setZoom((z) => Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, z - e.deltaY * 0.001)));
+  }, [MIN_ZOOM]);
 
   useEffect(() => {
     const el = canvasRef.current;
@@ -192,7 +224,7 @@ const StudyCatalog: React.FC = () => {
     return () => { if (el) el.removeEventListener("wheel", handleWheel); };
   }, [handleWheel]);
 
-  const centerView = () => { setPan({ x: 0, y: 0 }); setZoom(0.85); };
+  const centerView = () => { setPan({ x: 0, y: 0 }); setZoom(INITIAL_ZOOM); };
 
   // Canvas click deselect
   const handleCanvasClick = (e: React.MouseEvent) => {
