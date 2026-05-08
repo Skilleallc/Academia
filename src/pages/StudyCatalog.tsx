@@ -70,6 +70,14 @@ const StudyCatalog: React.FC = () => {
     onSessionStarted(user.id);
   }, [user]);
 
+  // Adjust initial zoom on mobile after the breakpoint hook resolves
+  const didInitZoomRef = useRef(false);
+  useEffect(() => {
+    if (didInitZoomRef.current) return;
+    didInitZoomRef.current = true;
+    setZoom(INITIAL_ZOOM);
+  }, [INITIAL_ZOOM]);
+
   const loadProgress = async () => {
     if (!user) return;
     const { data: prof } = await supabase.from("profiles").select("*").eq("id", user.id).single();
