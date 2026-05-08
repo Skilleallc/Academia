@@ -16,6 +16,24 @@ import { Lock, X, ZoomIn, ZoomOut, Crosshair } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
 
+// Descripciones breves de cada path (contenido, no estructura)
+const PATH_DESCRIPTIONS: Record<string, string> = {
+  archetype: "Descubre tu arquetipo profesional: Navigator o Architect.",
+  identity: "Define quién eres profesionalmente y qué te diferencia.",
+  vanguard: "Prepárate para el mercado global e internacional.",
+  ghost: "Construye tu presencia digital y reputación pública.",
+  oracle: "Aprende a anticipar tendencias y leer el mercado.",
+  nav_productivity: "Sistemas y hábitos de productividad de alto rendimiento.",
+  nav_communication: "Comunicación efectiva en equipos remotos y multiculturales.",
+  nav_collaboration: "Trabajo en equipo y dinámicas colaborativas.",
+  nav_sage: "Mentoría y transferencia de conocimiento.",
+  arch_hunter: "Detecta oportunidades y problemas de alto impacto.",
+  arch_synthesizer: "Sintetiza información compleja en decisiones claras.",
+  arch_protocol: "Diseña protocolos y procesos escalables.",
+  arch_strategy: "Estrategia de carrera a largo plazo.",
+  guild: "Únete a una guild y construye tu red profesional.",
+};
+
 // ─── Canvas Constants ───
 const CANVAS_W = 1200;
 const CANVAS_H = 1400;
@@ -694,24 +712,24 @@ const StudyCatalog: React.FC = () => {
     if (!mobileDrawerOpen || !selectedNode) return null;
     return (
       <div
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 animate-slide-in-right"
+        className="lg:hidden fixed top-0 right-0 bottom-0 z-40"
         style={{
-          height: "60vh",
+          width: "min(78vw, 320px)",
           background: "#0A0A14",
-          borderTop: "1px solid #1A1A2E",
-          borderRadius: "16px 16px 0 0",
+          borderLeft: "1px solid #1A1A2E",
+          boxShadow: "-8px 0 24px rgba(0,0,0,0.5)",
           overflowY: "auto",
         }}
       >
         <div className="p-4">
-          <div className="flex justify-between items-center mb-3">
-            <h3 style={{ color: "#E8E8F0", fontSize: 16, fontWeight: 700 }}>{selectedNode.title}</h3>
-            <button onClick={() => { setSelectedNode(null); setMobileDrawerOpen(false); }}>
+          <div className="flex justify-between items-start mb-3 gap-2">
+            <h3 style={{ color: "#E8E8F0", fontSize: 15, fontWeight: 700, lineHeight: 1.3 }}>{selectedNode.title}</h3>
+            <button onClick={() => { setSelectedNode(null); setMobileDrawerOpen(false); }} className="flex-shrink-0">
               <X className="h-4 w-4" style={{ color: "#6666AA" }} />
             </button>
           </div>
-          <p style={{ color: "#6666AA", fontSize: 13, marginBottom: 12 }}>{selectedNode.description}</p>
-          <div style={{ color: "#69F0AE", fontSize: 14, fontWeight: 600, marginBottom: 12 }}>+{selectedNode.xp} XP</div>
+          <p style={{ color: "#6666AA", fontSize: 12, marginBottom: 12, lineHeight: 1.4 }}>{selectedNode.description}</p>
+          <div style={{ color: "#69F0AE", fontSize: 13, fontWeight: 600, marginBottom: 12 }}>+{selectedNode.xp} XP</div>
           {nodeStatuses[selectedNode.id] === "available" && (
             <Button className="w-full" style={{ background: PATH_COLORS[selectedNode.pathId], color: "#fff" }}
               onClick={() => handleCompleteNode(selectedNode)}>
@@ -734,27 +752,36 @@ const StudyCatalog: React.FC = () => {
   // ─── Mobile path tabs ───
   const renderMobilePathTabs = () => {
     const availablePaths = ALL_PATHS.filter((p) => unlockedPhases.has(p.phase));
+    const activePath = selectedPath ? PATH_MAP[selectedPath] : null;
+    const activeDesc = selectedPath ? PATH_DESCRIPTIONS[selectedPath] : null;
     return (
-      <div className="lg:hidden flex overflow-x-auto gap-2 px-2 py-2" style={{ background: "#08080F", borderBottom: "1px solid #1A1A2E" }}>
-        {availablePaths.map((p) => {
-          const active = selectedPath === p.id;
-          return (
-            <button
-              key={p.id}
-              className="flex-shrink-0 rounded-full flex items-center gap-1.5 px-2.5 py-1.5"
-              style={{
-                background: active ? hexToRgba(PATH_COLORS[p.id], 0.18) : "rgba(255,255,255,0.03)",
-                border: active ? `1.5px solid ${PATH_COLORS[p.id]}` : "1.5px solid transparent",
-              }}
-              onClick={() => handleSelectPath(active ? null : p.id)}
-            >
-              <span className="rounded-full" style={{ width: 8, height: 8, background: PATH_COLORS[p.id] }} />
-              <span style={{ color: active ? PATH_COLORS[p.id] : "#9999BB", fontSize: 11, fontWeight: 600, whiteSpace: "nowrap" }}>
-                {p.name}
-              </span>
-            </button>
-          );
-        })}
+      <div className="lg:hidden" style={{ background: "#08080F", borderBottom: "1px solid #1A1A2E" }}>
+        <div className="flex overflow-x-auto gap-2 px-2 py-2">
+          {availablePaths.map((p) => {
+            const active = selectedPath === p.id;
+            return (
+              <button
+                key={p.id}
+                className="flex-shrink-0 rounded-full flex items-center gap-1.5 px-2.5 py-1.5"
+                style={{
+                  background: active ? hexToRgba(PATH_COLORS[p.id], 0.18) : "rgba(255,255,255,0.03)",
+                  border: active ? `1.5px solid ${PATH_COLORS[p.id]}` : "1.5px solid transparent",
+                }}
+                onClick={() => handleSelectPath(active ? null : p.id)}
+              >
+                <span className="rounded-full" style={{ width: 8, height: 8, background: PATH_COLORS[p.id] }} />
+                <span style={{ color: active ? PATH_COLORS[p.id] : "#9999BB", fontSize: 11, fontWeight: 600, whiteSpace: "nowrap" }}>
+                  {p.name}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        {activePath && activeDesc && (
+          <div className="px-3 pb-2" style={{ color: "#9999BB", fontSize: 11, lineHeight: 1.4, fontStyle: "italic" }}>
+            <span style={{ color: PATH_COLORS[activePath.id], fontWeight: 700, fontStyle: "normal" }}>{activePath.name}:</span> {activeDesc}
+          </div>
+        )}
       </div>
     );
   };
