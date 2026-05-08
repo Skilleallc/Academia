@@ -14,6 +14,7 @@ import BossModal from "@/components/tree/BossModal";
 import PathEmblem from "@/components/tree/PathEmblem";
 import { Lock, X, ZoomIn, ZoomOut, Crosshair } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 // ─── Canvas Constants ───
 const CANVAS_W = 1200;
@@ -35,10 +36,16 @@ function hexToRgba(hex: string, alpha: number) {
 // ─── Main Component ───
 const StudyCatalog: React.FC = () => {
   const { isAuthenticated, isLoading: authLoading, user } = useAuth();
+  const isMobile = useIsMobile();
   const canvasRef = useRef<HTMLDivElement>(null);
 
+  // Zoom limits — mobile permite alejar más para ver el árbol completo
+  const MIN_ZOOM = isMobile ? 0.4 : 0.85;
+  const MAX_ZOOM = 2.5;
+  const INITIAL_ZOOM = isMobile ? 0.5 : 0.85;
+
   // State
-  const [zoom, setZoom] = useState(0.85);
+  const [zoom, setZoom] = useState(INITIAL_ZOOM);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
@@ -62,6 +69,14 @@ const StudyCatalog: React.FC = () => {
     loadProgress();
     onSessionStarted(user.id);
   }, [user]);
+
+  // Adjust initial zoom on mobile after the breakpoint hook resolves
+  const didInitZoomRef = useRef(false);
+  useEffect(() => {
+    if (didInitZoomRef.current) return;
+    didInitZoomRef.current = true;
+    setZoom(INITIAL_ZOOM);
+  }, [INITIAL_ZOOM]);
 
   const loadProgress = async () => {
     if (!user) return;
@@ -174,10 +189,42 @@ const StudyCatalog: React.FC = () => {
   };
   const handleMouseUp = () => setIsDragging(false);
 
+  // Touch handlers — pan + pinch zoom
+  const touchStateRef = useRef<{ pinchDist: number; pinchZoom: number } | null>(null);
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if ((e.target as HTMLElement).closest(".node-element")) return;
+    if (e.touches.length === 1) {
+      const t = e.touches[0];
+      setIsDragging(true);
+      setDragStart({ x: t.clientX - pan.x, y: t.clientY - pan.y });
+    } else if (e.touches.length === 2) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      touchStateRef.current = { pinchDist: Math.hypot(dx, dy), pinchZoom: zoom };
+      setIsDragging(false);
+    }
+  };
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (e.touches.length === 1 && isDragging) {
+      const t = e.touches[0];
+      setPan({ x: t.clientX - dragStart.x, y: t.clientY - dragStart.y });
+    } else if (e.touches.length === 2 && touchStateRef.current) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dist = Math.hypot(dx, dy);
+      const ratio = dist / touchStateRef.current.pinchDist;
+      setZoom(Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, touchStateRef.current.pinchZoom * ratio)));
+    }
+  };
+  const handleTouchEnd = () => {
+    setIsDragging(false);
+    touchStateRef.current = null;
+  };
+
   const handleWheel = useCallback((e: WheelEvent) => {
     e.preventDefault();
-    setZoom((z) => Math.max(0.85, Math.min(2.5, z - e.deltaY * 0.001)));
-  }, []);
+    setZoom((z) => Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, z - e.deltaY * 0.001)));
+  }, [MIN_ZOOM]);
 
   useEffect(() => {
     const el = canvasRef.current;
@@ -185,7 +232,7 @@ const StudyCatalog: React.FC = () => {
     return () => { if (el) el.removeEventListener("wheel", handleWheel); };
   }, [handleWheel]);
 
-  const centerView = () => { setPan({ x: 0, y: 0 }); setZoom(0.85); };
+  const centerView = () => { setPan({ x: 0, y: 0 }); setZoom(INITIAL_ZOOM); };
 
   // Canvas click deselect
   const handleCanvasClick = (e: React.MouseEvent) => {
@@ -688,22 +735,26 @@ const StudyCatalog: React.FC = () => {
   const renderMobilePathTabs = () => {
     const availablePaths = ALL_PATHS.filter((p) => unlockedPhases.has(p.phase));
     return (
-      <div className="lg:hidden flex overflow-x-auto gap-1 px-2 py-1.5" style={{ background: "#08080F", borderBottom: "1px solid #1A1A2E" }}>
-        {availablePaths.map((p) => (
-          <button
-            key={p.id}
-            className="flex-shrink-0 rounded-full"
-            style={{
-              width: 32, height: 32,
-              background: selectedPath === p.id ? hexToRgba(PATH_COLORS[p.id], 0.2) : "transparent",
-              border: selectedPath === p.id ? `2px solid ${PATH_COLORS[p.id]}` : "2px solid transparent",
-              display: "flex", alignItems: "center", justifyContent: "center",
-            }}
-            onClick={() => handleSelectPath(selectedPath === p.id ? null : p.id)}
-          >
-            <div className="rounded-full" style={{ width: 10, height: 10, background: PATH_COLORS[p.id] }} />
-          </button>
-        ))}
+      <div className="lg:hidden flex overflow-x-auto gap-2 px-2 py-2" style={{ background: "#08080F", borderBottom: "1px solid #1A1A2E" }}>
+        {availablePaths.map((p) => {
+          const active = selectedPath === p.id;
+          return (
+            <button
+              key={p.id}
+              className="flex-shrink-0 rounded-full flex items-center gap-1.5 px-2.5 py-1.5"
+              style={{
+                background: active ? hexToRgba(PATH_COLORS[p.id], 0.18) : "rgba(255,255,255,0.03)",
+                border: active ? `1.5px solid ${PATH_COLORS[p.id]}` : "1.5px solid transparent",
+              }}
+              onClick={() => handleSelectPath(active ? null : p.id)}
+            >
+              <span className="rounded-full" style={{ width: 8, height: 8, background: PATH_COLORS[p.id] }} />
+              <span style={{ color: active ? PATH_COLORS[p.id] : "#9999BB", fontSize: 11, fontWeight: 600, whiteSpace: "nowrap" }}>
+                {p.name}
+              </span>
+            </button>
+          );
+        })}
       </div>
     );
   };
@@ -727,11 +778,14 @@ const StudyCatalog: React.FC = () => {
         {/* CENTER — Canvas */}
         <div
           className="flex-1 relative overflow-hidden"
-          style={{ cursor: isDragging ? "grabbing" : "crosshair" }}
+          style={{ cursor: isDragging ? "grabbing" : "crosshair", touchAction: "none" }}
           onMouseDown={handleMouseDown}
           onMouseMove={handleMouseMove}
           onMouseUp={handleMouseUp}
           onMouseLeave={handleMouseUp}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
           onClick={handleCanvasClick}
           ref={canvasRef}
         >
@@ -818,16 +872,19 @@ const StudyCatalog: React.FC = () => {
           </svg>
 
           {/* Zoom controls */}
-          <div className="absolute bottom-4 right-4 flex flex-col gap-2">
-            <Button variant="outline" size="icon" onClick={() => setZoom((z) => Math.min(2.5, z + 0.15))}
+          <div className="absolute bottom-3 right-3 flex flex-col gap-1.5 sm:bottom-4 sm:right-4 sm:gap-2">
+            <Button variant="outline" size="icon" onClick={() => setZoom((z) => Math.min(MAX_ZOOM, z + 0.15))}
+              className="h-9 w-9 sm:h-10 sm:w-10"
               style={{ background: "#0A0A14", borderColor: "#1A1A2E", color: "#E8E8F0" }}>
               <ZoomIn className="h-4 w-4" />
             </Button>
-            <Button variant="outline" size="icon" onClick={() => setZoom((z) => Math.max(0.6, z - 0.15))}
+            <Button variant="outline" size="icon" onClick={() => setZoom((z) => Math.max(MIN_ZOOM, z - 0.15))}
+              className="h-9 w-9 sm:h-10 sm:w-10"
               style={{ background: "#0A0A14", borderColor: "#1A1A2E", color: "#E8E8F0" }}>
               <ZoomOut className="h-4 w-4" />
             </Button>
             <Button variant="outline" size="icon" onClick={centerView}
+              className="h-9 w-9 sm:h-10 sm:w-10"
               style={{ background: "#0A0A14", borderColor: "#1A1A2E", color: "#E8E8F0" }}>
               <Crosshair className="h-4 w-4" />
             </Button>
