@@ -14,6 +14,7 @@ import BossModal from "@/components/tree/BossModal";
 import PathEmblem from "@/components/tree/PathEmblem";
 import { Lock, X, ZoomIn, ZoomOut, Crosshair } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 // ─── Canvas Constants ───
 const CANVAS_W = 1200;
