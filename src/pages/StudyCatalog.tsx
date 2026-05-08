@@ -860,16 +860,19 @@ const StudyCatalog: React.FC = () => {
           </svg>
 
           {/* Zoom controls */}
-          <div className="absolute bottom-4 right-4 flex flex-col gap-2">
-            <Button variant="outline" size="icon" onClick={() => setZoom((z) => Math.min(2.5, z + 0.15))}
+          <div className="absolute bottom-3 right-3 flex flex-col gap-1.5 sm:bottom-4 sm:right-4 sm:gap-2">
+            <Button variant="outline" size="icon" onClick={() => setZoom((z) => Math.min(MAX_ZOOM, z + 0.15))}
+              className="h-9 w-9 sm:h-10 sm:w-10"
               style={{ background: "#0A0A14", borderColor: "#1A1A2E", color: "#E8E8F0" }}>
               <ZoomIn className="h-4 w-4" />
             </Button>
-            <Button variant="outline" size="icon" onClick={() => setZoom((z) => Math.max(0.6, z - 0.15))}
+            <Button variant="outline" size="icon" onClick={() => setZoom((z) => Math.max(MIN_ZOOM, z - 0.15))}
+              className="h-9 w-9 sm:h-10 sm:w-10"
               style={{ background: "#0A0A14", borderColor: "#1A1A2E", color: "#E8E8F0" }}>
               <ZoomOut className="h-4 w-4" />
             </Button>
             <Button variant="outline" size="icon" onClick={centerView}
+              className="h-9 w-9 sm:h-10 sm:w-10"
               style={{ background: "#0A0A14", borderColor: "#1A1A2E", color: "#E8E8F0" }}>
               <Crosshair className="h-4 w-4" />
             </Button>
