@@ -766,11 +766,14 @@ const StudyCatalog: React.FC = () => {
         {/* CENTER — Canvas */}
         <div
           className="flex-1 relative overflow-hidden"
-          style={{ cursor: isDragging ? "grabbing" : "crosshair" }}
+          style={{ cursor: isDragging ? "grabbing" : "crosshair", touchAction: "none" }}
           onMouseDown={handleMouseDown}
           onMouseMove={handleMouseMove}
           onMouseUp={handleMouseUp}
           onMouseLeave={handleMouseUp}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
           onClick={handleCanvasClick}
           ref={canvasRef}
         >
