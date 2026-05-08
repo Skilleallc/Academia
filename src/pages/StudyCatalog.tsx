@@ -36,10 +36,16 @@ function hexToRgba(hex: string, alpha: number) {
 // ─── Main Component ───
 const StudyCatalog: React.FC = () => {
   const { isAuthenticated, isLoading: authLoading, user } = useAuth();
+  const isMobile = useIsMobile();
   const canvasRef = useRef<HTMLDivElement>(null);
 
+  // Zoom limits — mobile permite alejar más para ver el árbol completo
+  const MIN_ZOOM = isMobile ? 0.4 : 0.85;
+  const MAX_ZOOM = 2.5;
+  const INITIAL_ZOOM = isMobile ? 0.5 : 0.85;
+
   // State
-  const [zoom, setZoom] = useState(0.85);
+  const [zoom, setZoom] = useState(INITIAL_ZOOM);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
