@@ -127,7 +127,7 @@ const PHASE0_NODES: TreeNode[] = [
   },
   {
     id: "0-2",
-    title: "Drive Mapping",
+    title: "Mapeo de Motivaciones",
     description: "8 ítems en escala Likert para mapear tus motivaciones.",
     type: "standard",
     pathId: "archetype",
@@ -155,7 +155,7 @@ const PHASE0_NODES: TreeNode[] = [
   },
   {
     id: "boss-0",
-    title: "The First Signal",
+    title: "La Primera Señal",
     description: "Reflexión escrita mínimo 150 palabras sobre tu situación actual y arquetipo.",
     type: "boss",
     pathId: "archetype",
@@ -252,7 +252,7 @@ const PHASE1_HUB: TreeNode = {
 
 const IDENTITY_NODES = createP1Nodes(
   "identity", "1i", 135,
-  ["Motivation Mapping", "Strength Patterns", "Skill Mapping", "Work Style", "Industry Exploration"],
+  ["Mapeo de Motivaciones", "Patrones de Fortalezas", "Mapeo de Habilidades", "Estilo de Trabajo", "Exploración de Industrias"],
   [
     "Ejercicio de mapeo de motivaciones interactivo.",
     "Reflexión estructurada con evidencia de fortalezas.",
@@ -267,15 +267,15 @@ const IDENTITY_NODES = createP1Nodes(
     [{ dimension: "dim_self_knowledge", delta: 6 }],
     [{ dimension: "dim_market_readiness", delta: 4 }, { dimension: "dim_self_knowledge", delta: 6 }],
   ],
-  "The North Star",
+  "La Estrella del Norte",
   [{ dimension: "dim_self_knowledge", delta: 25 }, { dimension: "dim_execution_capital", delta: 15 }],
-  "Career Thesis en una oración: rol + industria + diferencial.",
-  "The Mirror Test",
+  "Tesis de Carrera en una oración: rol + industria + diferencial.",
+  "La Prueba del Espejo",
 );
 
 const VANGUARD_NODES = createP1Nodes(
   "vanguard", "1v", 45,
-  ["Global Work Literacy", "The Vault", "Timezone Coordination", "Remote Mastery", "Startup Literacy"],
+  ["Alfabetización del Trabajo Global", "La Bóveda", "Coordinación de Zonas Horarias", "Maestría Remota", "Alfabetización Startup"],
   [
     "Contenido + checklist de 10 ítems sobre trabajo global.",
     "Setup de método de cobro internacional.",
@@ -290,15 +290,15 @@ const VANGUARD_NODES = createP1Nodes(
     [{ dimension: "dim_global_fluency", delta: 5 }, { dimension: "dim_technical_capital", delta: 5 }],
     [{ dimension: "dim_global_fluency", delta: 5 }, { dimension: "dim_market_readiness", delta: 3 }],
   ],
-  "The Invisible Infrastructure",
+  "La Infraestructura Invisible",
   [{ dimension: "dim_global_fluency", delta: 25 }, { dimension: "dim_technical_capital", delta: 10 }],
   "Auditoría de 10 puntos de tu infraestructura remota.",
-  "The $100 Test",
+  "La Prueba de los $100",
 );
 
 const GHOST_NODES = createP1Nodes(
   "ghost", "1g", 225,
-  ["Personal Narrative", "Impact Framing", "The Algorithm (LinkedIn SEO)", "ATS Resume", "Portfolio Thinking"],
+  ["Narrativa Personal", "Enmarcado de Impacto", "El Algoritmo (LinkedIn SEO)", "CV Optimizado para ATS", "Pensamiento de Portafolio"],
   [
     "Escritura de 150 palabras sobre tu narrativa personal.",
     "Reescritura de 5 bullets de CV con impacto.",
@@ -313,15 +313,15 @@ const GHOST_NODES = createP1Nodes(
     [{ dimension: "dim_market_readiness", delta: 4 }],
     [{ dimension: "dim_market_readiness", delta: 4 }, { dimension: "dim_ownership", delta: 10 }],
   ],
-  "The Irresistible Profile",
+  "El Perfil Irresistible",
   [{ dimension: "dim_market_readiness", delta: 25 }, { dimension: "dim_execution_capital", delta: 15 }],
-  "LinkedIn views +30% en 2 semanas o aprobación de experto.",
-  "The Cold DM Test",
+  "Vistas de LinkedIn +30% en 2 semanas o aprobación de experto.",
+  "La Prueba del DM en Frío",
 );
 
 const ORACLE_NODES = createP1Nodes(
   "oracle", "1o", 315,
-  ["Market Intelligence", "Opportunity Radar", "Interview Strategy", "Recruiter Dynamics", "Salary Negotiation"],
+  ["Inteligencia de Mercado", "Radar de Oportunidades", "Estrategia de Entrevistas", "Dinámica de Reclutadores", "Negociación Salarial"],
   [
     "Plantilla de 3 ecosistemas + salarios.",
     "Configura 5 señales de mercado.",
@@ -336,10 +336,10 @@ const ORACLE_NODES = createP1Nodes(
     [{ dimension: "dim_market_readiness", delta: 3 }],
     [{ dimension: "dim_execution_capital", delta: 5 }],
   ],
-  "The Signed Offer",
+  "La Oferta Firmada",
   [{ dimension: "dim_market_readiness", delta: 20 }, { dimension: "dim_execution_capital", delta: 20 }],
   "Simulación completa del proceso de oferta.",
-  "The Real Application",
+  "La Aplicación Real",
 );
 
 // ─── PHASE 2 NODES ───
@@ -418,8 +418,8 @@ const PHASE2_HUB: TreeNode = {
 
 // Navigator paths
 const NAV_PROD = createP2Nodes("nav_productivity", "n1", "navigator", -250, 200,
-  ["Time Blocking Architecture", "Priority Frameworks", "Deep Work Protocol", "Output Measurement"],
-  "The Unblockable Calendar", "Diseña un sistema calendario a prueba de interrupciones.", "Rediseño con mentor",
+  ["Arquitectura de Bloques de Tiempo", "Marcos de Prioridad", "Protocolo de Trabajo Profundo", "Medición de Resultados"],
+  "El Calendario Indestructible", "Diseña un sistema calendario a prueba de interrupciones.", "Rediseño con mentor",
   [
     [{ dimension: "dim_specialization_depth", delta: 5 }],
     [{ dimension: "dim_specialization_depth", delta: 5 }],
@@ -429,8 +429,8 @@ const NAV_PROD = createP2Nodes("nav_productivity", "n1", "navigator", -250, 200,
   [{ dimension: "dim_execution_capital", delta: 15 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
 const NAV_COMM = createP2Nodes("nav_communication", "n2", "navigator", -180, 230,
-  ["Writing for Clarity", "Status Report Architecture", "Smart Questions Framework", "Async Communication Protocol"],
-  "The Memo That Moved Mountains", "Escribe un memo que genere acción.", "Reescritura con feedback",
+  ["Escritura para la Claridad", "Arquitectura de Reportes de Estado", "Marco de Preguntas Inteligentes", "Protocolo de Comunicación Asíncrona"],
+  "El Memo Que Movió Montañas", "Escribe un memo que genere acción.", "Reescritura con feedback",
   [
     [{ dimension: "dim_specialization_depth", delta: 5 }],
     [{ dimension: "dim_specialization_depth", delta: 5 }],
@@ -440,8 +440,8 @@ const NAV_COMM = createP2Nodes("nav_communication", "n2", "navigator", -180, 230
   [{ dimension: "dim_market_readiness", delta: 10 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
 const NAV_COLLAB = createP2Nodes("nav_collaboration", "n3", "navigator", -320, 170,
-  ["Slack Mastery", "Notion Systems", "Jira Workflow", "Async Documentation Standards"],
-  "The Frictionless Workspace", "Crea un workspace sin fricción.", "Auditoría por pares",
+  ["Maestría en Slack", "Sistemas en Notion", "Flujo de Trabajo en Jira", "Estándares de Documentación Asíncrona"],
+  "El Espacio Sin Fricción", "Crea un espacio de trabajo sin fricción.", "Auditoría por pares",
   [
     [{ dimension: "dim_technical_capital", delta: 5 }, { dimension: "dim_specialization_depth", delta: 5 }],
     [{ dimension: "dim_technical_capital", delta: 5 }, { dimension: "dim_specialization_depth", delta: 5 }],
@@ -451,8 +451,8 @@ const NAV_COLLAB = createP2Nodes("nav_collaboration", "n3", "navigator", -320, 1
   [{ dimension: "dim_technical_capital", delta: 15 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
 const NAV_SAGE = createP2Nodes("nav_sage", "n4", "navigator", -110, 250,
-  ["Stress Mapping", "Recovery Protocols", "Flow State Design", "Uncertainty Management"],
-  "The Unshakeable Core", "Demuestra tu protocolo de resiliencia.", "Diario de mindset 7 días",
+  ["Mapeo del Estrés", "Protocolos de Recuperación", "Diseño del Estado de Flow", "Gestión de la Incertidumbre"],
+  "El Núcleo Inquebrantable", "Demuestra tu protocolo de resiliencia.", "Diario de mindset 7 días",
   [
     [{ dimension: "dim_self_knowledge", delta: 5 }, { dimension: "dim_specialization_depth", delta: 5 }],
     [{ dimension: "dim_self_knowledge", delta: 5 }, { dimension: "dim_specialization_depth", delta: 5 }],
@@ -464,8 +464,8 @@ const NAV_SAGE = createP2Nodes("nav_sage", "n4", "navigator", -110, 250,
 
 // Architect paths
 const ARCH_HUNTER = createP2Nodes("arch_hunter", "a1", "architect", 250, 340,
-  ["On-Chain Reading Basics", "Wallet & Protocol Analysis", "Liquidity & Risk Assessment", "Operational Security in Web3"],
-  "The On-Chain Signal", "Identifica una señal on-chain real.", "Análisis de caso provisto",
+  ["Lectura On-Chain Básica", "Análisis de Wallets y Protocolos", "Evaluación de Liquidez y Riesgo", "Seguridad Operacional en Web3"],
+  "La Señal On-Chain", "Identifica una señal on-chain real.", "Análisis de caso provisto",
   [
     [{ dimension: "dim_technical_capital", delta: 5 }, { dimension: "dim_specialization_depth", delta: 5 }],
     [{ dimension: "dim_technical_capital", delta: 5 }, { dimension: "dim_specialization_depth", delta: 5 }],
@@ -475,8 +475,8 @@ const ARCH_HUNTER = createP2Nodes("arch_hunter", "a1", "architect", 250, 340,
   [{ dimension: "dim_technical_capital", delta: 20 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
 const ARCH_SYNTH = createP2Nodes("arch_synthesizer", "a2", "architect", 180, 310,
-  ["Advanced Prompting", "No-Code Automation", "AI Tool Stack Selection", "Automation vs Human Decision"],
-  "The Automated Workflow", "Crea un workflow automatizado funcional.", "Documentación de proceso manual",
+  ["Prompting Avanzado", "Automatización No-Code", "Selección de Stack de Herramientas IA", "Automatización vs Decisión Humana"],
+  "El Flujo Automatizado", "Crea un flujo de trabajo automatizado funcional.", "Documentación de proceso manual",
   [
     [{ dimension: "dim_technical_capital", delta: 5 }, { dimension: "dim_specialization_depth", delta: 5 }],
     [{ dimension: "dim_technical_capital", delta: 5 }, { dimension: "dim_specialization_depth", delta: 5 }],
@@ -486,8 +486,8 @@ const ARCH_SYNTH = createP2Nodes("arch_synthesizer", "a2", "architect", 180, 310
   [{ dimension: "dim_technical_capital", delta: 20 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
 const ARCH_PROTO = createP2Nodes("arch_protocol", "a3", "architect", 320, 10,
-  ["Systems Thinking Foundations", "Vibe Coding & Rapid Prototyping", "QA Technical Fundamentals", "Cloud Architecture Basics"],
-  "The System That Runs Itself", "Diseña un sistema autosuficiente.", "Documentación con template",
+  ["Fundamentos de Pensamiento Sistémico", "Vibe Coding y Prototipado Rápido", "Fundamentos Técnicos de QA", "Fundamentos de Arquitectura Cloud"],
+  "El Sistema Autónomo", "Diseña un sistema autosuficiente.", "Documentación con plantilla",
   [
     [{ dimension: "dim_technical_capital", delta: 5 }, { dimension: "dim_specialization_depth", delta: 5 }],
     [{ dimension: "dim_technical_capital", delta: 5 }, { dimension: "dim_specialization_depth", delta: 5 }],
@@ -497,8 +497,8 @@ const ARCH_PROTO = createP2Nodes("arch_protocol", "a3", "architect", 320, 10,
   [{ dimension: "dim_technical_capital", delta: 20 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
 const ARCH_STRAT = createP2Nodes("arch_strategy", "a4", "architect", 110, 290,
-  ["Skill Stack Mapping", "Leverage Combinations", "Market Positioning for Tech", "Compounding Career Design"],
-  "The Compounding Edge", "Demuestra tu estrategia de career capital.", "Investigación de 3 roles target",
+  ["Mapeo del Stack de Habilidades", "Combinaciones de Apalancamiento", "Posicionamiento de Mercado en Tech", "Diseño de Carrera Compuesta"],
+  "La Ventaja Compuesta", "Demuestra tu estrategia de capital de carrera.", "Investigación de 3 roles target",
   [
     [{ dimension: "dim_market_readiness", delta: 5 }, { dimension: "dim_specialization_depth", delta: 5 }],
     [{ dimension: "dim_market_readiness", delta: 5 }, { dimension: "dim_specialization_depth", delta: 5 }],
@@ -544,19 +544,19 @@ export const NODE_MAP: Record<string, TreeNode> = Object.fromEntries(
 
 // ─── PATHS ───
 export const ALL_PATHS: TreePath[] = [
-  { id: "archetype", name: "Archetype Quiz", color: "#C8A96E", phase: 0, nodeIds: ["0-1", "0-2", "0-3"], bossId: "boss-0" },
-  { id: "identity", name: "Identity", color: "#E91E63", phase: 1, nodeIds: ["1i-1","1i-2","1i-3","1i-4","1i-5"], bossId: "boss-1i" },
-  { id: "vanguard", name: "Vanguard", color: "#00BCD4", phase: 1, nodeIds: ["1v-1","1v-2","1v-3","1v-4","1v-5"], bossId: "boss-1v" },
-  { id: "ghost", name: "Ghost", color: "#9C27B0", phase: 1, nodeIds: ["1g-1","1g-2","1g-3","1g-4","1g-5"], bossId: "boss-1g" },
-  { id: "oracle", name: "Oracle", color: "#FF9800", phase: 1, nodeIds: ["1o-1","1o-2","1o-3","1o-4","1o-5"], bossId: "boss-1o" },
-  { id: "nav_productivity", name: "Productivity", color: "#26C6DA", phase: 2, classReq: "navigator", nodeIds: ["n1-1","n1-2","n1-3","n1-4"], bossId: "boss-n1" },
-  { id: "nav_communication", name: "Communication", color: "#26C6DA", phase: 2, classReq: "navigator", nodeIds: ["n2-1","n2-2","n2-3","n2-4"], bossId: "boss-n2" },
-  { id: "nav_collaboration", name: "Collaboration", color: "#26C6DA", phase: 2, classReq: "navigator", nodeIds: ["n3-1","n3-2","n3-3","n3-4"], bossId: "boss-n3" },
-  { id: "nav_sage", name: "Sage Activo", color: "#26C6DA", phase: 2, classReq: "navigator", nodeIds: ["n4-1","n4-2","n4-3","n4-4"], bossId: "boss-n4" },
-  { id: "arch_hunter", name: "Hunter", color: "#66BB6A", phase: 2, classReq: "architect", nodeIds: ["a1-1","a1-2","a1-3","a1-4"], bossId: "boss-a1" },
-  { id: "arch_synthesizer", name: "Synthesizer", color: "#66BB6A", phase: 2, classReq: "architect", nodeIds: ["a2-1","a2-2","a2-3","a2-4"], bossId: "boss-a2" },
-  { id: "arch_protocol", name: "Protocol", color: "#66BB6A", phase: 2, classReq: "architect", nodeIds: ["a3-1","a3-2","a3-3","a3-4"], bossId: "boss-a3" },
-  { id: "arch_strategy", name: "Strategy", color: "#66BB6A", phase: 2, classReq: "architect", nodeIds: ["a4-1","a4-2","a4-3","a4-4"], bossId: "boss-a4" },
+  { id: "archetype", name: "Quiz de Arquetipo", color: "#C8A96E", phase: 0, nodeIds: ["0-1", "0-2", "0-3"], bossId: "boss-0" },
+  { id: "identity", name: "Identidad", color: "#E91E63", phase: 1, nodeIds: ["1i-1","1i-2","1i-3","1i-4","1i-5"], bossId: "boss-1i" },
+  { id: "vanguard", name: "Vanguardia", color: "#00BCD4", phase: 1, nodeIds: ["1v-1","1v-2","1v-3","1v-4","1v-5"], bossId: "boss-1v" },
+  { id: "ghost", name: "Fantasma", color: "#9C27B0", phase: 1, nodeIds: ["1g-1","1g-2","1g-3","1g-4","1g-5"], bossId: "boss-1g" },
+  { id: "oracle", name: "Oráculo", color: "#FF9800", phase: 1, nodeIds: ["1o-1","1o-2","1o-3","1o-4","1o-5"], bossId: "boss-1o" },
+  { id: "nav_productivity", name: "Productividad", color: "#26C6DA", phase: 2, classReq: "navigator", nodeIds: ["n1-1","n1-2","n1-3","n1-4"], bossId: "boss-n1" },
+  { id: "nav_communication", name: "Comunicación", color: "#26C6DA", phase: 2, classReq: "navigator", nodeIds: ["n2-1","n2-2","n2-3","n2-4"], bossId: "boss-n2" },
+  { id: "nav_collaboration", name: "Colaboración", color: "#26C6DA", phase: 2, classReq: "navigator", nodeIds: ["n3-1","n3-2","n3-3","n3-4"], bossId: "boss-n3" },
+  { id: "nav_sage", name: "Sabio Activo", color: "#26C6DA", phase: 2, classReq: "navigator", nodeIds: ["n4-1","n4-2","n4-3","n4-4"], bossId: "boss-n4" },
+  { id: "arch_hunter", name: "Cazador", color: "#66BB6A", phase: 2, classReq: "architect", nodeIds: ["a1-1","a1-2","a1-3","a1-4"], bossId: "boss-a1" },
+  { id: "arch_synthesizer", name: "Sintetizador", color: "#66BB6A", phase: 2, classReq: "architect", nodeIds: ["a2-1","a2-2","a2-3","a2-4"], bossId: "boss-a2" },
+  { id: "arch_protocol", name: "Protocolo", color: "#66BB6A", phase: 2, classReq: "architect", nodeIds: ["a3-1","a3-2","a3-3","a3-4"], bossId: "boss-a3" },
+  { id: "arch_strategy", name: "Estrategia", color: "#66BB6A", phase: 2, classReq: "architect", nodeIds: ["a4-1","a4-2","a4-3","a4-4"], bossId: "boss-a4" },
 ];
 
 export const PATH_MAP: Record<PathId, TreePath> = Object.fromEntries(
@@ -565,10 +565,10 @@ export const PATH_MAP: Record<PathId, TreePath> = Object.fromEntries(
 
 // ─── PHASES ───
 export const PHASES: PhaseData[] = [
-  { phase: 0, name: "The Awakening", color: "#C8A96E", hubId: "hub-0", pathIds: ["archetype"], unlockCondition: "automatic" },
-  { phase: 1, name: "The Foundation", color: "#4FC3F7", hubId: "hub-1", pathIds: ["identity", "vanguard", "ghost", "oracle"], unlockCondition: "boss-0 completed" },
-  { phase: 2, name: "Class Selection", color: "#69F0AE", hubId: "hub-2", pathIds: ["nav_productivity","nav_communication","nav_collaboration","nav_sage","arch_hunter","arch_synthesizer","arch_protocol","arch_strategy"], unlockCondition: "4 phase-1 bosses completed" },
-  { phase: 3, name: "Guild System", color: "#FF6B6B", hubId: "hub-3", pathIds: ["guild"], unlockCondition: "3+ phase-2 paths completed" },
+  { phase: 0, name: "El Despertar", color: "#C8A96E", hubId: "hub-0", pathIds: ["archetype"], unlockCondition: "automatic" },
+  { phase: 1, name: "Los Cimientos", color: "#4FC3F7", hubId: "hub-1", pathIds: ["identity", "vanguard", "ghost", "oracle"], unlockCondition: "boss-0 completed" },
+  { phase: 2, name: "Selección de Clase", color: "#69F0AE", hubId: "hub-2", pathIds: ["nav_productivity","nav_communication","nav_collaboration","nav_sage","arch_hunter","arch_synthesizer","arch_protocol","arch_strategy"], unlockCondition: "4 phase-1 bosses completed" },
+  { phase: 3, name: "Sistema de Gremios", color: "#FF6B6B", hubId: "hub-3", pathIds: ["guild"], unlockCondition: "3+ phase-2 paths completed" },
 ];
 
 // ─── SYNERGY BONUS ───
