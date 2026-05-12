@@ -3,8 +3,45 @@ import {
   ALL_PATHS, PHASES, PHASE_COLORS, PATH_COLORS, NODE_MAP,
   TreeNode, PathId, PhaseKey, NodeStatus, DIMENSION_MAP,
 } from "@/data/careerTreeData";
-import { Lock, X, Flame, Star, ChevronDown, ChevronRight, Check, Swords, Crown } from "lucide-react";
+import {
+  Lock, X, Flame, Star, ChevronDown, ChevronRight, Check, Swords, Crown,
+  BookOpen, Video, ClipboardList, PenLine, Sparkles, Trophy, Clock, Award,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+// ─── Heurística de tipo de contenido y duración ───
+type ContentKind = "lectura" | "video" | "prueba" | "ejercicio" | "reflexion" | "boss" | "hito";
+
+function getContentMeta(node: TreeNode): {
+  kind: ContentKind;
+  label: string;
+  icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>;
+  duration: string;
+} {
+  if (node.type === "boss") {
+    return { kind: "boss", label: "Reto Boss", icon: Swords, duration: "~30 min" };
+  }
+  if (node.type === "phase_hub") {
+    return { kind: "hito", label: "Hito de fase", icon: Sparkles, duration: "~2 min" };
+  }
+  if (node.type === "passive") {
+    return { kind: "hito", label: "Pasivo", icon: Sparkles, duration: "—" };
+  }
+  switch (node.activityType) {
+    case "quiz":
+      return { kind: "prueba", label: "Prueba", icon: ClipboardList, duration: "~10 min" };
+    case "survey":
+      return { kind: "prueba", label: "Encuesta", icon: ClipboardList, duration: "~8 min" };
+    case "result":
+      return { kind: "lectura", label: "Lectura", icon: BookOpen, duration: "~5 min" };
+    case "exercise":
+      return { kind: "ejercicio", label: "Ejercicio práctico", icon: PenLine, duration: "~15 min" };
+    case "video":
+      return { kind: "video", label: "Video", icon: Video, duration: "~12 min" };
+    default:
+      return { kind: "lectura", label: "Contenido", icon: BookOpen, duration: "~10 min" };
+  }
+}
 
 interface RightPanelProps {
   nodeStatuses: Record<string, NodeStatus>;
