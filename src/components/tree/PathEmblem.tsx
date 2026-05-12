@@ -241,11 +241,12 @@ const PathEmblem: React.FC<PathEmblemProps> = ({
         </text>
       </g>
 
-      {/* Estrella si está completo */}
+      {/* Estrella si está completo (badge sobre el anillo) */}
       {isCompleted && (
-        <g transform={`translate(0, ${-ringR - 10})`}>
-          <text x={0} y={4} textAnchor="middle" fontSize={13} fill="#FFD700"
-            style={{ filter: `drop-shadow(0 0 5px rgba(255,215,0,0.8))` }}>
+        <g transform={`translate(0, ${-ringR})`}>
+          <circle cx={0} cy={0} r={6} fill="rgba(8,8,16,0.95)" stroke="#FFD700" strokeWidth={1} />
+          <text x={0} y={3} textAnchor="middle" fontSize={8} fill="#FFD700"
+            style={{ filter: `drop-shadow(0 0 3px rgba(255,215,0,0.7))` }}>
             ★
           </text>
         </g>
