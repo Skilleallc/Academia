@@ -210,95 +210,163 @@ const RightPanel: React.FC<RightPanelProps> = ({
         className="border-t flex-shrink-0"
         style={{ borderColor: "#1A1A2E", maxHeight: "45%", overflowY: "auto" }}
       >
-        {selectedNode ? (
-          <div className="p-3">
-            <div className="flex items-start justify-between mb-2">
-              <div className="flex-1 min-w-0">
-                <div className="flex gap-1.5 mb-1.5">
-                  <span className="text-[9px] px-1.5 py-0.5 rounded font-bold" style={{
-                    background: hexToRgba(PATH_COLORS[selectedNode.pathId] || "#666", 0.2),
-                    color: PATH_COLORS[selectedNode.pathId] || "#666",
-                    letterSpacing: 1,
-                  }}>
-                    {(selectedNode.pathId || "GENERAL").toUpperCase()}
-                  </span>
-                  <span className="text-[9px] px-1.5 py-0.5 rounded" style={{
-                    background: "rgba(255,255,255,0.05)", color: "#6666AA", letterSpacing: 1,
-                  }}>
-                    FASE {selectedNode.phase}
-                  </span>
-                </div>
-                <h3 style={{ color: "#E8E8F0", fontSize: 14, fontWeight: 700, fontFamily: "Syne, sans-serif" }}>
-                  {selectedNode.title}
-                </h3>
-              </div>
-              <button onClick={onClearSelectedNode} className="ml-2 flex-shrink-0">
-                <X className="h-3.5 w-3.5" style={{ color: "#6666AA" }} />
-              </button>
-            </div>
-
-            <p style={{ color: "#9999BB", fontSize: 11, lineHeight: 1.4, marginBottom: 8 }}>
-              {selectedNode.description}
-            </p>
-
-            <div className="flex items-center gap-3 mb-3 text-[11px]">
-              <span style={{ color: "#69F0AE", fontWeight: 600 }}>+{selectedNode.xp} XP</span>
-              {selectedNode.dimensionDeltas.length > 0 && (
-                <span style={{ color: "#6666AA" }}>
-                  {selectedNode.dimensionDeltas.length} dimensión{selectedNode.dimensionDeltas.length > 1 ? "es" : ""}
-                </span>
-              )}
-            </div>
-
-            {nodeStatuses[selectedNode.id] === "available" && (
-              <Button
-                className="w-full h-8 text-xs"
-                style={{ background: PATH_COLORS[selectedNode.pathId] || "#666", color: "#fff" }}
-                onClick={() => onCompleteNode(selectedNode)}
-              >
-                Comenzar
-              </Button>
-            )}
-            {nodeStatuses[selectedNode.id] === "completed" && (
-              <div className="text-center py-1.5 rounded text-[11px]" style={{
-                background: "rgba(105,240,174,0.1)", color: "#69F0AE",
-              }}>
-                ✓ Completado
-              </div>
-            )}
-            {nodeStatuses[selectedNode.id] === "locked" && (() => {
-              const { phaseLocked, missingNodes } = getMissingRequirements(selectedNode);
-              return (
-                <div className="rounded p-2" style={{
-                  background: "rgba(102,102,170,0.08)",
-                  border: "1px dashed rgba(102,102,170,0.3)",
-                }}>
-                  <div className="flex items-center gap-1.5 mb-1">
-                    <Lock className="h-3 w-3" style={{ color: "#9999BB" }} />
-                    <span style={{ color: "#9999BB", fontSize: 10, fontWeight: 600, letterSpacing: 1 }}>
-                      BLOQUEADO
+        {selectedNode ? (() => {
+          const meta = getContentMeta(selectedNode);
+          const pathColor = PATH_COLORS[selectedNode.pathId] || "#666";
+          const status = nodeStatuses[selectedNode.id] || "locked";
+          const MetaIcon = meta.icon;
+          return (
+            <div className="p-3">
+              {/* Header con badges */}
+              <div className="flex items-start justify-between mb-2">
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-wrap gap-1.5 mb-1.5">
+                    <span className="text-[9px] px-1.5 py-0.5 rounded font-bold" style={{
+                      background: hexToRgba(pathColor, 0.2), color: pathColor, letterSpacing: 1,
+                    }}>
+                      {(selectedNode.pathId || "GENERAL").toUpperCase()}
+                    </span>
+                    <span className="text-[9px] px-1.5 py-0.5 rounded" style={{
+                      background: "rgba(255,255,255,0.05)", color: "#6666AA", letterSpacing: 1,
+                    }}>
+                      FASE {selectedNode.phase}
                     </span>
                   </div>
-                  {phaseLocked && (
-                    <p style={{ color: "#9999BB", fontSize: 10, marginBottom: 4 }}>
-                      Fase {selectedNode.phase} aún no desbloqueada.
-                    </p>
-                  )}
-                  {missingNodes.length > 0 && (
-                    <ul className="space-y-0.5">
-                      {missingNodes.slice(0, 3).map((m) => (
-                        <li key={m.id} style={{ color: "#E8E8F0", fontSize: 10 }}>• {m.title}</li>
-                      ))}
-                      {missingNodes.length > 3 && (
-                        <li style={{ color: "#6666AA", fontSize: 10 }}>+{missingNodes.length - 3} más</li>
-                      )}
-                    </ul>
-                  )}
+                  <h3 style={{ color: "#E8E8F0", fontSize: 14, fontWeight: 700, fontFamily: "Syne, sans-serif" }}>
+                    {selectedNode.title}
+                  </h3>
                 </div>
-              );
-            })()}
-          </div>
-        ) : (
+                <button onClick={onClearSelectedNode} className="ml-2 flex-shrink-0" aria-label="Cerrar">
+                  <X className="h-3.5 w-3.5" style={{ color: "#6666AA" }} />
+                </button>
+              </div>
+
+              {/* Meta: tipo + duración + XP */}
+              <div className="grid grid-cols-3 gap-1.5 mb-2.5">
+                <div className="flex items-center gap-1 px-1.5 py-1 rounded" style={{ background: "rgba(255,255,255,0.04)" }}>
+                  <MetaIcon className="h-3 w-3" style={{ color: pathColor }} />
+                  <span style={{ color: "#E8E8F0", fontSize: 10, fontWeight: 600 }}>{meta.label}</span>
+                </div>
+                <div className="flex items-center gap-1 px-1.5 py-1 rounded" style={{ background: "rgba(255,255,255,0.04)" }}>
+                  <Clock className="h-3 w-3" style={{ color: "#9999BB" }} />
+                  <span style={{ color: "#E8E8F0", fontSize: 10 }}>{meta.duration}</span>
+                </div>
+                <div className="flex items-center gap-1 px-1.5 py-1 rounded justify-center" style={{ background: "rgba(105,240,174,0.1)" }}>
+                  <Award className="h-3 w-3" style={{ color: "#69F0AE" }} />
+                  <span style={{ color: "#69F0AE", fontSize: 10, fontWeight: 700 }}>{selectedNode.xp} XP</span>
+                </div>
+              </div>
+
+              {/* Descripción */}
+              <div className="mb-2.5">
+                <div style={{ color: "#6666AA", fontSize: 9, fontWeight: 700, letterSpacing: 1.5, marginBottom: 4 }}>
+                  CONTENIDO
+                </div>
+                <p style={{ color: "#C5C5DC", fontSize: 11, lineHeight: 1.45 }}>
+                  {selectedNode.description}
+                </p>
+              </div>
+
+              {/* Dimensiones impactadas */}
+              {selectedNode.dimensionDeltas.length > 0 && (
+                <div className="mb-2.5">
+                  <div style={{ color: "#6666AA", fontSize: 9, fontWeight: 700, letterSpacing: 1.5, marginBottom: 4 }}>
+                    IMPACTA
+                  </div>
+                  <div className="flex flex-wrap gap-1">
+                    {selectedNode.dimensionDeltas.map((d) => {
+                      const dim = DIMENSION_MAP[d.dimension];
+                      const label = dim?.label || d.dimension;
+                      return (
+                        <span key={d.dimension} className="text-[10px] px-1.5 py-0.5 rounded" style={{
+                          background: "rgba(200,169,110,0.12)", color: "#C8A96E",
+                        }}>
+                          {label} <span style={{ color: "#69F0AE", fontWeight: 600 }}>+{d.delta}</span>
+                        </span>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Estado / Acción */}
+              {status === "available" && (
+                <Button
+                  className="w-full h-8 text-xs"
+                  style={{ background: pathColor, color: "#fff" }}
+                  onClick={() => onCompleteNode(selectedNode)}
+                >
+                  Comenzar
+                </Button>
+              )}
+
+              {status === "completed" && (
+                <div className="rounded p-2.5" style={{
+                  background: "linear-gradient(135deg, rgba(105,240,174,0.12), rgba(200,169,110,0.08))",
+                  border: "1px solid rgba(105,240,174,0.25)",
+                }}>
+                  <div className="flex items-center gap-1.5 mb-2">
+                    <Trophy className="h-3.5 w-3.5" style={{ color: "#FFD700" }} />
+                    <span style={{ color: "#69F0AE", fontSize: 11, fontWeight: 700, letterSpacing: 1 }}>
+                      COMPLETADO
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 mb-2">
+                    <div>
+                      <div style={{ color: "#6666AA", fontSize: 9, letterSpacing: 1 }}>SCORE</div>
+                      <div style={{ color: "#FFD700", fontSize: 16, fontWeight: 700, fontFamily: "monospace" }}>
+                        100<span style={{ fontSize: 10, color: "#9999BB" }}>/100</span>
+                      </div>
+                    </div>
+                    <div>
+                      <div style={{ color: "#6666AA", fontSize: 9, letterSpacing: 1 }}>XP GANADA</div>
+                      <div style={{ color: "#69F0AE", fontSize: 16, fontWeight: 700, fontFamily: "monospace" }}>
+                        +{selectedNode.xp}
+                      </div>
+                    </div>
+                  </div>
+                  <p style={{ color: "#C5C5DC", fontSize: 10, lineHeight: 1.4, fontStyle: "italic" }}>
+                    {selectedNode.type === "boss"
+                      ? "Superaste el reto y consolidaste el path. ¡Excelente trabajo!"
+                      : "Dominaste este módulo. Tu progreso quedó registrado."}
+                  </p>
+                </div>
+              )}
+
+              {status === "locked" && (() => {
+                const { phaseLocked, missingNodes } = getMissingRequirements(selectedNode);
+                return (
+                  <div className="rounded p-2" style={{
+                    background: "rgba(102,102,170,0.08)",
+                    border: "1px dashed rgba(102,102,170,0.3)",
+                  }}>
+                    <div className="flex items-center gap-1.5 mb-1">
+                      <Lock className="h-3 w-3" style={{ color: "#9999BB" }} />
+                      <span style={{ color: "#9999BB", fontSize: 10, fontWeight: 600, letterSpacing: 1 }}>
+                        BLOQUEADO
+                      </span>
+                    </div>
+                    {phaseLocked && (
+                      <p style={{ color: "#9999BB", fontSize: 10, marginBottom: 4 }}>
+                        Fase {selectedNode.phase} aún no desbloqueada.
+                      </p>
+                    )}
+                    {missingNodes.length > 0 && (
+                      <ul className="space-y-0.5">
+                        {missingNodes.slice(0, 3).map((m) => (
+                          <li key={m.id} style={{ color: "#E8E8F0", fontSize: 10 }}>• {m.title}</li>
+                        ))}
+                        {missingNodes.length > 3 && (
+                          <li style={{ color: "#6666AA", fontSize: 10 }}>+{missingNodes.length - 3} más</li>
+                        )}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })()}
+            </div>
+          );
+        })() : (
           <div className="p-6 text-center" style={{ color: "#6666AA" }}>
             <Star className="h-6 w-6 mx-auto mb-2 opacity-30" />
             <p className="text-[11px]">Selecciona un nodo en el mapa</p>
