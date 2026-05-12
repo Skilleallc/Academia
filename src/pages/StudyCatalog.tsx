@@ -848,7 +848,10 @@ const StudyCatalog: React.FC = () => {
           <svg
             width={CANVAS_W}
             height={CANVAS_H}
+            viewBox={`0 0 ${CANVAS_W} ${CANVAS_H}`}
+            overflow="visible"
             style={{
+              overflow: "visible",
               transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
               transformOrigin: "0 0",
               transition: isDragging ? "none" : "transform 0.5s ease-in-out",
