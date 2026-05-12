@@ -220,26 +220,34 @@ const PathEmblem: React.FC<PathEmblemProps> = ({
         </g>
       )}
 
-      {/* Etiqueta inferior */}
-      <g transform={`translate(0, ${ringR + 16})`}>
-        <rect
-          x={-50} y={-9} width={100} height={18} rx={9}
-          fill="rgba(8,8,16,0.92)"
-          stroke={hexToRgba(color, isLocked ? 0.3 : 0.7)}
-          strokeWidth={1}
-        />
-        <text
-          x={0} y={3.5}
-          textAnchor="middle"
-          fontSize={9}
-          fontWeight={700}
-          letterSpacing={1.5}
-          fill={isLocked ? "#888" : color}
-          style={{ fontFamily: "Syne, sans-serif", textTransform: "uppercase" }}
-        >
-          {pathName}
-        </text>
-      </g>
+      {/* Etiqueta inferior — ancho dinámico según el texto */}
+      {(() => {
+        const label = (pathName || "").toUpperCase();
+        const charW = 6.2; // ancho aprox por carácter a fontSize 9 + letterSpacing 1.2
+        const padX = 14;
+        const width = Math.max(70, Math.ceil(label.length * charW) + padX * 2);
+        return (
+          <g transform={`translate(0, ${ringR + 16})`}>
+            <rect
+              x={-width / 2} y={-9} width={width} height={18} rx={9}
+              fill="rgba(8,8,16,0.92)"
+              stroke={hexToRgba(color, isLocked ? 0.3 : 0.7)}
+              strokeWidth={1}
+            />
+            <text
+              x={0} y={3.5}
+              textAnchor="middle"
+              fontSize={9}
+              fontWeight={700}
+              letterSpacing={1.2}
+              fill={isLocked ? "#888" : color}
+              style={{ fontFamily: "Syne, sans-serif" }}
+            >
+              {label}
+            </text>
+          </g>
+        );
+      })()}
 
       {/* Estrella si está completo (badge sobre el anillo) */}
       {isCompleted && (
