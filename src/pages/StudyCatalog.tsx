@@ -12,7 +12,7 @@ import Navbar from "@/components/Navbar";
 import RightPanel from "@/components/tree/RightPanel";
 import BossModal from "@/components/tree/BossModal";
 import PathEmblem from "@/components/tree/PathEmblem";
-import { Lock, X, ZoomIn, ZoomOut, Crosshair } from "lucide-react";
+import { Lock, X, ZoomIn, ZoomOut, Crosshair, BookOpen, Video, ClipboardList, PenLine, Sparkles, Trophy, Clock, Award, Swords } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
 
