@@ -12,7 +12,7 @@ import Navbar from "@/components/Navbar";
 import RightPanel from "@/components/tree/RightPanel";
 import BossModal from "@/components/tree/BossModal";
 import PathEmblem from "@/components/tree/PathEmblem";
-import { Lock, X, ZoomIn, ZoomOut, Crosshair } from "lucide-react";
+import { Lock, X, ZoomIn, ZoomOut, Crosshair, BookOpen, Video, ClipboardList, PenLine, Sparkles, Trophy, Clock, Award, Swords } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -707,45 +707,181 @@ const StudyCatalog: React.FC = () => {
 
   // Side panel ahora se renderiza vía <RightPanel /> directamente en el JSX final.
 
-  // ─── Mobile Drawer ───
+  // ─── Mobile Drawer (franja lateral, contenido enriquecido) ───
   const renderMobileDrawer = () => {
     if (!mobileDrawerOpen || !selectedNode) return null;
+
+    const getMeta = (n: TreeNode) => {
+      if (n.type === "boss") return { label: "Reto Boss", icon: Swords, duration: "~30 min" };
+      if (n.type === "phase_hub") return { label: "Hito de fase", icon: Sparkles, duration: "~2 min" };
+      if (n.type === "passive") return { label: "Pasivo", icon: Sparkles, duration: "—" };
+      switch (n.activityType) {
+        case "quiz": return { label: "Prueba", icon: ClipboardList, duration: "~10 min" };
+        case "survey": return { label: "Encuesta", icon: ClipboardList, duration: "~8 min" };
+        case "result": return { label: "Lectura", icon: BookOpen, duration: "~5 min" };
+        case "exercise": return { label: "Ejercicio", icon: PenLine, duration: "~15 min" };
+        case "video": return { label: "Video", icon: Video, duration: "~12 min" };
+        default: return { label: "Contenido", icon: BookOpen, duration: "~10 min" };
+      }
+    };
+    const meta = getMeta(selectedNode);
+    const MetaIcon = meta.icon;
+    const pathColor = PATH_COLORS[selectedNode.pathId] || "#666";
+    const status = nodeStatuses[selectedNode.id] || "locked";
+
     return (
-      <div
-        className="lg:hidden fixed top-0 right-0 bottom-0 z-40"
-        style={{
-          width: "min(78vw, 320px)",
-          background: "#0A0A14",
-          borderLeft: "1px solid #1A1A2E",
-          boxShadow: "-8px 0 24px rgba(0,0,0,0.5)",
-          overflowY: "auto",
-        }}
-      >
-        <div className="p-4">
-          <div className="flex justify-between items-start mb-3 gap-2">
-            <h3 style={{ color: "#E8E8F0", fontSize: 15, fontWeight: 700, lineHeight: 1.3 }}>{selectedNode.title}</h3>
-            <button onClick={() => { setSelectedNode(null); setMobileDrawerOpen(false); }} className="flex-shrink-0">
-              <X className="h-4 w-4" style={{ color: "#6666AA" }} />
-            </button>
-          </div>
-          <p style={{ color: "#6666AA", fontSize: 12, marginBottom: 12, lineHeight: 1.4 }}>{selectedNode.description}</p>
-          <div style={{ color: "#69F0AE", fontSize: 13, fontWeight: 600, marginBottom: 12 }}>+{selectedNode.xp} XP</div>
-          {nodeStatuses[selectedNode.id] === "available" && (
-            <Button className="w-full" style={{ background: PATH_COLORS[selectedNode.pathId], color: "#fff" }}
-              onClick={() => handleCompleteNode(selectedNode)}>
-              Comenzar
-            </Button>
-          )}
-          {nodeStatuses[selectedNode.id] === "locked" && (
-            <div className="rounded p-2 text-xs" style={{ background: "rgba(102,102,170,0.08)", color: "#9999BB", border: "1px dashed rgba(102,102,170,0.3)" }}>
-              <Lock className="h-3 w-3 inline mr-1" /> Nodo bloqueado — completa los requisitos para acceder.
+      <>
+        {/* Backdrop tap-to-close, no oscurece toda la pantalla */}
+        <div
+          className="lg:hidden fixed inset-0 z-30"
+          style={{ background: "rgba(0,0,0,0.35)" }}
+          onClick={() => { setSelectedNode(null); setMobileDrawerOpen(false); }}
+        />
+        <div
+          className="lg:hidden fixed top-0 right-0 bottom-0 z-40 flex flex-col"
+          style={{
+            width: "min(86vw, 300px)",
+            background: "#0A0A14",
+            borderLeft: "1px solid #1A1A2E",
+            boxShadow: "-8px 0 24px rgba(0,0,0,0.5)",
+            overflowY: "auto",
+            overscrollBehavior: "contain",
+          }}
+        >
+          <div className="p-3">
+            {/* Header */}
+            <div className="flex items-start justify-between gap-2 mb-2">
+              <div className="flex-1 min-w-0">
+                <div className="flex flex-wrap gap-1 mb-1.5">
+                  <span className="text-[9px] px-1.5 py-0.5 rounded font-bold" style={{
+                    background: hexToRgba(pathColor, 0.2), color: pathColor, letterSpacing: 1,
+                  }}>
+                    {(selectedNode.pathId || "GENERAL").toUpperCase()}
+                  </span>
+                  <span className="text-[9px] px-1.5 py-0.5 rounded" style={{
+                    background: "rgba(255,255,255,0.05)", color: "#6666AA", letterSpacing: 1,
+                  }}>
+                    FASE {selectedNode.phase}
+                  </span>
+                </div>
+                <h3 style={{ color: "#E8E8F0", fontSize: 14, fontWeight: 700, fontFamily: "Syne, sans-serif", lineHeight: 1.25, wordBreak: "break-word" }}>
+                  {selectedNode.title}
+                </h3>
+              </div>
+              <button onClick={() => { setSelectedNode(null); setMobileDrawerOpen(false); }} className="flex-shrink-0" aria-label="Cerrar">
+                <X className="h-4 w-4" style={{ color: "#9999BB" }} />
+              </button>
             </div>
-          )}
-          {nodeStatuses[selectedNode.id] === "completed" && (
-            <div className="text-center py-2 rounded text-xs" style={{ background: "rgba(105,240,174,0.1)", color: "#69F0AE" }}>✓ Completado</div>
-          )}
+
+            {/* Meta */}
+            <div className="grid grid-cols-3 gap-1 mb-2.5">
+              <div className="flex items-center gap-1 px-1.5 py-1 rounded min-w-0" style={{ background: "rgba(255,255,255,0.04)" }}>
+                <MetaIcon className="h-3 w-3 flex-shrink-0" style={{ color: pathColor }} />
+                <span style={{ color: "#E8E8F0", fontSize: 9, fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{meta.label}</span>
+              </div>
+              <div className="flex items-center gap-1 px-1.5 py-1 rounded min-w-0" style={{ background: "rgba(255,255,255,0.04)" }}>
+                <Clock className="h-3 w-3 flex-shrink-0" style={{ color: "#9999BB" }} />
+                <span style={{ color: "#E8E8F0", fontSize: 9, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{meta.duration}</span>
+              </div>
+              <div className="flex items-center justify-center gap-1 px-1.5 py-1 rounded" style={{ background: "rgba(105,240,174,0.1)" }}>
+                <Award className="h-3 w-3 flex-shrink-0" style={{ color: "#69F0AE" }} />
+                <span style={{ color: "#69F0AE", fontSize: 9, fontWeight: 700 }}>{selectedNode.xp}XP</span>
+              </div>
+            </div>
+
+            {/* Descripción */}
+            <div className="mb-2.5">
+              <div style={{ color: "#6666AA", fontSize: 9, fontWeight: 700, letterSpacing: 1.3, marginBottom: 4 }}>CONTENIDO</div>
+              <p style={{ color: "#C5C5DC", fontSize: 11, lineHeight: 1.45, wordBreak: "break-word" }}>
+                {selectedNode.description}
+              </p>
+            </div>
+
+            {/* Dimensiones */}
+            {selectedNode.dimensionDeltas.length > 0 && (
+              <div className="mb-2.5">
+                <div style={{ color: "#6666AA", fontSize: 9, fontWeight: 700, letterSpacing: 1.3, marginBottom: 4 }}>IMPACTA</div>
+                <div className="flex flex-wrap gap-1">
+                  {selectedNode.dimensionDeltas.map((d) => {
+                    const dim = DIMENSION_MAP[d.dimension];
+                    const label = dim?.label || d.dimension;
+                    return (
+                      <span key={d.dimension} className="text-[9px] px-1.5 py-0.5 rounded" style={{
+                        background: "rgba(200,169,110,0.12)", color: "#C8A96E",
+                      }}>
+                        {label} <span style={{ color: "#69F0AE", fontWeight: 600 }}>+{d.delta}</span>
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Acción / estado */}
+            {status === "available" && (
+              <Button
+                className="w-full h-9 text-xs"
+                style={{ background: pathColor, color: "#fff" }}
+                onClick={() => handleCompleteNode(selectedNode)}
+              >
+                Comenzar
+              </Button>
+            )}
+            {status === "completed" && (
+              <div className="rounded p-2.5" style={{
+                background: "linear-gradient(135deg, rgba(105,240,174,0.12), rgba(200,169,110,0.08))",
+                border: "1px solid rgba(105,240,174,0.25)",
+              }}>
+                <div className="flex items-center gap-1.5 mb-2">
+                  <Trophy className="h-3.5 w-3.5" style={{ color: "#FFD700" }} />
+                  <span style={{ color: "#69F0AE", fontSize: 10, fontWeight: 700, letterSpacing: 1 }}>COMPLETADO</span>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <div style={{ color: "#6666AA", fontSize: 8, letterSpacing: 1 }}>SCORE</div>
+                    <div style={{ color: "#FFD700", fontSize: 14, fontWeight: 700, fontFamily: "monospace" }}>
+                      100<span style={{ fontSize: 9, color: "#9999BB" }}>/100</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div style={{ color: "#6666AA", fontSize: 8, letterSpacing: 1 }}>XP</div>
+                    <div style={{ color: "#69F0AE", fontSize: 14, fontWeight: 700, fontFamily: "monospace" }}>+{selectedNode.xp}</div>
+                  </div>
+                </div>
+              </div>
+            )}
+            {status === "locked" && (() => {
+              const { phaseLocked, missingNodes } = getMissingRequirements(selectedNode);
+              return (
+                <div className="rounded p-2" style={{
+                  background: "rgba(102,102,170,0.08)",
+                  border: "1px dashed rgba(102,102,170,0.3)",
+                }}>
+                  <div className="flex items-center gap-1.5 mb-1">
+                    <Lock className="h-3 w-3" style={{ color: "#9999BB" }} />
+                    <span style={{ color: "#9999BB", fontSize: 10, fontWeight: 600, letterSpacing: 1 }}>BLOQUEADO</span>
+                  </div>
+                  {phaseLocked && (
+                    <p style={{ color: "#9999BB", fontSize: 10, marginBottom: 4 }}>
+                      Fase {selectedNode.phase} aún no desbloqueada.
+                    </p>
+                  )}
+                  {missingNodes.length > 0 && (
+                    <ul className="space-y-0.5">
+                      {missingNodes.slice(0, 3).map((m) => (
+                        <li key={m.id} style={{ color: "#E8E8F0", fontSize: 10, wordBreak: "break-word" }}>• {m.title}</li>
+                      ))}
+                      {missingNodes.length > 3 && (
+                        <li style={{ color: "#6666AA", fontSize: 10 }}>+{missingNodes.length - 3} más</li>
+                      )}
+                    </ul>
+                  )}
+                </div>
+              );
+            })()}
+          </div>
         </div>
-      </div>
+      </>
     );
   };
 
