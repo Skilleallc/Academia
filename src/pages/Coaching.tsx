@@ -187,6 +187,7 @@ const CoachingPage = () => {
           </div>
         </div>
       </section>
+      </main>
 
       <Footer />
     </div>
