@@ -1,6 +1,8 @@
 
 import Hero from "@/components/Hero";
 import Navbar from "@/components/Navbar";
+import SEO from "@/components/SEO";
+import { Helmet } from "react-helmet-async";
 import ServiceSection from "@/components/ServiceSection";
 import Testimonials from "@/components/Testimonials";
 import Footer from "@/components/Footer";
@@ -15,8 +17,22 @@ const Index = () => {
   
   return (
     <div className="min-h-screen flex flex-col">
+      <SEO
+        title="Skillea | Coaching y formación para tu carrera"
+        description="Impulsa tu carrera con coaching, formación práctica y un mapa de habilidades gamificado. Diseñado para profesionales en crecimiento."
+        path="/"
+      />
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: "Skillea",
+          description: "Plataforma de desarrollo profesional con coaching, formación y mapa de habilidades gamificado.",
+          provider: { "@type": "Organization", name: "Skillea" }
+        })}</script>
+      </Helmet>
       <Navbar />
-      
+      <main>
       {/* Admin Quick Access Button - Only visible for admins */}
       {isAdmin() && (
         <div className="container mx-auto px-4 py-4">
