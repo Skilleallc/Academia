@@ -1,6 +1,8 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
+import SEO from "@/components/SEO";
+import { Helmet } from "react-helmet-async";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -27,8 +29,22 @@ const CoachingPage = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <SEO
+        title="Coaching profesional 1:1 | Skillea"
+        description="Coaching personalizado para definir objetivos, acelerar tu crecimiento y diferenciar tu perfil profesional."
+        path="/coaching"
+      />
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: "Coaching profesional Skillea",
+          description: "Sesiones de coaching personalizado para crecimiento profesional.",
+          provider: { "@type": "Organization", name: "Skillea" }
+        })}</script>
+      </Helmet>
       <Navbar />
-
+      <main>
       <Hero
         title="Coaching Profesional"
         subtitle="Acompañamiento personalizado para tomar decisiones estratégicas y acelerar tu crecimiento profesional."

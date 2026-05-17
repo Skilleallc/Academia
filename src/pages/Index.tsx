@@ -124,6 +124,7 @@ const Index = () => {
           </Button>
         </div>
       </section>
+      </main>
       
       <Footer />
       
