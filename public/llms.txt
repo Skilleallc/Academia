@@ -1,0 +1,18 @@
+# Skillea
+
+> Plataforma de desarrollo profesional gamificada: coaching, formación y un mapa de habilidades para acelerar la carrera.
+
+## Pages
+
+- [Inicio](/): Visión general de Skillea y sus servicios.
+- [Coaching](/coaching): Coaching profesional personalizado.
+- [Formación](/training): Programas de formación para entrevistas y carrera.
+- [Academia](/academy): Biblioteca de videos formativos.
+- [Catálogo de estudios](/study-catalog): Árbol gamificado de habilidades (estilo Path of Exile).
+- [Diagnóstico](/diagnostic): Evaluación inicial de capital técnico y conductual.
+- [Contacto](/contact): Formulario de contacto.
+
+## Optional
+
+- [Iniciar sesión](/login)
+- [Registro](/signup)

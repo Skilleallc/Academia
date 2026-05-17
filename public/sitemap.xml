@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://career-launchpad-academy.lovable.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://career-launchpad-academy.lovable.app/coaching</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://career-launchpad-academy.lovable.app/training</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://career-launchpad-academy.lovable.app/academy</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://career-launchpad-academy.lovable.app/study-catalog</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://career-launchpad-academy.lovable.app/diagnostic</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://career-launchpad-academy.lovable.app/contact</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://career-launchpad-academy.lovable.app/login</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://career-launchpad-academy.lovable.app/signup</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+</urlset>

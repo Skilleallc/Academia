@@ -1,6 +1,8 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
+import SEO from "@/components/SEO";
+import { Helmet } from "react-helmet-async";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -41,7 +43,22 @@ const TrainingPage = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <SEO
+        title="Formación para entrevistas y carrera | Skillea"
+        description="Cursos de formación: dominio de entrevistas, creación de CV, negociación salarial y academia de videos formativos."
+        path="/training"
+      />
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: "Programas de formación Skillea",
+          description: "Cursos prácticos para preparar entrevistas y desarrollar habilidades profesionales.",
+          provider: { "@type": "Organization", name: "Skillea" }
+        })}</script>
+      </Helmet>
       <Navbar />
+      <main>
       
       <Hero
         title="Programas de Formación para Entrevistas"
@@ -194,6 +211,7 @@ const TrainingPage = () => {
           </div>
         </div>
       </section>
+      </main>
       
       <Footer />
     </div>
