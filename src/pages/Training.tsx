@@ -43,7 +43,22 @@ const TrainingPage = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <SEO
+        title="Formación para entrevistas y carrera | Skillea"
+        description="Cursos de formación: dominio de entrevistas, creación de CV, negociación salarial y academia de videos formativos."
+        path="/training"
+      />
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: "Programas de formación Skillea",
+          description: "Cursos prácticos para preparar entrevistas y desarrollar habilidades profesionales.",
+          provider: { "@type": "Organization", name: "Skillea" }
+        })}</script>
+      </Helmet>
       <Navbar />
+      <main>
       
       <Hero
         title="Programas de Formación para Entrevistas"
