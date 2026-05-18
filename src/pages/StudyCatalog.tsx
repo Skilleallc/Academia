@@ -1018,7 +1018,17 @@ const StudyCatalog: React.FC = () => {
       {renderMobilePathTabs()}
 
       <div className="flex-1 flex overflow-hidden">
-        {/* LEFT space removed — todo el panel ahora va a la derecha */}
+        {/* LEFT — White sidebar (desktop only) */}
+        <SkillTreeSidebar
+          currentPhase={currentPhase}
+          totalXp={(profile?.total_xp as number) ?? 0}
+          streak={(profile?.streak_current as number) ?? 0}
+          nodeStatuses={nodeStatuses}
+          unlockedPhases={unlockedPhases}
+          pathFilters={pathFilters as Record<PathId, boolean>}
+          onTogglePathFilter={togglePathFilter}
+          onEngageBoss={(node) => setBossModalNode(node)}
+        />
 
         {/* CENTER — Canvas */}
         <div
@@ -1034,11 +1044,41 @@ const StudyCatalog: React.FC = () => {
           onClick={handleCanvasClick}
           ref={canvasRef}
         >
+          {/* Grid pattern background — subtle */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              backgroundImage: `linear-gradient(rgba(148,163,184,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.05) 1px, transparent 1px)`,
+              backgroundSize: "50px 50px",
+            }}
+          />
+
+          {/* Ambient floating particles */}
+          <div className="absolute inset-0 pointer-events-none overflow-hidden">
+            {Array.from({ length: 15 }).map((_, i) => (
+              <div
+                key={i}
+                className="absolute rounded-full animate-float"
+                style={{
+                  left: `${(i * 73) % 100}%`,
+                  top: `${(i * 41) % 100}%`,
+                  width: `${2 + (i % 3)}px`,
+                  height: `${2 + (i % 3)}px`,
+                  background: ["#F43F5E", "#3B82F6", "#8B5CF6", "#10B981"][i % 4],
+                  opacity: 0.18,
+                  animationDelay: `${i * 0.8}s`,
+                  animationDuration: `${10 + (i % 5) * 2}s`,
+                }}
+              />
+            ))}
+          </div>
+
           {/* Vignette */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{ background: "radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.85) 100%)" }}
           />
+
 
           {/* Ambient glows */}
           {PHASES.map((phase) => {
