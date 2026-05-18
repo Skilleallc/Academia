@@ -8,6 +8,10 @@ import {
   TreeNode, NodeStatus, PhaseKey, PathId, ClassChoice,
 } from "@/data/careerTreeData";
 import { onNodeCompleted, onBossCompleted, onBossFailed, onSideQuestCompleted, onSessionStarted } from "@/services/dimensionScoreService";
+import { ExperienceService } from "@/services/experienceService";
+import { XPGainAnimation } from "@/components/experience/XPGainAnimation";
+import { LevelUpModal } from "@/components/experience/LevelUpModal";
+import { TraitUnlockedModal, TraitData } from "@/components/experience/TraitUnlockedModal";
 import Navbar from "@/components/Navbar";
 import RightPanel from "@/components/tree/RightPanel";
 import PathSelector from "@/components/tree/PathSelector";
@@ -17,6 +21,7 @@ import PathEmblem from "@/components/tree/PathEmblem";
 import { Lock, X, ZoomIn, ZoomOut, Crosshair, BookOpen, Video, ClipboardList, PenLine, Sparkles, Trophy, Clock, Award, Swords } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useQueryClient } from "@tanstack/react-query";
 
 // Descripciones breves de cada path (contenido, no estructura)
 const PATH_DESCRIPTIONS: Record<string, string> = {
