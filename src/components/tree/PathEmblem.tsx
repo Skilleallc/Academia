@@ -20,7 +20,7 @@ function hexToRgba(hex: string, alpha: number) {
 }
 
 // ─── Icono simple y legible por path ───
-function EmblemIcon({ pathId, color }: { pathId: PathId; color: string }) {
+export function EmblemIcon({ pathId, color }: { pathId: PathId; color: string }) {
   const stroke = color;
   const fill = hexToRgba(color, 0.22);
   const sw = 1.6;
