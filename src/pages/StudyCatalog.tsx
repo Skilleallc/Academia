@@ -1070,7 +1070,8 @@ const StudyCatalog: React.FC = () => {
 
           {/* Minimap — desktop only */}
           <div
-            className="absolute bottom-4 left-4 rounded-lg overflow-hidden hidden lg:block"
+            className="absolute left-4 rounded-lg overflow-hidden hidden lg:block"
+            style={{ bottom: 72 }}
             style={{
               width: 160, height: 120,
               background: "rgba(5,5,10,0.9)",
