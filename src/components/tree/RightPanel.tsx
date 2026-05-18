@@ -263,27 +263,6 @@ const RightPanel: React.FC<RightPanelProps> = ({
                   </g>
                 </svg>
               </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex flex-wrap gap-1.5 mb-1.5">
-                    <span className="text-[9px] px-1.5 py-0.5 rounded font-bold" style={{
-                      background: hexToRgba(pathColor, 0.2), color: pathColor, letterSpacing: 1,
-                    }}>
-                      {(selectedNode.pathId || "GENERAL").toUpperCase()}
-                    </span>
-                    <span className="text-[9px] px-1.5 py-0.5 rounded" style={{
-                      background: "rgba(255,255,255,0.05)", color: "#6666AA", letterSpacing: 1,
-                    }}>
-                      FASE {selectedNode.phase}
-                    </span>
-                  </div>
-                  <h3 style={{ color: "#E8E8F0", fontSize: 14, fontWeight: 700, fontFamily: "Syne, sans-serif" }}>
-                    {selectedNode.title}
-                  </h3>
-                </div>
-                <button onClick={onClearSelectedNode} className="ml-2 flex-shrink-0" aria-label="Cerrar">
-                  <X className="h-3.5 w-3.5" style={{ color: "#6666AA" }} />
-                </button>
-              </div>
 
               {/* Meta: tipo + duración + XP */}
               <div className="grid grid-cols-3 gap-1.5 mb-2.5">
