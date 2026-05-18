@@ -10,6 +10,7 @@ import {
 import { onNodeCompleted, onBossCompleted, onBossFailed, onSideQuestCompleted, onSessionStarted } from "@/services/dimensionScoreService";
 import Navbar from "@/components/Navbar";
 import RightPanel from "@/components/tree/RightPanel";
+import PathSelector from "@/components/tree/PathSelector";
 import BossModal from "@/components/tree/BossModal";
 import PathEmblem from "@/components/tree/PathEmblem";
 import { Lock, X, ZoomIn, ZoomOut, Crosshair, BookOpen, Video, ClipboardList, PenLine, Sparkles, Trophy, Clock, Award, Swords } from "lucide-react";
@@ -1036,6 +1037,16 @@ const StudyCatalog: React.FC = () => {
               );
             })}
           </svg>
+
+          {/* Zoom controls */}
+          {/* Path selector — top-right, just before the right panel (desktop only) */}
+          <PathSelector
+            className="absolute top-3 right-3 hidden lg:block z-20"
+            selectedPath={selectedPath}
+            onSelectPath={handleSelectPath}
+            unlockedPhases={unlockedPhases}
+            nodeStatuses={nodeStatuses}
+          />
 
           {/* Zoom controls */}
           <div className="absolute bottom-3 right-3 flex flex-col gap-1.5 sm:bottom-4 sm:right-4 sm:gap-2">

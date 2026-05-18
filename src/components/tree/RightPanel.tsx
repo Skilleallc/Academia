@@ -9,10 +9,6 @@ import {
 } from "lucide-react";
 import { EmblemIcon } from "./PathEmblem";
 import { Button } from "@/components/ui/button";
-import {
-  Select, SelectContent, SelectGroup, SelectItem, SelectLabel,
-  SelectTrigger, SelectValue,
-} from "@/components/ui/select";
 
 // ─── Heurística de tipo de contenido y duración ───
 type ContentKind = "lectura" | "video" | "prueba" | "ejercicio" | "reflexion" | "boss" | "hito";
@@ -81,84 +77,6 @@ const RightPanel: React.FC<RightPanelProps> = ({
       className="hidden lg:flex flex-col flex-shrink-0"
       style={{ width: 340, background: "#0A0A14", borderLeft: "1px solid #1A1A2E" }}
     >
-      {/* ─── DROPDOWN DE PATHS ─── */}
-      <div className="px-3 py-3 border-b flex-shrink-0" style={{ borderColor: "#1A1A2E", background: "#08080F" }}>
-        <label
-          htmlFor="path-select"
-          style={{
-            display: "block",
-            fontFamily: "Syne, sans-serif",
-            fontSize: 10,
-            fontWeight: 700,
-            color: "#9999BB",
-            letterSpacing: 1.5,
-            marginBottom: 6,
-          }}
-        >
-          ILUMINAR CAMINO
-        </label>
-        <div className="relative">
-          <Select
-            value={selectedPath ?? "__all__"}
-            onValueChange={(v) => onSelectPath((v === "__all__" ? null : v) as PathId | null)}
-          >
-            <SelectTrigger
-              id="path-select"
-              className="w-full h-9 rounded-md"
-              style={{
-                background: "#10101C",
-                border: `1px solid ${selectedPath ? hexToRgba(activePathColor, 0.5) : "#1F1F35"}`,
-                color: "#E8E8F0",
-                fontFamily: "Syne, sans-serif",
-                fontWeight: 600,
-                fontSize: 12,
-                paddingLeft: 28,
-              }}
-            >
-              <span
-                aria-hidden
-                className="absolute top-1/2 -translate-y-1/2 rounded-full pointer-events-none"
-                style={{
-                  left: 10,
-                  width: 10,
-                  height: 10,
-                  background: activePathColor,
-                  boxShadow: selectedPath ? `0 0 8px ${hexToRgba(activePathColor, 0.7)}` : "none",
-                }}
-              />
-              <SelectValue placeholder="Todos los caminos" />
-            </SelectTrigger>
-            <SelectContent
-              position="popper"
-              sideOffset={6}
-              className="z-[60] max-h-[60vh]"
-              style={{ background: "#10101C", border: "1px solid #1F1F35", color: "#E8E8F0" }}
-            >
-              <SelectItem value="__all__">Todos los caminos</SelectItem>
-              {PHASES.map((phase) => {
-                const phasePaths = ALL_PATHS.filter((p) => p.phase === phase.phase);
-                const unlocked = unlockedPhases.has(phase.phase);
-                return (
-                  <SelectGroup key={phase.phase}>
-                    <SelectLabel style={{ color: "#9999BB", fontSize: 10, letterSpacing: 1 }}>
-                      {unlocked ? "" : "🔒 "}Fase {phase.phase} — {phase.name}
-                    </SelectLabel>
-                    {phasePaths.map((p) => {
-                      const completed = p.nodeIds.filter((id) => nodeStatuses[id] === "completed").length;
-                      return (
-                        <SelectItem key={p.id} value={p.id} disabled={!unlocked}>
-                          {p.name} · {completed}/{p.nodeIds.length}
-                        </SelectItem>
-                      );
-                    })}
-                  </SelectGroup>
-                );
-              })}
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
-
       {/* ─── BRIEF DEL NODO (panel central) ─── */}
       <div className="flex-1 overflow-y-auto" style={{ minHeight: 0 }}>
         {selectedNode ? (() => {
