@@ -1199,6 +1199,30 @@ const StudyCatalog: React.FC = () => {
           onClose={() => setBossModalNode(null)}
         />
       )}
+
+      {/* XP gain floating toast */}
+      {xpAnim && (
+        <XPGainAnimation
+          key={xpAnim.key}
+          amount={xpAnim.amount}
+          breakdown={xpAnim.breakdown}
+          onComplete={() => setXpAnim(null)}
+        />
+      )}
+
+      {/* Level up modal */}
+      <LevelUpModal
+        isOpen={!!levelUpData}
+        onClose={() => setLevelUpData(null)}
+        newLevel={levelUpData?.newLevel ?? 0}
+      />
+
+      {/* Trait unlocked modal */}
+      <TraitUnlockedModal
+        isOpen={!!unlockedTrait}
+        onClose={() => setUnlockedTrait(null)}
+        trait={unlockedTrait}
+      />
     </div>
   );
 };
