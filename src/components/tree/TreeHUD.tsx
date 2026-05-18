@@ -16,14 +16,8 @@ interface TreeHUDProps {
   onEngageBoss: (node: TreeNode) => void;
 }
 
-interface TreeHUDProps {
-  currentPhase: number;
-  totalXp: number;
-  streak: number;
-  nodeStatuses: Record<string, NodeStatus>;
-  unlockedPhases: Set<number>;
-  onEngageBoss: (node: TreeNode) => void;
-}
+
+
 
 const hexToRgba = (hex: string, a: number) => {
   const r = parseInt(hex.slice(1, 3), 16);
