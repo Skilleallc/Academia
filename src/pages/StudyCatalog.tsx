@@ -86,6 +86,13 @@ const StudyCatalog: React.FC = () => {
   const [unlockedPhases, setUnlockedPhases] = useState<Set<number>>(new Set([0]));
   const [chosenClass, setChosenClass] = useState<ClassChoice | null>(null);
 
+  // Path visibility filters (sidebar) — default all visible
+  const [pathFilters, setPathFilters] = useState<Record<string, boolean>>({
+    identity: true, vanguard: true, ghost: true, oracle: true,
+  });
+  const togglePathFilter = (id: PathId) =>
+    setPathFilters((prev) => ({ ...prev, [id]: !(prev[id] ?? true) }));
+
   // Mobile drawer
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
 
