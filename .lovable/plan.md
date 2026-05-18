@@ -1,64 +1,52 @@
-## HUD de progreso inferior — Career Tree
+## Sistema de Experiencia, Niveles y Traits
 
-Añadir una barra fija en la parte inferior del canvas del árbol, estilo Path of Exile, con presencia media (translúcida con blur, no domina al mapa pero da contexto constante).
+Implementación completa del sistema de progresión: tablas nuevas en Supabase, servicios de cálculo de XP/nivel, traits desbloqueables al derrotar BOSSes, UI (HUD, modales de level-up y trait, animaciones de XP) e integración con el flujo de completado de nodos existente.
 
-### Qué se muestra (de izquierda a derecha)
+### 1. Migración de base de datos (Supabase)
 
-1. **Fase actual** — chip con color de fase (ej. `FASE 1 · CORE`).
-2. **Nivel + XP** — número grande de nivel + barra de progreso fina hacia el siguiente nivel, con XP actual/total debajo en tipografía mono.
-3. **Racha** — icono de llama + días consecutivos.
-4. **Paths completados** — `X / Y paths` de la fase actual, con mini barra de progreso.
-5. **BOSS activo / siguiente** — si hay un BOSS disponible, mostrar nombre y CTA pequeño "Enfrentar" que abre el `BossModal`. Si no, mostrar el próximo nodo recomendado.
+Una sola migración que crea:
 
-### Estilo visual (intensidad 3/5)
+- **`user_experience`** — `user_id` (PK→auth.users), `current_level`, `current_xp`, `total_xp_earned`, `prestige_level`. RLS: usuario solo ve/edita su propia fila. Trigger `handle_new_user` extendido para crear fila inicial automáticamente.
+- **`traits`** — catálogo público (lectura para todos los autenticados). Seed con los 4 traits de Fase 1 (Identity, Vanguard, Ghost, Oracle).
+- **`user_traits`** — traits desbloqueados por usuario, FK a `traits`. RLS estándar (solo dueño).
+- **`xp_transactions`** — historial auditable de cada ganancia de XP con breakdown en `metadata` JSONB. RLS estándar.
+- **Vista `leaderboard`** — top jugadores por nivel/XP, con count de traits y streak (usa `profiles.streak_current` ya existente, no `user_streaks` que no existe).
+- **Función `initialize_user_experience`** — security definer, llamada desde trigger de signup.
 
-- Posición: `absolute bottom-0 left-0 right-0`, altura ~56px en desktop, ~48px en mobile.
-- Fondo: `rgba(8,8,15,0.78)` con `backdrop-filter: blur(12px)`.
-- Borde superior: `1px solid rgba(255,255,255,0.06)` + glow sutil del color de la fase actual.
-- Tipografía: Syne 700 uppercase para labels, mono para números.
-- Separadores verticales finos entre secciones (`rgba(255,255,255,0.05)`).
-- Sin sombra dura; debe sentirse como overlay translúcido sobre el canvas, no como footer sólido.
+Nota: NO añadimos columnas a `skill_nodes` (no existe esa tabla en este proyecto — los nodos viven en `src/data/careerTreeData.ts` como datos estáticos). Los XP por tipo de nodo se manejan en el servicio `xpCalculator.ts`.
 
-### Implementación
+### 2. Servicios TypeScript
 
-**Nuevo componente:** `src/components/tree/TreeHUD.tsx`
+- **`src/services/levelSystem.ts`** — `calculateXPForLevel`, `calculateLevelFromTotalXP` (curva 100 × 1.15^n), `calculateSkillPoints`, `LEVEL_GATES`.
+- **`src/services/xpCalculator.ts`** — Tabla de recompensas por `NodeType` (`regular | boss | side_quest | challenge`), aplica bonuses (first/perfect/speed) y multiplicadores (streak/traits/synergy/prestige), devuelve breakdown legible.
+- **`src/services/experienceService.ts`** — `awardXP` (calcula, actualiza `user_experience`, registra `xp_transactions`, detecta level-up), `unlockTrait`, `getUserTraits`, `calculateTraitMultipliers`, `initializeUserExperience`.
 
-Props:
-```ts
-{
-  currentPhase: number;
-  totalXp: number;
-  streak: number;
-  nodeStatuses: Record<string, NodeStatus>;
-  unlockedPhases: Set<number>;
-  onEngageBoss: (node: TreeNode) => void;
-}
-```
+### 3. Hooks
 
-Lógica interna:
-- Calcular nivel desde `totalXp` (reutilizar fórmula existente si la hay en `dimensionScoreService` o `careerTreeData`; si no, usar `level = floor(sqrt(totalXp / 100))` como placeholder y dejar TODO).
-- Calcular paths completados de la fase actual filtrando `ALL_PATHS` por `phase === currentPhase` y contando los que tienen `nodeStatuses[bossId] === "completed"`.
-- Encontrar BOSS activo: primer `path.bossId` con status `"available"` en la fase actual.
+- **`src/hooks/useUserExperience.ts`** — query a `user_experience` + nivel calculado + % progreso.
+- **`src/hooks/useUserTraits.ts`** — query a `user_traits` con join a `traits`.
 
-**Integración en `StudyCatalog.tsx`:**
+### 4. UI
 
-Insertar el componente dentro del div del canvas (línea ~1094, antes del cierre), después de los zoom controls y minimap, para que quede como overlay sobre el árbol pero no tape el panel derecho:
+- **`src/components/experience/XPGainAnimation.tsx`** — toast flotante con `+XP` y breakdown, auto-dismiss 3s (framer-motion ya disponible).
+- **`src/components/experience/LevelUpModal.tsx`** — modal celebratorio con confetti, skill points y contenido desbloqueado.
+- **`src/components/experience/TraitUnlockedModal.tsx`** — modal de trait con icono grande y descripción.
+- **`src/components/experience/NodeXPBreakdown.tsx`** — card desglosando XP base + bonuses + multiplicadores, para usar en `BossModal`/`RightPanel`.
+- **`src/components/tree/TreeHUD.tsx`** (actualizar) — leer de `useUserExperience` en lugar del placeholder `levelFromXp(totalXp)` actual, usando la curva real.
 
-```tsx
-<TreeHUD
-  currentPhase={currentPhase}
-  totalXp={(profile?.total_xp as number) ?? 0}
-  streak={(profile?.streak_current as number) ?? 0}
-  nodeStatuses={nodeStatuses}
-  unlockedPhases={unlockedPhases}
-  onEngageBoss={(node) => setBossModalNode(node)}
-/>
-```
+### 5. Integración con el flujo existente
 
-Ajustar el minimap (`bottom-4`) a `bottom-20` para que no se solape con el HUD en desktop.
+- **`src/pages/StudyCatalog.tsx`** — donde actualmente se marca un nodo como completed (lógica de `nodeStatuses` + `user_node_progress`), llamar a `ExperienceService.awardXP` con los multiplicadores correctos. Disparar `XPGainAnimation`, y si hay level-up → `LevelUpModal`, y si es BOSS → `unlockTrait` + `TraitUnlockedModal`.
+- **`src/components/tree/BossModal.tsx`** — mostrar `NodeXPBreakdown` previsualizando la recompensa antes de iniciar el reto.
+- **Backfill**: la migración inserta una fila en `user_experience` para todos los `profiles` existentes, copiando `total_xp` como `total_xp_earned` para no perder progreso.
 
-### Notas
+### Confirmación necesaria
 
-- Mobile: ocultar la sección de "BOSS activo / siguiente" si no cabe, mantener solo Fase + Nivel/XP + Racha.
-- No tocar lógica de progresión ni queries de Supabase; el HUD solo lee props ya disponibles en `StudyCatalog`.
-- Todo el texto en español.
+La migración se enviará para tu aprobación en el próximo paso. Una vez aprobada, escribiré todo el código TypeScript en paralelo.
+
+### Notas técnicas
+
+- Mantener todo el texto de UI en español (regla del proyecto).
+- No tocar `profiles.total_xp` directamente desde el cliente — toda escritura de XP pasa por `user_experience` vía service. (Eventualmente migrar a edge function por seguridad; por ahora RLS limita al propio usuario, igual que ya ocurre con `total_xp`.)
+- `react-confetti` y `react-use` se instalarán como dependencias (no están en el proyecto).
+- El `XPTester` se omite (no necesario en producción; puede pedirse después si se desea).
