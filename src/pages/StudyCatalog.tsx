@@ -11,6 +11,7 @@ import { onNodeCompleted, onBossCompleted, onBossFailed, onSideQuestCompleted, o
 import Navbar from "@/components/Navbar";
 import RightPanel from "@/components/tree/RightPanel";
 import PathSelector from "@/components/tree/PathSelector";
+import TreeHUD from "@/components/tree/TreeHUD";
 import BossModal from "@/components/tree/BossModal";
 import PathEmblem from "@/components/tree/PathEmblem";
 import { Lock, X, ZoomIn, ZoomOut, Crosshair, BookOpen, Video, ClipboardList, PenLine, Sparkles, Trophy, Clock, Award, Swords } from "lucide-react";
