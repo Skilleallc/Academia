@@ -1214,15 +1214,17 @@ const StudyCatalog: React.FC = () => {
             </svg>
           </div>
 
-          {/* HUD inferior — Fase, Nivel, XP, Racha, Paths, BOSS activo */}
-          <TreeHUD
-            currentPhase={currentPhase}
-            totalXp={(profile?.total_xp as number) ?? 0}
-            streak={(profile?.streak_current as number) ?? 0}
-            nodeStatuses={nodeStatuses}
-            unlockedPhases={unlockedPhases}
-            onEngageBoss={(node) => setBossModalNode(node)}
-          />
+          {/* HUD inferior — solo mobile (en desktop el sidebar lo reemplaza) */}
+          <div className="lg:hidden">
+            <TreeHUD
+              currentPhase={currentPhase}
+              totalXp={(profile?.total_xp as number) ?? 0}
+              streak={(profile?.streak_current as number) ?? 0}
+              nodeStatuses={nodeStatuses}
+              unlockedPhases={unlockedPhases}
+              onEngageBoss={(node) => setBossModalNode(node)}
+            />
+          </div>
         </div>
 
         {/* RIGHT PANEL UNIFICADO — Paths + Brief del nodo + Stats */}
