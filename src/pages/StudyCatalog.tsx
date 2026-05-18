@@ -354,6 +354,13 @@ const StudyCatalog: React.FC = () => {
     const pathColor = PATH_COLORS[node.pathId] || "#666";
     const inPath = isInSelectedPath(node);
 
+    // Sidebar path filter — hide nodes whose core path is toggled off
+    // (phase hubs, archetype path and non-core paths are always visible)
+    if (node.type !== "phase_hub" && node.pathId in pathFilters && pathFilters[node.pathId] === false) {
+      return null;
+    }
+
+
     // Phase 2 class filtering
     if (node.phase === 2 && chosenClass) {
       const path = ALL_PATHS.find((p) => p.nodeIds.includes(node.id) || p.bossId === node.id);
