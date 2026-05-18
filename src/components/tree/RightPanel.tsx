@@ -233,6 +233,49 @@ const RightPanel: React.FC<RightPanelProps> = ({
                       FASE {selectedNode.phase}
                     </span>
                   </div>
+                  <div style={{ color: pathColor, fontSize: 9, fontWeight: 700, letterSpacing: 1.5, marginBottom: 2 }}>
+                    NODE DETAIL
+                  </div>
+                  <h3 style={{ color: "#E8E8F0", fontSize: 14, fontWeight: 700, fontFamily: "Syne, sans-serif" }}>
+                    {selectedNode.title}
+                  </h3>
+                </div>
+                <button onClick={onClearSelectedNode} className="ml-2 flex-shrink-0" aria-label="Cerrar">
+                  <X className="h-3.5 w-3.5" style={{ color: "#6666AA" }} />
+                </button>
+              </div>
+
+              {/* Emblema del path (hero compacto) */}
+              <div
+                className="mb-2.5 flex items-center justify-center rounded-md"
+                style={{
+                  height: 88,
+                  background: `radial-gradient(circle at 50% 45%, ${hexToRgba(pathColor, 0.28)} 0%, ${hexToRgba(pathColor, 0.08)} 45%, rgba(8,8,16,0.95) 100%)`,
+                  border: `1px solid ${hexToRgba(pathColor, 0.35)}`,
+                  position: "relative",
+                  overflow: "hidden",
+                }}
+              >
+                <svg width={72} height={72} viewBox="-36 -36 72 72" style={{ filter: `drop-shadow(0 0 10px ${hexToRgba(pathColor, 0.6)})` }}>
+                  <circle cx={0} cy={0} r={28} fill="rgba(8,8,16,0.6)" stroke={hexToRgba(pathColor, 0.55)} strokeWidth={1.2} />
+                  <g transform="scale(1.05)">
+                    <EmblemIcon pathId={selectedNode.pathId as any} color={pathColor} />
+                  </g>
+                </svg>
+              </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-wrap gap-1.5 mb-1.5">
+                    <span className="text-[9px] px-1.5 py-0.5 rounded font-bold" style={{
+                      background: hexToRgba(pathColor, 0.2), color: pathColor, letterSpacing: 1,
+                    }}>
+                      {(selectedNode.pathId || "GENERAL").toUpperCase()}
+                    </span>
+                    <span className="text-[9px] px-1.5 py-0.5 rounded" style={{
+                      background: "rgba(255,255,255,0.05)", color: "#6666AA", letterSpacing: 1,
+                    }}>
+                      FASE {selectedNode.phase}
+                    </span>
+                  </div>
                   <h3 style={{ color: "#E8E8F0", fontSize: 14, fontWeight: 700, fontFamily: "Syne, sans-serif" }}>
                     {selectedNode.title}
                   </h3>
