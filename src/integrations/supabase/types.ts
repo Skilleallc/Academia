@@ -362,6 +362,45 @@ export type Database = {
         }
         Relationships: []
       }
+      traits: {
+        Row: {
+          created_at: string
+          description: string
+          effect_scope: string | null
+          effect_type: string
+          effect_value: number
+          icon: string
+          id: string
+          name: string
+          phase: number
+          unlocked_by_boss: string
+        }
+        Insert: {
+          created_at?: string
+          description: string
+          effect_scope?: string | null
+          effect_type: string
+          effect_value: number
+          icon: string
+          id: string
+          name: string
+          phase: number
+          unlocked_by_boss: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          effect_scope?: string | null
+          effect_type?: string
+          effect_value?: number
+          icon?: string
+          id?: string
+          name?: string
+          phase?: number
+          unlocked_by_boss?: string
+        }
+        Relationships: []
+      }
       user_assessment_results: {
         Row: {
           assessment_id: string
@@ -442,6 +481,36 @@ export type Database = {
           updated_at?: string
           user_id?: string
           xp_earned?: number
+        }
+        Relationships: []
+      }
+      user_experience: {
+        Row: {
+          created_at: string
+          current_level: number
+          current_xp: number
+          prestige_level: number
+          total_xp_earned: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          current_level?: number
+          current_xp?: number
+          prestige_level?: number
+          total_xp_earned?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          current_level?: number
+          current_xp?: number
+          prestige_level?: number
+          total_xp_earned?: number
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -574,6 +643,77 @@ export type Database = {
         }
         Relationships: []
       }
+      user_traits: {
+        Row: {
+          id: string
+          source_boss_node: string
+          trait_id: string
+          unlocked_at: string
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          source_boss_node: string
+          trait_id: string
+          unlocked_at?: string
+          user_id: string
+        }
+        Update: {
+          id?: string
+          source_boss_node?: string
+          trait_id?: string
+          unlocked_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_traits_trait_id_fkey"
+            columns: ["trait_id"]
+            isOneToOne: false
+            referencedRelation: "traits"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      xp_transactions: {
+        Row: {
+          base_xp: number
+          bonus_xp: number
+          created_at: string
+          final_xp: number
+          id: string
+          metadata: Json | null
+          multiplier: number
+          node_id: string
+          source: string
+          user_id: string
+        }
+        Insert: {
+          base_xp: number
+          bonus_xp?: number
+          created_at?: string
+          final_xp: number
+          id?: string
+          metadata?: Json | null
+          multiplier?: number
+          node_id: string
+          source: string
+          user_id: string
+        }
+        Update: {
+          base_xp?: number
+          bonus_xp?: number
+          created_at?: string
+          final_xp?: number
+          id?: string
+          metadata?: Json | null
+          multiplier?: number
+          node_id?: string
+          source?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       assessment_questions_safe: {
@@ -616,6 +756,18 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      leaderboard: {
+        Row: {
+          current_level: number | null
+          current_streak: number | null
+          id: string | null
+          rank: number | null
+          total_xp_earned: number | null
+          traits_unlocked: number | null
+          username: string | null
+        }
+        Relationships: []
       }
     }
     Functions: {

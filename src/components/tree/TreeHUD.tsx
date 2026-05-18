@@ -4,6 +4,8 @@ import {
   NodeStatus, PhaseKey, TreeNode,
 } from "@/data/careerTreeData";
 import { Flame, Swords, ChevronRight } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
+import { useUserExperience } from "@/hooks/useUserExperience";
 
 interface TreeHUDProps {
   currentPhase: number;
@@ -14,6 +16,9 @@ interface TreeHUDProps {
   onEngageBoss: (node: TreeNode) => void;
 }
 
+
+
+
 const hexToRgba = (hex: string, a: number) => {
   const r = parseInt(hex.slice(1, 3), 16);
   const g = parseInt(hex.slice(3, 5), 16);
@@ -21,22 +26,20 @@ const hexToRgba = (hex: string, a: number) => {
   return `rgba(${r},${g},${b},${a})`;
 };
 
-// Placeholder level curve: nivel = floor(sqrt(xp / 100))
-// TODO: reemplazar con la fórmula oficial cuando esté definida.
-const xpForLevel = (lvl: number) => lvl * lvl * 100;
-const levelFromXp = (xp: number) => Math.floor(Math.sqrt(Math.max(0, xp) / 100));
-
 const TreeHUD: React.FC<TreeHUDProps> = ({
   currentPhase, totalXp, streak, nodeStatuses, unlockedPhases, onEngageBoss,
 }) => {
   const phaseMeta = PHASES.find((p) => p.phase === currentPhase) ?? PHASES[0];
   const phaseColor = PHASE_COLORS[currentPhase as PhaseKey] ?? "#666";
 
-  const level = levelFromXp(totalXp);
-  const curBase = xpForLevel(level);
-  const nextBase = xpForLevel(level + 1);
-  const xpIntoLevel = totalXp - curBase;
-  const xpSpan = Math.max(1, nextBase - curBase);
+  const { user } = useAuth();
+  const { data: exp } = useUserExperience(user?.id);
+
+  // Prefer official level from hook; fall back to total_xp prop while loading.
+  const level = exp?.level ?? 0;
+  const xpIntoLevel = exp?.currentXP ?? 0;
+  const xpSpan = Math.max(1, exp?.xpToNextLevel ?? 1);
+  const totalXpShown = exp?.total_xp_earned ?? totalXp;
   const xpPct = Math.min(100, Math.round((xpIntoLevel / xpSpan) * 100));
 
   const phasePaths = ALL_PATHS.filter((p) => p.phase === currentPhase);
@@ -130,7 +133,7 @@ const TreeHUD: React.FC<TreeHUDProps> = ({
               />
             </div>
             <span style={{ fontFamily: "monospace", fontSize: 9, color: "#8888BB" }}>
-              {xpIntoLevel} / {xpSpan} · <span style={{ color: "#C8A96E" }}>{totalXp} XP</span>
+              {xpIntoLevel} / {xpSpan} · <span style={{ color: "#C8A96E" }}>{totalXpShown} XP</span>
             </span>
           </div>
         </div>
