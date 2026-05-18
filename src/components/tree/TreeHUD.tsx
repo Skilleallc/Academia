@@ -240,7 +240,7 @@ const TreeHUD: React.FC<TreeHUDProps> = ({
                   textOverflow: "ellipsis",
                 }}
               >
-                {activeBoss.label ?? activeBoss.id}
+                {activeBoss.title ?? activeBoss.id}
               </span>
             </div>
             <ChevronRight className="h-3.5 w-3.5" />
