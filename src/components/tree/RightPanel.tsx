@@ -98,61 +98,64 @@ const RightPanel: React.FC<RightPanelProps> = ({
           ILUMINAR CAMINO
         </label>
         <div className="relative">
-          <span
-            aria-hidden
-            className="absolute top-1/2 -translate-y-1/2 rounded-full pointer-events-none"
-            style={{
-              left: 10,
-              width: 10,
-              height: 10,
-              background: activePathColor,
-              boxShadow: selectedPath ? `0 0 8px ${hexToRgba(activePathColor, 0.7)}` : "none",
-            }}
-          />
-          <select
-            id="path-select"
-            value={selectedPath ?? ""}
-            onChange={(e) => onSelectPath((e.target.value || null) as PathId | null)}
-            className="w-full appearance-none cursor-pointer rounded-md"
-            style={{
-              background: "#10101C",
-              border: `1px solid ${selectedPath ? hexToRgba(activePathColor, 0.5) : "#1F1F35"}`,
-              color: "#E8E8F0",
-              fontSize: 12,
-              fontFamily: "Syne, sans-serif",
-              fontWeight: 600,
-              padding: "8px 28px 8px 28px",
-              outline: "none",
-            }}
+          <Select
+            value={selectedPath ?? "__all__"}
+            onValueChange={(v) => onSelectPath((v === "__all__" ? null : v) as PathId | null)}
           >
-            <option value="">Todos los caminos</option>
-            {PHASES.map((phase) => {
-              const phasePaths = ALL_PATHS.filter((p) => p.phase === phase.phase);
-              const unlocked = unlockedPhases.has(phase.phase);
-              return (
-                <optgroup
-                  key={phase.phase}
-                  label={`${unlocked ? "" : "🔒 "}Fase ${phase.phase} — ${phase.name}`}
-                >
-                  {phasePaths.map((p) => {
-                    const completed = p.nodeIds.filter((id) => nodeStatuses[id] === "completed").length;
-                    return (
-                      <option key={p.id} value={p.id} disabled={!unlocked}>
-                        {p.name}  ·  {completed}/{p.nodeIds.length}
-                      </option>
-                    );
-                  })}
-                </optgroup>
-              );
-            })}
-          </select>
-          <span
-            aria-hidden
-            className="absolute top-1/2 -translate-y-1/2 pointer-events-none"
-            style={{ right: 10, color: "#6666AA", fontSize: 10 }}
-          >
-            ▼
-          </span>
+            <SelectTrigger
+              id="path-select"
+              className="w-full h-9 rounded-md"
+              style={{
+                background: "#10101C",
+                border: `1px solid ${selectedPath ? hexToRgba(activePathColor, 0.5) : "#1F1F35"}`,
+                color: "#E8E8F0",
+                fontFamily: "Syne, sans-serif",
+                fontWeight: 600,
+                fontSize: 12,
+                paddingLeft: 28,
+              }}
+            >
+              <span
+                aria-hidden
+                className="absolute top-1/2 -translate-y-1/2 rounded-full pointer-events-none"
+                style={{
+                  left: 10,
+                  width: 10,
+                  height: 10,
+                  background: activePathColor,
+                  boxShadow: selectedPath ? `0 0 8px ${hexToRgba(activePathColor, 0.7)}` : "none",
+                }}
+              />
+              <SelectValue placeholder="Todos los caminos" />
+            </SelectTrigger>
+            <SelectContent
+              position="popper"
+              sideOffset={6}
+              className="z-[60] max-h-[60vh]"
+              style={{ background: "#10101C", border: "1px solid #1F1F35", color: "#E8E8F0" }}
+            >
+              <SelectItem value="__all__">Todos los caminos</SelectItem>
+              {PHASES.map((phase) => {
+                const phasePaths = ALL_PATHS.filter((p) => p.phase === phase.phase);
+                const unlocked = unlockedPhases.has(phase.phase);
+                return (
+                  <SelectGroup key={phase.phase}>
+                    <SelectLabel style={{ color: "#9999BB", fontSize: 10, letterSpacing: 1 }}>
+                      {unlocked ? "" : "🔒 "}Fase {phase.phase} — {phase.name}
+                    </SelectLabel>
+                    {phasePaths.map((p) => {
+                      const completed = p.nodeIds.filter((id) => nodeStatuses[id] === "completed").length;
+                      return (
+                        <SelectItem key={p.id} value={p.id} disabled={!unlocked}>
+                          {p.name} · {completed}/{p.nodeIds.length}
+                        </SelectItem>
+                      );
+                    })}
+                  </SelectGroup>
+                );
+              })}
+            </SelectContent>
+          </Select>
         </div>
       </div>
 
