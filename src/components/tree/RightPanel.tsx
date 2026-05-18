@@ -270,42 +270,6 @@ const RightPanel: React.FC<RightPanelProps> = ({
         )}
       </div>
 
-      {/* ─── STATS XP / RACHA / FASE ─── */}
-      <div className="border-t p-3 flex-shrink-0" style={{ borderColor: "#1A1A2E", background: "#08080F" }}>
-        <div className="grid grid-cols-3 gap-2">
-          <div className="text-center">
-            <div style={{ color: "#6666AA", fontSize: 9, textTransform: "uppercase", letterSpacing: 1, marginBottom: 2 }}>
-              XP
-            </div>
-            <div style={{ color: "#C8A96E", fontSize: 16, fontFamily: "monospace", fontWeight: 700 }}>
-              {totalXp}
-            </div>
-          </div>
-          <div className="text-center">
-            <div className="flex items-center justify-center gap-1" style={{ color: "#6666AA", fontSize: 9, letterSpacing: 1, marginBottom: 2 }}>
-              <Flame className="h-2.5 w-2.5" style={{ color: "#FF9800" }} /> RACHA
-            </div>
-            <div style={{ color: "#FF9800", fontSize: 16, fontWeight: 700 }}>
-              {streak}d
-            </div>
-          </div>
-          <div className="text-center">
-            <div style={{ color: "#6666AA", fontSize: 9, textTransform: "uppercase", letterSpacing: 1, marginBottom: 2 }}>
-              Fase
-            </div>
-            <div
-              className="inline-block px-2 py-0.5 rounded font-bold"
-              style={{
-                background: hexToRgba(PHASE_COLORS[currentPhase as PhaseKey] || "#666", 0.2),
-                color: PHASE_COLORS[currentPhase as PhaseKey] || "#666",
-                fontSize: 12,
-              }}
-            >
-              {currentPhase}
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   );
 };
