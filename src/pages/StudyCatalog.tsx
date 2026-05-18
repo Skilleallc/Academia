@@ -1039,6 +1039,16 @@ const StudyCatalog: React.FC = () => {
           </svg>
 
           {/* Zoom controls */}
+          {/* Path selector — top-right, just before the right panel (desktop only) */}
+          <PathSelector
+            className="absolute top-3 right-3 hidden lg:block z-20"
+            selectedPath={selectedPath}
+            onSelectPath={handleSelectPath}
+            unlockedPhases={unlockedPhases}
+            nodeStatuses={nodeStatuses}
+          />
+
+          {/* Zoom controls */}
           <div className="absolute bottom-3 right-3 flex flex-col gap-1.5 sm:bottom-4 sm:right-4 sm:gap-2">
             <Button variant="outline" size="icon" onClick={() => setZoom((z) => Math.min(MAX_ZOOM, z + 0.15))}
               className="h-9 w-9 sm:h-10 sm:w-10"
