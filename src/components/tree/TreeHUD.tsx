@@ -32,22 +32,21 @@ const hexToRgba = (hex: string, a: number) => {
   return `rgba(${r},${g},${b},${a})`;
 };
 
-// Placeholder level curve: nivel = floor(sqrt(xp / 100))
-// TODO: reemplazar con la fórmula oficial cuando esté definida.
-const xpForLevel = (lvl: number) => lvl * lvl * 100;
-const levelFromXp = (xp: number) => Math.floor(Math.sqrt(Math.max(0, xp) / 100));
-
 const TreeHUD: React.FC<TreeHUDProps> = ({
   currentPhase, totalXp, streak, nodeStatuses, unlockedPhases, onEngageBoss,
 }) => {
   const phaseMeta = PHASES.find((p) => p.phase === currentPhase) ?? PHASES[0];
   const phaseColor = PHASE_COLORS[currentPhase as PhaseKey] ?? "#666";
 
-  const level = levelFromXp(totalXp);
-  const curBase = xpForLevel(level);
-  const nextBase = xpForLevel(level + 1);
-  const xpIntoLevel = totalXp - curBase;
-  const xpSpan = Math.max(1, nextBase - curBase);
+  const { user } = useAuth();
+  const { data: exp } = useUserExperience(user?.id);
+
+  // Prefer official level from hook; fall back to total_xp prop while loading.
+  const level = exp?.level ?? 0;
+  const xpIntoLevel = exp?.currentXP ?? 0;
+  const xpSpan = Math.max(1, exp?.xpToNextLevel ?? 1);
+  const totalXpShown = exp?.total_xp_earned ?? totalXp;
+  const xpPct = Math.min(100, Math.round((xpIntoLevel / xpSpan) * 100));
   const xpPct = Math.min(100, Math.round((xpIntoLevel / xpSpan) * 100));
 
   const phasePaths = ALL_PATHS.filter((p) => p.phase === currentPhase);
