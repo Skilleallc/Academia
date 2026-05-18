@@ -4,6 +4,17 @@ import {
   NodeStatus, PhaseKey, TreeNode,
 } from "@/data/careerTreeData";
 import { Flame, Swords, ChevronRight } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
+import { useUserExperience } from "@/hooks/useUserExperience";
+
+interface TreeHUDProps {
+  currentPhase: number;
+  totalXp: number;
+  streak: number;
+  nodeStatuses: Record<string, NodeStatus>;
+  unlockedPhases: Set<number>;
+  onEngageBoss: (node: TreeNode) => void;
+}
 
 interface TreeHUDProps {
   currentPhase: number;
