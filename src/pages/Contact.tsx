@@ -41,8 +41,8 @@ const Contact = () => {
       return;
     }
 
-    // Here you would typically send the data to your backend
-    console.log("Contact form submitted:", formData);
+    // TODO: implementar envío real vía edge function (Resend/Sendgrid) o tabla con RLS.
+    // No registrar PII en la consola del navegador.
     
     toast({
       title: "¡Mensaje enviado!",

@@ -37,8 +37,30 @@ const PasswordChangeForm = () => {
   const onSubmit = async (data: PasswordForm) => {
     setIsLoading(true);
     try {
+      // Re-autenticación: verificar la contraseña actual antes de cambiarla.
+      const { data: userData } = await supabase.auth.getUser();
+      const email = userData.user?.email;
+      if (!email) {
+        throw new Error("Sesión no válida. Inicia sesión nuevamente.");
+      }
+
+      const { error: reauthError } = await supabase.auth.signInWithPassword({
+        email,
+        password: data.currentPassword,
+      });
+
+      if (reauthError) {
+        toast({
+          title: "Contraseña actual incorrecta",
+          description: "La contraseña actual que ingresaste no es válida.",
+          variant: "destructive",
+        });
+        setIsLoading(false);
+        return;
+      }
+
       const { error } = await supabase.auth.updateUser({
-        password: data.newPassword
+        password: data.newPassword,
       });
 
       if (error) throw error;
@@ -47,7 +69,7 @@ const PasswordChangeForm = () => {
         title: "Contraseña actualizada",
         description: "Tu contraseña ha sido cambiada correctamente.",
       });
-      
+
       reset();
     } catch (error) {
       console.error("Error updating password:", error);
