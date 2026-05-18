@@ -163,8 +163,10 @@ const StudyCatalog: React.FC = () => {
   const handleCompleteNode = async (node: TreeNode) => {
     if (!user) return;
     const status = nodeStatuses[node.id] || "locked";
-    if (status !== "available") return; // guardia: bloqueado o ya completado
-    if (node.type === "boss") {
+    if (status !== "available") return;
+
+    const isBoss = node.type === "boss";
+    if (isBoss) {
       await onBossCompleted(user.id, node.id, true);
     } else {
       await onNodeCompleted(user.id, node.id, node.pathId, node.phase);
@@ -172,6 +174,58 @@ const StudyCatalog: React.FC = () => {
     if (node.id === "0-3") {
       await supabase.from("profiles").update({ archetype: "navigator" }).eq("id", user.id);
     }
+
+    // Award XP via the new experience system
+    try {
+      const userTraits = await ExperienceService.getUserTraits(user.id);
+      const traitMults = ExperienceService.calculateTraitMultipliers(
+        userTraits as Array<{ trait: { effect_type: string; effect_value: number; effect_scope: string | null } | null }>,
+        `path_${node.pathId}`,
+        true, // assume perfect score until granular scoring exists
+      );
+      const streakCurrent = (profile?.streak_current as number) ?? 0;
+      const streakBonus = Math.min(streakCurrent * 0.05, 0.5); // 5% per day, cap 50%
+
+      const result = await ExperienceService.awardXP(
+        user.id,
+        node.id,
+        isBoss ? "boss" : "regular",
+        true,
+        true,
+        false,
+        {
+          streakBonus,
+          traitBonuses: traitMults,
+          synergyBonus: 0,
+          prestigeBonus: 0,
+        },
+      );
+
+      if (result.success) {
+        setXpAnim({ amount: result.xpGained, breakdown: result.breakdown, key: Date.now() });
+        if (result.leveledUp) {
+          setTimeout(() => setLevelUpData({ newLevel: result.newLevel }), 1200);
+        }
+        queryClient.invalidateQueries({ queryKey: ["user-experience", user.id] });
+      }
+
+      // Unlock trait if BOSS
+      if (isBoss) {
+        const trait = await ExperienceService.getTraitForBoss(node.id);
+        if (trait) {
+          const ok = await ExperienceService.unlockTrait(user.id, trait.id, node.id);
+          if (ok) {
+            setTimeout(() => setUnlockedTrait({
+              id: trait.id, name: trait.name, description: trait.description, icon: trait.icon,
+            }), result.leveledUp ? 3500 : 1800);
+            queryClient.invalidateQueries({ queryKey: ["user-traits", user.id] });
+          }
+        }
+      }
+    } catch (e) {
+      console.error("XP/trait flow error", e);
+    }
+
     setSelectedNode(null);
     setBossModalNode(null);
     setMobileDrawerOpen(false);
