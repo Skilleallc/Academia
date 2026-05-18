@@ -88,6 +88,12 @@ const StudyCatalog: React.FC = () => {
   // Mobile drawer
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
 
+  // XP / level / trait UI state
+  const [xpAnim, setXpAnim] = useState<{ amount: number; breakdown: string[]; key: number } | null>(null);
+  const [levelUpData, setLevelUpData] = useState<{ newLevel: number } | null>(null);
+  const [unlockedTrait, setUnlockedTrait] = useState<TraitData | null>(null);
+  const queryClient = useQueryClient();
+
   // Load progress from Supabase
   useEffect(() => {
     if (!user) return;
