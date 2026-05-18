@@ -11,6 +11,7 @@ import { onNodeCompleted, onBossCompleted, onBossFailed, onSideQuestCompleted, o
 import Navbar from "@/components/Navbar";
 import RightPanel from "@/components/tree/RightPanel";
 import PathSelector from "@/components/tree/PathSelector";
+import TreeHUD from "@/components/tree/TreeHUD";
 import BossModal from "@/components/tree/BossModal";
 import PathEmblem from "@/components/tree/PathEmblem";
 import { Lock, X, ZoomIn, ZoomOut, Crosshair, BookOpen, Video, ClipboardList, PenLine, Sparkles, Trophy, Clock, Award, Swords } from "lucide-react";
@@ -1069,8 +1070,9 @@ const StudyCatalog: React.FC = () => {
 
           {/* Minimap — desktop only */}
           <div
-            className="absolute bottom-4 left-4 rounded-lg overflow-hidden hidden lg:block"
+            className="absolute left-4 rounded-lg overflow-hidden hidden lg:block"
             style={{
+              bottom: 72,
               width: 160, height: 120,
               background: "rgba(5,5,10,0.9)",
               border: "1px solid rgba(255,255,255,0.1)",
@@ -1091,6 +1093,16 @@ const StudyCatalog: React.FC = () => {
               />
             </svg>
           </div>
+
+          {/* HUD inferior — Fase, Nivel, XP, Racha, Paths, BOSS activo */}
+          <TreeHUD
+            currentPhase={currentPhase}
+            totalXp={(profile?.total_xp as number) ?? 0}
+            streak={(profile?.streak_current as number) ?? 0}
+            nodeStatuses={nodeStatuses}
+            unlockedPhases={unlockedPhases}
+            onEngageBoss={(node) => setBossModalNode(node)}
+          />
         </div>
 
         {/* RIGHT PANEL UNIFICADO — Paths + Brief del nodo + Stats */}
