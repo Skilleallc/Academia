@@ -63,21 +63,22 @@ export const PHASE_COLORS: Record<PhaseKey, string> = {
   3: "#FF6B6B",
 };
 
+// Professional Gaming Aesthetic — rose / blue / violet / emerald
 export const PATH_COLORS: Record<PathId, string> = {
   archetype: "#C8A96E",
-  identity: "#E91E63",
-  vanguard: "#00BCD4",
-  ghost: "#9C27B0",
-  oracle: "#FF9800",
-  nav_productivity: "#26C6DA",
-  nav_communication: "#26C6DA",
-  nav_collaboration: "#26C6DA",
-  nav_sage: "#26C6DA",
-  arch_hunter: "#66BB6A",
-  arch_synthesizer: "#66BB6A",
-  arch_protocol: "#66BB6A",
-  arch_strategy: "#66BB6A",
-  guild: "#FF6B6B",
+  identity: "#F43F5E",  // rose-500
+  vanguard: "#3B82F6",  // blue-500
+  ghost: "#8B5CF6",     // violet-500
+  oracle: "#10B981",    // emerald-500
+  nav_productivity: "#3B82F6",
+  nav_communication: "#3B82F6",
+  nav_collaboration: "#3B82F6",
+  nav_sage: "#3B82F6",
+  arch_hunter: "#10B981",
+  arch_synthesizer: "#10B981",
+  arch_protocol: "#10B981",
+  arch_strategy: "#10B981",
+  guild: "#F43F5E",
 };
 
 // ─── SAGE PASSIVE ───
