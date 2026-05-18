@@ -47,7 +47,6 @@ const TreeHUD: React.FC<TreeHUDProps> = ({
   const xpSpan = Math.max(1, exp?.xpToNextLevel ?? 1);
   const totalXpShown = exp?.total_xp_earned ?? totalXp;
   const xpPct = Math.min(100, Math.round((xpIntoLevel / xpSpan) * 100));
-  const xpPct = Math.min(100, Math.round((xpIntoLevel / xpSpan) * 100));
 
   const phasePaths = ALL_PATHS.filter((p) => p.phase === currentPhase);
   const pathsCompleted = phasePaths.filter((p) => nodeStatuses[p.bossId] === "completed").length;
