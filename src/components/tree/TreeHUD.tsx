@@ -130,7 +130,7 @@ const TreeHUD: React.FC<TreeHUDProps> = ({
               />
             </div>
             <span style={{ fontFamily: "monospace", fontSize: 9, color: "#8888BB" }}>
-              {xpIntoLevel} / {xpSpan} XP
+              {xpIntoLevel} / {xpSpan} · <span style={{ color: "#C8A96E" }}>{totalXp} XP</span>
             </span>
           </div>
         </div>
