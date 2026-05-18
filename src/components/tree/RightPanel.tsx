@@ -7,6 +7,7 @@ import {
   Lock, X, Flame, Star, ChevronDown, ChevronRight, Check, Swords, Crown,
   BookOpen, Video, ClipboardList, PenLine, Sparkles, Trophy, Clock, Award,
 } from "lucide-react";
+import { EmblemIcon } from "./PathEmblem";
 import { Button } from "@/components/ui/button";
 
 // ─── Heurística de tipo de contenido y duración ───
