@@ -9,6 +9,10 @@ import {
 } from "lucide-react";
 import { EmblemIcon } from "./PathEmblem";
 import { Button } from "@/components/ui/button";
+import {
+  Select, SelectContent, SelectGroup, SelectItem, SelectLabel,
+  SelectTrigger, SelectValue,
+} from "@/components/ui/select";
 
 // ─── Heurística de tipo de contenido y duración ───
 type ContentKind = "lectura" | "video" | "prueba" | "ejercicio" | "reflexion" | "boss" | "hito";
