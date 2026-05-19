@@ -403,11 +403,11 @@ const StudyCatalog: React.FC = () => {
       const glowSize = selectedPath && inPath ? 18 : 8;
       glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 0.85 : 0.4)})`;
     } else if (status === "completed") {
-      fill = hexToRgba(pathColor, 0.3);
-      stroke = pathColor;
-      strokeW = 2;
-      const glowSize = selectedPath && inPath ? 24 : 14;
-      glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 1 : 0.7)}) drop-shadow(0 0 ${glowSize * 2}px ${hexToRgba(pathColor, 0.25)})`;
+      fill = hexToRgba(pathColor, 0.18);
+      stroke = hexToRgba(pathColor, 0.7);
+      strokeW = 1.5;
+      const glowSize = selectedPath && inPath ? 14 : 6;
+      glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 0.55 : 0.3)})`;
     }
 
     if (selectedPath && inPath && (nodeStatuses[node.id] || "locked") === "locked") {
