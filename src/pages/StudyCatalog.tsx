@@ -1208,32 +1208,6 @@ const StudyCatalog: React.FC = () => {
             </Button>
           </div>
 
-          {/* Minimap — desktop only */}
-          <div
-            className="absolute left-4 rounded-lg overflow-hidden hidden lg:block"
-            style={{
-              bottom: 72,
-              width: 160, height: 120,
-              background: "rgba(5,5,10,0.9)",
-              border: "1px solid rgba(255,255,255,0.1)",
-            }}
-          >
-            <svg width={160} height={120} viewBox={`0 0 ${CANVAS_W} ${CANVAS_H}`}>
-              {ALL_NODES.map((node) => {
-                const pos = getNodeScreenPos(node);
-                const status = nodeStatuses[node.id] || "locked";
-                const color = status === "completed" ? PATH_COLORS[node.pathId] : status === "available" ? "#444" : "#222";
-                return <circle key={node.id} cx={pos.x} cy={pos.y} r={node.type === "boss" ? 8 : 4} fill={color} />;
-              })}
-              <rect
-                x={-pan.x / zoom} y={-pan.y / zoom}
-                width={(canvasRef.current?.clientWidth ?? 800) / zoom}
-                height={(canvasRef.current?.clientHeight ?? 600) / zoom}
-                fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth={4}
-              />
-            </svg>
-          </div>
-
           {/* HUD inferior — solo mobile (en desktop el sidebar lo reemplaza) */}
           <div className="lg:hidden">
             <TreeHUD
@@ -1247,21 +1221,35 @@ const StudyCatalog: React.FC = () => {
           </div>
         </div>
 
-        {/* RIGHT PANEL UNIFICADO — Paths + Brief del nodo + Stats */}
-        <RightPanel
-          nodeStatuses={nodeStatuses}
-          unlockedPhases={unlockedPhases}
-          selectedPath={selectedPath}
-          onSelectPath={handleSelectPath}
-          selectedNode={selectedNode}
-          onClearSelectedNode={() => setSelectedNode(null)}
-          onCompleteNode={handleCompleteNode}
-          getMissingRequirements={getMissingRequirements}
-          totalXp={(profile?.total_xp as number) ?? 0}
-          streak={(profile?.streak_current as number) ?? 0}
-          currentPhase={currentPhase}
-        />
+        {/* RIGHT PANEL OVERLAY — solo cuando hay un nodo seleccionado (desktop) */}
+        {selectedNode && (
+          <>
+            {/* Backdrop */}
+            <div
+              className="hidden lg:block absolute inset-0 z-30 animate-fade-in"
+              style={{ background: "rgba(0,0,0,0.35)" }}
+              onClick={() => setSelectedNode(null)}
+            />
+            {/* Panel */}
+            <div className="hidden lg:flex absolute top-0 right-0 bottom-0 z-40 animate-slide-in-right">
+              <RightPanel
+                nodeStatuses={nodeStatuses}
+                unlockedPhases={unlockedPhases}
+                selectedPath={selectedPath}
+                onSelectPath={handleSelectPath}
+                selectedNode={selectedNode}
+                onClearSelectedNode={() => setSelectedNode(null)}
+                onCompleteNode={handleCompleteNode}
+                getMissingRequirements={getMissingRequirements}
+                totalXp={(profile?.total_xp as number) ?? 0}
+                streak={(profile?.streak_current as number) ?? 0}
+                currentPhase={currentPhase}
+              />
+            </div>
+          </>
+        )}
       </div>
+
 
       {/* Mobile drawer */}
       {renderMobileDrawer()}
