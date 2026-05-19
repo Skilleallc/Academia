@@ -96,6 +96,9 @@ const StudyCatalog: React.FC = () => {
   // Mobile drawer
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
 
+  // Sidebar collapse (desktop)
+  const [leftSidebarOpen, setLeftSidebarOpen] = useState(true);
+
   // XP / level / trait UI state
   const [xpAnim, setXpAnim] = useState<{ amount: number; breakdown: string[]; key: number } | null>(null);
   const [levelUpData, setLevelUpData] = useState<{ newLevel: number } | null>(null);
