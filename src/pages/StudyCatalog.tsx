@@ -19,7 +19,7 @@ import TreeHUD from "@/components/tree/TreeHUD";
 import BossModal from "@/components/tree/BossModal";
 import PathEmblem from "@/components/tree/PathEmblem";
 import SkillTreeSidebar from "@/components/tree/SkillTreeSidebar";
-import { Lock, X, ZoomIn, ZoomOut, Crosshair, BookOpen, Video, ClipboardList, PenLine, Sparkles, Trophy, Clock, Award, Swords } from "lucide-react";
+import { Lock, X, ZoomIn, ZoomOut, Crosshair, BookOpen, Video, ClipboardList, PenLine, Sparkles, Trophy, Clock, Award, Swords, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useQueryClient } from "@tanstack/react-query";
