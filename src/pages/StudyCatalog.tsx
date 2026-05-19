@@ -1020,18 +1020,34 @@ const StudyCatalog: React.FC = () => {
       {/* Mobile path tabs */}
       {renderMobilePathTabs()}
 
-      <div className="flex-1 flex overflow-hidden">
-        {/* LEFT — White sidebar (desktop only) */}
-        <SkillTreeSidebar
-          currentPhase={currentPhase}
-          totalXp={(profile?.total_xp as number) ?? 0}
-          streak={(profile?.streak_current as number) ?? 0}
-          nodeStatuses={nodeStatuses}
-          unlockedPhases={unlockedPhases}
-          pathFilters={pathFilters as Record<PathId, boolean>}
-          onTogglePathFilter={togglePathFilter}
-          onEngageBoss={(node) => setBossModalNode(node)}
-        />
+      <div className="flex-1 flex overflow-hidden relative">
+        {/* LEFT — White sidebar (desktop only), collapsible */}
+        {leftSidebarOpen && (
+          <SkillTreeSidebar
+            currentPhase={currentPhase}
+            totalXp={(profile?.total_xp as number) ?? 0}
+            streak={(profile?.streak_current as number) ?? 0}
+            nodeStatuses={nodeStatuses}
+            unlockedPhases={unlockedPhases}
+            pathFilters={pathFilters as Record<PathId, boolean>}
+            onTogglePathFilter={togglePathFilter}
+            onEngageBoss={(node) => setBossModalNode(node)}
+          />
+        )}
+
+        {/* Sidebar toggle button (desktop only) */}
+        <button
+          onClick={() => setLeftSidebarOpen((v) => !v)}
+          className="hidden lg:flex absolute top-3 z-30 w-8 h-8 bg-white hover:bg-slate-50 border border-slate-300 rounded-md shadow-md items-center justify-center transition-all"
+          style={{ left: leftSidebarOpen ? 292 : 12 }}
+          aria-label={leftSidebarOpen ? "Ocultar sidebar" : "Mostrar sidebar"}
+        >
+          {leftSidebarOpen ? (
+            <ChevronLeft className="h-4 w-4 text-slate-700" />
+          ) : (
+            <ChevronRight className="h-4 w-4 text-slate-700" />
+          )}
+        </button>
 
         {/* CENTER — Canvas */}
         <div
@@ -1047,34 +1063,35 @@ const StudyCatalog: React.FC = () => {
           onClick={handleCanvasClick}
           ref={canvasRef}
         >
-          {/* Grid pattern background — subtle */}
+          {/* Grid pattern background — very subtle */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
-              backgroundImage: `linear-gradient(rgba(148,163,184,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.05) 1px, transparent 1px)`,
+              backgroundImage: `linear-gradient(rgba(148,163,184,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.02) 1px, transparent 1px)`,
               backgroundSize: "50px 50px",
             }}
           />
 
-          {/* Ambient floating particles */}
+          {/* Ambient floating particles — reduced */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden">
-            {Array.from({ length: 15 }).map((_, i) => (
+            {Array.from({ length: 8 }).map((_, i) => (
               <div
                 key={i}
                 className="absolute rounded-full animate-float"
                 style={{
                   left: `${(i * 73) % 100}%`,
                   top: `${(i * 41) % 100}%`,
-                  width: `${2 + (i % 3)}px`,
-                  height: `${2 + (i % 3)}px`,
+                  width: 2,
+                  height: 2,
                   background: ["#F43F5E", "#3B82F6", "#8B5CF6", "#10B981"][i % 4],
-                  opacity: 0.18,
-                  animationDelay: `${i * 0.8}s`,
-                  animationDuration: `${10 + (i % 5) * 2}s`,
+                  opacity: 0.08,
+                  animationDelay: `${i * 1.2}s`,
+                  animationDuration: `${14 + (i % 5) * 2}s`,
                 }}
               />
             ))}
           </div>
+
 
           {/* Vignette */}
           <div
