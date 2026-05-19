@@ -19,7 +19,7 @@ import TreeHUD from "@/components/tree/TreeHUD";
 import BossModal from "@/components/tree/BossModal";
 import PathEmblem from "@/components/tree/PathEmblem";
 import SkillTreeSidebar from "@/components/tree/SkillTreeSidebar";
-import { Lock, X, ZoomIn, ZoomOut, Crosshair, BookOpen, Video, ClipboardList, PenLine, Sparkles, Trophy, Clock, Award, Swords } from "lucide-react";
+import { Lock, X, ZoomIn, ZoomOut, Crosshair, BookOpen, Video, ClipboardList, PenLine, Sparkles, Trophy, Clock, Award, Swords, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useQueryClient } from "@tanstack/react-query";
@@ -95,6 +95,9 @@ const StudyCatalog: React.FC = () => {
 
   // Mobile drawer
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+
+  // Sidebar collapse (desktop)
+  const [leftSidebarOpen, setLeftSidebarOpen] = useState(true);
 
   // XP / level / trait UI state
   const [xpAnim, setXpAnim] = useState<{ amount: number; breakdown: string[]; key: number } | null>(null);
@@ -400,11 +403,11 @@ const StudyCatalog: React.FC = () => {
       const glowSize = selectedPath && inPath ? 18 : 8;
       glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 0.85 : 0.4)})`;
     } else if (status === "completed") {
-      fill = hexToRgba(pathColor, 0.3);
-      stroke = pathColor;
-      strokeW = 2;
-      const glowSize = selectedPath && inPath ? 24 : 14;
-      glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 1 : 0.7)}) drop-shadow(0 0 ${glowSize * 2}px ${hexToRgba(pathColor, 0.25)})`;
+      fill = hexToRgba(pathColor, 0.18);
+      stroke = hexToRgba(pathColor, 0.7);
+      strokeW = 1.5;
+      const glowSize = selectedPath && inPath ? 14 : 6;
+      glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 0.55 : 0.3)})`;
     }
 
     if (selectedPath && inPath && (nodeStatuses[node.id] || "locked") === "locked") {
@@ -422,11 +425,11 @@ const StudyCatalog: React.FC = () => {
       if (status === "available") {
         stroke = bossColor;
         fill = "url(#bossGradAvail)";
-        glowFilter = `drop-shadow(0 0 ${12 * glowBoost}px rgba(255,152,0,0.6)) drop-shadow(0 0 ${28 * glowBoost}px rgba(255,152,0,0.3)) drop-shadow(0 0 52px rgba(255,152,0,0.12))`;
+        glowFilter = `drop-shadow(0 0 ${8 * glowBoost}px rgba(255,152,0,0.3)) drop-shadow(0 0 ${16 * glowBoost}px rgba(255,152,0,0.15))`;
       } else if (status === "completed") {
         stroke = bossColor;
         fill = "url(#bossGradDone)";
-        glowFilter = `drop-shadow(0 0 ${16 * glowBoost}px rgba(255,215,0,0.8)) drop-shadow(0 0 ${36 * glowBoost}px rgba(255,215,0,0.4)) drop-shadow(0 0 64px rgba(255,215,0,0.15))`;
+        glowFilter = `drop-shadow(0 0 ${10 * glowBoost}px rgba(255,215,0,0.35)) drop-shadow(0 0 ${20 * glowBoost}px rgba(255,215,0,0.18))`;
       }
 
       // Spiked octagon: alternating outer/inner points
@@ -1017,18 +1020,34 @@ const StudyCatalog: React.FC = () => {
       {/* Mobile path tabs */}
       {renderMobilePathTabs()}
 
-      <div className="flex-1 flex overflow-hidden">
-        {/* LEFT — White sidebar (desktop only) */}
-        <SkillTreeSidebar
-          currentPhase={currentPhase}
-          totalXp={(profile?.total_xp as number) ?? 0}
-          streak={(profile?.streak_current as number) ?? 0}
-          nodeStatuses={nodeStatuses}
-          unlockedPhases={unlockedPhases}
-          pathFilters={pathFilters as Record<PathId, boolean>}
-          onTogglePathFilter={togglePathFilter}
-          onEngageBoss={(node) => setBossModalNode(node)}
-        />
+      <div className="flex-1 flex overflow-hidden relative">
+        {/* LEFT — White sidebar (desktop only), collapsible */}
+        {leftSidebarOpen && (
+          <SkillTreeSidebar
+            currentPhase={currentPhase}
+            totalXp={(profile?.total_xp as number) ?? 0}
+            streak={(profile?.streak_current as number) ?? 0}
+            nodeStatuses={nodeStatuses}
+            unlockedPhases={unlockedPhases}
+            pathFilters={pathFilters as Record<PathId, boolean>}
+            onTogglePathFilter={togglePathFilter}
+            onEngageBoss={(node) => setBossModalNode(node)}
+          />
+        )}
+
+        {/* Sidebar toggle button (desktop only) */}
+        <button
+          onClick={() => setLeftSidebarOpen((v) => !v)}
+          className="hidden lg:flex absolute top-3 z-30 w-8 h-8 bg-white hover:bg-slate-50 border border-slate-300 rounded-md shadow-md items-center justify-center transition-all"
+          style={{ left: leftSidebarOpen ? 292 : 12 }}
+          aria-label={leftSidebarOpen ? "Ocultar sidebar" : "Mostrar sidebar"}
+        >
+          {leftSidebarOpen ? (
+            <ChevronLeft className="h-4 w-4 text-slate-700" />
+          ) : (
+            <ChevronRight className="h-4 w-4 text-slate-700" />
+          )}
+        </button>
 
         {/* CENTER — Canvas */}
         <div
@@ -1044,34 +1063,35 @@ const StudyCatalog: React.FC = () => {
           onClick={handleCanvasClick}
           ref={canvasRef}
         >
-          {/* Grid pattern background — subtle */}
+          {/* Grid pattern background — very subtle */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
-              backgroundImage: `linear-gradient(rgba(148,163,184,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.05) 1px, transparent 1px)`,
+              backgroundImage: `linear-gradient(rgba(148,163,184,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.02) 1px, transparent 1px)`,
               backgroundSize: "50px 50px",
             }}
           />
 
-          {/* Ambient floating particles */}
+          {/* Ambient floating particles — reduced */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden">
-            {Array.from({ length: 15 }).map((_, i) => (
+            {Array.from({ length: 8 }).map((_, i) => (
               <div
                 key={i}
                 className="absolute rounded-full animate-float"
                 style={{
                   left: `${(i * 73) % 100}%`,
                   top: `${(i * 41) % 100}%`,
-                  width: `${2 + (i % 3)}px`,
-                  height: `${2 + (i % 3)}px`,
+                  width: 2,
+                  height: 2,
                   background: ["#F43F5E", "#3B82F6", "#8B5CF6", "#10B981"][i % 4],
-                  opacity: 0.18,
-                  animationDelay: `${i * 0.8}s`,
-                  animationDuration: `${10 + (i % 5) * 2}s`,
+                  opacity: 0.08,
+                  animationDelay: `${i * 1.2}s`,
+                  animationDuration: `${14 + (i % 5) * 2}s`,
                 }}
               />
             ))}
           </div>
+
 
           {/* Vignette */}
           <div
@@ -1188,32 +1208,6 @@ const StudyCatalog: React.FC = () => {
             </Button>
           </div>
 
-          {/* Minimap — desktop only */}
-          <div
-            className="absolute left-4 rounded-lg overflow-hidden hidden lg:block"
-            style={{
-              bottom: 72,
-              width: 160, height: 120,
-              background: "rgba(5,5,10,0.9)",
-              border: "1px solid rgba(255,255,255,0.1)",
-            }}
-          >
-            <svg width={160} height={120} viewBox={`0 0 ${CANVAS_W} ${CANVAS_H}`}>
-              {ALL_NODES.map((node) => {
-                const pos = getNodeScreenPos(node);
-                const status = nodeStatuses[node.id] || "locked";
-                const color = status === "completed" ? PATH_COLORS[node.pathId] : status === "available" ? "#444" : "#222";
-                return <circle key={node.id} cx={pos.x} cy={pos.y} r={node.type === "boss" ? 8 : 4} fill={color} />;
-              })}
-              <rect
-                x={-pan.x / zoom} y={-pan.y / zoom}
-                width={(canvasRef.current?.clientWidth ?? 800) / zoom}
-                height={(canvasRef.current?.clientHeight ?? 600) / zoom}
-                fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth={4}
-              />
-            </svg>
-          </div>
-
           {/* HUD inferior — solo mobile (en desktop el sidebar lo reemplaza) */}
           <div className="lg:hidden">
             <TreeHUD
@@ -1227,21 +1221,35 @@ const StudyCatalog: React.FC = () => {
           </div>
         </div>
 
-        {/* RIGHT PANEL UNIFICADO — Paths + Brief del nodo + Stats */}
-        <RightPanel
-          nodeStatuses={nodeStatuses}
-          unlockedPhases={unlockedPhases}
-          selectedPath={selectedPath}
-          onSelectPath={handleSelectPath}
-          selectedNode={selectedNode}
-          onClearSelectedNode={() => setSelectedNode(null)}
-          onCompleteNode={handleCompleteNode}
-          getMissingRequirements={getMissingRequirements}
-          totalXp={(profile?.total_xp as number) ?? 0}
-          streak={(profile?.streak_current as number) ?? 0}
-          currentPhase={currentPhase}
-        />
+        {/* RIGHT PANEL OVERLAY — solo cuando hay un nodo seleccionado (desktop) */}
+        {selectedNode && (
+          <>
+            {/* Backdrop */}
+            <div
+              className="hidden lg:block absolute inset-0 z-30 animate-fade-in"
+              style={{ background: "rgba(0,0,0,0.35)" }}
+              onClick={() => setSelectedNode(null)}
+            />
+            {/* Panel */}
+            <div className="hidden lg:flex absolute top-0 right-0 bottom-0 z-40 animate-slide-in-right">
+              <RightPanel
+                nodeStatuses={nodeStatuses}
+                unlockedPhases={unlockedPhases}
+                selectedPath={selectedPath}
+                onSelectPath={handleSelectPath}
+                selectedNode={selectedNode}
+                onClearSelectedNode={() => setSelectedNode(null)}
+                onCompleteNode={handleCompleteNode}
+                getMissingRequirements={getMissingRequirements}
+                totalXp={(profile?.total_xp as number) ?? 0}
+                streak={(profile?.streak_current as number) ?? 0}
+                currentPhase={currentPhase}
+              />
+            </div>
+          </>
+        )}
       </div>
+
 
       {/* Mobile drawer */}
       {renderMobileDrawer()}
