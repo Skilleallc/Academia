@@ -425,11 +425,11 @@ const StudyCatalog: React.FC = () => {
       if (status === "available") {
         stroke = bossColor;
         fill = "url(#bossGradAvail)";
-        glowFilter = `drop-shadow(0 0 ${12 * glowBoost}px rgba(255,152,0,0.6)) drop-shadow(0 0 ${28 * glowBoost}px rgba(255,152,0,0.3)) drop-shadow(0 0 52px rgba(255,152,0,0.12))`;
+        glowFilter = `drop-shadow(0 0 ${8 * glowBoost}px rgba(255,152,0,0.3)) drop-shadow(0 0 ${16 * glowBoost}px rgba(255,152,0,0.15))`;
       } else if (status === "completed") {
         stroke = bossColor;
         fill = "url(#bossGradDone)";
-        glowFilter = `drop-shadow(0 0 ${16 * glowBoost}px rgba(255,215,0,0.8)) drop-shadow(0 0 ${36 * glowBoost}px rgba(255,215,0,0.4)) drop-shadow(0 0 64px rgba(255,215,0,0.15))`;
+        glowFilter = `drop-shadow(0 0 ${10 * glowBoost}px rgba(255,215,0,0.35)) drop-shadow(0 0 ${20 * glowBoost}px rgba(255,215,0,0.18))`;
       }
 
       // Spiked octagon: alternating outer/inner points
