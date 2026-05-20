@@ -43,10 +43,10 @@ const PATH_DESCRIPTIONS: Record<string, string> = {
 };
 
 // ─── Canvas Constants ───
-const CANVAS_W = 1200;
-const CANVAS_H = 1400;
+const CANVAS_W = 2400;
+const CANVAS_H = 3200;
 const CENTER_X = CANVAS_W / 2;
-const CENTER_Y = 400;
+const CENTER_Y = 900;
 
 function getNodeScreenPos(node: TreeNode) {
   return { x: CENTER_X + node.x, y: CENTER_Y + node.y };
@@ -388,7 +388,7 @@ const StudyCatalog: React.FC = () => {
     }
 
     const isBoss = node.type === "boss";
-    const r = isBoss ? 32 : node.type === "phase_hub" ? 34 : node.type === "keystone" ? 22 : 16;
+    const r = isBoss ? 32 : node.type === "phase_hub" ? 26 : node.type === "keystone" ? 18 : 14;
 
     let fill = "#0A0A14";
     let stroke = "#1E1E35";
