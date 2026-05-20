@@ -607,7 +607,7 @@ const StudyCatalog: React.FC = () => {
           </>
         )}
 
-        {/* Labels for keystones and hubs */}
+        {/* Labels for keystones and hubs — hubs always, keystones only on hover */}
         {(node.type === "keystone" || node.type === "phase_hub") && (
           <text
             x={pos.x} y={pos.y + r + 14}
@@ -615,7 +615,8 @@ const StudyCatalog: React.FC = () => {
             fontSize={node.type === "phase_hub" ? 14 : 12}
             fill={pathColor}
             fontWeight={700}
-            style={{ pointerEvents: "none" }}
+            opacity={node.type === "phase_hub" ? 1 : (isHovered ? 1 : 0)}
+            style={{ pointerEvents: "none", transition: "opacity 0.2s ease" }}
           >
             {node.title}
           </text>
