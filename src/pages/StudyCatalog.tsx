@@ -19,6 +19,8 @@ import TreeHUD from "@/components/tree/TreeHUD";
 import BossModal from "@/components/tree/BossModal";
 import PathEmblem from "@/components/tree/PathEmblem";
 import SkillTreeSidebar from "@/components/tree/SkillTreeSidebar";
+import ViewToggle from "@/components/tree/ViewToggle";
+import ClassicView from "@/components/tree/ClassicView";
 import { Lock, X, ZoomIn, ZoomOut, Crosshair, BookOpen, Video, ClipboardList, PenLine, Sparkles, Trophy, Clock, Award, Swords, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -43,10 +45,10 @@ const PATH_DESCRIPTIONS: Record<string, string> = {
 };
 
 // ─── Canvas Constants ───
-const CANVAS_W = 1200;
-const CANVAS_H = 1400;
+const CANVAS_W = 2400;
+const CANVAS_H = 3200;
 const CENTER_X = CANVAS_W / 2;
-const CENTER_Y = 400;
+const CENTER_Y = 900;
 
 function getNodeScreenPos(node: TreeNode) {
   return { x: CENTER_X + node.x, y: CENTER_Y + node.y };
@@ -98,6 +100,9 @@ const StudyCatalog: React.FC = () => {
 
   // Sidebar collapse (desktop)
   const [leftSidebarOpen, setLeftSidebarOpen] = useState(true);
+
+  // View mode: mapa (RPG) vs clásica (lista lineal)
+  const [isClassicView, setIsClassicView] = useState(false);
 
   // XP / level / trait UI state
   const [xpAnim, setXpAnim] = useState<{ amount: number; breakdown: string[]; key: number } | null>(null);
@@ -388,7 +393,7 @@ const StudyCatalog: React.FC = () => {
     }
 
     const isBoss = node.type === "boss";
-    const r = isBoss ? 32 : node.type === "phase_hub" ? 34 : node.type === "keystone" ? 22 : 16;
+    const r = isBoss ? 32 : node.type === "phase_hub" ? 26 : node.type === "keystone" ? 18 : 14;
 
     let fill = "#0A0A14";
     let stroke = "#1E1E35";
@@ -500,36 +505,6 @@ const StudyCatalog: React.FC = () => {
             }).join(", ")})`}
             style={{ pointerEvents: "none" }}
           />
-          {/* Orbiting particles for available/completed */}
-          {status === "available" && Array.from({ length: 5 }).map((_, i) => (
-            <circle key={`bp-${i}`} r={2} fill={hexToRgba("#FF9800", 0.7)}>
-              <animateMotion
-                dur={`${8 + i * 1.5}s`}
-                repeatCount="indefinite"
-                path={`M ${pos.x + 45} ${pos.y} A 45 45 0 1 1 ${pos.x + 44.9} ${pos.y}`}
-                begin={`${i * 1.5}s`}
-              />
-              <animate attributeName="opacity" values="0.7;0.1;0.7" dur={`${8 + i * 1.5}s`} repeatCount="indefinite" />
-            </circle>
-          ))}
-          {status === "completed" && Array.from({ length: 8 }).map((_, i) => (
-            <circle key={`bpc-${i}`} r={1.5} fill={hexToRgba("#FFD700", 0.6)}>
-              <animateMotion
-                dur={`${10 + i * 2}s`}
-                repeatCount="indefinite"
-                path={`M ${pos.x + 50 + i * 3} ${pos.y} A ${50 + i * 3} ${50 + i * 3} 0 1 1 ${pos.x + 49.9 + i * 3} ${pos.y}`}
-                begin={`${i}s`}
-              />
-              <animate attributeName="opacity" values="0.5;0.05;0.5" dur={`${10 + i * 2}s`} repeatCount="indefinite" />
-            </circle>
-          ))}
-          {/* Pulse for available */}
-          {status === "available" && (
-            <circle cx={pos.x} cy={pos.y} r={outerR} fill="none" stroke="#FF9800" strokeWidth={1.5}>
-              <animate attributeName="r" from={`${outerR}`} to={`${outerR + 14}`} dur="1.8s" repeatCount="indefinite" />
-              <animate attributeName="opacity" from="0.5" to="0" dur="1.8s" repeatCount="indefinite" />
-            </circle>
-          )}
         </>
       );
     } else if (node.type === "phase_hub") {
@@ -637,7 +612,7 @@ const StudyCatalog: React.FC = () => {
           </>
         )}
 
-        {/* Labels for keystones and hubs */}
+        {/* Labels for keystones and hubs — hubs always, keystones only on hover */}
         {(node.type === "keystone" || node.type === "phase_hub") && (
           <text
             x={pos.x} y={pos.y + r + 14}
@@ -645,7 +620,8 @@ const StudyCatalog: React.FC = () => {
             fontSize={node.type === "phase_hub" ? 14 : 12}
             fill={pathColor}
             fontWeight={700}
-            style={{ pointerEvents: "none" }}
+            opacity={node.type === "phase_hub" ? 1 : (isHovered ? 1 : 0)}
+            style={{ pointerEvents: "none", transition: "opacity 0.2s ease" }}
           >
             {node.title}
           </text>
@@ -1021,8 +997,13 @@ const StudyCatalog: React.FC = () => {
       {renderMobilePathTabs()}
 
       <div className="flex-1 flex overflow-hidden relative">
-        {/* LEFT — White sidebar (desktop only), collapsible */}
-        {leftSidebarOpen && (
+        {/* Floating view toggle (top-center) */}
+        <div className="absolute top-3 left-1/2 -translate-x-1/2 z-40">
+          <ViewToggle isClassicView={isClassicView} onToggle={setIsClassicView} />
+        </div>
+
+        {/* LEFT — White sidebar (desktop only, vista mapa solamente) */}
+        {!isClassicView && leftSidebarOpen && (
           <SkillTreeSidebar
             currentPhase={currentPhase}
             totalXp={(profile?.total_xp as number) ?? 0}
@@ -1035,21 +1016,30 @@ const StudyCatalog: React.FC = () => {
           />
         )}
 
-        {/* Sidebar toggle button (desktop only) */}
-        <button
-          onClick={() => setLeftSidebarOpen((v) => !v)}
-          className="hidden lg:flex absolute top-3 z-30 w-8 h-8 bg-white hover:bg-slate-50 border border-slate-300 rounded-md shadow-md items-center justify-center transition-all"
-          style={{ left: leftSidebarOpen ? 292 : 12 }}
-          aria-label={leftSidebarOpen ? "Ocultar sidebar" : "Mostrar sidebar"}
-        >
-          {leftSidebarOpen ? (
-            <ChevronLeft className="h-4 w-4 text-slate-700" />
-          ) : (
-            <ChevronRight className="h-4 w-4 text-slate-700" />
-          )}
-        </button>
+        {/* Sidebar toggle button (desktop only, oculto en vista clásica) */}
+        {!isClassicView && (
+          <button
+            onClick={() => setLeftSidebarOpen((v) => !v)}
+            className="hidden lg:flex absolute top-3 z-30 w-8 h-8 bg-white hover:bg-slate-50 border border-slate-300 rounded-md shadow-md items-center justify-center transition-all"
+            style={{ left: leftSidebarOpen ? 292 : 12 }}
+            aria-label={leftSidebarOpen ? "Ocultar sidebar" : "Mostrar sidebar"}
+          >
+            {leftSidebarOpen ? (
+              <ChevronLeft className="h-4 w-4 text-slate-700" />
+            ) : (
+              <ChevronRight className="h-4 w-4 text-slate-700" />
+            )}
+          </button>
+        )}
 
-        {/* CENTER — Canvas */}
+        {isClassicView ? (
+          <ClassicView
+            nodeStatuses={nodeStatuses}
+            unlockedPhases={unlockedPhases}
+            onNodeClick={handleNodeClick}
+          />
+        ) : (
+        /* CENTER — Canvas */
         <div
           className="flex-1 relative overflow-hidden"
           style={{ cursor: isDragging ? "grabbing" : "crosshair", touchAction: "none" }}
@@ -1220,6 +1210,9 @@ const StudyCatalog: React.FC = () => {
             />
           </div>
         </div>
+        )}
+
+
 
         {/* RIGHT PANEL OVERLAY — solo cuando hay un nodo seleccionado (desktop) */}
         {selectedNode && (

@@ -1,52 +1,68 @@
-## Sistema de Experiencia, Niveles y Traits
+# Plan: Descongestionar mapa + Vista Clásica
 
-Implementación completa del sistema de progresión: tablas nuevas en Supabase, servicios de cálculo de XP/nivel, traits desbloqueables al derrotar BOSSes, UI (HUD, modales de level-up y trait, animaciones de XP) e integración con el flujo de completado de nodos existente.
+## Objetivo 1 — Descongestionar el centro del mapa
 
-### 1. Migración de base de datos (Supabase)
+Editar `src/data/careerTreeData.ts` para aumentar el espaciado entre nodos sin tocar IDs, requires ni lógica.
 
-Una sola migración que crea:
+**Constantes nuevas (al inicio del archivo):**
+- `PHASE_VSPACING = 140` (separación vertical entre nodos de Fase 0, antes 70)
+- `P1_RADIAL_SPACING = 160` (separación radial Fase 1, antes 80)
+- `P2_RADIAL_SPACING = 160` (separación radial Fase 2)
+- Aumentar `bossDist` a `7 * spacing` para empujar bosses más afuera
+- Separación angular adicional entre paths (offsets de ±10°) para que los 4 brazos no se crucen visualmente
 
-- **`user_experience`** — `user_id` (PK→auth.users), `current_level`, `current_xp`, `total_xp_earned`, `prestige_level`. RLS: usuario solo ve/edita su propia fila. Trigger `handle_new_user` extendido para crear fila inicial automáticamente.
-- **`traits`** — catálogo público (lectura para todos los autenticados). Seed con los 4 traits de Fase 1 (Identity, Vanguard, Ghost, Oracle).
-- **`user_traits`** — traits desbloqueados por usuario, FK a `traits`. RLS estándar (solo dueño).
-- **`xp_transactions`** — historial auditable de cada ganancia de XP con breakdown en `metadata` JSONB. RLS estándar.
-- **Vista `leaderboard`** — top jugadores por nivel/XP, con count de traits y streak (usa `profiles.streak_current` ya existente, no `user_streaks` que no existe).
-- **Función `initialize_user_experience`** — security definer, llamada desde trigger de signup.
+**Posiciones afectadas:**
+- Fase 0 nodos (`hub-0`, `0-1`, `0-2`, `0-3`, `boss-0`): re-espaciar en eje Y usando el nuevo `PHASE_VSPACING`.
+- `createP1Nodes`: usar `P1_RADIAL_SPACING`.
+- `createP2Nodes` (función equivalente Fase 2): usar `P2_RADIAL_SPACING`.
+- `PHASE1_HUB` y `PHASE2_HUB`: mantener centrados, ajustar `y` para acomodar nuevo espaciado.
+- Ampliar canvas en `StudyCatalog.tsx`: `CANVAS_W = 1800`, `CANVAS_H = 2000`, `CENTER_Y = 600`.
 
-Nota: NO añadimos columnas a `skill_nodes` (no existe esa tabla en este proyecto — los nodos viven en `src/data/careerTreeData.ts` como datos estáticos). Los XP por tipo de nodo se manejan en el servicio `xpCalculator.ts`.
+**Reducir nodos centrales (en el SVG render de `StudyCatalog.tsx`):**
+- Radio de nodos con `phase === 0` o `type === "phase_hub"`: de 30 → 24.
+- Texto interno: de 12px → 10px.
 
-### 2. Servicios TypeScript
+**Labels solo en hover:**
+- En el bloque que renderiza el `<text>` con el título debajo del nodo, agregar `opacity` controlado por `hoveredNode === node.id ? 1 : 0` con transición CSS (`transition: opacity 200ms`). Mantener labels permanentes solo para BOSS y phase_hub.
 
-- **`src/services/levelSystem.ts`** — `calculateXPForLevel`, `calculateLevelFromTotalXP` (curva 100 × 1.15^n), `calculateSkillPoints`, `LEVEL_GATES`.
-- **`src/services/xpCalculator.ts`** — Tabla de recompensas por `NodeType` (`regular | boss | side_quest | challenge`), aplica bonuses (first/perfect/speed) y multiplicadores (streak/traits/synergy/prestige), devuelve breakdown legible.
-- **`src/services/experienceService.ts`** — `awardXP` (calcula, actualiza `user_experience`, registra `xp_transactions`, detecta level-up), `unlockTrait`, `getUserTraits`, `calculateTraitMultipliers`, `initializeUserExperience`.
+## Objetivo 2 — Vista Clásica con toggle
 
-### 3. Hooks
+**Archivos nuevos:**
 
-- **`src/hooks/useUserExperience.ts`** — query a `user_experience` + nivel calculado + % progreso.
-- **`src/hooks/useUserTraits.ts`** — query a `user_traits` con join a `traits`.
+1. `src/components/tree/ViewToggle.tsx`
+   - Usa `Switch` + `Label` de shadcn (ambos ya existen, ver `src/components/ui/switch.tsx` y `label.tsx`).
+   - Props: `isClassicView: boolean`, `onToggle: (v: boolean) => void`.
+   - Layout: chip sticky arriba-centro con íconos `Map` / `List` de lucide-react.
 
-### 4. UI
+2. `src/components/tree/ClassicView.tsx`
+   - Props: `nodeStatuses`, `onNodeClick(node)`, `unlockedPhases`.
+   - Deriva los 4 paths de Fase 1 desde `ALL_PATHS.filter(p => p.phase === 1)` y los nodos vía `NODE_MAP`.
+   - Renderiza 4 cards verticales, una por path, con:
+     - Header con gradiente usando `PATH_COLORS[pathId]` (rose/cyan/violet/emerald via tailwind classes mapeadas).
+     - `Progress` bar con `completed/total`.
+     - Lista de nodos: ícono de estado (`CheckCircle2` / `Lock` / `Circle`), número + título, badge "BOSS" si `type === "boss"`, badge XP si disponible.
+     - Click en nodo desbloqueado → `onNodeClick(node)`.
+   - Usa tokens semánticos / clases tailwind existentes; sin colores hardcoded fuera del header gradient.
 
-- **`src/components/experience/XPGainAnimation.tsx`** — toast flotante con `+XP` y breakdown, auto-dismiss 3s (framer-motion ya disponible).
-- **`src/components/experience/LevelUpModal.tsx`** — modal celebratorio con confetti, skill points y contenido desbloqueado.
-- **`src/components/experience/TraitUnlockedModal.tsx`** — modal de trait con icono grande y descripción.
-- **`src/components/experience/NodeXPBreakdown.tsx`** — card desglosando XP base + bonuses + multiplicadores, para usar en `BossModal`/`RightPanel`.
-- **`src/components/tree/TreeHUD.tsx`** (actualizar) — leer de `useUserExperience` en lugar del placeholder `levelFromXp(totalXp)` actual, usando la curva real.
+**Integración en `src/pages/StudyCatalog.tsx`:**
+- Nuevo state: `const [isClassicView, setIsClassicView] = useState(false);`
+- Renderizar `<ViewToggle>` siempre, encima del canvas, en posición sticky top.
+- Si `isClassicView`: ocultar `SkillTreeSidebar`, ocultar canvas SVG + HUD + zoom controls, montar `<ClassicView>` con scroll vertical.
+- `RightPanel` (overlay con `selectedNode`) permanece igual y funciona en ambas vistas.
+- Handler `handleNodeClick(node)` ya existente se pasa a `ClassicView` sin cambios — misma lógica de XP/BOSS/traits porque todo va vía `selectedNode` → `RightPanel` → `BossModal` / `onNodeCompleted`.
 
-### 5. Integración con el flujo existente
+**Sin cambios de backend / lógica:**
+- No se toca `dimensionScoreService`, `experienceService`, hooks de progreso ni Supabase.
+- No se duplican fetches: `nodeStatuses` y `unlockedPhases` ya están en el state de `StudyCatalog` y se pasan por props.
 
-- **`src/pages/StudyCatalog.tsx`** — donde actualmente se marca un nodo como completed (lógica de `nodeStatuses` + `user_node_progress`), llamar a `ExperienceService.awardXP` con los multiplicadores correctos. Disparar `XPGainAnimation`, y si hay level-up → `LevelUpModal`, y si es BOSS → `unlockTrait` + `TraitUnlockedModal`.
-- **`src/components/tree/BossModal.tsx`** — mostrar `NodeXPBreakdown` previsualizando la recompensa antes de iniciar el reto.
-- **Backfill**: la migración inserta una fila en `user_experience` para todos los `profiles` existentes, copiando `total_xp` como `total_xp_earned` para no perder progreso.
+## Archivos modificados
+- `src/data/careerTreeData.ts` (constantes de espaciado + posiciones)
+- `src/pages/StudyCatalog.tsx` (canvas size, tamaño nodos centrales, labels en hover, toggle + render condicional)
 
-### Confirmación necesaria
+## Archivos nuevos
+- `src/components/tree/ViewToggle.tsx`
+- `src/components/tree/ClassicView.tsx`
 
-La migración se enviará para tu aprobación en el próximo paso. Una vez aprobada, escribiré todo el código TypeScript en paralelo.
-
-### Notas técnicas
-
-- Mantener todo el texto de UI en español (regla del proyecto).
-- No tocar `profiles.total_xp` directamente desde el cliente — toda escritura de XP pasa por `user_experience` vía service. (Eventualmente migrar a edge function por seguridad; por ahora RLS limita al propio usuario, igual que ya ocurre con `total_xp`.)
-- `react-confetti` y `react-use` se instalarán como dependencias (no están en el proyecto).
-- El `XPTester` se omite (no necesario en producción; puede pedirse después si se desea).
+## Orden de implementación
+1. Espaciado + canvas + tamaño nodos centrales + labels en hover (verificar visualmente).
+2. `ViewToggle` + `ClassicView` + integración condicional en `StudyCatalog`.
