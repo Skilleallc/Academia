@@ -997,8 +997,13 @@ const StudyCatalog: React.FC = () => {
       {renderMobilePathTabs()}
 
       <div className="flex-1 flex overflow-hidden relative">
-        {/* LEFT — White sidebar (desktop only), collapsible */}
-        {leftSidebarOpen && (
+        {/* Floating view toggle (top-center) */}
+        <div className="absolute top-3 left-1/2 -translate-x-1/2 z-40">
+          <ViewToggle isClassicView={isClassicView} onToggle={setIsClassicView} />
+        </div>
+
+        {/* LEFT — White sidebar (desktop only, vista mapa solamente) */}
+        {!isClassicView && leftSidebarOpen && (
           <SkillTreeSidebar
             currentPhase={currentPhase}
             totalXp={(profile?.total_xp as number) ?? 0}
@@ -1011,21 +1016,30 @@ const StudyCatalog: React.FC = () => {
           />
         )}
 
-        {/* Sidebar toggle button (desktop only) */}
-        <button
-          onClick={() => setLeftSidebarOpen((v) => !v)}
-          className="hidden lg:flex absolute top-3 z-30 w-8 h-8 bg-white hover:bg-slate-50 border border-slate-300 rounded-md shadow-md items-center justify-center transition-all"
-          style={{ left: leftSidebarOpen ? 292 : 12 }}
-          aria-label={leftSidebarOpen ? "Ocultar sidebar" : "Mostrar sidebar"}
-        >
-          {leftSidebarOpen ? (
-            <ChevronLeft className="h-4 w-4 text-slate-700" />
-          ) : (
-            <ChevronRight className="h-4 w-4 text-slate-700" />
-          )}
-        </button>
+        {/* Sidebar toggle button (desktop only, oculto en vista clásica) */}
+        {!isClassicView && (
+          <button
+            onClick={() => setLeftSidebarOpen((v) => !v)}
+            className="hidden lg:flex absolute top-3 z-30 w-8 h-8 bg-white hover:bg-slate-50 border border-slate-300 rounded-md shadow-md items-center justify-center transition-all"
+            style={{ left: leftSidebarOpen ? 292 : 12 }}
+            aria-label={leftSidebarOpen ? "Ocultar sidebar" : "Mostrar sidebar"}
+          >
+            {leftSidebarOpen ? (
+              <ChevronLeft className="h-4 w-4 text-slate-700" />
+            ) : (
+              <ChevronRight className="h-4 w-4 text-slate-700" />
+            )}
+          </button>
+        )}
 
-        {/* CENTER — Canvas */}
+        {isClassicView ? (
+          <ClassicView
+            nodeStatuses={nodeStatuses}
+            unlockedPhases={unlockedPhases}
+            onNodeClick={handleNodeClick}
+          />
+        ) : (
+        /* CENTER — Canvas */
         <div
           className="flex-1 relative overflow-hidden"
           style={{ cursor: isDragging ? "grabbing" : "crosshair", touchAction: "none" }}
