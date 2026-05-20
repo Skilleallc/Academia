@@ -101,6 +101,9 @@ const StudyCatalog: React.FC = () => {
   // Sidebar collapse (desktop)
   const [leftSidebarOpen, setLeftSidebarOpen] = useState(true);
 
+  // View mode: mapa (RPG) vs clásica (lista lineal)
+  const [isClassicView, setIsClassicView] = useState(false);
+
   // XP / level / trait UI state
   const [xpAnim, setXpAnim] = useState<{ amount: number; breakdown: string[]; key: number } | null>(null);
   const [levelUpData, setLevelUpData] = useState<{ newLevel: number } | null>(null);
