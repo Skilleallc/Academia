@@ -500,36 +500,6 @@ const StudyCatalog: React.FC = () => {
             }).join(", ")})`}
             style={{ pointerEvents: "none" }}
           />
-          {/* Orbiting particles for available/completed */}
-          {status === "available" && Array.from({ length: 5 }).map((_, i) => (
-            <circle key={`bp-${i}`} r={2} fill={hexToRgba("#FF9800", 0.7)}>
-              <animateMotion
-                dur={`${8 + i * 1.5}s`}
-                repeatCount="indefinite"
-                path={`M ${pos.x + 45} ${pos.y} A 45 45 0 1 1 ${pos.x + 44.9} ${pos.y}`}
-                begin={`${i * 1.5}s`}
-              />
-              <animate attributeName="opacity" values="0.7;0.1;0.7" dur={`${8 + i * 1.5}s`} repeatCount="indefinite" />
-            </circle>
-          ))}
-          {status === "completed" && Array.from({ length: 8 }).map((_, i) => (
-            <circle key={`bpc-${i}`} r={1.5} fill={hexToRgba("#FFD700", 0.6)}>
-              <animateMotion
-                dur={`${10 + i * 2}s`}
-                repeatCount="indefinite"
-                path={`M ${pos.x + 50 + i * 3} ${pos.y} A ${50 + i * 3} ${50 + i * 3} 0 1 1 ${pos.x + 49.9 + i * 3} ${pos.y}`}
-                begin={`${i}s`}
-              />
-              <animate attributeName="opacity" values="0.5;0.05;0.5" dur={`${10 + i * 2}s`} repeatCount="indefinite" />
-            </circle>
-          ))}
-          {/* Pulse for available */}
-          {status === "available" && (
-            <circle cx={pos.x} cy={pos.y} r={outerR} fill="none" stroke="#FF9800" strokeWidth={1.5}>
-              <animate attributeName="r" from={`${outerR}`} to={`${outerR + 14}`} dur="1.8s" repeatCount="indefinite" />
-              <animate attributeName="opacity" from="0.5" to="0" dur="1.8s" repeatCount="indefinite" />
-            </circle>
-          )}
         </>
       );
     } else if (node.type === "phase_hub") {
