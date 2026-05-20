@@ -1210,6 +1210,9 @@ const StudyCatalog: React.FC = () => {
             />
           </div>
         </div>
+        )}
+
+
 
         {/* RIGHT PANEL OVERLAY — solo cuando hay un nodo seleccionado (desktop) */}
         {selectedNode && (
