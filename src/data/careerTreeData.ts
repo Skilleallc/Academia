@@ -97,6 +97,15 @@ export const SAGE_PASSIVE_NODE: TreeNode = {
   dimensionDeltas: [],
 };
 
+// ─── LAYOUT SPACING CONSTANTS ───
+// Increased to decongest the tree center
+export const PHASE0_VSPACING = 130;     // vertical gap between Phase 0 nodes (was 70)
+export const P1_RADIAL_SPACING = 140;   // radial step Phase 1 (was 80)
+export const P1_BOSS_STEPS = 7;          // boss distance multiplier (was 6)
+export const P2_RADIAL_SPACING = 120;   // radial step Phase 2 (was 70)
+export const P2_BOSS_STEPS = 6;          // boss distance multiplier (was 5)
+export const P2_BASE_Y = 1000;           // base Y offset for Phase 2 cluster (was 200)
+
 // ─── PHASE 0 NODES ───
 const PHASE0_NODES: TreeNode[] = [
   {
@@ -119,7 +128,7 @@ const PHASE0_NODES: TreeNode[] = [
     type: "keystone",
     pathId: "archetype",
     phase: 0,
-    x: 0, y: -120,
+    x: 0, y: -50 - PHASE0_VSPACING,
     xp: 100,
     unlocks: ["0-2"],
     requires: ["hub-0"],
@@ -133,7 +142,7 @@ const PHASE0_NODES: TreeNode[] = [
     type: "standard",
     pathId: "archetype",
     phase: 0,
-    x: 0, y: -190,
+    x: 0, y: -50 - PHASE0_VSPACING * 2,
     xp: 100,
     unlocks: ["0-3"],
     requires: ["0-1"],
@@ -147,7 +156,7 @@ const PHASE0_NODES: TreeNode[] = [
     type: "standard",
     pathId: "archetype",
     phase: 0,
-    x: 0, y: -260,
+    x: 0, y: -50 - PHASE0_VSPACING * 3,
     xp: 100,
     unlocks: ["boss-0"],
     requires: ["0-2"],
@@ -161,7 +170,7 @@ const PHASE0_NODES: TreeNode[] = [
     type: "boss",
     pathId: "archetype",
     phase: 0,
-    x: 0, y: -340,
+    x: 0, y: -50 - PHASE0_VSPACING * 4,
     xp: 500,
     unlocks: ["hub-1"],
     requires: ["0-3"],
@@ -190,7 +199,7 @@ function createP1Nodes(
   sideQuestTitle: string,
 ): TreeNode[] {
   const rad = (angle * Math.PI) / 180;
-  const spacing = 80;
+  const spacing = P1_RADIAL_SPACING;
   const nodes: TreeNode[] = [];
 
   // Keystone node
@@ -214,7 +223,7 @@ function createP1Nodes(
   }
 
   // Boss
-  const bossDist = 6 * spacing;
+  const bossDist = P1_BOSS_STEPS * spacing;
   nodes.push({
     id: `boss-${prefix}`,
     title: bossTitle,
@@ -358,7 +367,7 @@ function createP2Nodes(
   bossDeltas: DimensionDelta[],
 ): TreeNode[] {
   const nodes: TreeNode[] = [];
-  const spacing = 70;
+  const spacing = P2_RADIAL_SPACING;
   const rad = (spreadAngle * Math.PI) / 180;
 
   for (let i = 0; i < 4; i++) {
@@ -371,7 +380,7 @@ function createP2Nodes(
       pathId,
       phase: 2,
       x: baseX + Math.round(Math.cos(rad) * dist),
-      y: 200 + Math.round(Math.sin(rad) * dist),
+      y: P2_BASE_Y + Math.round(Math.sin(rad) * dist),
       xp: 100,
       unlocks: i < 3 ? [`${prefix}-${i + 2}`] : [`boss-${prefix}`],
       requires: i === 0 ? ["hub-2"] : [`${prefix}-${i}`],
@@ -380,7 +389,7 @@ function createP2Nodes(
     });
   }
 
-  const bossDist = 5 * spacing;
+  const bossDist = P2_BOSS_STEPS * spacing;
   nodes.push({
     id: `boss-${prefix}`,
     title: bossTitle,
@@ -389,7 +398,7 @@ function createP2Nodes(
     pathId,
     phase: 2,
     x: baseX + Math.round(Math.cos(rad) * bossDist),
-    y: 200 + Math.round(Math.sin(rad) * bossDist),
+    y: P2_BASE_Y + Math.round(Math.sin(rad) * bossDist),
     xp: 500,
     unlocks: [],
     requires: [`${prefix}-4`],
@@ -410,7 +419,7 @@ const PHASE2_HUB: TreeNode = {
   type: "phase_hub",
   pathId: "nav_productivity",
   phase: 2,
-  x: 0, y: 150,
+  x: 0, y: P2_BASE_Y - 150,
   xp: 0,
   unlocks: [],
   requires: ["boss-1i", "boss-1v", "boss-1g", "boss-1o"],
@@ -517,7 +526,7 @@ const PHASE3_HUB: TreeNode = {
   type: "phase_hub",
   pathId: "guild",
   phase: 3,
-  x: 0, y: 600,
+  x: 0, y: P2_BASE_Y + 1100,
   xp: 0,
   unlocks: [],
   requires: [],
