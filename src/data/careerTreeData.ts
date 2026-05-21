@@ -201,10 +201,16 @@ function createP1Nodes(
   const rad = (angle * Math.PI) / 180;
   const spacing = P1_RADIAL_SPACING;
   const nodes: TreeNode[] = [];
+  // Perpendicular unit vector for organic zigzag offsets
+  const perpX = Math.cos(rad + Math.PI / 2);
+  const perpY = -Math.sin(rad + Math.PI / 2);
+  // Organic offset pattern per node index (PoE-style serpentine, mirrored across arm)
+  const ZIG = [0, 28, -22, 30, -18];
+  const ZIG_BOSS = 0;
 
-  // Keystone node
   for (let i = 0; i < 5; i++) {
     const dist = (i + 1) * spacing;
+    const offset = ZIG[i] ?? 0;
     nodes.push({
       id: `${prefix}-${i + 1}`,
       title: titles[i],
@@ -212,8 +218,8 @@ function createP1Nodes(
       type: i === 0 ? "keystone" : "standard",
       pathId,
       phase: 1,
-      x: Math.round(Math.cos(rad) * dist),
-      y: Math.round(-Math.sin(rad) * dist),
+      x: Math.round(Math.cos(rad) * dist + perpX * offset),
+      y: Math.round(-Math.sin(rad) * dist + perpY * offset),
       xp: 100,
       unlocks: i < 4 ? [`${prefix}-${i + 2}`] : [`boss-${prefix}`],
       requires: i === 0 ? ["hub-1"] : [`${prefix}-${i}`],
@@ -222,7 +228,7 @@ function createP1Nodes(
     });
   }
 
-  // Boss
+  // Boss — back on the radial axis to anchor the arm
   const bossDist = P1_BOSS_STEPS * spacing;
   nodes.push({
     id: `boss-${prefix}`,
@@ -231,8 +237,8 @@ function createP1Nodes(
     type: "boss",
     pathId,
     phase: 1,
-    x: Math.round(Math.cos(rad) * bossDist),
-    y: Math.round(-Math.sin(rad) * bossDist),
+    x: Math.round(Math.cos(rad) * bossDist + perpX * ZIG_BOSS),
+    y: Math.round(-Math.sin(rad) * bossDist + perpY * ZIG_BOSS),
     xp: 500,
     unlocks: [],
     requires: [`${prefix}-5`],
