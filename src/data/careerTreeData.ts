@@ -449,7 +449,7 @@ const NAV_PROD = createP2Nodes("nav_productivity", "n1", "navigator", 0, 180,
   ],
   [{ dimension: "dim_execution_capital", delta: 15 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
-const NAV_COMM = createP2Nodes("nav_communication", "n2", "navigator", 0, 150,
+const NAV_COMM = createP2Nodes("nav_communication", "n2", "navigator", 0, 206,
   ["Escritura para la Claridad", "Arquitectura de Reportes de Estado", "Marco de Preguntas Inteligentes", "Protocolo de Comunicación Asíncrona"],
   "El Memo Que Movió Montañas", "Escribe un memo que genere acción.", "Reescritura con feedback",
   [
@@ -460,7 +460,7 @@ const NAV_COMM = createP2Nodes("nav_communication", "n2", "navigator", 0, 150,
   ],
   [{ dimension: "dim_market_readiness", delta: 10 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
-const NAV_COLLAB = createP2Nodes("nav_collaboration", "n3", "navigator", 0, 130,
+const NAV_COLLAB = createP2Nodes("nav_collaboration", "n3", "navigator", 0, 231,
   ["Maestría en Slack", "Sistemas en Notion", "Flujo de Trabajo en Jira", "Estándares de Documentación Asíncrona"],
   "El Espacio Sin Fricción", "Crea un espacio de trabajo sin fricción.", "Auditoría por pares",
   [
@@ -471,7 +471,7 @@ const NAV_COLLAB = createP2Nodes("nav_collaboration", "n3", "navigator", 0, 130,
   ],
   [{ dimension: "dim_technical_capital", delta: 15 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
-const NAV_SAGE = createP2Nodes("nav_sage", "n4", "navigator", 0, 110,
+const NAV_SAGE = createP2Nodes("nav_sage", "n4", "navigator", 0, 257,
   ["Mapeo del Estrés", "Protocolos de Recuperación", "Diseño del Estado de Flow", "Gestión de la Incertidumbre"],
   "El Núcleo Inquebrantable", "Demuestra tu protocolo de resiliencia.", "Diario de mindset 7 días",
   [
@@ -484,7 +484,7 @@ const NAV_SAGE = createP2Nodes("nav_sage", "n4", "navigator", 0, 110,
 );
 
 // Architect paths — mirror of Navigator
-const ARCH_HUNTER = createP2Nodes("arch_hunter", "a1", "architect", 0, 70,
+const ARCH_HUNTER = createP2Nodes("arch_hunter", "a1", "architect", 0, 360,
   ["Lectura On-Chain Básica", "Análisis de Wallets y Protocolos", "Evaluación de Liquidez y Riesgo", "Seguridad Operacional en Web3"],
   "La Señal On-Chain", "Identifica una señal on-chain real.", "Análisis de caso provisto",
   [
@@ -495,7 +495,7 @@ const ARCH_HUNTER = createP2Nodes("arch_hunter", "a1", "architect", 0, 70,
   ],
   [{ dimension: "dim_technical_capital", delta: 20 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
-const ARCH_SYNTH = createP2Nodes("arch_synthesizer", "a2", "architect", 0, 50,
+const ARCH_SYNTH = createP2Nodes("arch_synthesizer", "a2", "architect", 0, 334,
   ["Prompting Avanzado", "Automatización No-Code", "Selección de Stack de Herramientas IA", "Automatización vs Decisión Humana"],
   "El Flujo Automatizado", "Crea un flujo de trabajo automatizado funcional.", "Documentación de proceso manual",
   [
@@ -506,7 +506,7 @@ const ARCH_SYNTH = createP2Nodes("arch_synthesizer", "a2", "architect", 0, 50,
   ],
   [{ dimension: "dim_technical_capital", delta: 20 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
-const ARCH_PROTO = createP2Nodes("arch_protocol", "a3", "architect", 0, 30,
+const ARCH_PROTO = createP2Nodes("arch_protocol", "a3", "architect", 0, 309,
   ["Fundamentos de Pensamiento Sistémico", "Vibe Coding y Prototipado Rápido", "Fundamentos Técnicos de QA", "Fundamentos de Arquitectura Cloud"],
   "El Sistema Autónomo", "Diseña un sistema autosuficiente.", "Documentación con plantilla",
   [
@@ -517,7 +517,7 @@ const ARCH_PROTO = createP2Nodes("arch_protocol", "a3", "architect", 0, 30,
   ],
   [{ dimension: "dim_technical_capital", delta: 20 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
-const ARCH_STRAT = createP2Nodes("arch_strategy", "a4", "architect", 0, 10,
+const ARCH_STRAT = createP2Nodes("arch_strategy", "a4", "architect", 0, 283,
   ["Mapeo del Stack de Habilidades", "Combinaciones de Apalancamiento", "Posicionamiento de Mercado en Tech", "Diseño de Carrera Compuesta"],
   "La Ventaja Compuesta", "Demuestra tu estrategia de capital de carrera.", "Investigación de 3 roles target",
   [
