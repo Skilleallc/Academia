@@ -426,8 +426,10 @@ const PHASE2_HUB: TreeNode = {
   dimensionDeltas: [],
 };
 
-// Navigator paths
-const NAV_PROD = createP2Nodes("nav_productivity", "n1", "navigator", -250, 200,
+// Phase 2 — symmetric radial fan from hub-2
+// Navigator paths on the left (angles 110°-170°), Architect paths on the right (10°-70°)
+// Mirror pairs keep visual balance.
+const NAV_PROD = createP2Nodes("nav_productivity", "n1", "navigator", 0, 170,
   ["Arquitectura de Bloques de Tiempo", "Marcos de Prioridad", "Protocolo de Trabajo Profundo", "Medición de Resultados"],
   "El Calendario Indestructible", "Diseña un sistema calendario a prueba de interrupciones.", "Rediseño con mentor",
   [
@@ -438,7 +440,7 @@ const NAV_PROD = createP2Nodes("nav_productivity", "n1", "navigator", -250, 200,
   ],
   [{ dimension: "dim_execution_capital", delta: 15 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
-const NAV_COMM = createP2Nodes("nav_communication", "n2", "navigator", -180, 230,
+const NAV_COMM = createP2Nodes("nav_communication", "n2", "navigator", 0, 150,
   ["Escritura para la Claridad", "Arquitectura de Reportes de Estado", "Marco de Preguntas Inteligentes", "Protocolo de Comunicación Asíncrona"],
   "El Memo Que Movió Montañas", "Escribe un memo que genere acción.", "Reescritura con feedback",
   [
@@ -449,7 +451,7 @@ const NAV_COMM = createP2Nodes("nav_communication", "n2", "navigator", -180, 230
   ],
   [{ dimension: "dim_market_readiness", delta: 10 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
-const NAV_COLLAB = createP2Nodes("nav_collaboration", "n3", "navigator", -320, 170,
+const NAV_COLLAB = createP2Nodes("nav_collaboration", "n3", "navigator", 0, 130,
   ["Maestría en Slack", "Sistemas en Notion", "Flujo de Trabajo en Jira", "Estándares de Documentación Asíncrona"],
   "El Espacio Sin Fricción", "Crea un espacio de trabajo sin fricción.", "Auditoría por pares",
   [
@@ -460,7 +462,7 @@ const NAV_COLLAB = createP2Nodes("nav_collaboration", "n3", "navigator", -320, 1
   ],
   [{ dimension: "dim_technical_capital", delta: 15 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
-const NAV_SAGE = createP2Nodes("nav_sage", "n4", "navigator", -110, 250,
+const NAV_SAGE = createP2Nodes("nav_sage", "n4", "navigator", 0, 110,
   ["Mapeo del Estrés", "Protocolos de Recuperación", "Diseño del Estado de Flow", "Gestión de la Incertidumbre"],
   "El Núcleo Inquebrantable", "Demuestra tu protocolo de resiliencia.", "Diario de mindset 7 días",
   [
@@ -472,8 +474,8 @@ const NAV_SAGE = createP2Nodes("nav_sage", "n4", "navigator", -110, 250,
   [{ dimension: "dim_self_knowledge", delta: 15 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
 
-// Architect paths
-const ARCH_HUNTER = createP2Nodes("arch_hunter", "a1", "architect", 250, 340,
+// Architect paths — mirror of Navigator
+const ARCH_HUNTER = createP2Nodes("arch_hunter", "a1", "architect", 0, 70,
   ["Lectura On-Chain Básica", "Análisis de Wallets y Protocolos", "Evaluación de Liquidez y Riesgo", "Seguridad Operacional en Web3"],
   "La Señal On-Chain", "Identifica una señal on-chain real.", "Análisis de caso provisto",
   [
@@ -484,7 +486,7 @@ const ARCH_HUNTER = createP2Nodes("arch_hunter", "a1", "architect", 250, 340,
   ],
   [{ dimension: "dim_technical_capital", delta: 20 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
-const ARCH_SYNTH = createP2Nodes("arch_synthesizer", "a2", "architect", 180, 310,
+const ARCH_SYNTH = createP2Nodes("arch_synthesizer", "a2", "architect", 0, 50,
   ["Prompting Avanzado", "Automatización No-Code", "Selección de Stack de Herramientas IA", "Automatización vs Decisión Humana"],
   "El Flujo Automatizado", "Crea un flujo de trabajo automatizado funcional.", "Documentación de proceso manual",
   [
@@ -495,7 +497,7 @@ const ARCH_SYNTH = createP2Nodes("arch_synthesizer", "a2", "architect", 180, 310
   ],
   [{ dimension: "dim_technical_capital", delta: 20 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
-const ARCH_PROTO = createP2Nodes("arch_protocol", "a3", "architect", 320, 10,
+const ARCH_PROTO = createP2Nodes("arch_protocol", "a3", "architect", 0, 30,
   ["Fundamentos de Pensamiento Sistémico", "Vibe Coding y Prototipado Rápido", "Fundamentos Técnicos de QA", "Fundamentos de Arquitectura Cloud"],
   "El Sistema Autónomo", "Diseña un sistema autosuficiente.", "Documentación con plantilla",
   [
@@ -506,7 +508,7 @@ const ARCH_PROTO = createP2Nodes("arch_protocol", "a3", "architect", 320, 10,
   ],
   [{ dimension: "dim_technical_capital", delta: 20 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
-const ARCH_STRAT = createP2Nodes("arch_strategy", "a4", "architect", 110, 290,
+const ARCH_STRAT = createP2Nodes("arch_strategy", "a4", "architect", 0, 10,
   ["Mapeo del Stack de Habilidades", "Combinaciones de Apalancamiento", "Posicionamiento de Mercado en Tech", "Diseño de Carrera Compuesta"],
   "La Ventaja Compuesta", "Demuestra tu estrategia de capital de carrera.", "Investigación de 3 roles target",
   [
@@ -517,6 +519,7 @@ const ARCH_STRAT = createP2Nodes("arch_strategy", "a4", "architect", 110, 290,
   ],
   [{ dimension: "dim_market_readiness", delta: 15 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
+
 
 // Phase 3 hub
 const PHASE3_HUB: TreeNode = {
