@@ -102,9 +102,9 @@ export const SAGE_PASSIVE_NODE: TreeNode = {
 export const PHASE0_VSPACING = 130;     // vertical gap between Phase 0 nodes (was 70)
 export const P1_RADIAL_SPACING = 140;   // radial step Phase 1 (was 80)
 export const P1_BOSS_STEPS = 7;          // boss distance multiplier (was 6)
-export const P2_RADIAL_SPACING = 120;   // radial step Phase 2 (was 70)
-export const P2_BOSS_STEPS = 6;          // boss distance multiplier (was 5)
-export const P2_BASE_Y = 1000;           // base Y offset for Phase 2 cluster (was 200)
+export const P2_RADIAL_SPACING = 150;   // radial step Phase 2 — wider so 8 arms breathe
+export const P2_BOSS_STEPS = 6;          // boss distance multiplier
+export const P2_BASE_Y = 1250;           // base Y offset for Phase 2 cluster — extra gap from Phase 1
 
 // ─── PHASE 0 NODES ───
 const PHASE0_NODES: TreeNode[] = [
