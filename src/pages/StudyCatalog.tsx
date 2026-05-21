@@ -19,9 +19,7 @@ import TreeHUD from "@/components/tree/TreeHUD";
 import BossModal from "@/components/tree/BossModal";
 import PathEmblem from "@/components/tree/PathEmblem";
 import SkillTreeSidebar from "@/components/tree/SkillTreeSidebar";
-import ViewToggle from "@/components/tree/ViewToggle";
-import ClassicView from "@/components/tree/ClassicView";
-import { Lock, X, ZoomIn, ZoomOut, Crosshair, BookOpen, Video, ClipboardList, PenLine, Sparkles, Trophy, Clock, Award, Swords, ChevronLeft, ChevronRight } from "lucide-react";
+import { Lock, X, ZoomIn, ZoomOut, Crosshair, BookOpen, Video, ClipboardList, PenLine, Sparkles, Trophy, Clock, Award, Swords } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useQueryClient } from "@tanstack/react-query";
@@ -45,10 +43,10 @@ const PATH_DESCRIPTIONS: Record<string, string> = {
 };
 
 // ─── Canvas Constants ───
-const CANVAS_W = 2400;
-const CANVAS_H = 3200;
+const CANVAS_W = 1200;
+const CANVAS_H = 1400;
 const CENTER_X = CANVAS_W / 2;
-const CENTER_Y = 900;
+const CENTER_Y = 400;
 
 function getNodeScreenPos(node: TreeNode) {
   return { x: CENTER_X + node.x, y: CENTER_Y + node.y };
@@ -97,12 +95,6 @@ const StudyCatalog: React.FC = () => {
 
   // Mobile drawer
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
-
-  // Sidebar collapse (desktop)
-  const [leftSidebarOpen, setLeftSidebarOpen] = useState(true);
-
-  // View mode: mapa (RPG) vs clásica (lista lineal)
-  const [isClassicView, setIsClassicView] = useState(false);
 
   // XP / level / trait UI state
   const [xpAnim, setXpAnim] = useState<{ amount: number; breakdown: string[]; key: number } | null>(null);
@@ -393,7 +385,7 @@ const StudyCatalog: React.FC = () => {
     }
 
     const isBoss = node.type === "boss";
-    const r = isBoss ? 32 : node.type === "phase_hub" ? 26 : node.type === "keystone" ? 18 : 14;
+    const r = isBoss ? 32 : node.type === "phase_hub" ? 34 : node.type === "keystone" ? 22 : 16;
 
     let fill = "#0A0A14";
     let stroke = "#1E1E35";
@@ -408,11 +400,11 @@ const StudyCatalog: React.FC = () => {
       const glowSize = selectedPath && inPath ? 18 : 8;
       glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 0.85 : 0.4)})`;
     } else if (status === "completed") {
-      fill = hexToRgba(pathColor, 0.18);
-      stroke = hexToRgba(pathColor, 0.7);
-      strokeW = 1.5;
-      const glowSize = selectedPath && inPath ? 14 : 6;
-      glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 0.55 : 0.3)})`;
+      fill = hexToRgba(pathColor, 0.3);
+      stroke = pathColor;
+      strokeW = 2;
+      const glowSize = selectedPath && inPath ? 24 : 14;
+      glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 1 : 0.7)}) drop-shadow(0 0 ${glowSize * 2}px ${hexToRgba(pathColor, 0.25)})`;
     }
 
     if (selectedPath && inPath && (nodeStatuses[node.id] || "locked") === "locked") {
@@ -430,11 +422,11 @@ const StudyCatalog: React.FC = () => {
       if (status === "available") {
         stroke = bossColor;
         fill = "url(#bossGradAvail)";
-        glowFilter = `drop-shadow(0 0 ${8 * glowBoost}px rgba(255,152,0,0.3)) drop-shadow(0 0 ${16 * glowBoost}px rgba(255,152,0,0.15))`;
+        glowFilter = `drop-shadow(0 0 ${12 * glowBoost}px rgba(255,152,0,0.6)) drop-shadow(0 0 ${28 * glowBoost}px rgba(255,152,0,0.3)) drop-shadow(0 0 52px rgba(255,152,0,0.12))`;
       } else if (status === "completed") {
         stroke = bossColor;
         fill = "url(#bossGradDone)";
-        glowFilter = `drop-shadow(0 0 ${10 * glowBoost}px rgba(255,215,0,0.35)) drop-shadow(0 0 ${20 * glowBoost}px rgba(255,215,0,0.18))`;
+        glowFilter = `drop-shadow(0 0 ${16 * glowBoost}px rgba(255,215,0,0.8)) drop-shadow(0 0 ${36 * glowBoost}px rgba(255,215,0,0.4)) drop-shadow(0 0 64px rgba(255,215,0,0.15))`;
       }
 
       // Spiked octagon: alternating outer/inner points
@@ -505,6 +497,36 @@ const StudyCatalog: React.FC = () => {
             }).join(", ")})`}
             style={{ pointerEvents: "none" }}
           />
+          {/* Orbiting particles for available/completed */}
+          {status === "available" && Array.from({ length: 5 }).map((_, i) => (
+            <circle key={`bp-${i}`} r={2} fill={hexToRgba("#FF9800", 0.7)}>
+              <animateMotion
+                dur={`${8 + i * 1.5}s`}
+                repeatCount="indefinite"
+                path={`M ${pos.x + 45} ${pos.y} A 45 45 0 1 1 ${pos.x + 44.9} ${pos.y}`}
+                begin={`${i * 1.5}s`}
+              />
+              <animate attributeName="opacity" values="0.7;0.1;0.7" dur={`${8 + i * 1.5}s`} repeatCount="indefinite" />
+            </circle>
+          ))}
+          {status === "completed" && Array.from({ length: 8 }).map((_, i) => (
+            <circle key={`bpc-${i}`} r={1.5} fill={hexToRgba("#FFD700", 0.6)}>
+              <animateMotion
+                dur={`${10 + i * 2}s`}
+                repeatCount="indefinite"
+                path={`M ${pos.x + 50 + i * 3} ${pos.y} A ${50 + i * 3} ${50 + i * 3} 0 1 1 ${pos.x + 49.9 + i * 3} ${pos.y}`}
+                begin={`${i}s`}
+              />
+              <animate attributeName="opacity" values="0.5;0.05;0.5" dur={`${10 + i * 2}s`} repeatCount="indefinite" />
+            </circle>
+          ))}
+          {/* Pulse for available */}
+          {status === "available" && (
+            <circle cx={pos.x} cy={pos.y} r={outerR} fill="none" stroke="#FF9800" strokeWidth={1.5}>
+              <animate attributeName="r" from={`${outerR}`} to={`${outerR + 14}`} dur="1.8s" repeatCount="indefinite" />
+              <animate attributeName="opacity" from="0.5" to="0" dur="1.8s" repeatCount="indefinite" />
+            </circle>
+          )}
         </>
       );
     } else if (node.type === "phase_hub") {
@@ -612,7 +634,7 @@ const StudyCatalog: React.FC = () => {
           </>
         )}
 
-        {/* Labels for keystones and hubs — hubs always, keystones only on hover */}
+        {/* Labels for keystones and hubs */}
         {(node.type === "keystone" || node.type === "phase_hub") && (
           <text
             x={pos.x} y={pos.y + r + 14}
@@ -620,8 +642,7 @@ const StudyCatalog: React.FC = () => {
             fontSize={node.type === "phase_hub" ? 14 : 12}
             fill={pathColor}
             fontWeight={700}
-            opacity={node.type === "phase_hub" ? 1 : (isHovered ? 1 : 0)}
-            style={{ pointerEvents: "none", transition: "opacity 0.2s ease" }}
+            style={{ pointerEvents: "none" }}
           >
             {node.title}
           </text>
@@ -996,50 +1017,20 @@ const StudyCatalog: React.FC = () => {
       {/* Mobile path tabs */}
       {renderMobilePathTabs()}
 
-      <div className="flex-1 flex overflow-hidden relative">
-        {/* Floating view toggle (top-center) */}
-        <div className="absolute top-3 left-1/2 -translate-x-1/2 z-40">
-          <ViewToggle isClassicView={isClassicView} onToggle={setIsClassicView} />
-        </div>
+      <div className="flex-1 flex overflow-hidden">
+        {/* LEFT — White sidebar (desktop only) */}
+        <SkillTreeSidebar
+          currentPhase={currentPhase}
+          totalXp={(profile?.total_xp as number) ?? 0}
+          streak={(profile?.streak_current as number) ?? 0}
+          nodeStatuses={nodeStatuses}
+          unlockedPhases={unlockedPhases}
+          pathFilters={pathFilters as Record<PathId, boolean>}
+          onTogglePathFilter={togglePathFilter}
+          onEngageBoss={(node) => setBossModalNode(node)}
+        />
 
-        {/* LEFT — White sidebar (desktop only, vista mapa solamente) */}
-        {!isClassicView && leftSidebarOpen && (
-          <SkillTreeSidebar
-            currentPhase={currentPhase}
-            totalXp={(profile?.total_xp as number) ?? 0}
-            streak={(profile?.streak_current as number) ?? 0}
-            nodeStatuses={nodeStatuses}
-            unlockedPhases={unlockedPhases}
-            pathFilters={pathFilters as Record<PathId, boolean>}
-            onTogglePathFilter={togglePathFilter}
-            onEngageBoss={(node) => setBossModalNode(node)}
-          />
-        )}
-
-        {/* Sidebar toggle button (desktop only, oculto en vista clásica) */}
-        {!isClassicView && (
-          <button
-            onClick={() => setLeftSidebarOpen((v) => !v)}
-            className="hidden lg:flex absolute top-3 z-30 w-8 h-8 bg-white hover:bg-slate-50 border border-slate-300 rounded-md shadow-md items-center justify-center transition-all"
-            style={{ left: leftSidebarOpen ? 292 : 12 }}
-            aria-label={leftSidebarOpen ? "Ocultar sidebar" : "Mostrar sidebar"}
-          >
-            {leftSidebarOpen ? (
-              <ChevronLeft className="h-4 w-4 text-slate-700" />
-            ) : (
-              <ChevronRight className="h-4 w-4 text-slate-700" />
-            )}
-          </button>
-        )}
-
-        {isClassicView ? (
-          <ClassicView
-            nodeStatuses={nodeStatuses}
-            unlockedPhases={unlockedPhases}
-            onNodeClick={handleNodeClick}
-          />
-        ) : (
-        /* CENTER — Canvas */
+        {/* CENTER — Canvas */}
         <div
           className="flex-1 relative overflow-hidden"
           style={{ cursor: isDragging ? "grabbing" : "crosshair", touchAction: "none" }}
@@ -1053,35 +1044,34 @@ const StudyCatalog: React.FC = () => {
           onClick={handleCanvasClick}
           ref={canvasRef}
         >
-          {/* Grid pattern background — very subtle */}
+          {/* Grid pattern background — subtle */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
-              backgroundImage: `linear-gradient(rgba(148,163,184,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.02) 1px, transparent 1px)`,
+              backgroundImage: `linear-gradient(rgba(148,163,184,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.05) 1px, transparent 1px)`,
               backgroundSize: "50px 50px",
             }}
           />
 
-          {/* Ambient floating particles — reduced */}
+          {/* Ambient floating particles */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden">
-            {Array.from({ length: 8 }).map((_, i) => (
+            {Array.from({ length: 15 }).map((_, i) => (
               <div
                 key={i}
                 className="absolute rounded-full animate-float"
                 style={{
                   left: `${(i * 73) % 100}%`,
                   top: `${(i * 41) % 100}%`,
-                  width: 2,
-                  height: 2,
+                  width: `${2 + (i % 3)}px`,
+                  height: `${2 + (i % 3)}px`,
                   background: ["#F43F5E", "#3B82F6", "#8B5CF6", "#10B981"][i % 4],
-                  opacity: 0.08,
-                  animationDelay: `${i * 1.2}s`,
-                  animationDuration: `${14 + (i % 5) * 2}s`,
+                  opacity: 0.18,
+                  animationDelay: `${i * 0.8}s`,
+                  animationDuration: `${10 + (i % 5) * 2}s`,
                 }}
               />
             ))}
           </div>
-
 
           {/* Vignette */}
           <div
@@ -1198,6 +1188,32 @@ const StudyCatalog: React.FC = () => {
             </Button>
           </div>
 
+          {/* Minimap — desktop only */}
+          <div
+            className="absolute left-4 rounded-lg overflow-hidden hidden lg:block"
+            style={{
+              bottom: 72,
+              width: 160, height: 120,
+              background: "rgba(5,5,10,0.9)",
+              border: "1px solid rgba(255,255,255,0.1)",
+            }}
+          >
+            <svg width={160} height={120} viewBox={`0 0 ${CANVAS_W} ${CANVAS_H}`}>
+              {ALL_NODES.map((node) => {
+                const pos = getNodeScreenPos(node);
+                const status = nodeStatuses[node.id] || "locked";
+                const color = status === "completed" ? PATH_COLORS[node.pathId] : status === "available" ? "#444" : "#222";
+                return <circle key={node.id} cx={pos.x} cy={pos.y} r={node.type === "boss" ? 8 : 4} fill={color} />;
+              })}
+              <rect
+                x={-pan.x / zoom} y={-pan.y / zoom}
+                width={(canvasRef.current?.clientWidth ?? 800) / zoom}
+                height={(canvasRef.current?.clientHeight ?? 600) / zoom}
+                fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth={4}
+              />
+            </svg>
+          </div>
+
           {/* HUD inferior — solo mobile (en desktop el sidebar lo reemplaza) */}
           <div className="lg:hidden">
             <TreeHUD
@@ -1210,39 +1226,22 @@ const StudyCatalog: React.FC = () => {
             />
           </div>
         </div>
-        )}
 
-
-
-        {/* RIGHT PANEL OVERLAY — solo cuando hay un nodo seleccionado (desktop) */}
-        {selectedNode && (
-          <>
-            {/* Backdrop */}
-            <div
-              className="hidden lg:block absolute inset-0 z-30 animate-fade-in"
-              style={{ background: "rgba(0,0,0,0.35)" }}
-              onClick={() => setSelectedNode(null)}
-            />
-            {/* Panel */}
-            <div className="hidden lg:flex absolute top-0 right-0 bottom-0 z-40 animate-slide-in-right">
-              <RightPanel
-                nodeStatuses={nodeStatuses}
-                unlockedPhases={unlockedPhases}
-                selectedPath={selectedPath}
-                onSelectPath={handleSelectPath}
-                selectedNode={selectedNode}
-                onClearSelectedNode={() => setSelectedNode(null)}
-                onCompleteNode={handleCompleteNode}
-                getMissingRequirements={getMissingRequirements}
-                totalXp={(profile?.total_xp as number) ?? 0}
-                streak={(profile?.streak_current as number) ?? 0}
-                currentPhase={currentPhase}
-              />
-            </div>
-          </>
-        )}
+        {/* RIGHT PANEL UNIFICADO — Paths + Brief del nodo + Stats */}
+        <RightPanel
+          nodeStatuses={nodeStatuses}
+          unlockedPhases={unlockedPhases}
+          selectedPath={selectedPath}
+          onSelectPath={handleSelectPath}
+          selectedNode={selectedNode}
+          onClearSelectedNode={() => setSelectedNode(null)}
+          onCompleteNode={handleCompleteNode}
+          getMissingRequirements={getMissingRequirements}
+          totalXp={(profile?.total_xp as number) ?? 0}
+          streak={(profile?.streak_current as number) ?? 0}
+          currentPhase={currentPhase}
+        />
       </div>
-
 
       {/* Mobile drawer */}
       {renderMobileDrawer()}

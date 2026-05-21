@@ -97,15 +97,6 @@ export const SAGE_PASSIVE_NODE: TreeNode = {
   dimensionDeltas: [],
 };
 
-// ─── LAYOUT SPACING CONSTANTS ───
-// Increased to decongest the tree center
-export const PHASE0_VSPACING = 130;     // vertical gap between Phase 0 nodes (was 70)
-export const P1_RADIAL_SPACING = 140;   // radial step Phase 1 (was 80)
-export const P1_BOSS_STEPS = 7;          // boss distance multiplier (was 6)
-export const P2_RADIAL_SPACING = 150;   // radial step Phase 2 — wider so 8 arms breathe
-export const P2_BOSS_STEPS = 6;          // boss distance multiplier
-export const P2_BASE_Y = 1100;           // hub-2 vertical position; arms fan downward from here
-
 // ─── PHASE 0 NODES ───
 const PHASE0_NODES: TreeNode[] = [
   {
@@ -128,7 +119,7 @@ const PHASE0_NODES: TreeNode[] = [
     type: "keystone",
     pathId: "archetype",
     phase: 0,
-    x: 0, y: -50 - PHASE0_VSPACING,
+    x: 0, y: -120,
     xp: 100,
     unlocks: ["0-2"],
     requires: ["hub-0"],
@@ -142,7 +133,7 @@ const PHASE0_NODES: TreeNode[] = [
     type: "standard",
     pathId: "archetype",
     phase: 0,
-    x: 0, y: -50 - PHASE0_VSPACING * 2,
+    x: 0, y: -190,
     xp: 100,
     unlocks: ["0-3"],
     requires: ["0-1"],
@@ -156,7 +147,7 @@ const PHASE0_NODES: TreeNode[] = [
     type: "standard",
     pathId: "archetype",
     phase: 0,
-    x: 0, y: -50 - PHASE0_VSPACING * 3,
+    x: 0, y: -260,
     xp: 100,
     unlocks: ["boss-0"],
     requires: ["0-2"],
@@ -170,7 +161,7 @@ const PHASE0_NODES: TreeNode[] = [
     type: "boss",
     pathId: "archetype",
     phase: 0,
-    x: 0, y: -50 - PHASE0_VSPACING * 4,
+    x: 0, y: -340,
     xp: 500,
     unlocks: ["hub-1"],
     requires: ["0-3"],
@@ -199,18 +190,12 @@ function createP1Nodes(
   sideQuestTitle: string,
 ): TreeNode[] {
   const rad = (angle * Math.PI) / 180;
-  const spacing = P1_RADIAL_SPACING;
+  const spacing = 80;
   const nodes: TreeNode[] = [];
-  // Perpendicular unit vector for organic zigzag offsets
-  const perpX = Math.cos(rad + Math.PI / 2);
-  const perpY = -Math.sin(rad + Math.PI / 2);
-  // Organic offset pattern per node index (PoE-style serpentine, mirrored across arm)
-  const ZIG = [0, 28, -22, 30, -18];
-  const ZIG_BOSS = 0;
 
+  // Keystone node
   for (let i = 0; i < 5; i++) {
     const dist = (i + 1) * spacing;
-    const offset = ZIG[i] ?? 0;
     nodes.push({
       id: `${prefix}-${i + 1}`,
       title: titles[i],
@@ -218,8 +203,8 @@ function createP1Nodes(
       type: i === 0 ? "keystone" : "standard",
       pathId,
       phase: 1,
-      x: Math.round(Math.cos(rad) * dist + perpX * offset),
-      y: Math.round(-Math.sin(rad) * dist + perpY * offset),
+      x: Math.round(Math.cos(rad) * dist),
+      y: Math.round(-Math.sin(rad) * dist),
       xp: 100,
       unlocks: i < 4 ? [`${prefix}-${i + 2}`] : [`boss-${prefix}`],
       requires: i === 0 ? ["hub-1"] : [`${prefix}-${i}`],
@@ -228,8 +213,8 @@ function createP1Nodes(
     });
   }
 
-  // Boss — back on the radial axis to anchor the arm
-  const bossDist = P1_BOSS_STEPS * spacing;
+  // Boss
+  const bossDist = 6 * spacing;
   nodes.push({
     id: `boss-${prefix}`,
     title: bossTitle,
@@ -237,8 +222,8 @@ function createP1Nodes(
     type: "boss",
     pathId,
     phase: 1,
-    x: Math.round(Math.cos(rad) * bossDist + perpX * ZIG_BOSS),
-    y: Math.round(-Math.sin(rad) * bossDist + perpY * ZIG_BOSS),
+    x: Math.round(Math.cos(rad) * bossDist),
+    y: Math.round(-Math.sin(rad) * bossDist),
     xp: 500,
     unlocks: [],
     requires: [`${prefix}-5`],
@@ -364,7 +349,7 @@ function createP2Nodes(
   prefix: string,
   classReq: ClassChoice,
   baseX: number,
-  angle: number, // degrees from hub-2 (full radial, 0° = right, 90° = up)
+  spreadAngle: number,
   titles: string[],
   bossTitle: string,
   bossPrompt: string,
@@ -373,15 +358,11 @@ function createP2Nodes(
   bossDeltas: DimensionDelta[],
 ): TreeNode[] {
   const nodes: TreeNode[] = [];
-  const spacing = P2_RADIAL_SPACING;
-  const rad = (angle * Math.PI) / 180;
-  const perpX = Math.cos(rad + Math.PI / 2);
-  const perpY = -Math.sin(rad + Math.PI / 2);
-  const ZIG = [0, 26, -20, 28];
+  const spacing = 70;
+  const rad = (spreadAngle * Math.PI) / 180;
 
   for (let i = 0; i < 4; i++) {
     const dist = (i + 1) * spacing;
-    const offset = ZIG[i] ?? 0;
     nodes.push({
       id: `${prefix}-${i + 1}`,
       title: titles[i],
@@ -389,8 +370,8 @@ function createP2Nodes(
       type: i === 0 ? "keystone" : "standard",
       pathId,
       phase: 2,
-      x: baseX + Math.round(Math.cos(rad) * dist + perpX * offset),
-      y: P2_BASE_Y + Math.round(-Math.sin(rad) * dist + perpY * offset),
+      x: baseX + Math.round(Math.cos(rad) * dist),
+      y: 200 + Math.round(Math.sin(rad) * dist),
       xp: 100,
       unlocks: i < 3 ? [`${prefix}-${i + 2}`] : [`boss-${prefix}`],
       requires: i === 0 ? ["hub-2"] : [`${prefix}-${i}`],
@@ -399,7 +380,7 @@ function createP2Nodes(
     });
   }
 
-  const bossDist = P2_BOSS_STEPS * spacing;
+  const bossDist = 5 * spacing;
   nodes.push({
     id: `boss-${prefix}`,
     title: bossTitle,
@@ -408,7 +389,7 @@ function createP2Nodes(
     pathId,
     phase: 2,
     x: baseX + Math.round(Math.cos(rad) * bossDist),
-    y: P2_BASE_Y + Math.round(-Math.sin(rad) * bossDist),
+    y: 200 + Math.round(Math.sin(rad) * bossDist),
     xp: 500,
     unlocks: [],
     requires: [`${prefix}-4`],
@@ -429,16 +410,15 @@ const PHASE2_HUB: TreeNode = {
   type: "phase_hub",
   pathId: "nav_productivity",
   phase: 2,
-  x: 0, y: P2_BASE_Y,
+  x: 0, y: 150,
   xp: 0,
   unlocks: [],
   requires: ["boss-1i", "boss-1v", "boss-1g", "boss-1o"],
   dimensionDeltas: [],
 };
 
-// Phase 2 — symmetric radial fan (lower half) from hub-2.
-// 8 arms evenly spread across 180°-360°; mirrored Navigator/Architect pairs.
-const NAV_PROD = createP2Nodes("nav_productivity", "n1", "navigator", 0, 180,
+// Navigator paths
+const NAV_PROD = createP2Nodes("nav_productivity", "n1", "navigator", -250, 200,
   ["Arquitectura de Bloques de Tiempo", "Marcos de Prioridad", "Protocolo de Trabajo Profundo", "Medición de Resultados"],
   "El Calendario Indestructible", "Diseña un sistema calendario a prueba de interrupciones.", "Rediseño con mentor",
   [
@@ -449,7 +429,7 @@ const NAV_PROD = createP2Nodes("nav_productivity", "n1", "navigator", 0, 180,
   ],
   [{ dimension: "dim_execution_capital", delta: 15 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
-const NAV_COMM = createP2Nodes("nav_communication", "n2", "navigator", 0, 206,
+const NAV_COMM = createP2Nodes("nav_communication", "n2", "navigator", -180, 230,
   ["Escritura para la Claridad", "Arquitectura de Reportes de Estado", "Marco de Preguntas Inteligentes", "Protocolo de Comunicación Asíncrona"],
   "El Memo Que Movió Montañas", "Escribe un memo que genere acción.", "Reescritura con feedback",
   [
@@ -460,7 +440,7 @@ const NAV_COMM = createP2Nodes("nav_communication", "n2", "navigator", 0, 206,
   ],
   [{ dimension: "dim_market_readiness", delta: 10 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
-const NAV_COLLAB = createP2Nodes("nav_collaboration", "n3", "navigator", 0, 231,
+const NAV_COLLAB = createP2Nodes("nav_collaboration", "n3", "navigator", -320, 170,
   ["Maestría en Slack", "Sistemas en Notion", "Flujo de Trabajo en Jira", "Estándares de Documentación Asíncrona"],
   "El Espacio Sin Fricción", "Crea un espacio de trabajo sin fricción.", "Auditoría por pares",
   [
@@ -471,7 +451,7 @@ const NAV_COLLAB = createP2Nodes("nav_collaboration", "n3", "navigator", 0, 231,
   ],
   [{ dimension: "dim_technical_capital", delta: 15 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
-const NAV_SAGE = createP2Nodes("nav_sage", "n4", "navigator", 0, 257,
+const NAV_SAGE = createP2Nodes("nav_sage", "n4", "navigator", -110, 250,
   ["Mapeo del Estrés", "Protocolos de Recuperación", "Diseño del Estado de Flow", "Gestión de la Incertidumbre"],
   "El Núcleo Inquebrantable", "Demuestra tu protocolo de resiliencia.", "Diario de mindset 7 días",
   [
@@ -483,8 +463,8 @@ const NAV_SAGE = createP2Nodes("nav_sage", "n4", "navigator", 0, 257,
   [{ dimension: "dim_self_knowledge", delta: 15 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
 
-// Architect paths — mirror of Navigator
-const ARCH_HUNTER = createP2Nodes("arch_hunter", "a1", "architect", 0, 360,
+// Architect paths
+const ARCH_HUNTER = createP2Nodes("arch_hunter", "a1", "architect", 250, 340,
   ["Lectura On-Chain Básica", "Análisis de Wallets y Protocolos", "Evaluación de Liquidez y Riesgo", "Seguridad Operacional en Web3"],
   "La Señal On-Chain", "Identifica una señal on-chain real.", "Análisis de caso provisto",
   [
@@ -495,7 +475,7 @@ const ARCH_HUNTER = createP2Nodes("arch_hunter", "a1", "architect", 0, 360,
   ],
   [{ dimension: "dim_technical_capital", delta: 20 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
-const ARCH_SYNTH = createP2Nodes("arch_synthesizer", "a2", "architect", 0, 334,
+const ARCH_SYNTH = createP2Nodes("arch_synthesizer", "a2", "architect", 180, 310,
   ["Prompting Avanzado", "Automatización No-Code", "Selección de Stack de Herramientas IA", "Automatización vs Decisión Humana"],
   "El Flujo Automatizado", "Crea un flujo de trabajo automatizado funcional.", "Documentación de proceso manual",
   [
@@ -506,7 +486,7 @@ const ARCH_SYNTH = createP2Nodes("arch_synthesizer", "a2", "architect", 0, 334,
   ],
   [{ dimension: "dim_technical_capital", delta: 20 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
-const ARCH_PROTO = createP2Nodes("arch_protocol", "a3", "architect", 0, 309,
+const ARCH_PROTO = createP2Nodes("arch_protocol", "a3", "architect", 320, 10,
   ["Fundamentos de Pensamiento Sistémico", "Vibe Coding y Prototipado Rápido", "Fundamentos Técnicos de QA", "Fundamentos de Arquitectura Cloud"],
   "El Sistema Autónomo", "Diseña un sistema autosuficiente.", "Documentación con plantilla",
   [
@@ -517,7 +497,7 @@ const ARCH_PROTO = createP2Nodes("arch_protocol", "a3", "architect", 0, 309,
   ],
   [{ dimension: "dim_technical_capital", delta: 20 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
-const ARCH_STRAT = createP2Nodes("arch_strategy", "a4", "architect", 0, 283,
+const ARCH_STRAT = createP2Nodes("arch_strategy", "a4", "architect", 110, 290,
   ["Mapeo del Stack de Habilidades", "Combinaciones de Apalancamiento", "Posicionamiento de Mercado en Tech", "Diseño de Carrera Compuesta"],
   "La Ventaja Compuesta", "Demuestra tu estrategia de capital de carrera.", "Investigación de 3 roles target",
   [
@@ -529,7 +509,6 @@ const ARCH_STRAT = createP2Nodes("arch_strategy", "a4", "architect", 0, 283,
   [{ dimension: "dim_market_readiness", delta: 15 }, { dimension: "dim_specialization_depth", delta: 20 }],
 );
 
-
 // Phase 3 hub
 const PHASE3_HUB: TreeNode = {
   id: "hub-3",
@@ -538,7 +517,7 @@ const PHASE3_HUB: TreeNode = {
   type: "phase_hub",
   pathId: "guild",
   phase: 3,
-  x: 0, y: P2_BASE_Y + 1100,
+  x: 0, y: 600,
   xp: 0,
   unlocks: [],
   requires: [],
