@@ -104,7 +104,7 @@ export const P1_RADIAL_SPACING = 140;   // radial step Phase 1 (was 80)
 export const P1_BOSS_STEPS = 7;          // boss distance multiplier (was 6)
 export const P2_RADIAL_SPACING = 150;   // radial step Phase 2 — wider so 8 arms breathe
 export const P2_BOSS_STEPS = 6;          // boss distance multiplier
-export const P2_BASE_Y = 1250;           // base Y offset for Phase 2 cluster — extra gap from Phase 1
+export const P2_BASE_Y = 1100;           // hub-2 vertical position; arms fan downward from here
 
 // ─── PHASE 0 NODES ───
 const PHASE0_NODES: TreeNode[] = [
@@ -429,17 +429,16 @@ const PHASE2_HUB: TreeNode = {
   type: "phase_hub",
   pathId: "nav_productivity",
   phase: 2,
-  x: 0, y: P2_BASE_Y - 150,
+  x: 0, y: P2_BASE_Y,
   xp: 0,
   unlocks: [],
   requires: ["boss-1i", "boss-1v", "boss-1g", "boss-1o"],
   dimensionDeltas: [],
 };
 
-// Phase 2 — symmetric radial fan from hub-2
-// Navigator paths on the left (angles 110°-170°), Architect paths on the right (10°-70°)
-// Mirror pairs keep visual balance.
-const NAV_PROD = createP2Nodes("nav_productivity", "n1", "navigator", 0, 170,
+// Phase 2 — symmetric radial fan (lower half) from hub-2.
+// 8 arms evenly spread across 180°-360°; mirrored Navigator/Architect pairs.
+const NAV_PROD = createP2Nodes("nav_productivity", "n1", "navigator", 0, 180,
   ["Arquitectura de Bloques de Tiempo", "Marcos de Prioridad", "Protocolo de Trabajo Profundo", "Medición de Resultados"],
   "El Calendario Indestructible", "Diseña un sistema calendario a prueba de interrupciones.", "Rediseño con mentor",
   [
