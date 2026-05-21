@@ -364,7 +364,7 @@ function createP2Nodes(
   prefix: string,
   classReq: ClassChoice,
   baseX: number,
-  spreadAngle: number,
+  angle: number, // degrees from hub-2 (full radial, 0° = right, 90° = up)
   titles: string[],
   bossTitle: string,
   bossPrompt: string,
@@ -374,10 +374,14 @@ function createP2Nodes(
 ): TreeNode[] {
   const nodes: TreeNode[] = [];
   const spacing = P2_RADIAL_SPACING;
-  const rad = (spreadAngle * Math.PI) / 180;
+  const rad = (angle * Math.PI) / 180;
+  const perpX = Math.cos(rad + Math.PI / 2);
+  const perpY = -Math.sin(rad + Math.PI / 2);
+  const ZIG = [0, 26, -20, 28];
 
   for (let i = 0; i < 4; i++) {
     const dist = (i + 1) * spacing;
+    const offset = ZIG[i] ?? 0;
     nodes.push({
       id: `${prefix}-${i + 1}`,
       title: titles[i],
@@ -385,8 +389,8 @@ function createP2Nodes(
       type: i === 0 ? "keystone" : "standard",
       pathId,
       phase: 2,
-      x: baseX + Math.round(Math.cos(rad) * dist),
-      y: P2_BASE_Y + Math.round(Math.sin(rad) * dist),
+      x: baseX + Math.round(Math.cos(rad) * dist + perpX * offset),
+      y: P2_BASE_Y + Math.round(-Math.sin(rad) * dist + perpY * offset),
       xp: 100,
       unlocks: i < 3 ? [`${prefix}-${i + 2}`] : [`boss-${prefix}`],
       requires: i === 0 ? ["hub-2"] : [`${prefix}-${i}`],
@@ -404,7 +408,7 @@ function createP2Nodes(
     pathId,
     phase: 2,
     x: baseX + Math.round(Math.cos(rad) * bossDist),
-    y: P2_BASE_Y + Math.round(Math.sin(rad) * bossDist),
+    y: P2_BASE_Y + Math.round(-Math.sin(rad) * bossDist),
     xp: 500,
     unlocks: [],
     requires: [`${prefix}-4`],
