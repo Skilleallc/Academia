@@ -1094,14 +1094,14 @@ const StudyCatalog: React.FC = () => {
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
-              backgroundImage: `linear-gradient(rgba(148,163,184,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.05) 1px, transparent 1px)`,
-              backgroundSize: "50px 50px",
+              backgroundImage: `linear-gradient(rgba(148,163,184,0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.09) 1px, transparent 1px)`,
+              backgroundSize: "40px 40px",
             }}
           />
 
           {/* Ambient floating particles */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden">
-            {Array.from({ length: 15 }).map((_, i) => (
+            {Array.from({ length: 6 }).map((_, i) => (
               <div
                 key={i}
                 className="absolute rounded-full animate-float"
@@ -1111,7 +1111,7 @@ const StudyCatalog: React.FC = () => {
                   width: `${2 + (i % 3)}px`,
                   height: `${2 + (i % 3)}px`,
                   background: ["#F43F5E", "#3B82F6", "#8B5CF6", "#10B981"][i % 4],
-                  opacity: 0.18,
+                  opacity: 0.12,
                   animationDelay: `${i * 0.8}s`,
                   animationDuration: `${10 + (i % 5) * 2}s`,
                 }}
@@ -1122,7 +1122,7 @@ const StudyCatalog: React.FC = () => {
           {/* Vignette */}
           <div
             className="absolute inset-0 pointer-events-none"
-            style={{ background: "radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.85) 100%)" }}
+            style={{ background: "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55) 100%)" }}
           />
 
 
