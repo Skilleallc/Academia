@@ -18,7 +18,8 @@ import PathSelector from "@/components/tree/PathSelector";
 import TreeHUD from "@/components/tree/TreeHUD";
 import BossModal from "@/components/tree/BossModal";
 import PathEmblem from "@/components/tree/PathEmblem";
-import SkillTreeSidebar from "@/components/tree/SkillTreeSidebar";
+import SkillTreeSidebar, { TreeViewMode } from "@/components/tree/SkillTreeSidebar";
+import ClassicTreeView from "@/components/tree/ClassicTreeView";
 import { Lock, X, ZoomIn, ZoomOut, Crosshair, BookOpen, Video, ClipboardList, PenLine, Sparkles, Trophy, Clock, Award, Swords } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -66,9 +67,9 @@ const StudyCatalog: React.FC = () => {
   const canvasRef = useRef<HTMLDivElement>(null);
 
   // Zoom limits — mobile permite alejar más para ver el árbol completo
-  const MIN_ZOOM = isMobile ? 0.4 : 0.85;
+  const MIN_ZOOM = isMobile ? 0.4 : 0.7;
   const MAX_ZOOM = 2.5;
-  const INITIAL_ZOOM = isMobile ? 0.5 : 0.85;
+  const INITIAL_ZOOM = isMobile ? 0.5 : 1.0;
 
   // State
   const [zoom, setZoom] = useState(INITIAL_ZOOM);
@@ -95,6 +96,15 @@ const StudyCatalog: React.FC = () => {
 
   // Mobile drawer
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+
+  // View mode (mapa vs clásica) — persistido
+  const [viewMode, setViewMode] = useState<TreeViewMode>(() => {
+    if (typeof window === "undefined") return "map";
+    return (localStorage.getItem("skillea_tree_view") as TreeViewMode) || "map";
+  });
+  useEffect(() => {
+    if (typeof window !== "undefined") localStorage.setItem("skillea_tree_view", viewMode);
+  }, [viewMode]);
 
   // XP / level / trait UI state
   const [xpAnim, setXpAnim] = useState<{ amount: number; breakdown: string[]; key: number } | null>(null);
@@ -385,26 +395,26 @@ const StudyCatalog: React.FC = () => {
     }
 
     const isBoss = node.type === "boss";
-    const r = isBoss ? 32 : node.type === "phase_hub" ? 34 : node.type === "keystone" ? 22 : 16;
+    const r = isBoss ? 32 : node.type === "phase_hub" ? 34 : node.type === "keystone" ? 24 : 18;
 
-    let fill = "#0A0A14";
-    let stroke = "#1E1E35";
-    let strokeW = 1;
+    let fill = "#141B2E";
+    let stroke = "rgba(148,163,184,0.35)";
+    let strokeW = 1.25;
     let glowFilter = "";
-    let opacity = status === "locked" ? 0.5 : 1;
+    let opacity = status === "locked" ? 0.65 : 1;
 
     if (status === "available") {
-      fill = hexToRgba(pathColor, 0.15);
-      stroke = hexToRgba(pathColor, 0.7);
-      strokeW = 1.5;
-      const glowSize = selectedPath && inPath ? 18 : 8;
-      glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 0.85 : 0.4)})`;
+      fill = hexToRgba(pathColor, 0.22);
+      stroke = hexToRgba(pathColor, 0.95);
+      strokeW = 1.75;
+      const glowSize = selectedPath && inPath ? 20 : 12;
+      glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 0.9 : 0.55)})`;
     } else if (status === "completed") {
-      fill = hexToRgba(pathColor, 0.3);
+      fill = hexToRgba(pathColor, 0.4);
       stroke = pathColor;
-      strokeW = 2;
-      const glowSize = selectedPath && inPath ? 24 : 14;
-      glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 1 : 0.7)}) drop-shadow(0 0 ${glowSize * 2}px ${hexToRgba(pathColor, 0.25)})`;
+      strokeW = 2.25;
+      const glowSize = selectedPath && inPath ? 26 : 16;
+      glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 1 : 0.75)}) drop-shadow(0 0 ${glowSize * 2}px ${hexToRgba(pathColor, 0.28)})`;
     }
 
     if (selectedPath && inPath && (nodeStatuses[node.id] || "locked") === "locked") {
@@ -592,9 +602,9 @@ const StudyCatalog: React.FC = () => {
         <text
           x={pos.x} y={pos.y + (isBoss ? 5 : 4)}
           textAnchor="middle"
-          fontSize={isBoss ? 14 : status === "completed" ? 12 : 10}
-          fill={status === "completed" ? "#fff" : "#666"}
-          style={{ pointerEvents: "none" }}
+          fontSize={isBoss ? 15 : status === "completed" ? 13 : 12}
+          fill={status === "completed" ? "#fff" : status === "available" ? "#E2E8F0" : "#94A3B8"}
+          style={{ pointerEvents: "none", fontWeight: 600 }}
         >
           {iconChar}
         </text>
@@ -637,11 +647,14 @@ const StudyCatalog: React.FC = () => {
         {/* Labels for keystones and hubs */}
         {(node.type === "keystone" || node.type === "phase_hub") && (
           <text
-            x={pos.x} y={pos.y + r + 14}
+            x={pos.x} y={pos.y + r + 16}
             textAnchor="middle"
-            fontSize={node.type === "phase_hub" ? 14 : 12}
+            fontSize={node.type === "phase_hub" ? 15 : 13}
             fill={pathColor}
             fontWeight={700}
+            stroke="rgba(0,0,0,0.7)"
+            strokeWidth={3}
+            paintOrder="stroke"
             style={{ pointerEvents: "none" }}
           >
             {node.title}
@@ -720,19 +733,19 @@ const StudyCatalog: React.FC = () => {
         const toStatus = nodeStatuses[targetId] || "locked";
         const pathColor = PATH_COLORS[node.pathId] || "#666";
 
-        let strokeColor = "#1A1A2E";
-        let strokeWidth = 1;
-        let dashArray = "4 6";
-        let lineOpacity = 0.3;
+        let strokeColor = "rgba(148,163,184,0.25)";
+        let strokeWidth = 1.25;
+        let dashArray = "5 6";
+        let lineOpacity = 0.7;
 
         if (fromStatus === "completed" && toStatus === "available") {
-          strokeColor = hexToRgba(pathColor, 0.6);
-          strokeWidth = 1.5;
+          strokeColor = hexToRgba(pathColor, 0.85);
+          strokeWidth = 2;
           dashArray = "none";
           lineOpacity = 1;
         } else if (fromStatus === "completed" && toStatus === "completed") {
-          strokeColor = hexToRgba(pathColor, 0.9);
-          strokeWidth = 2;
+          strokeColor = hexToRgba(pathColor, 0.95);
+          strokeWidth = 2.5;
           dashArray = "none";
           lineOpacity = 1;
         }
@@ -1011,11 +1024,29 @@ const StudyCatalog: React.FC = () => {
   const currentPhase = (profile?.current_phase as number) ?? 0;
 
   return (
-    <div className="h-screen flex flex-col" style={{ background: "#050508" }}>
+    <div className="h-screen flex flex-col" style={{ background: viewMode === "classic" ? "#f8fafc" : "#0B1220" }}>
       <Navbar />
 
-      {/* Mobile path tabs */}
-      {renderMobilePathTabs()}
+      {/* Mobile path tabs (solo en mapa) */}
+      {viewMode === "map" && renderMobilePathTabs()}
+
+      {/* Mobile view toggle */}
+      <div className="lg:hidden flex items-center justify-center gap-1 p-2 bg-white border-b border-slate-200">
+        <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-slate-100 w-full max-w-xs">
+          <button
+            onClick={() => setViewMode("map")}
+            className={`py-1.5 rounded-md text-xs font-semibold transition-all ${
+              viewMode === "map" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500"
+            }`}
+          >Mapa</button>
+          <button
+            onClick={() => setViewMode("classic")}
+            className={`py-1.5 rounded-md text-xs font-semibold transition-all ${
+              viewMode === "classic" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500"
+            }`}
+          >Clásica</button>
+        </div>
+      </div>
 
       <div className="flex-1 flex overflow-hidden">
         {/* LEFT — White sidebar (desktop only) */}
@@ -1028,9 +1059,27 @@ const StudyCatalog: React.FC = () => {
           pathFilters={pathFilters as Record<PathId, boolean>}
           onTogglePathFilter={togglePathFilter}
           onEngageBoss={(node) => setBossModalNode(node)}
+          viewMode={viewMode}
+          onChangeView={setViewMode}
         />
 
-        {/* CENTER — Canvas */}
+        {viewMode === "classic" ? (
+          <div className="flex-1 overflow-hidden">
+            <ClassicTreeView
+              nodeStatuses={nodeStatuses}
+              unlockedPhases={unlockedPhases}
+              pathFilters={pathFilters}
+              chosenClass={chosenClass}
+              onNodeClick={(n) => { setSelectedNode(n); setMobileDrawerOpen(true); }}
+              onEngageBoss={(n) => setBossModalNode(n)}
+            />
+          </div>
+        ) : (
+          <></>
+        )}
+        {viewMode === "map" && (
+        /* CENTER — Canvas */
+
         <div
           className="flex-1 relative overflow-hidden"
           style={{ cursor: isDragging ? "grabbing" : "crosshair", touchAction: "none" }}
@@ -1048,14 +1097,14 @@ const StudyCatalog: React.FC = () => {
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
-              backgroundImage: `linear-gradient(rgba(148,163,184,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.05) 1px, transparent 1px)`,
-              backgroundSize: "50px 50px",
+              backgroundImage: `linear-gradient(rgba(148,163,184,0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.09) 1px, transparent 1px)`,
+              backgroundSize: "40px 40px",
             }}
           />
 
           {/* Ambient floating particles */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden">
-            {Array.from({ length: 15 }).map((_, i) => (
+            {Array.from({ length: 6 }).map((_, i) => (
               <div
                 key={i}
                 className="absolute rounded-full animate-float"
@@ -1065,7 +1114,7 @@ const StudyCatalog: React.FC = () => {
                   width: `${2 + (i % 3)}px`,
                   height: `${2 + (i % 3)}px`,
                   background: ["#F43F5E", "#3B82F6", "#8B5CF6", "#10B981"][i % 4],
-                  opacity: 0.18,
+                  opacity: 0.12,
                   animationDelay: `${i * 0.8}s`,
                   animationDuration: `${10 + (i % 5) * 2}s`,
                 }}
@@ -1076,7 +1125,7 @@ const StudyCatalog: React.FC = () => {
           {/* Vignette */}
           <div
             className="absolute inset-0 pointer-events-none"
-            style={{ background: "radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.85) 100%)" }}
+            style={{ background: "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55) 100%)" }}
           />
 
 
@@ -1226,6 +1275,8 @@ const StudyCatalog: React.FC = () => {
             />
           </div>
         </div>
+        )}
+
 
         {/* RIGHT PANEL UNIFICADO — Paths + Brief del nodo + Stats */}
         <RightPanel

@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { BookOpen, Filter, Flame, Swords } from "lucide-react";
+import { BookOpen, Filter, Flame, Swords, Map, LayoutList } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   ALL_PATHS, NODE_MAP, PATH_COLORS, NodeStatus, PathId, TreeNode,
@@ -16,6 +16,8 @@ const CORE_PATHS: { id: PathId; name: string; label: string }[] = [
   { id: "oracle", name: "ORACLE", label: "Estrategia de Mercado" },
 ];
 
+export type TreeViewMode = "map" | "classic";
+
 interface SkillTreeSidebarProps {
   currentPhase: number;
   totalXp: number;
@@ -25,10 +27,13 @@ interface SkillTreeSidebarProps {
   pathFilters: Record<PathId, boolean>;
   onTogglePathFilter: (id: PathId) => void;
   onEngageBoss: (node: TreeNode) => void;
+  viewMode: TreeViewMode;
+  onChangeView: (mode: TreeViewMode) => void;
 }
 
 export const SkillTreeSidebar: React.FC<SkillTreeSidebarProps> = ({
   currentPhase, streak, nodeStatuses, unlockedPhases, pathFilters, onTogglePathFilter, onEngageBoss,
+  viewMode, onChangeView,
 }) => {
   const { user } = useAuth();
   const { data: exp } = useUserExperience(user?.id);
@@ -59,6 +64,30 @@ export const SkillTreeSidebar: React.FC<SkillTreeSidebarProps> = ({
         </h2>
         <p className="text-xs text-slate-500 mt-0.5">Fase {currentPhase} · Tu progreso</p>
       </div>
+
+      {/* View mode toggle */}
+      <div className="px-5 pt-4">
+        <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-slate-100">
+          <button
+            onClick={() => onChangeView("map")}
+            className={`flex items-center justify-center gap-1.5 py-1.5 rounded-md text-xs font-semibold transition-all ${
+              viewMode === "map" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-700"
+            }`}
+          >
+            <Map className="h-3.5 w-3.5" /> Mapa
+          </button>
+          <button
+            onClick={() => onChangeView("classic")}
+            className={`flex items-center justify-center gap-1.5 py-1.5 rounded-md text-xs font-semibold transition-all ${
+              viewMode === "classic" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-700"
+            }`}
+          >
+            <LayoutList className="h-3.5 w-3.5" /> Clásica
+          </button>
+        </div>
+      </div>
+
+
 
       {/* Level + XP card */}
       <div className="px-5 pt-4">
