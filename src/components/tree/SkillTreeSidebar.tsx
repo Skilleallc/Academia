@@ -65,6 +65,27 @@ export const SkillTreeSidebar: React.FC<SkillTreeSidebarProps> = ({
         <p className="text-xs text-slate-500 mt-0.5">Fase {currentPhase} · Tu progreso</p>
       </div>
 
+      {/* View mode toggle */}
+      <div className="px-5 pt-4">
+        <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-slate-100">
+          <button
+            onClick={() => onChangeView("map")}
+            className={`flex items-center justify-center gap-1.5 py-1.5 rounded-md text-xs font-semibold transition-all ${
+              viewMode === "map" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-700"
+            }`}
+          >
+            <Map className="h-3.5 w-3.5" /> Mapa
+          </button>
+          <button
+            onClick={() => onChangeView("classic")}
+            className={`flex items-center justify-center gap-1.5 py-1.5 rounded-md text-xs font-semibold transition-all ${
+              viewMode === "classic" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-700"
+            }`}
+          >
+            <LayoutList className="h-3.5 w-3.5" /> Clásica
+          </button>
+        </div>
+
       {/* Level + XP card */}
       <div className="px-5 pt-4">
         <div className="rounded-xl bg-gradient-to-br from-slate-50 to-slate-100 border border-slate-200 p-4">
