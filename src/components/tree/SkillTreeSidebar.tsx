@@ -85,6 +85,9 @@ export const SkillTreeSidebar: React.FC<SkillTreeSidebarProps> = ({
             <LayoutList className="h-3.5 w-3.5" /> Clásica
           </button>
         </div>
+      </div>
+
+
 
       {/* Level + XP card */}
       <div className="px-5 pt-4">
