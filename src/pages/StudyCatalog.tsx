@@ -395,26 +395,26 @@ const StudyCatalog: React.FC = () => {
     }
 
     const isBoss = node.type === "boss";
-    const r = isBoss ? 32 : node.type === "phase_hub" ? 34 : node.type === "keystone" ? 22 : 16;
+    const r = isBoss ? 32 : node.type === "phase_hub" ? 34 : node.type === "keystone" ? 24 : 18;
 
-    let fill = "#0A0A14";
-    let stroke = "#1E1E35";
-    let strokeW = 1;
+    let fill = "#141B2E";
+    let stroke = "rgba(148,163,184,0.35)";
+    let strokeW = 1.25;
     let glowFilter = "";
-    let opacity = status === "locked" ? 0.5 : 1;
+    let opacity = status === "locked" ? 0.65 : 1;
 
     if (status === "available") {
-      fill = hexToRgba(pathColor, 0.15);
-      stroke = hexToRgba(pathColor, 0.7);
-      strokeW = 1.5;
-      const glowSize = selectedPath && inPath ? 18 : 8;
-      glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 0.85 : 0.4)})`;
+      fill = hexToRgba(pathColor, 0.22);
+      stroke = hexToRgba(pathColor, 0.95);
+      strokeW = 1.75;
+      const glowSize = selectedPath && inPath ? 20 : 12;
+      glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 0.9 : 0.55)})`;
     } else if (status === "completed") {
-      fill = hexToRgba(pathColor, 0.3);
+      fill = hexToRgba(pathColor, 0.4);
       stroke = pathColor;
-      strokeW = 2;
-      const glowSize = selectedPath && inPath ? 24 : 14;
-      glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 1 : 0.7)}) drop-shadow(0 0 ${glowSize * 2}px ${hexToRgba(pathColor, 0.25)})`;
+      strokeW = 2.25;
+      const glowSize = selectedPath && inPath ? 26 : 16;
+      glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 1 : 0.75)}) drop-shadow(0 0 ${glowSize * 2}px ${hexToRgba(pathColor, 0.28)})`;
     }
 
     if (selectedPath && inPath && (nodeStatuses[node.id] || "locked") === "locked") {
@@ -602,9 +602,9 @@ const StudyCatalog: React.FC = () => {
         <text
           x={pos.x} y={pos.y + (isBoss ? 5 : 4)}
           textAnchor="middle"
-          fontSize={isBoss ? 14 : status === "completed" ? 12 : 10}
-          fill={status === "completed" ? "#fff" : "#666"}
-          style={{ pointerEvents: "none" }}
+          fontSize={isBoss ? 15 : status === "completed" ? 13 : 12}
+          fill={status === "completed" ? "#fff" : status === "available" ? "#E2E8F0" : "#94A3B8"}
+          style={{ pointerEvents: "none", fontWeight: 600 }}
         >
           {iconChar}
         </text>
@@ -647,11 +647,14 @@ const StudyCatalog: React.FC = () => {
         {/* Labels for keystones and hubs */}
         {(node.type === "keystone" || node.type === "phase_hub") && (
           <text
-            x={pos.x} y={pos.y + r + 14}
+            x={pos.x} y={pos.y + r + 16}
             textAnchor="middle"
-            fontSize={node.type === "phase_hub" ? 14 : 12}
+            fontSize={node.type === "phase_hub" ? 15 : 13}
             fill={pathColor}
             fontWeight={700}
+            stroke="rgba(0,0,0,0.7)"
+            strokeWidth={3}
+            paintOrder="stroke"
             style={{ pointerEvents: "none" }}
           >
             {node.title}
@@ -730,19 +733,19 @@ const StudyCatalog: React.FC = () => {
         const toStatus = nodeStatuses[targetId] || "locked";
         const pathColor = PATH_COLORS[node.pathId] || "#666";
 
-        let strokeColor = "#1A1A2E";
-        let strokeWidth = 1;
-        let dashArray = "4 6";
-        let lineOpacity = 0.3;
+        let strokeColor = "rgba(148,163,184,0.25)";
+        let strokeWidth = 1.25;
+        let dashArray = "5 6";
+        let lineOpacity = 0.7;
 
         if (fromStatus === "completed" && toStatus === "available") {
-          strokeColor = hexToRgba(pathColor, 0.6);
-          strokeWidth = 1.5;
+          strokeColor = hexToRgba(pathColor, 0.85);
+          strokeWidth = 2;
           dashArray = "none";
           lineOpacity = 1;
         } else if (fromStatus === "completed" && toStatus === "completed") {
-          strokeColor = hexToRgba(pathColor, 0.9);
-          strokeWidth = 2;
+          strokeColor = hexToRgba(pathColor, 0.95);
+          strokeWidth = 2.5;
           dashArray = "none";
           lineOpacity = 1;
         }
