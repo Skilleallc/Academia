@@ -1075,8 +1075,8 @@ const StudyCatalog: React.FC = () => {
           <></>
         )}
         {viewMode === "map" && (
+        /* CENTER — Canvas */
 
-        {/* CENTER — Canvas */}
         <div
           className="flex-1 relative overflow-hidden"
           style={{ cursor: isDragging ? "grabbing" : "crosshair", touchAction: "none" }}
