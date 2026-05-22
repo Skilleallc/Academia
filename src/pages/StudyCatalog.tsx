@@ -1021,11 +1021,29 @@ const StudyCatalog: React.FC = () => {
   const currentPhase = (profile?.current_phase as number) ?? 0;
 
   return (
-    <div className="h-screen flex flex-col" style={{ background: "#050508" }}>
+    <div className="h-screen flex flex-col" style={{ background: viewMode === "classic" ? "#f8fafc" : "#0B1220" }}>
       <Navbar />
 
-      {/* Mobile path tabs */}
-      {renderMobilePathTabs()}
+      {/* Mobile path tabs (solo en mapa) */}
+      {viewMode === "map" && renderMobilePathTabs()}
+
+      {/* Mobile view toggle */}
+      <div className="lg:hidden flex items-center justify-center gap-1 p-2 bg-white border-b border-slate-200">
+        <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-slate-100 w-full max-w-xs">
+          <button
+            onClick={() => setViewMode("map")}
+            className={`py-1.5 rounded-md text-xs font-semibold transition-all ${
+              viewMode === "map" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500"
+            }`}
+          >Mapa</button>
+          <button
+            onClick={() => setViewMode("classic")}
+            className={`py-1.5 rounded-md text-xs font-semibold transition-all ${
+              viewMode === "classic" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500"
+            }`}
+          >Clásica</button>
+        </div>
+      </div>
 
       <div className="flex-1 flex overflow-hidden">
         {/* LEFT — White sidebar (desktop only) */}
@@ -1038,7 +1056,25 @@ const StudyCatalog: React.FC = () => {
           pathFilters={pathFilters as Record<PathId, boolean>}
           onTogglePathFilter={togglePathFilter}
           onEngageBoss={(node) => setBossModalNode(node)}
+          viewMode={viewMode}
+          onChangeView={setViewMode}
         />
+
+        {viewMode === "classic" ? (
+          <div className="flex-1 overflow-hidden">
+            <ClassicTreeView
+              nodeStatuses={nodeStatuses}
+              unlockedPhases={unlockedPhases}
+              pathFilters={pathFilters}
+              chosenClass={chosenClass}
+              onNodeClick={(n) => { setSelectedNode(n); setMobileDrawerOpen(true); }}
+              onEngageBoss={(n) => setBossModalNode(n)}
+            />
+          </div>
+        ) : (
+          <></>
+        )}
+        {viewMode === "map" && (
 
         {/* CENTER — Canvas */}
         <div
