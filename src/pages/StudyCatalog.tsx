@@ -1272,6 +1272,8 @@ const StudyCatalog: React.FC = () => {
             />
           </div>
         </div>
+        )}
+
 
         {/* RIGHT PANEL UNIFICADO — Paths + Brief del nodo + Stats */}
         <RightPanel
