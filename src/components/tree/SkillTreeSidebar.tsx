@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { BookOpen, Filter, Flame, Swords } from "lucide-react";
+import { BookOpen, Filter, Flame, Swords, Map, LayoutList } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   ALL_PATHS, NODE_MAP, PATH_COLORS, NodeStatus, PathId, TreeNode,
@@ -16,6 +16,8 @@ const CORE_PATHS: { id: PathId; name: string; label: string }[] = [
   { id: "oracle", name: "ORACLE", label: "Estrategia de Mercado" },
 ];
 
+export type TreeViewMode = "map" | "classic";
+
 interface SkillTreeSidebarProps {
   currentPhase: number;
   totalXp: number;
@@ -25,10 +27,13 @@ interface SkillTreeSidebarProps {
   pathFilters: Record<PathId, boolean>;
   onTogglePathFilter: (id: PathId) => void;
   onEngageBoss: (node: TreeNode) => void;
+  viewMode: TreeViewMode;
+  onChangeView: (mode: TreeViewMode) => void;
 }
 
 export const SkillTreeSidebar: React.FC<SkillTreeSidebarProps> = ({
   currentPhase, streak, nodeStatuses, unlockedPhases, pathFilters, onTogglePathFilter, onEngageBoss,
+  viewMode, onChangeView,
 }) => {
   const { user } = useAuth();
   const { data: exp } = useUserExperience(user?.id);
