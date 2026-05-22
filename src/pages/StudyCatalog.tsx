@@ -18,7 +18,8 @@ import PathSelector from "@/components/tree/PathSelector";
 import TreeHUD from "@/components/tree/TreeHUD";
 import BossModal from "@/components/tree/BossModal";
 import PathEmblem from "@/components/tree/PathEmblem";
-import SkillTreeSidebar from "@/components/tree/SkillTreeSidebar";
+import SkillTreeSidebar, { TreeViewMode } from "@/components/tree/SkillTreeSidebar";
+import ClassicTreeView from "@/components/tree/ClassicTreeView";
 import { Lock, X, ZoomIn, ZoomOut, Crosshair, BookOpen, Video, ClipboardList, PenLine, Sparkles, Trophy, Clock, Award, Swords } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -66,9 +67,9 @@ const StudyCatalog: React.FC = () => {
   const canvasRef = useRef<HTMLDivElement>(null);
 
   // Zoom limits — mobile permite alejar más para ver el árbol completo
-  const MIN_ZOOM = isMobile ? 0.4 : 0.85;
+  const MIN_ZOOM = isMobile ? 0.4 : 0.7;
   const MAX_ZOOM = 2.5;
-  const INITIAL_ZOOM = isMobile ? 0.5 : 0.85;
+  const INITIAL_ZOOM = isMobile ? 0.5 : 1.0;
 
   // State
   const [zoom, setZoom] = useState(INITIAL_ZOOM);
@@ -95,6 +96,15 @@ const StudyCatalog: React.FC = () => {
 
   // Mobile drawer
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+
+  // View mode (mapa vs clásica) — persistido
+  const [viewMode, setViewMode] = useState<TreeViewMode>(() => {
+    if (typeof window === "undefined") return "map";
+    return (localStorage.getItem("skillea_tree_view") as TreeViewMode) || "map";
+  });
+  useEffect(() => {
+    if (typeof window !== "undefined") localStorage.setItem("skillea_tree_view", viewMode);
+  }, [viewMode]);
 
   // XP / level / trait UI state
   const [xpAnim, setXpAnim] = useState<{ amount: number; breakdown: string[]; key: number } | null>(null);
