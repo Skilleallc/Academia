@@ -1051,7 +1051,24 @@ const StudyCatalog: React.FC = () => {
         </div>
       </div>
 
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 flex overflow-hidden relative">
+        {/* Toggle sidebar (desktop) — siempre visible */}
+        <button
+          onClick={() => setSidebarOpen((v) => !v)}
+          className="hidden lg:flex items-center gap-1.5 absolute top-3 z-30 px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all shadow-sm"
+          style={{
+            left: sidebarOpen ? 280 - 16 : 12,
+            background: viewMode === "classic" ? "#ffffff" : "rgba(15,23,42,0.9)",
+            border: viewMode === "classic" ? "1px solid #e2e8f0" : "1px solid rgba(148,163,184,0.25)",
+            color: viewMode === "classic" ? "#0f172a" : "#E2E8F0",
+            backdropFilter: "blur(8px)",
+          }}
+          title={sidebarOpen ? "Ocultar estadísticas" : "Mostrar estadísticas"}
+        >
+          {sidebarOpen ? <PanelLeftClose className="h-3.5 w-3.5" /> : <PanelLeftOpen className="h-3.5 w-3.5" />}
+          <span>{sidebarOpen ? "Ocultar" : "Mostrar"}</span>
+        </button>
+
         {/* LEFT — White sidebar (desktop only, collapsible) */}
         {sidebarOpen && (
           <SkillTreeSidebar
@@ -1242,21 +1259,8 @@ const StudyCatalog: React.FC = () => {
             </Button>
           </div>
 
-          {/* Sidebar toggle — desktop only */}
-          <button
-            onClick={() => setSidebarOpen((v) => !v)}
-            className="hidden lg:flex items-center gap-1.5 absolute top-4 left-4 px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all"
-            style={{
-              background: "rgba(15,23,42,0.85)",
-              border: "1px solid rgba(148,163,184,0.25)",
-              color: "#E2E8F0",
-              backdropFilter: "blur(8px)",
-            }}
-            title={sidebarOpen ? "Ocultar panel" : "Mostrar panel"}
-          >
-            {sidebarOpen ? <PanelLeftClose className="h-3.5 w-3.5" /> : <PanelLeftOpen className="h-3.5 w-3.5" />}
-            <span>{sidebarOpen ? "Ocultar" : "Mostrar"} estadísticas</span>
-          </button>
+
+
 
 
           {/* HUD inferior — solo mobile (en desktop el sidebar lo reemplaza) */}
