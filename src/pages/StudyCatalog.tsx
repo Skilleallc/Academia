@@ -1259,21 +1259,8 @@ const StudyCatalog: React.FC = () => {
             </Button>
           </div>
 
-          {/* Sidebar toggle — desktop only */}
-          <button
-            onClick={() => setSidebarOpen((v) => !v)}
-            className="hidden lg:flex items-center gap-1.5 absolute top-4 left-4 px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all"
-            style={{
-              background: "rgba(15,23,42,0.85)",
-              border: "1px solid rgba(148,163,184,0.25)",
-              color: "#E2E8F0",
-              backdropFilter: "blur(8px)",
-            }}
-            title={sidebarOpen ? "Ocultar panel" : "Mostrar panel"}
-          >
-            {sidebarOpen ? <PanelLeftClose className="h-3.5 w-3.5" /> : <PanelLeftOpen className="h-3.5 w-3.5" />}
-            <span>{sidebarOpen ? "Ocultar" : "Mostrar"} estadísticas</span>
-          </button>
+
+
 
 
           {/* HUD inferior — solo mobile (en desktop el sidebar lo reemplaza) */}
