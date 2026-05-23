@@ -20,7 +20,7 @@ import BossModal from "@/components/tree/BossModal";
 import PathEmblem from "@/components/tree/PathEmblem";
 import SkillTreeSidebar, { TreeViewMode } from "@/components/tree/SkillTreeSidebar";
 import ClassicTreeView from "@/components/tree/ClassicTreeView";
-import { Lock, X, ZoomIn, ZoomOut, Crosshair, BookOpen, Video, ClipboardList, PenLine, Sparkles, Trophy, Clock, Award, Swords } from "lucide-react";
+import { Lock, X, ZoomIn, ZoomOut, Crosshair, BookOpen, Video, ClipboardList, PenLine, Sparkles, Trophy, Clock, Award, Swords, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useQueryClient } from "@tanstack/react-query";
@@ -96,6 +96,9 @@ const StudyCatalog: React.FC = () => {
 
   // Mobile drawer
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+
+  // Sidebar collapse (desktop)
+  const [sidebarOpen, setSidebarOpen] = useState(true);
 
   // View mode (mapa vs clásica) — persistido
   const [viewMode, setViewMode] = useState<TreeViewMode>(() => {
@@ -1049,19 +1052,21 @@ const StudyCatalog: React.FC = () => {
       </div>
 
       <div className="flex-1 flex overflow-hidden">
-        {/* LEFT — White sidebar (desktop only) */}
-        <SkillTreeSidebar
-          currentPhase={currentPhase}
-          totalXp={(profile?.total_xp as number) ?? 0}
-          streak={(profile?.streak_current as number) ?? 0}
-          nodeStatuses={nodeStatuses}
-          unlockedPhases={unlockedPhases}
-          pathFilters={pathFilters as Record<PathId, boolean>}
-          onTogglePathFilter={togglePathFilter}
-          onEngageBoss={(node) => setBossModalNode(node)}
-          viewMode={viewMode}
-          onChangeView={setViewMode}
-        />
+        {/* LEFT — White sidebar (desktop only, collapsible) */}
+        {sidebarOpen && (
+          <SkillTreeSidebar
+            currentPhase={currentPhase}
+            totalXp={(profile?.total_xp as number) ?? 0}
+            streak={(profile?.streak_current as number) ?? 0}
+            nodeStatuses={nodeStatuses}
+            unlockedPhases={unlockedPhases}
+            pathFilters={pathFilters as Record<PathId, boolean>}
+            onTogglePathFilter={togglePathFilter}
+            onEngageBoss={(node) => setBossModalNode(node)}
+            viewMode={viewMode}
+            onChangeView={setViewMode}
+          />
+        )}
 
         {viewMode === "classic" ? (
           <div className="flex-1 overflow-hidden">
@@ -1237,31 +1242,22 @@ const StudyCatalog: React.FC = () => {
             </Button>
           </div>
 
-          {/* Minimap — desktop only */}
-          <div
-            className="absolute left-4 rounded-lg overflow-hidden hidden lg:block"
+          {/* Sidebar toggle — desktop only */}
+          <button
+            onClick={() => setSidebarOpen((v) => !v)}
+            className="hidden lg:flex items-center gap-1.5 absolute top-4 left-4 px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all"
             style={{
-              bottom: 72,
-              width: 160, height: 120,
-              background: "rgba(5,5,10,0.9)",
-              border: "1px solid rgba(255,255,255,0.1)",
+              background: "rgba(15,23,42,0.85)",
+              border: "1px solid rgba(148,163,184,0.25)",
+              color: "#E2E8F0",
+              backdropFilter: "blur(8px)",
             }}
+            title={sidebarOpen ? "Ocultar panel" : "Mostrar panel"}
           >
-            <svg width={160} height={120} viewBox={`0 0 ${CANVAS_W} ${CANVAS_H}`}>
-              {ALL_NODES.map((node) => {
-                const pos = getNodeScreenPos(node);
-                const status = nodeStatuses[node.id] || "locked";
-                const color = status === "completed" ? PATH_COLORS[node.pathId] : status === "available" ? "#444" : "#222";
-                return <circle key={node.id} cx={pos.x} cy={pos.y} r={node.type === "boss" ? 8 : 4} fill={color} />;
-              })}
-              <rect
-                x={-pan.x / zoom} y={-pan.y / zoom}
-                width={(canvasRef.current?.clientWidth ?? 800) / zoom}
-                height={(canvasRef.current?.clientHeight ?? 600) / zoom}
-                fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth={4}
-              />
-            </svg>
-          </div>
+            {sidebarOpen ? <PanelLeftClose className="h-3.5 w-3.5" /> : <PanelLeftOpen className="h-3.5 w-3.5" />}
+            <span>{sidebarOpen ? "Ocultar" : "Mostrar"} estadísticas</span>
+          </button>
+
 
           {/* HUD inferior — solo mobile (en desktop el sidebar lo reemplaza) */}
           <div className="lg:hidden">
@@ -1278,20 +1274,22 @@ const StudyCatalog: React.FC = () => {
         )}
 
 
-        {/* RIGHT PANEL UNIFICADO — Paths + Brief del nodo + Stats */}
-        <RightPanel
-          nodeStatuses={nodeStatuses}
-          unlockedPhases={unlockedPhases}
-          selectedPath={selectedPath}
-          onSelectPath={handleSelectPath}
-          selectedNode={selectedNode}
-          onClearSelectedNode={() => setSelectedNode(null)}
-          onCompleteNode={handleCompleteNode}
-          getMissingRequirements={getMissingRequirements}
-          totalXp={(profile?.total_xp as number) ?? 0}
-          streak={(profile?.streak_current as number) ?? 0}
-          currentPhase={currentPhase}
-        />
+        {/* RIGHT PANEL — solo cuando hay nodo seleccionado */}
+        {selectedNode && (
+          <RightPanel
+            nodeStatuses={nodeStatuses}
+            unlockedPhases={unlockedPhases}
+            selectedPath={selectedPath}
+            onSelectPath={handleSelectPath}
+            selectedNode={selectedNode}
+            onClearSelectedNode={() => setSelectedNode(null)}
+            onCompleteNode={handleCompleteNode}
+            getMissingRequirements={getMissingRequirements}
+            totalXp={(profile?.total_xp as number) ?? 0}
+            streak={(profile?.streak_current as number) ?? 0}
+            currentPhase={currentPhase}
+          />
+        )}
       </div>
 
       {/* Mobile drawer */}
