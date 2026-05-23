@@ -97,6 +97,9 @@ const StudyCatalog: React.FC = () => {
   // Mobile drawer
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
 
+  // Sidebar collapse (desktop)
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+
   // View mode (mapa vs clásica) — persistido
   const [viewMode, setViewMode] = useState<TreeViewMode>(() => {
     if (typeof window === "undefined") return "map";
