@@ -1052,19 +1052,21 @@ const StudyCatalog: React.FC = () => {
       </div>
 
       <div className="flex-1 flex overflow-hidden">
-        {/* LEFT — White sidebar (desktop only) */}
-        <SkillTreeSidebar
-          currentPhase={currentPhase}
-          totalXp={(profile?.total_xp as number) ?? 0}
-          streak={(profile?.streak_current as number) ?? 0}
-          nodeStatuses={nodeStatuses}
-          unlockedPhases={unlockedPhases}
-          pathFilters={pathFilters as Record<PathId, boolean>}
-          onTogglePathFilter={togglePathFilter}
-          onEngageBoss={(node) => setBossModalNode(node)}
-          viewMode={viewMode}
-          onChangeView={setViewMode}
-        />
+        {/* LEFT — White sidebar (desktop only, collapsible) */}
+        {sidebarOpen && (
+          <SkillTreeSidebar
+            currentPhase={currentPhase}
+            totalXp={(profile?.total_xp as number) ?? 0}
+            streak={(profile?.streak_current as number) ?? 0}
+            nodeStatuses={nodeStatuses}
+            unlockedPhases={unlockedPhases}
+            pathFilters={pathFilters as Record<PathId, boolean>}
+            onTogglePathFilter={togglePathFilter}
+            onEngageBoss={(node) => setBossModalNode(node)}
+            viewMode={viewMode}
+            onChangeView={setViewMode}
+          />
+        )}
 
         {viewMode === "classic" ? (
           <div className="flex-1 overflow-hidden">
