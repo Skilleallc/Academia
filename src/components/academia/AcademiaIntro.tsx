@@ -247,261 +247,135 @@ const AcademiaIntro = () => {
         </div>
       </section>
 
-      {/* Los 4 Paths - Preview */}
+      {/* Qué Vas a Lograr */}
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-14">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Los 4 Paths Fundamentales
+              Qué Vas a Lograr
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Habilidades esenciales que todo profesional global necesita dominar
+              Habilidades concretas que aumentan tu empleabilidad en el mercado global
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6 mb-10">
-            {/* IDENTITY */}
-            <Card className="border-border shadow-soft hover:shadow-medium transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="p-8">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="bg-primary/10 rounded-xl w-14 h-14 flex items-center justify-center">
-                    <Eye size={28} className="text-primary" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-primary uppercase tracking-wider">
-                      IDENTITY
-                    </div>
-                    <h3 className="text-xl font-bold">Marca Personal</h3>
-                  </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <Card className="border-border shadow-soft hover:shadow-medium transition-all duration-300">
+              <CardContent className="p-6">
+                <div className="bg-primary/10 rounded-lg w-12 h-12 flex items-center justify-center mb-4">
+                  <Users className="w-6 h-6 text-primary" />
                 </div>
-                <p className="text-muted-foreground mb-4 leading-relaxed">
-                  Construye tu identidad profesional digital. LinkedIn
-                  optimization, portfolio building, storytelling y
-                  posicionamiento como experto en tu campo.
+                <h3 className="text-lg font-bold mb-2">Marca Personal Efectiva</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Posicionamiento profesional en LinkedIn y presencia digital que atraiga oportunidades.
                 </p>
-                <div className="flex flex-wrap gap-2">
-                  <span className="bg-muted text-muted-foreground text-xs px-3 py-1 rounded-full font-medium">
-                    Personal Branding
-                  </span>
-                  <span className="bg-muted text-muted-foreground text-xs px-3 py-1 rounded-full font-medium">
-                    Storytelling
-                  </span>
-                  <span className="bg-muted text-muted-foreground text-xs px-3 py-1 rounded-full font-medium">
-                    Portfolio
-                  </span>
-                </div>
               </CardContent>
             </Card>
 
-            {/* VANGUARD */}
-            <Card className="border-border shadow-soft hover:shadow-medium transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="p-8">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="bg-accent/10 rounded-xl w-14 h-14 flex items-center justify-center">
-                    <Shield size={28} className="text-accent" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-accent uppercase tracking-wider">
-                      VANGUARD
-                    </div>
-                    <h3 className="text-xl font-bold">Comunicación Global</h3>
-                  </div>
+            <Card className="border-border shadow-soft hover:shadow-medium transition-all duration-300">
+              <CardContent className="p-6">
+                <div className="bg-accent/10 rounded-lg w-12 h-12 flex items-center justify-center mb-4">
+                  <Globe className="w-6 h-6 text-accent" />
                 </div>
-                <p className="text-muted-foreground mb-4 leading-relaxed">
-                  Domina la comunicación profesional en inglés. Business English,
-                  email writing, presentations y meeting facilitation para
-                  equipos multiculturales.
+                <h3 className="text-lg font-bold mb-2">Comunicación en Inglés</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Fluidez profesional para emails, presentaciones y reuniones internacionales.
                 </p>
-                <div className="flex flex-wrap gap-2">
-                  <span className="bg-muted text-muted-foreground text-xs px-3 py-1 rounded-full font-medium">
-                    Business English
-                  </span>
-                  <span className="bg-muted text-muted-foreground text-xs px-3 py-1 rounded-full font-medium">
-                    Presentations
-                  </span>
-                  <span className="bg-muted text-muted-foreground text-xs px-3 py-1 rounded-full font-medium">
-                    Meetings
-                  </span>
-                </div>
               </CardContent>
             </Card>
 
-            {/* GHOST */}
-            <Card className="border-border shadow-soft hover:shadow-medium transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="p-8">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="bg-secondary/10 rounded-xl w-14 h-14 flex items-center justify-center">
-                    <Compass size={28} className="text-secondary" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-secondary uppercase tracking-wider">
-                      GHOST
-                    </div>
-                    <h3 className="text-xl font-bold">Entrega y Ejecución</h3>
-                  </div>
+            <Card className="border-border shadow-soft hover:shadow-medium transition-all duration-300">
+              <CardContent className="p-6">
+                <div className="bg-secondary/10 rounded-lg w-12 h-12 flex items-center justify-center mb-4">
+                  <Briefcase className="w-6 h-6 text-secondary" />
                 </div>
-                <p className="text-muted-foreground mb-4 leading-relaxed">
-                  Conviértete en un ejecutor impecable. Agile/Scrum, project
-                  management, no-code tools y quality assurance para entregar
-                  resultados consistentes.
+                <h3 className="text-lg font-bold mb-2">Gestión de Proyectos</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Metodologías ágiles y herramientas para entregar resultados consistentes.
                 </p>
-                <div className="flex flex-wrap gap-2">
-                  <span className="bg-muted text-muted-foreground text-xs px-3 py-1 rounded-full font-medium">
-                    Agile/Scrum
-                  </span>
-                  <span className="bg-muted text-muted-foreground text-xs px-3 py-1 rounded-full font-medium">
-                    PM Tools
-                  </span>
-                  <span className="bg-muted text-muted-foreground text-xs px-3 py-1 rounded-full font-medium">
-                    No-Code
-                  </span>
-                </div>
               </CardContent>
             </Card>
 
-            {/* ORACLE */}
-            <Card className="border-border shadow-soft hover:shadow-medium transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="p-8">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="bg-primary/10 rounded-xl w-14 h-14 flex items-center justify-center">
-                    <Brain size={28} className="text-primary" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-primary uppercase tracking-wider">
-                      ORACLE
-                    </div>
-                    <h3 className="text-xl font-bold">Estrategia de Mercado</h3>
-                  </div>
+            <Card className="border-border shadow-soft hover:shadow-medium transition-all duration-300">
+              <CardContent className="p-6">
+                <div className="bg-primary/10 rounded-lg w-12 h-12 flex items-center justify-center mb-4">
+                  <TrendingUp className="w-6 h-6 text-primary" />
                 </div>
-                <p className="text-muted-foreground mb-4 leading-relaxed">
-                  Desarrolla visión estratégica. Market research, data analysis,
-                  strategic thinking y business intelligence para decisiones de
-                  alto impacto.
+                <h3 className="text-lg font-bold mb-2">Análisis de Datos</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Toma de decisiones basada en evidencia y comprensión de métricas clave.
                 </p>
-                <div className="flex flex-wrap gap-2">
-                  <span className="bg-muted text-muted-foreground text-xs px-3 py-1 rounded-full font-medium">
-                    Market Research
-                  </span>
-                  <span className="bg-muted text-muted-foreground text-xs px-3 py-1 rounded-full font-medium">
-                    Data Analysis
-                  </span>
-                  <span className="bg-muted text-muted-foreground text-xs px-3 py-1 rounded-full font-medium">
-                    Strategy
-                  </span>
+              </CardContent>
+            </Card>
+
+            <Card className="border-border shadow-soft hover:shadow-medium transition-all duration-300">
+              <CardContent className="p-6">
+                <div className="bg-accent/10 rounded-lg w-12 h-12 flex items-center justify-center mb-4">
+                  <FileText className="w-6 h-6 text-accent" />
                 </div>
+                <h3 className="text-lg font-bold mb-2">Portfolio Profesional</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Proyectos documentados que demuestran tu expertise a empleadores.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-border shadow-soft hover:shadow-medium transition-all duration-300">
+              <CardContent className="p-6">
+                <div className="bg-secondary/10 rounded-lg w-12 h-12 flex items-center justify-center mb-4">
+                  <Network className="w-6 h-6 text-secondary" />
+                </div>
+                <h3 className="text-lg font-bold mb-2">Networking Estratégico</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Construye y mantén relaciones profesionales que impulsen tu carrera.
+                </p>
               </CardContent>
             </Card>
           </div>
 
-          <div className="text-center bg-muted/50 rounded-2xl p-8">
-            <p className="text-muted-foreground mb-4">
-              ¿Quieres entender cómo funciona el sistema completo?
-            </p>
-            <p className="text-sm text-muted-foreground mb-4">
-              Explora la guía del sistema para conocer cada mecánica en detalle.
-            </p>
+          <div className="mt-12 text-center">
+            <Button asChild variant="outline">
+              <Link to="/study-catalog">
+                Ver Contenido Completo
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
 
-      {/* Fase 2: Las Clases */}
-      <section className="py-20 bg-muted/50">
+      {/* Personaliza tu Camino */}
+      <section className="py-16 bg-muted/50">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Fase 2: Elige tu Especialización
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-3xl font-bold mb-4">
+              Personaliza tu Camino
             </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Al llegar a nivel 15, desbloqueas acceso a las clases
+            <p className="text-muted-foreground text-lg mb-8">
+              A medida que avanzas, puedes enfocarte en desarrollo generalista o
+              especialización técnica según tus objetivos profesionales.
             </p>
-          </div>
 
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {/* NAVIGATOR */}
-            <Card className="border-border shadow-soft hover:shadow-medium transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="p-8">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="bg-primary/10 rounded-xl w-14 h-14 flex items-center justify-center">
-                    <Compass size={28} className="text-primary" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-primary uppercase tracking-wider">
-                      NAVIGATOR
-                    </div>
-                    <h3 className="text-xl font-bold">Generalista Estratégico</h3>
-                  </div>
-                </div>
-                <p className="text-muted-foreground mb-6 leading-relaxed">
-                  Versátil y adaptable. Domina múltiples dominios y conecta
-                  ideas entre disciplinas. Ideal para roles de gestión,
-                  consultoría y liderazgo.
-                </p>
-                <div>
-                  <p className="text-sm font-semibold mb-2">Roles típicos:</p>
-                  <ul className="space-y-1">
-                    <li className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <CheckCircle size={14} className="text-primary shrink-0" />
-                      Product Manager
-                    </li>
-                    <li className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <CheckCircle size={14} className="text-primary shrink-0" />
-                      Consultant
-                    </li>
-                    <li className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <CheckCircle size={14} className="text-primary shrink-0" />
-                      Business Analyst
-                    </li>
-                    <li className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <CheckCircle size={14} className="text-primary shrink-0" />
-                      Team Lead
-                    </li>
-                  </ul>
-                </div>
-              </CardContent>
-            </Card>
+            <div className="grid md:grid-cols-2 gap-6">
+              <Card className="border-border shadow-soft text-left">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold mb-2">Perfil Generalista</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Para roles que requieren visión amplia: product management,
+                    consultoría, liderazgo de equipos.
+                  </p>
+                </CardContent>
+              </Card>
 
-            {/* ARCHITECT */}
-            <Card className="border-border shadow-soft hover:shadow-medium transition-all duration-300 hover:-translate-y-1">
-              <CardContent className="p-8">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="bg-secondary/10 rounded-xl w-14 h-14 flex items-center justify-center">
-                    <Brain size={28} className="text-secondary" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-secondary uppercase tracking-wider">
-                      ARCHITECT
-                    </div>
-                    <h3 className="text-xl font-bold">Especialista Técnico</h3>
-                  </div>
-                </div>
-                <p className="text-muted-foreground mb-6 leading-relaxed">
-                  Profundidad técnica. Construye expertise vertical en dominios
-                  específicos. Ideal para roles de ingeniería y
-                  especialización profunda.
-                </p>
-                <div>
-                  <p className="text-sm font-semibold mb-2">Roles típicos:</p>
-                  <ul className="space-y-1">
-                    <li className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <CheckCircle size={14} className="text-secondary shrink-0" />
-                      Software Engineer
-                    </li>
-                    <li className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <CheckCircle size={14} className="text-secondary shrink-0" />
-                      Data Scientist
-                    </li>
-                    <li className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <CheckCircle size={14} className="text-secondary shrink-0" />
-                      DevOps Engineer
-                    </li>
-                    <li className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <CheckCircle size={14} className="text-secondary shrink-0" />
-                      Tech Architect
-                    </li>
-                  </ul>
-                </div>
-              </CardContent>
-            </Card>
+              <Card className="border-border shadow-soft text-left">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold mb-2">Perfil Especialista</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Para roles que requieren expertise profundo: ingeniería,
+                    ciencia de datos, arquitectura técnica.
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
           </div>
         </div>
       </section>
