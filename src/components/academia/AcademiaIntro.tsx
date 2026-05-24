@@ -220,12 +220,11 @@ const AcademiaIntro = () => {
                   <Zap size={24} className="text-secondary" />
                 </div>
                 <h4 className="text-lg font-bold mb-2">
-                  Sistema de Progresión
+                  Seguimiento de Progreso
                 </h4>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Gana XP, sube de nivel, desbloquea traits. Mecánicas de juego
-                  que mantienen tu motivación alta y celebran cada pequeño
-                  logro.
+                  Registra cada logro, desbloquea módulos avanzados y visualiza
+                  tu desarrollo. Un sistema que celebra cada paso completado.
                 </p>
               </CardContent>
             </Card>
