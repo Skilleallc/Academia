@@ -192,9 +192,9 @@ const AcademiaIntro = () => {
                   Aprendizaje Estructurado
                 </h4>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Curriculum diseñado como un árbol de habilidades. Cada nodo es
-                  una habilidad específica con objetivos claros, métricas de
-                  éxito, y criterios de completación.
+                  Curriculum diseñado como un sistema de módulos progresivos.
+                  Cada módulo tiene objetivos claros, métricas de éxito y
+                  criterios de completación.
                 </p>
               </CardContent>
             </Card>
