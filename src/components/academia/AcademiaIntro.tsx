@@ -32,14 +32,13 @@ const AcademiaIntro = () => {
           </div>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 gradient-text leading-tight">
-            Transforma tu Potencial
+            Transforma tu Carrera Profesional
           </h1>
 
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-10 leading-relaxed">
-            La primera plataforma gamificada de desarrollo profesional para
-            profesionales latinoamericanos. Aprende las habilidades que el
-            mercado global demanda, con un sistema que te mantiene motivado cada
-            día.
+            Plataforma de desarrollo profesional diseñada para latinoamericanos
+            que buscan competir en el mercado global. Aprende con un sistema
+            estructurado que se adapta a tu ritmo.
           </p>
 
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
@@ -49,7 +48,7 @@ const AcademiaIntro = () => {
               className="px-8 py-6 text-lg shadow-medium hover:shadow-strong transition-all duration-300 hover:scale-105"
             >
               <Link to="/diagnostic">
-                Descubrir mi Arquetipo
+                Descubrir mi Perfil
                 <ArrowRight size={18} className="ml-2" />
               </Link>
             </Button>
@@ -60,7 +59,7 @@ const AcademiaIntro = () => {
               className="px-8 py-6 text-lg border-2 border-primary text-primary hover:bg-primary/5 transition-all duration-300 hover:scale-105"
             >
               <Link to="/study-catalog">
-                Ver mi Mapa de Habilidades
+                Explorar Contenido
               </Link>
             </Button>
           </div>
