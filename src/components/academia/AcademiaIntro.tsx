@@ -125,12 +125,12 @@ const AcademiaIntro = () => {
                   <Trophy size={28} className="text-primary" />
                 </div>
                 <h3 className="text-xl font-bold mb-3">
-                  Sistema de Progresión Real
+                  Sistema de Seguimiento
                 </h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  Cada habilidad completada te da XP. Subes de nivel, desbloqueas
-                  contenido nuevo, y ganas traits permanentes al vencer BOSS
-                  nodes. Como un RPG, pero de tu carrera.
+                  Cada habilidad completada se registra en tu perfil. Avanza
+                  paso a paso, desbloquea contenido nuevo y construye tu
+                  portafolio mientras aprendes.
                 </p>
               </CardContent>
             </Card>
@@ -144,9 +144,9 @@ const AcademiaIntro = () => {
                   Personalizado a tu Perfil
                 </h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  Comienza con un quiz de arquetipo. Tu camino se adapta a tus
-                  fortalezas, intereses y objetivos profesionales. No todos
-                  aprenden igual.
+                  Comienza con una evaluación de perfil. El contenido se adapta
+                  a tus objetivos, experiencia previa y áreas de interés
+                  profesional.
                 </p>
               </CardContent>
             </Card>
@@ -160,9 +160,8 @@ const AcademiaIntro = () => {
                   Aprendizaje Práctico
                 </h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  Cada nodo es un ejercicio aplicado. No solo teoría: construyes
-                  proyectos reales, resuelves casos de estudio, y produces
-                  entregables que van a tu portafolio.
+                  Proyectos prácticos que replican desafíos reales. Construye
+                  entregables concretos que puedes mostrar a empleadores.
                 </p>
               </CardContent>
             </Card>
