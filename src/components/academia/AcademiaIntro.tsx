@@ -72,26 +72,26 @@ const AcademiaIntro = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div className="text-center">
               <div className="text-4xl lg:text-5xl font-bold text-primary mb-2">
-                4
-              </div>
-              <div className="text-sm text-muted-foreground font-medium">
-                Paths Fundamentales
-              </div>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl lg:text-5xl font-bold text-primary mb-2">
-                2
-              </div>
-              <div className="text-sm text-muted-foreground font-medium">
-                Clases de Especialización
-              </div>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl lg:text-5xl font-bold text-primary mb-2">
                 50+
               </div>
               <div className="text-sm text-muted-foreground font-medium">
-                Skill Nodes
+                Habilidades Prácticas
+              </div>
+            </div>
+            <div className="text-center">
+              <div className="text-4xl lg:text-5xl font-bold text-primary mb-2">
+                100+
+              </div>
+              <div className="text-sm text-muted-foreground font-medium">
+                Ejercicios Aplicados
+              </div>
+            </div>
+            <div className="text-center">
+              <div className="text-4xl lg:text-5xl font-bold text-primary mb-2">
+                15+
+              </div>
+              <div className="text-sm text-muted-foreground font-medium">
+                Proyectos de Portfolio
               </div>
             </div>
             <div className="text-center">
