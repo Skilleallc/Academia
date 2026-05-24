@@ -384,11 +384,11 @@ const AcademiaIntro = () => {
       <section className="py-20 bg-primary text-primary-foreground">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            ¿Listo para Transformar tu Carrera?
+            ¿Listo para Impulsar tu Carrera?
           </h2>
           <p className="text-primary-foreground/80 text-lg max-w-2xl mx-auto mb-10">
-            Comienza con el quiz de arquetipo y descubre tu camino
-            personalizado hacia el éxito profesional global.
+            Comienza con una evaluación de perfil y descubre tu ruta
+            personalizada hacia el éxito profesional global.
           </p>
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
             <Button
@@ -398,7 +398,7 @@ const AcademiaIntro = () => {
               className="px-8 py-6 text-lg shadow-medium hover:shadow-strong transition-all duration-300 hover:scale-105"
             >
               <Link to="/diagnostic">
-                Comenzar Quiz
+                Comenzar Evaluación
                 <ArrowRight size={18} className="ml-2" />
               </Link>
             </Button>
@@ -408,7 +408,7 @@ const AcademiaIntro = () => {
               variant="outline"
               className="px-8 py-6 text-lg border-2 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 transition-all duration-300 hover:scale-105"
             >
-              <Link to="/study-catalog">Ver mi Mapa</Link>
+              <Link to="/study-catalog">Explorar Contenido</Link>
             </Button>
           </div>
         </div>
