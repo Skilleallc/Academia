@@ -114,8 +114,7 @@ const AcademiaIntro = () => {
               ¿Por qué Skillea es Diferente?
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              No somos otro curso online. Somos una experiencia de aprendizaje
-              gamificada.
+              Aprendizaje estructurado con seguimiento de progreso integrado.
             </p>
           </div>
 
