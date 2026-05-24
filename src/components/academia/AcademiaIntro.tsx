@@ -9,11 +9,10 @@ import {
   Zap,
   Globe,
   Award,
-  CheckCircle,
-  Compass,
-  Shield,
-  Eye,
-  Brain,
+  Briefcase,
+  TrendingUp,
+  FileText,
+  Network,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
