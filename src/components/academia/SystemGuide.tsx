@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   ArrowRight,
+  ArrowLeft,
   Target,
   Zap,
   Trophy,
@@ -11,45 +12,51 @@ import {
   Shield,
   Compass,
   Award,
-  CheckCircle,
+  FileCode,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const SystemGuide = () => {
+interface SystemGuideProps {
+  onSwitchToIntro?: () => void;
+}
+
+const SystemGuide = ({ onSwitchToIntro }: SystemGuideProps) => {
   return (
     <div className="space-y-0">
-      {/* Hero de la Guía */}
-      <section className="py-20 lg:py-28 gradient-bg-hero relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] -z-10" />
-        <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-primary/5 rounded-full blur-3xl -z-10" />
-        <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-secondary/5 rounded-full blur-3xl -z-10" />
+      {/* Hero: Documentación Técnica */}
+      <section className="py-16 lg:py-20 bg-muted/40 border-b border-border relative overflow-hidden">
+        <div className="container mx-auto px-4 relative z-10 max-w-4xl">
+          {onSwitchToIntro && (
+            <button
+              type="button"
+              onClick={onSwitchToIntro}
+              className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary mb-6 transition-colors"
+            >
+              <ArrowLeft size={14} />
+              Volver a La Academia
+            </button>
+          )}
 
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <div className="inline-flex items-center gap-2 bg-secondary/10 text-secondary px-4 py-2 rounded-full text-sm font-medium mb-6">
-            <Target size={16} />
-            Guía del Sistema
+          <div className="inline-flex items-center gap-2 bg-secondary/10 text-secondary px-3 py-1.5 rounded-full text-xs font-medium mb-4">
+            <FileCode size={14} />
+            Documentación Técnica
           </div>
 
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 gradient-text leading-tight">
-            Guía del Sistema
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 leading-tight">
+            Mecánicas del Sistema
           </h1>
 
-          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-10 leading-relaxed">
-            Entiende cómo funciona el árbol de habilidades, el sistema de
-            progresión, y cómo cada decisión te acerca al éxito profesional
-            global.
+          <p className="text-base md:text-lg text-muted-foreground mb-4 leading-relaxed max-w-2xl">
+            Skillea usa gamificación para mantener tu motivación a lo largo del
+            camino. Esta guía explica cómo funcionan las mecánicas internas:
+            fases, XP, niveles y logros.
           </p>
 
-          <Button
-            asChild
-            size="lg"
-            className="px-8 py-6 text-lg shadow-medium hover:shadow-strong transition-all duration-300 hover:scale-105"
-          >
-            <Link to="/study-catalog">
-              Ver mi Mapa
-              <ArrowRight size={18} className="ml-2" />
-            </Link>
-          </Button>
+          <div className="rounded-lg border border-border bg-background/60 px-4 py-3 text-sm text-muted-foreground max-w-2xl">
+            <span className="font-medium text-foreground">Nota:</span> esta
+            información es opcional. Puedes aprender y avanzar sin conocer las
+            mecánicas en detalle.
+          </div>
         </div>
       </section>
 
