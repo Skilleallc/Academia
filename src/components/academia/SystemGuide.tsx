@@ -156,164 +156,100 @@ const SystemGuide = ({ onSwitchToIntro }: SystemGuideProps) => {
         </div>
       </section>
 
-      {/* Los 4 Paths Fundamentales - Detallado */}
-      <section className="py-20 bg-muted/50">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Los 4 Paths Fundamentales
+      {/* Paths de Fase 1 (Foundation) - snapshot actual */}
+      <section className="py-16 bg-muted/50">
+        <div className="container mx-auto px-4 max-w-5xl">
+          <div className="mb-8">
+            <h2 className="text-2xl md:text-3xl font-bold mb-2">
+              Paths de Fase 1 (Foundation)
             </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Fase 1: Habilidades esenciales para el profesional global
+            <p className="text-muted-foreground">
+              La fase inicial incluye paths fundamentales de competencias base.
             </p>
           </div>
 
-          <div className="space-y-8 max-w-4xl mx-auto">
-            {/* PATH 1: IDENTITY */}
-            <Card className="border-border shadow-soft">
-              <CardContent className="p-8">
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="bg-primary/10 rounded-xl w-14 h-14 flex items-center justify-center shrink-0">
-                    <Eye size={28} className="text-primary" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-primary uppercase tracking-wider">
-                      PATH 1: IDENTITY
-                    </div>
-                    <h3 className="text-xl font-bold">Marca Personal</h3>
-                  </div>
-                </div>
-                <p className="text-muted-foreground leading-relaxed mb-4">
-                  Construye tu identidad profesional digital. Aprende a
-                  posicionarte como experto en tu campo, desarrolla tu
-                  narrativa personal y crea una presencia online que te
-                  diferencie en el mercado global.
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  <span className="bg-primary/10 text-primary text-xs px-3 py-1 rounded-full font-medium">
-                    LinkedIn Optimization
-                  </span>
-                  <span className="bg-primary/10 text-primary text-xs px-3 py-1 rounded-full font-medium">
-                    Personal Branding
-                  </span>
-                  <span className="bg-primary/10 text-primary text-xs px-3 py-1 rounded-full font-medium">
-                    Storytelling
-                  </span>
-                  <span className="bg-primary/10 text-primary text-xs px-3 py-1 rounded-full font-medium">
-                    Portfolio Building
-                  </span>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* PATH 2: VANGUARD */}
-            <Card className="border-border shadow-soft">
-              <CardContent className="p-8">
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="bg-accent/10 rounded-xl w-14 h-14 flex items-center justify-center shrink-0">
-                    <Shield size={28} className="text-accent" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-accent uppercase tracking-wider">
-                      PATH 2: VANGUARD
-                    </div>
-                    <h3 className="text-xl font-bold">Comunicación Global</h3>
-                  </div>
-                </div>
-                <p className="text-muted-foreground leading-relaxed mb-4">
-                  Domina la comunicación profesional en inglés. Desde emails
-                  hasta presentaciones, aprende a comunicarte con confianza en
-                  entornos multiculturales y equipos remotos globales.
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  <span className="bg-accent/10 text-accent text-xs px-3 py-1 rounded-full font-medium">
-                    Business English
-                  </span>
-                  <span className="bg-accent/10 text-accent text-xs px-3 py-1 rounded-full font-medium">
-                    Email Writing
-                  </span>
-                  <span className="bg-accent/10 text-accent text-xs px-3 py-1 rounded-full font-medium">
-                    Presentations
-                  </span>
-                  <span className="bg-accent/10 text-accent text-xs px-3 py-1 rounded-full font-medium">
-                    Meeting Facilitation
-                  </span>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* PATH 3: GHOST */}
-            <Card className="border-border shadow-soft">
-              <CardContent className="p-8">
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="bg-secondary/10 rounded-xl w-14 h-14 flex items-center justify-center shrink-0">
-                    <Compass size={28} className="text-secondary" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-secondary uppercase tracking-wider">
-                      PATH 3: GHOST
-                    </div>
-                    <h3 className="text-xl font-bold">Entrega y Ejecución</h3>
-                  </div>
-                </div>
-                <p className="text-muted-foreground leading-relaxed mb-4">
-                  Conviértete en un ejecutor impecable. Aprende metodologías
-                  ágiles, gestión de proyectos, herramientas de productividad y
-                  cómo entregar resultados consistentes de alta calidad.
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  <span className="bg-secondary/10 text-secondary text-xs px-3 py-1 rounded-full font-medium">
-                    Agile/Scrum
-                  </span>
-                  <span className="bg-secondary/10 text-secondary text-xs px-3 py-1 rounded-full font-medium">
-                    Project Management
-                  </span>
-                  <span className="bg-secondary/10 text-secondary text-xs px-3 py-1 rounded-full font-medium">
-                    No-Code Tools
-                  </span>
-                  <span className="bg-secondary/10 text-secondary text-xs px-3 py-1 rounded-full font-medium">
-                    Quality Assurance
-                  </span>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* PATH 4: ORACLE */}
-            <Card className="border-border shadow-soft">
-              <CardContent className="p-8">
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="bg-primary/10 rounded-xl w-14 h-14 flex items-center justify-center shrink-0">
-                    <Brain size={28} className="text-primary" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-primary uppercase tracking-wider">
-                      PATH 4: ORACLE
-                    </div>
-                    <h3 className="text-xl font-bold">Estrategia de Mercado</h3>
-                  </div>
-                </div>
-                <p className="text-muted-foreground leading-relaxed mb-4">
-                  Desarrolla visión estratégica. Comprende mercados, identifica
-                  oportunidades, analiza datos y toma decisiones informadas que
-                  generen impacto en organizaciones globales.
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  <span className="bg-primary/10 text-primary text-xs px-3 py-1 rounded-full font-medium">
-                    Market Research
-                  </span>
-                  <span className="bg-primary/10 text-primary text-xs px-3 py-1 rounded-full font-medium">
-                    Data Analysis
-                  </span>
-                  <span className="bg-primary/10 text-primary text-xs px-3 py-1 rounded-full font-medium">
-                    Strategic Thinking
-                  </span>
-                  <span className="bg-primary/10 text-primary text-xs px-3 py-1 rounded-full font-medium">
-                    Business Intelligence
-                  </span>
-                </div>
-              </CardContent>
-            </Card>
+          <div className="rounded-lg border border-border bg-background/60 px-4 py-3 text-sm text-muted-foreground mb-8">
+            <span className="font-medium text-foreground">Nota:</span> esta
+            sección documenta los paths actuales de Fase 1. El catálogo evoluciona
+            regularmente según demandas del mercado.
           </div>
+
+          <div className="grid sm:grid-cols-2 gap-4">
+            {[
+              {
+                icon: Eye,
+                color: "primary",
+                code: "IDENTITY",
+                title: "Marca Personal",
+                desc: "Construye tu identidad profesional digital y posicionamiento online.",
+                tags: ["LinkedIn", "Branding", "Storytelling", "Portfolio"],
+              },
+              {
+                icon: Shield,
+                color: "accent",
+                code: "VANGUARD",
+                title: "Comunicación Global",
+                desc: "Comunicación profesional en inglés para entornos multiculturales.",
+                tags: ["Business English", "Emails", "Presentations", "Meetings"],
+              },
+              {
+                icon: Compass,
+                color: "secondary",
+                code: "GHOST",
+                title: "Entrega y Ejecución",
+                desc: "Metodologías ágiles y entrega consistente de resultados.",
+                tags: ["Agile", "PM", "No-Code", "QA"],
+              },
+              {
+                icon: Brain,
+                color: "primary",
+                code: "ORACLE",
+                title: "Estrategia de Mercado",
+                desc: "Visión estratégica, análisis de datos y toma de decisiones.",
+                tags: ["Research", "Data", "Strategy", "BI"],
+              },
+            ].map(({ icon: Icon, color, code, title, desc, tags }) => (
+              <Card key={code} className="border-border shadow-soft">
+                <CardContent className="p-5">
+                  <div className="flex items-start gap-3 mb-3">
+                    <div
+                      className={`bg-${color}/10 rounded-lg w-10 h-10 flex items-center justify-center shrink-0`}
+                    >
+                      <Icon size={18} className={`text-${color}`} />
+                    </div>
+                    <div className="min-w-0">
+                      <div
+                        className={`text-[10px] font-semibold text-${color} uppercase tracking-wider`}
+                      >
+                        {code}
+                      </div>
+                      <h3 className="text-base font-bold leading-tight">
+                        {title}
+                      </h3>
+                    </div>
+                  </div>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                    {desc}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {tags.map((t) => (
+                      <span
+                        key={t}
+                        className="bg-muted text-muted-foreground text-[11px] px-2 py-0.5 rounded-full"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <p className="text-xs text-muted-foreground text-center mt-6 italic">
+            Esta es la estructura actual. Explora el mapa completo para ver
+            todos los módulos.
+          </p>
         </div>
       </section>
 
@@ -325,7 +261,7 @@ const SystemGuide = ({ onSwitchToIntro }: SystemGuideProps) => {
               Sistema de Progresión
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Cada acción te hace más fuerte
+              Mecánicas de gamificación que registran y recompensan tu avance
             </p>
           </div>
 
