@@ -13,10 +13,15 @@ import {
   TrendingUp,
   FileText,
   Network,
+  Sparkles,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const AcademiaIntro = () => {
+interface AcademiaIntroProps {
+  onSwitchToGuide?: () => void;
+}
+
+const AcademiaIntro = ({ onSwitchToGuide }: AcademiaIntroProps) => {
   return (
     <div className="space-y-0">
       {/* Hero Section */}
