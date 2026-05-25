@@ -355,6 +355,32 @@ const AcademiaIntro = ({ onSwitchToGuide }: AcademiaIntroProps) => {
               </Link>
             </Button>
           </div>
+
+          {/* Callout: Gamificación → Tab 2 */}
+          <div className="mt-12 max-w-3xl mx-auto">
+            <div className="rounded-2xl border border-primary/20 bg-primary/5 p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center gap-5">
+              <div className="bg-primary/10 rounded-xl w-12 h-12 flex items-center justify-center shrink-0">
+                <Sparkles className="w-6 h-6 text-primary" />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-lg font-bold mb-1">
+                  ¿Te gusta la gamificación?
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Skillea usa XP, niveles y logros para mantener tu motivación.
+                  Conoce las mecánicas detrás del sistema.
+                </p>
+              </div>
+              <Button
+                type="button"
+                onClick={onSwitchToGuide}
+                className="shrink-0"
+              >
+                Ver Mecánicas del Sistema
+                <ArrowRight size={16} className="ml-2" />
+              </Button>
+            </div>
+          </div>
         </div>
       </section>
 
