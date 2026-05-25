@@ -31,9 +31,6 @@ const Navbar = () => {
             <Link to="/coaching" className="text-gray-700 hover:text-primary font-medium">
               Coaching
             </Link>
-            <Link to="/training" className="text-gray-700 hover:text-primary font-medium">
-              Formación
-            </Link>
             <Link to="/academy" className="text-gray-700 hover:text-primary font-medium">
               Academia
             </Link>
@@ -96,13 +93,6 @@ const Navbar = () => {
                 onClick={() => setIsMenuOpen(false)}
               >
                 Coaching
-              </Link>
-              <Link 
-                to="/training" 
-                className="text-gray-700 hover:text-primary font-medium py-2"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Formación
               </Link>
               <Link 
                 to="/academy" 
