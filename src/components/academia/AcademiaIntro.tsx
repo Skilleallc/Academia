@@ -13,10 +13,15 @@ import {
   TrendingUp,
   FileText,
   Network,
+  Sparkles,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const AcademiaIntro = () => {
+interface AcademiaIntroProps {
+  onSwitchToGuide?: () => void;
+}
+
+const AcademiaIntro = ({ onSwitchToGuide }: AcademiaIntroProps) => {
   return (
     <div className="space-y-0">
       {/* Hero Section */}
@@ -244,6 +249,16 @@ const AcademiaIntro = () => {
               </CardContent>
             </Card>
           </div>
+
+          <div className="mt-10 text-center">
+            <button
+              type="button"
+              onClick={onSwitchToGuide}
+              className="text-sm text-muted-foreground hover:text-primary underline underline-offset-4 transition-colors"
+            >
+              ¿Quieres saber cómo funcionan las fases y niveles? Ver guía técnica →
+            </button>
+          </div>
         </div>
       </section>
 
@@ -339,6 +354,32 @@ const AcademiaIntro = () => {
                 Ver Contenido Completo
               </Link>
             </Button>
+          </div>
+
+          {/* Callout: Gamificación → Tab 2 */}
+          <div className="mt-12 max-w-3xl mx-auto">
+            <div className="rounded-2xl border border-primary/20 bg-primary/5 p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center gap-5">
+              <div className="bg-primary/10 rounded-xl w-12 h-12 flex items-center justify-center shrink-0">
+                <Sparkles className="w-6 h-6 text-primary" />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-lg font-bold mb-1">
+                  ¿Te gusta la gamificación?
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Skillea usa XP, niveles y logros para mantener tu motivación.
+                  Conoce las mecánicas detrás del sistema.
+                </p>
+              </div>
+              <Button
+                type="button"
+                onClick={onSwitchToGuide}
+                className="shrink-0"
+              >
+                Ver Mecánicas del Sistema
+                <ArrowRight size={16} className="ml-2" />
+              </Button>
+            </div>
           </div>
         </div>
       </section>
