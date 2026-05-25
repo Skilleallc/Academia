@@ -36,11 +36,11 @@ const Academy = () => {
               </TabsList>
 
               <TabsContent value="intro" className="mt-0 p-0">
-                <AcademiaIntro />
+                <AcademiaIntro onSwitchToGuide={() => setActiveTab("guide")} />
               </TabsContent>
 
               <TabsContent value="guide" className="mt-0 p-0">
-                <SystemGuide />
+                <SystemGuide onSwitchToIntro={() => setActiveTab("intro")} />
               </TabsContent>
             </Tabs>
           </div>
