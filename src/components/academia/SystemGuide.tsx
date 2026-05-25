@@ -213,13 +213,34 @@ const SystemGuide = ({ onSwitchToIntro }: SystemGuideProps) => {
                 <CardContent className="p-5">
                   <div className="flex items-start gap-3 mb-3">
                     <div
-                      className={`bg-${color}/10 rounded-lg w-10 h-10 flex items-center justify-center shrink-0`}
+                      className={
+                        color === "primary"
+                          ? "bg-primary/10 rounded-lg w-10 h-10 flex items-center justify-center shrink-0"
+                          : color === "accent"
+                          ? "bg-accent/10 rounded-lg w-10 h-10 flex items-center justify-center shrink-0"
+                          : "bg-secondary/10 rounded-lg w-10 h-10 flex items-center justify-center shrink-0"
+                      }
                     >
-                      <Icon size={18} className={`text-${color}`} />
+                      <Icon
+                        size={18}
+                        className={
+                          color === "primary"
+                            ? "text-primary"
+                            : color === "accent"
+                            ? "text-accent"
+                            : "text-secondary"
+                        }
+                      />
                     </div>
                     <div className="min-w-0">
                       <div
-                        className={`text-[10px] font-semibold text-${color} uppercase tracking-wider`}
+                        className={
+                          color === "primary"
+                            ? "text-[10px] font-semibold text-primary uppercase tracking-wider"
+                            : color === "accent"
+                            ? "text-[10px] font-semibold text-accent uppercase tracking-wider"
+                            : "text-[10px] font-semibold text-secondary uppercase tracking-wider"
+                        }
                       >
                         {code}
                       </div>
