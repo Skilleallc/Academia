@@ -249,6 +249,16 @@ const AcademiaIntro = ({ onSwitchToGuide }: AcademiaIntroProps) => {
               </CardContent>
             </Card>
           </div>
+
+          <div className="mt-10 text-center">
+            <button
+              type="button"
+              onClick={onSwitchToGuide}
+              className="text-sm text-muted-foreground hover:text-primary underline underline-offset-4 transition-colors"
+            >
+              ¿Quieres saber cómo funcionan las fases y niveles? Ver guía técnica →
+            </button>
+          </div>
         </div>
       </section>
 
