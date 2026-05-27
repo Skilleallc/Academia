@@ -1,221 +1,282 @@
+import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { Lock, ArrowRight, Target, Map, MessageSquare, Zap } from "lucide-react";
+import {
+  Lock,
+  Target,
+  Map,
+  MessageSquare,
+  Zap,
+  Users,
+  TrendingUp,
+  Globe,
+  CheckCircle2,
+} from "lucide-react";
 
-const CoachingPage = () => {
+type Audience = "individual" | "empresas";
+
+const AsesoriaPage = () => {
+  const [activeTab, setActiveTab] = useState<Audience>("individual");
+
   return (
     <div className="min-h-screen flex flex-col bg-slate-950">
       <SEO
-        title="Coaching 1:1 | Beneficio exclusivo Skillea"
-        description="El coaching profesional 1:1 es un reward exclusivo desbloqueado al completar paths en Skillea."
-        path="/coaching"
+        title="Asesoría Profesional | Skillea"
+        description="Acompañamiento estratégico para profesionales y empresas que desarrollan talento orientado al mercado global."
+        path="/asesoria"
       />
       <Navbar />
       <main className="flex-grow text-white">
         {/* Hero */}
-        <section className="relative overflow-hidden py-20">
+        <section className="relative overflow-hidden py-24">
           <div className="max-w-4xl mx-auto text-center px-6">
-            <div className="inline-block mb-6">
-              <div className="flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 rounded-full px-4 py-2">
-                <Lock className="w-4 h-4 text-amber-400" />
-                <span className="text-sm text-amber-300 font-semibold">Beneficio Exclusivo</span>
-              </div>
-            </div>
-
             <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">
-              Coaching Profesional{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-400">
-                1:1
-              </span>
+              Asesoría Profesional
             </h1>
-
             <p className="text-xl text-slate-300 mb-8 leading-relaxed max-w-2xl mx-auto">
-              Sesiones personalizadas de coaching profesional con expertos. Un reward exclusivo
-              para quienes demuestran compromiso completando paths completos.
+              Acompañamiento estratégico para profesionales y organizaciones que buscan
+              desarrollar talento orientado al mercado global.
             </p>
 
-            <div className="inline-flex items-center gap-3 bg-slate-800/50 border border-slate-700 rounded-lg px-6 py-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-slate-700 to-slate-800 rounded-full flex items-center justify-center">
-                <Lock className="w-5 h-5 text-slate-400" />
-              </div>
-              <div className="text-left">
-                <div className="text-sm font-semibold text-white">Actualmente Bloqueado</div>
-                <div className="text-xs text-slate-400">Completa tu primer path para desbloquear</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Cómo Desbloquear */}
-        <section className="py-20 bg-slate-900/50 border-y border-slate-800">
-          <div className="max-w-6xl mx-auto px-6">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl font-bold text-white mb-4">
-                Cómo Desbloquear tu Primera Sesión
-              </h2>
-              <p className="text-lg text-slate-400">
-                El coaching es un reward para quienes demuestran compromiso con su desarrollo
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-8">
-              <div className="relative">
-                <div className="bg-slate-800 border border-slate-700 rounded-xl p-8">
-                  <div className="w-12 h-12 bg-gradient-to-br from-emerald-500/20 to-teal-500/20 rounded-lg flex items-center justify-center mb-4">
-                    <span className="text-2xl font-bold text-emerald-400">1</span>
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-3">Completa un Path</h3>
-                  <p className="text-slate-300 mb-4">
-                    Termina todos los módulos de cualquier path de Fase 1 (IDENTITY, VANGUARD, GHOST u ORACLE).
-                  </p>
-                  <div className="text-sm text-slate-500">~20 horas de contenido aplicado</div>
-                </div>
-                <div className="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2">
-                  <ArrowRight className="w-8 h-8 text-slate-700" />
-                </div>
-              </div>
-
-              <div className="relative">
-                <div className="bg-slate-800 border border-slate-700 rounded-xl p-8">
-                  <div className="w-12 h-12 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-lg flex items-center justify-center mb-4">
-                    <span className="text-2xl font-bold text-blue-400">2</span>
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-3">Desbloquea el Reward</h3>
-                  <p className="text-slate-300 mb-4">
-                    Al completar el path, recibirás una notificación confirmando que desbloqueaste tu primera sesión de coaching.
-                  </p>
-                  <div className="text-sm text-slate-500">Validación automática</div>
-                </div>
-                <div className="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2">
-                  <ArrowRight className="w-8 h-8 text-slate-700" />
-                </div>
-              </div>
-
-              <div>
-                <div className="bg-slate-800 border border-amber-700 rounded-xl p-8">
-                  <div className="w-12 h-12 bg-gradient-to-br from-amber-500/20 to-orange-500/20 rounded-lg flex items-center justify-center mb-4">
-                    <span className="text-2xl font-bold text-amber-400">3</span>
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-3">Agenda tu Sesión</h3>
-                  <p className="text-slate-300 mb-4">
-                    Accede al calendario y elige el horario que mejor te funcione para tu sesión 1:1 de 60 minutos.
-                  </p>
-                  <div className="text-sm text-slate-500">Sesión de 60 min</div>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-12 text-center">
-              <Button
-                size="lg"
-                asChild
-                className="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white"
+            <div className="inline-flex bg-slate-800 border border-slate-700 rounded-xl p-1 gap-1">
+              <button
+                onClick={() => setActiveTab("individual")}
+                className={`px-6 py-3 rounded-lg text-sm font-semibold transition-all ${
+                  activeTab === "individual"
+                    ? "bg-white text-slate-900 shadow"
+                    : "text-slate-400 hover:text-white"
+                }`}
               >
-                <Link to="/study-catalog">Ver mi Progreso en Paths</Link>
-              </Button>
-              <p className="text-sm text-slate-500 mt-4">
-                Revisa qué tan cerca estás de desbloquear tu primera sesión
-              </p>
+                Para Profesionales
+              </button>
+              <button
+                onClick={() => setActiveTab("empresas")}
+                className={`px-6 py-3 rounded-lg text-sm font-semibold transition-all ${
+                  activeTab === "empresas"
+                    ? "bg-white text-slate-900 shadow"
+                    : "text-slate-400 hover:text-white"
+                }`}
+              >
+                Para Empresas
+              </button>
             </div>
           </div>
         </section>
 
-        {/* Qué incluye */}
-        <section className="py-20">
-          <div className="max-w-4xl mx-auto px-6">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl font-bold text-white mb-4">
-                Qué Incluye una Sesión de Coaching
-              </h2>
-              <p className="text-lg text-slate-400">
-                Sesiones diseñadas para maximizar tu crecimiento profesional
-              </p>
-            </div>
+        {activeTab === "individual" && (
+          <section className="py-20 border-t border-slate-800">
+            <div className="max-w-4xl mx-auto px-6">
+              <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-8 text-center mb-16">
+                <div className="inline-flex items-center gap-2 bg-amber-500/20 rounded-full px-3 py-1 mb-4">
+                  <Lock className="w-4 h-4 text-amber-400" />
+                  <span className="text-xs text-amber-300 font-semibold uppercase tracking-wide">
+                    Beneficio por Progreso
+                  </span>
+                </div>
+                <h2 className="text-3xl font-bold text-white mb-4">Asesoría Individual</h2>
+                <p className="text-slate-300 leading-relaxed max-w-2xl mx-auto">
+                  A medida que avanzas en Skillea, se abre la posibilidad de sesiones de
+                  asesoría personalizadas con expertos. No es un servicio abierto — es algo
+                  que se gana con compromiso y progreso real.
+                </p>
+              </div>
 
-            <div className="space-y-6">
-              {[
-                {
-                  icon: Target,
-                  color: "from-rose-500/20 to-pink-500/20",
-                  iconColor: "text-rose-400",
-                  title: "Diagnóstico Personalizado",
-                  desc: "Revisamos tu situación actual, objetivos y desafíos específicos en tu carrera profesional.",
-                },
-                {
-                  icon: Map,
-                  color: "from-blue-500/20 to-cyan-500/20",
-                  iconColor: "text-blue-400",
-                  title: "Plan de Acción Estratégico",
-                  desc: "Construimos una hoja de ruta clara con pasos concretos para los próximos 3-6 meses.",
-                },
-                {
-                  icon: MessageSquare,
-                  color: "from-violet-500/20 to-purple-500/20",
-                  iconColor: "text-violet-400",
-                  title: "Feedback Directo y Honesto",
-                  desc: "Identificamos fortalezas, áreas de mejora y oportunidades que quizás no habías considerado.",
-                },
-                {
-                  icon: Zap,
-                  color: "from-emerald-500/20 to-teal-500/20",
-                  iconColor: "text-emerald-400",
-                  title: "Recursos Accionables",
-                  desc: "Recibes templates, frameworks y recursos específicos para implementar cambios inmediatamente.",
-                },
-              ].map((item) => (
-                <div
-                  key={item.title}
-                  className="bg-slate-800/50 border border-slate-700 rounded-xl p-6 flex gap-4"
-                >
-                  <div className="flex-shrink-0">
-                    <div
-                      className={`w-12 h-12 bg-gradient-to-br ${item.color} rounded-lg flex items-center justify-center`}
-                    >
-                      <item.icon className={`w-6 h-6 ${item.iconColor}`} />
-                    </div>
-                  </div>
-                  <div>
+              <div className="grid md:grid-cols-2 gap-6 mb-16">
+                {[
+                  {
+                    icon: Target,
+                    color: "text-emerald-400",
+                    title: "Dirección Profesional",
+                    desc: "Claridad sobre hacia dónde ir, qué skills priorizar y cómo posicionarte en el mercado internacional.",
+                  },
+                  {
+                    icon: Map,
+                    color: "text-blue-400",
+                    title: "Plan de Carrera",
+                    desc: "Hoja de ruta concreta con pasos accionables según tu perfil, experiencia y objetivos.",
+                  },
+                  {
+                    icon: MessageSquare,
+                    color: "text-violet-400",
+                    title: "Feedback Real",
+                    desc: "Revisión honesta de tu perfil, CV, LinkedIn y propuesta de valor con recomendaciones directas.",
+                  },
+                  {
+                    icon: Zap,
+                    color: "text-orange-400",
+                    title: "Preparación Específica",
+                    desc: "Apoyo puntual para procesos de selección, cambios de industria o transiciones a roles internacionales.",
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.title}
+                    className="bg-slate-800/50 border border-slate-700 rounded-xl p-6"
+                  >
+                    <item.icon className={`w-8 h-8 ${item.color} mb-3`} />
                     <h3 className="text-lg font-bold text-white mb-2">{item.title}</h3>
-                    <p className="text-slate-300">{item.desc}</p>
+                    <p className="text-sm text-slate-400">{item.desc}</p>
                   </div>
+                ))}
+              </div>
+
+              <div className="bg-slate-800/30 border border-slate-700 rounded-xl p-8">
+                <h3 className="text-xl font-bold text-white mb-6">¿Cómo se Accede?</h3>
+                <div className="space-y-4">
+                  {[
+                    {
+                      n: "1",
+                      color: "bg-emerald-500/20 text-emerald-400",
+                      title: "Avanza en tu path",
+                      desc: "Completa módulos y demuestra progreso consistente en la plataforma",
+                    },
+                    {
+                      n: "2",
+                      color: "bg-blue-500/20 text-blue-400",
+                      title: "Se abre la opción",
+                      desc: "Al alcanzar ciertos hitos, recibirás acceso para coordinar una sesión",
+                    },
+                    {
+                      n: "3",
+                      color: "bg-amber-500/20 text-amber-400",
+                      title: "Conversamos",
+                      desc: "Una sesión enfocada en tu situación específica y próximos pasos",
+                    },
+                  ].map((s) => (
+                    <div key={s.n} className="flex items-start gap-4">
+                      <div
+                        className={`w-8 h-8 ${s.color} rounded-lg flex items-center justify-center flex-shrink-0`}
+                      >
+                        <span className="text-sm font-bold">{s.n}</span>
+                      </div>
+                      <div>
+                        <div className="font-semibold text-white mb-1">{s.title}</div>
+                        <div className="text-sm text-slate-400">{s.desc}</div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
-        {/* CTA final */}
-        <section className="py-20 bg-slate-900/50 border-t border-slate-800">
-          <div className="max-w-4xl mx-auto text-center px-6">
-            <h2 className="text-4xl font-bold text-white mb-6">
-              ¿Listo para Desbloquear Coaching?
-            </h2>
-            <p className="text-xl text-slate-300 mb-8">
-              Empieza completando tu primer path. El coaching te está esperando al final.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                size="lg"
-                asChild
-                className="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white"
-              >
-                <Link to="/study-catalog">Ver Paths Disponibles</Link>
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                asChild
-                className="bg-transparent text-white border-slate-600 hover:bg-slate-800"
-              >
-                <Link to="/academy">Conocer Skillea</Link>
-              </Button>
+                <div className="mt-8">
+                  <Button
+                    asChild
+                    size="lg"
+                    className="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white"
+                  >
+                    <Link to="/study-catalog">Ver mi Progreso</Link>
+                  </Button>
+                </div>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
+
+        {activeTab === "empresas" && (
+          <section className="py-20 border-t border-slate-800">
+            <div className="max-w-6xl mx-auto px-6">
+              <div className="text-center mb-16">
+                <h2 className="text-4xl font-bold text-white mb-4">
+                  Desarrollo de Talento para Equipos Globales
+                </h2>
+                <p className="text-lg text-slate-400 max-w-2xl mx-auto">
+                  Ayudamos a empresas a identificar, evaluar y desarrollar talento
+                  latinoamericano con las competencias necesarias para operar en contextos
+                  internacionales.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-3 gap-8 mb-20">
+                {[
+                  {
+                    icon: Users,
+                    gradient: "from-blue-500/20 to-cyan-500/20",
+                    iconColor: "text-blue-400",
+                    title: "Evaluación de Equipos",
+                    desc: "Diagnóstico de competencias actuales de tu equipo con foco en habilidades para mercados globales.",
+                  },
+                  {
+                    icon: TrendingUp,
+                    gradient: "from-emerald-500/20 to-teal-500/20",
+                    iconColor: "text-emerald-400",
+                    title: "Planes de Desarrollo",
+                    desc: "Rutas de aprendizaje personalizadas para cada rol o área dentro de tu organización.",
+                  },
+                  {
+                    icon: Globe,
+                    gradient: "from-violet-500/20 to-purple-500/20",
+                    iconColor: "text-violet-400",
+                    title: "Talento Global-Ready",
+                    desc: "Preparamos a tu equipo para comunicarse, ejecutar y posicionarse efectivamente en entornos internacionales.",
+                  },
+                ].map((item) => (
+                  <div key={item.title} className="text-center">
+                    <div
+                      className={`w-16 h-16 bg-gradient-to-br ${item.gradient} rounded-2xl flex items-center justify-center mx-auto mb-4`}
+                    >
+                      <item.icon className={`w-8 h-8 ${item.iconColor}`} />
+                    </div>
+                    <h3 className="text-xl font-bold text-white mb-3">{item.title}</h3>
+                    <p className="text-slate-400">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="bg-slate-800/30 border border-slate-700 rounded-2xl p-8 mb-12">
+                <h3 className="text-2xl font-bold text-white mb-8">Áreas de Trabajo</h3>
+                <div className="grid md:grid-cols-2 gap-6">
+                  {[
+                    {
+                      title: "Comunicación Profesional en Inglés",
+                      desc: "Desarrollo de habilidades de comunicación escrita y oral para equipos que interactúan con clientes o socios internacionales",
+                    },
+                    {
+                      title: "Marca Profesional del Equipo",
+                      desc: "Fortalecimiento del perfil profesional colectivo e individual para atraer oportunidades globales",
+                    },
+                    {
+                      title: "Metodologías de Ejecución",
+                      desc: "Implantación de frameworks ágiles y mejores prácticas de gestión de proyectos",
+                    },
+                    {
+                      title: "Pensamiento Estratégico",
+                      desc: "Capacitación en análisis de mercado y toma de decisiones basada en datos",
+                    },
+                  ].map((a) => (
+                    <div key={a.title} className="flex gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-white mb-1">{a.title}</div>
+                        <div className="text-sm text-slate-400">{a.desc}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 rounded-2xl p-10 text-center">
+                <h3 className="text-2xl font-bold text-white mb-4">
+                  ¿Tu empresa necesita desarrollar talento?
+                </h3>
+                <p className="text-slate-400 mb-8 max-w-xl mx-auto">
+                  Cada organización tiene necesidades distintas. Conversemos sobre tu equipo,
+                  tus objetivos y cómo podemos ayudar.
+                </p>
+                <Button
+                  size="lg"
+                  asChild
+                  className="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white"
+                >
+                  <Link to="/contact">Explorar opciones juntos</Link>
+                </Button>
+                <p className="text-xs text-slate-500 mt-4">
+                  Sin compromiso. Primera conversación es exploratoria.
+                </p>
+              </div>
+            </div>
+          </section>
+        )}
       </main>
 
       <Footer />
@@ -223,4 +284,4 @@ const CoachingPage = () => {
   );
 };
 
-export default CoachingPage;
+export default AsesoriaPage;
