@@ -241,11 +241,12 @@ const AcademiaIntro = ({ onSwitchToGuide }: AcademiaIntroProps) => {
             <Card className="border-border shadow-soft hover:shadow-medium transition-all duration-300">
               <CardContent className="p-6">
                 <div className="bg-accent/10 rounded-lg w-12 h-12 flex items-center justify-center mb-4">
-                  <Globe className="w-6 h-6 text-accent" />
+                  <Network className="w-6 h-6 text-accent" />
                 </div>
-                <h3 className="text-lg font-bold mb-2">Comunicación en Inglés</h3>
+                <h3 className="text-lg font-bold mb-2">Networking Estratégico</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Fluidez profesional para emails, presentaciones y reuniones internacionales.
+                  Construye relaciones profesionales de alto valor que abran puertas
+                  a oportunidades en el mercado global.
                 </p>
               </CardContent>
             </Card>
