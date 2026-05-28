@@ -14,6 +14,8 @@ import {
   FileText,
   Network,
   Sparkles,
+  Map,
+  Layers,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -71,108 +73,57 @@ const AcademiaIntro = ({ onSwitchToGuide }: AcademiaIntroProps) => {
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-16 bg-background border-y border-border">
+      {/* Cómo Está Organizado el Contenido */}
+      <section className="py-16 bg-background border-t border-border">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div className="text-center">
-              <div className="text-4xl lg:text-5xl font-bold text-primary mb-2">
-                50+
-              </div>
-              <div className="text-sm text-muted-foreground font-medium">
-                Habilidades Prácticas
-              </div>
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold mb-4">
+                Cómo Está Organizado el Contenido
+              </h2>
+              <p className="text-muted-foreground">
+                La Academia usa un sistema de rutas y módulos progresivos
+              </p>
             </div>
-            <div className="text-center">
-              <div className="text-4xl lg:text-5xl font-bold text-primary mb-2">
-                100+
+
+            <div className="grid md:grid-cols-3 gap-8">
+              <div className="text-center p-6">
+                <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                  <Map className="w-7 h-7 text-primary" />
+                </div>
+                <h3 className="text-lg font-bold mb-2">Rutas (Paths)</h3>
+                <p className="text-sm text-muted-foreground">
+                  Secuencias de módulos agrupados por área temática.
+                  Cada ruta desarrolla una competencia de principio a fin.
+                </p>
               </div>
-              <div className="text-sm text-muted-foreground font-medium">
-                Ejercicios Aplicados
+
+              <div className="text-center p-6">
+                <div className="w-14 h-14 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                  <Layers className="w-7 h-7 text-accent" />
+                </div>
+                <h3 className="text-lg font-bold mb-2">Módulos</h3>
+                <p className="text-sm text-muted-foreground">
+                  Cada módulo es un ejercicio aplicado con objetivos claros
+                  y un entregable concreto que va a tu portfolio.
+                </p>
               </div>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl lg:text-5xl font-bold text-primary mb-2">
-                15+
-              </div>
-              <div className="text-sm text-muted-foreground font-medium">
-                Proyectos de Portfolio
-              </div>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl lg:text-5xl font-bold text-primary mb-2">
-                100%
-              </div>
-              <div className="text-sm text-muted-foreground font-medium">
-                Orientado a Resultados
+
+              <div className="text-center p-6">
+                <div className="w-14 h-14 bg-secondary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                  <Trophy className="w-7 h-7 text-secondary" />
+                </div>
+                <h3 className="text-lg font-bold mb-2">Hitos</h3>
+                <p className="text-sm text-muted-foreground">
+                  Al completar una ruta desbloqueas contenido avanzado
+                  y accedes a beneficios exclusivos de la plataforma.
+                </p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Why Skillea is Different */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              ¿Por qué Skillea es Diferente?
-            </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Aprendizaje estructurado con seguimiento de progreso integrado.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            <Card className="border-border shadow-soft hover:shadow-medium transition-shadow duration-300">
-              <CardContent className="p-8">
-                <div className="bg-primary/10 rounded-xl w-14 h-14 flex items-center justify-center mb-6">
-                  <Trophy size={28} className="text-primary" />
-                </div>
-                <h3 className="text-xl font-bold mb-3">
-                  Sistema de Seguimiento
-                </h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  Cada habilidad completada se registra en tu perfil. Avanza
-                  paso a paso, desbloquea contenido nuevo y construye tu
-                  portafolio mientras aprendes.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-border shadow-soft hover:shadow-medium transition-shadow duration-300">
-              <CardContent className="p-8">
-                <div className="bg-accent/10 rounded-xl w-14 h-14 flex items-center justify-center mb-6">
-                  <Target size={28} className="text-accent" />
-                </div>
-                <h3 className="text-xl font-bold mb-3">
-                  Personalizado a tu Perfil
-                </h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  Comienza con una evaluación de perfil. El contenido se adapta
-                  a tus objetivos, experiencia previa y áreas de interés
-                  profesional.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-border shadow-soft hover:shadow-medium transition-shadow duration-300">
-              <CardContent className="p-8">
-                <div className="bg-secondary/10 rounded-xl w-14 h-14 flex items-center justify-center mb-6">
-                  <Zap size={28} className="text-secondary" />
-                </div>
-                <h3 className="text-xl font-bold mb-3">
-                  Aprendizaje Práctico
-                </h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  Proyectos prácticos que replican desafíos reales. Construye
-                  entregables concretos que puedes mostrar a empleadores.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
 
       {/* Nuestro Enfoque de Aprendizaje */}
       <section className="py-20 bg-muted/50">
@@ -290,11 +241,12 @@ const AcademiaIntro = ({ onSwitchToGuide }: AcademiaIntroProps) => {
             <Card className="border-border shadow-soft hover:shadow-medium transition-all duration-300">
               <CardContent className="p-6">
                 <div className="bg-accent/10 rounded-lg w-12 h-12 flex items-center justify-center mb-4">
-                  <Globe className="w-6 h-6 text-accent" />
+                  <Network className="w-6 h-6 text-accent" />
                 </div>
-                <h3 className="text-lg font-bold mb-2">Comunicación en Inglés</h3>
+                <h3 className="text-lg font-bold mb-2">Networking Estratégico</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Fluidez profesional para emails, presentaciones y reuniones internacionales.
+                  Construye relaciones profesionales de alto valor que abran puertas
+                  a oportunidades en el mercado global.
                 </p>
               </CardContent>
             </Card>
@@ -331,18 +283,6 @@ const AcademiaIntro = ({ onSwitchToGuide }: AcademiaIntroProps) => {
                 <h3 className="text-lg font-bold mb-2">Portfolio Profesional</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   Proyectos documentados que demuestran tu expertise a empleadores.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-border shadow-soft hover:shadow-medium transition-all duration-300">
-              <CardContent className="p-6">
-                <div className="bg-secondary/10 rounded-lg w-12 h-12 flex items-center justify-center mb-4">
-                  <Network className="w-6 h-6 text-secondary" />
-                </div>
-                <h3 className="text-lg font-bold mb-2">Networking Estratégico</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Construye y mantén relaciones profesionales que impulsen tu carrera.
                 </p>
               </CardContent>
             </Card>

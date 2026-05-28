@@ -11,26 +11,21 @@ const Footer = () => {
           <div>
             <h3 className="text-xl font-bold mb-4">Skillea</h3>
             <p className="text-gray-400 mb-4">
-              Ayudando a profesionales a alcanzar su máximo potencial a través del coaching, formación y desarrollo de habilidades.
+              Plataforma de desarrollo profesional para latinoamericanos que buscan competir en el mercado global.
             </p>
           </div>
           
           <div>
-            <h4 className="text-lg font-semibold mb-4">Servicios</h4>
+            <h4 className="text-lg font-semibold mb-4">Productos</h4>
             <ul className="space-y-2">
               <li>
-                <Link to="/coaching" className="text-gray-400 hover:text-white transition-colors">
-                  Coaching
-                </Link>
-              </li>
-              <li>
-                <Link to="/training" className="text-gray-400 hover:text-white transition-colors">
-                  Formación para Entrevistas
-                </Link>
-              </li>
-              <li>
                 <Link to="/academy" className="text-gray-400 hover:text-white transition-colors">
-                  Academia Profesional
+                  Academia
+                </Link>
+              </li>
+              <li>
+                <Link to="/asesoria" className="text-gray-400 hover:text-white transition-colors">
+                  Asesoría
                 </Link>
               </li>
             </ul>
