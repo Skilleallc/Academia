@@ -286,18 +286,6 @@ const AcademiaIntro = ({ onSwitchToGuide }: AcademiaIntroProps) => {
                 </p>
               </CardContent>
             </Card>
-
-            <Card className="border-border shadow-soft hover:shadow-medium transition-all duration-300">
-              <CardContent className="p-6">
-                <div className="bg-secondary/10 rounded-lg w-12 h-12 flex items-center justify-center mb-4">
-                  <Network className="w-6 h-6 text-secondary" />
-                </div>
-                <h3 className="text-lg font-bold mb-2">Networking Estratégico</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Construye y mantén relaciones profesionales que impulsen tu carrera.
-                </p>
-              </CardContent>
-            </Card>
           </div>
 
           <div className="mt-12 text-center">
