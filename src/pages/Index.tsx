@@ -157,7 +157,7 @@ const Index = () => {
                   <div className="space-y-4">
                     <div>
                       <div className="flex justify-between text-sm mb-2">
-                        <span className="text-slate-300">Presencia Profesional</span>
+                        <span className="text-slate-300">Identidad Profesional</span>
                         <span className="text-emerald-400">4/5</span>
                       </div>
                       <div className="h-2 bg-slate-700 rounded-full">
@@ -166,7 +166,7 @@ const Index = () => {
                     </div>
                     <div>
                       <div className="flex justify-between text-sm mb-2">
-                        <span className="text-slate-300">Comunicación Global</span>
+                        <span className="text-slate-300">Comunicación</span>
                         <span className="text-blue-400">3/5</span>
                       </div>
                       <div className="h-2 bg-slate-700 rounded-full">
@@ -175,7 +175,7 @@ const Index = () => {
                     </div>
                     <div>
                       <div className="flex justify-between text-sm mb-2">
-                        <span className="text-slate-300">Gestión y Entrega</span>
+                        <span className="text-slate-300">Ejecución</span>
                         <span className="text-violet-400">1/5</span>
                       </div>
                       <div className="h-2 bg-slate-700 rounded-full">
@@ -184,7 +184,7 @@ const Index = () => {
                     </div>
                     <div>
                       <div className="flex justify-between text-sm mb-2">
-                        <span className="text-slate-300">Pensamiento Estratégico</span>
+                        <span className="text-slate-300">Estrategia</span>
                         <span className="text-slate-500">0/5</span>
                       </div>
                       <div className="h-2 bg-slate-700 rounded-full"></div>
