@@ -21,6 +21,8 @@ import Contact from "./pages/Contact";
 import Profile from "./pages/Profile";
 import Diagnostic from "./pages/Diagnostic";
 import NotFound from "./pages/NotFound";
+import Staffing from "./pages/Staffing";
+import Nosotros from "./pages/Nosotros";
 
 const queryClient = new QueryClient();
 
@@ -48,6 +50,8 @@ const App = () => (
             <Route path="/contact" element={<Contact />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/diagnostic" element={<Diagnostic />} />
+            <Route path="/staffing" element={<Staffing />} />
+            <Route path="/nosotros" element={<Nosotros />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
