@@ -46,6 +46,7 @@ const Nosotros = () => {
       <SEO
         title="Nosotros | Skillea"
         description="Colectivo de coaches, consultores y especialistas en talento. Conoce nuestra misión, visión y al equipo Skillea."
+        path="/nosotros"
       />
       <Navbar />
 

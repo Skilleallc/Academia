@@ -14,6 +14,7 @@ const Staffing = () => {
       <SEO
         title="Staffing & Recruitment | Skillea"
         description="Conectamos empresas con talento LATAM validado. Proceso curado de evaluación técnica, humana y cultural."
+        path="/staffing"
       />
       <Navbar />
 
