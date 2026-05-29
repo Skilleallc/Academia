@@ -167,3 +167,18 @@
   animation: float 12s ease-in-out infinite;
   will-change: transform, opacity;
 }
+
+/* Navbar link hover */
+nav a.nav-link:hover {
+  color: #ffffff !important;
+}
+nav a.nav-link:hover span.nav-underline {
+  width: 100% !important;
+}
+
+/* Glow sutil en botón naranja dorado */
+.btn-golden:hover {
+  box-shadow: 0 4px 20px rgba(245, 166, 35, 0.45);
+  transform: translateY(-1px);
+}
+
