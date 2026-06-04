@@ -117,14 +117,10 @@ export class ExperienceService {
     return out;
   }
 
-  static async initializeUserExperience(userId: string): Promise<boolean> {
-    const { error } = await supabase
-      .from("user_experience")
-      .insert({ user_id: userId });
-    if (error && !error.message?.includes("duplicate")) {
-      console.error("initializeUserExperience error", error);
-      return false;
-    }
+  static async initializeUserExperience(_userId: string): Promise<boolean> {
+    // user_experience row is created automatically by the handle_new_user trigger.
+    // Direct client inserts are no longer permitted; this is a no-op for backward compatibility.
     return true;
   }
+
 }
