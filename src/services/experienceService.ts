@@ -19,76 +19,47 @@ export class ExperienceService {
     isFirstCompletion: boolean,
     isPerfectScore: boolean,
     hasSpeedBonus: boolean,
-    multipliers: XPMultipliers,
+    _multipliers: XPMultipliers,
   ): Promise<AwardXPResult> {
-    const calc = XPCalculator.calculateXP(
-      nodeType, isFirstCompletion, isPerfectScore, hasSpeedBonus, multipliers,
-    );
-
-    // Ensure user_experience row exists (idempotent)
-    const { data: current } = await supabase
+    // Snapshot previous total to detect level-up after the server-side award.
+    const { data: before } = await supabase
       .from("user_experience")
-      .select("*")
+      .select("total_xp_earned")
       .eq("user_id", userId)
       .maybeSingle();
+    const previousTotal = before?.total_xp_earned ?? 0;
+    const oldLvl = LevelSystem.calculateLevelFromTotalXP(previousTotal);
 
-    let baseRow = current;
-    if (!baseRow) {
-      const { data: inserted } = await supabase
-        .from("user_experience")
-        .insert({ user_id: userId })
-        .select()
-        .single();
-      baseRow = inserted;
-    }
-    if (!baseRow) {
-      return { success: false, xpGained: 0, oldLevel: 0, newLevel: 0, leveledUp: false, breakdown: [] };
-    }
+    // XP calculation runs server-side via SECURITY DEFINER RPC. Streak, trait
+    // and prestige multipliers are derived on the server and cannot be tampered
+    // with by the client.
+    const { data, error } = await supabase.rpc("award_xp", {
+      _node_id: nodeId,
+      _node_type: nodeType,
+      _is_first_completion: isFirstCompletion,
+      _is_perfect_score: isPerfectScore,
+      _has_speed_bonus: hasSpeedBonus,
+    });
 
-    const oldTotal = baseRow.total_xp_earned ?? 0;
-    const newTotal = oldTotal + calc.finalXP;
-    const oldLvl = LevelSystem.calculateLevelFromTotalXP(oldTotal);
-    const newLvl = LevelSystem.calculateLevelFromTotalXP(newTotal);
-
-    const { error: updErr } = await supabase
-      .from("user_experience")
-      .update({
-        current_level: newLvl.level,
-        current_xp: newLvl.currentXP,
-        total_xp_earned: newTotal,
-      })
-      .eq("user_id", userId);
-
-    if (updErr) {
-      console.error("awardXP update error", updErr);
+    if (error || !data) {
+      console.error("awardXP rpc error", error);
       return { success: false, xpGained: 0, oldLevel: oldLvl.level, newLevel: oldLvl.level, leveledUp: false, breakdown: [] };
     }
 
-    const bonusSum = Object.values(calc.bonuses).reduce<number>((s, v) => s + (v ?? 0), 0);
-    const multProduct = Object.values(calc.multipliers).reduce<number>((p, v) => p * (v ?? 1), 1);
-
-    await supabase.from("xp_transactions").insert({
-      user_id: userId,
-      node_id: nodeId,
-      base_xp: calc.baseXP,
-      bonus_xp: bonusSum,
-      multiplier: Number(multProduct.toFixed(2)),
-      final_xp: calc.finalXP,
-      source: nodeType === "boss" ? "boss_victory" : "node_completion",
-      metadata: {
-        breakdown: calc.breakdown,
-        bonuses: calc.bonuses,
-        multipliers: calc.multipliers,
-      },
-    });
+    const result = data as {
+      success: boolean;
+      xp_gained: number;
+      new_level: number;
+      breakdown: string[];
+    };
 
     return {
-      success: true,
-      xpGained: calc.finalXP,
+      success: result.success,
+      xpGained: result.xp_gained,
       oldLevel: oldLvl.level,
-      newLevel: newLvl.level,
-      leveledUp: newLvl.level > oldLvl.level,
-      breakdown: calc.breakdown,
+      newLevel: result.new_level,
+      leveledUp: result.new_level > oldLvl.level,
+      breakdown: result.breakdown ?? [],
     };
   }
 
