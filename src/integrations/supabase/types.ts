@@ -771,6 +771,16 @@ export type Database = {
       }
     }
     Functions: {
+      award_xp: {
+        Args: {
+          _has_speed_bonus: boolean
+          _is_first_completion: boolean
+          _is_perfect_score: boolean
+          _node_id: string
+          _node_type: string
+        }
+        Returns: Json
+      }
       check_assessment_answer: {
         Args: { _answer: string; _question_id: string }
         Returns: boolean
