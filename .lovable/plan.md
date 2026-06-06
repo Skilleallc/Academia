@@ -1,115 +1,43 @@
-# Mapa más legible + Vista Clásica (toggle)
+## Diagnóstico
 
-## Objetivo 1 — Mejorar legibilidad del canvas central
+El logo actual (`public/logo.png`) es un pixel-art de la palabra **SKILLEA** + un personaje alcanzando una estrella, **sobre una tarjeta blanca con padding**. Al ponerlo sobre el header oscuro:
 
-El centro hoy se ve "apagado" por una combinación de capas que reducen contraste y borran detalle.
+1. La tarjeta blanca se ve como un "sticker" pegado, rompe el dark theme.
+2. El logo **ya dice "SKILLEA"**, pero al lado hay un `<span>Skillea</span>` → la marca aparece duplicada.
+3. El header usa un gradiente azul→navy (`#0d1117` → `#1b2a6b`) que pelea con el fondo `#070b14` del resto del sitio.
 
-### Causas detectadas en `src/pages/StudyCatalog.tsx`
+## Cambios
 
-1. **Viñeta agresiva**: `radial-gradient(... transparent 30%, rgba(0,0,0,0.85) 100%)` oscurece más del 50% del área visible.
-2. **Fondo casi negro** (`#050508`) + grid pattern a `rgba(148,163,184,0.05)` → invisible.
-3. **Conexiones**: color base `#1A1A2E` con opacidad 0.3 — los caminos no se distinguen entre nodos no completados.
-4. **Nodos locked**: fill `#0A0A14` sobre fondo `#050508`, sin halo → desaparecen.
-5. **Labels pequeños** (fontSize 12) y color tenue (`rgba(232,232,240,0.8)`).
-6. **Partículas flotantes 15** + glows ambientes 400px por fase + viñeta + grid → ruido visual encima del contenido.
+### 1. Logo limpio (PNG transparente, sin tarjeta)
+- Procesar `public/logo.png` con ImageMagick para:
+  - Quitar el fondo blanco → PNG transparente.
+  - Recortar el padding sobrante (trim).
+- Subir el resultado como Lovable Asset (`src/assets/logo-skillea.png.asset.json`) para que viva en CDN.
+- Borrar `public/logo.png` viejo.
 
-### Cambios
+### 2. Navbar: usar logo como wordmark
+- En `src/components/Navbar.tsx`:
+  - Importar el nuevo asset y usar su `url`.
+  - **Eliminar** el `<span>Skillea</span>` (queda duplicado con el wordmark del logo).
+  - Subir altura del logo de `h-9` → `h-8` (más fino y proporcional sin la tarjeta).
+  - Añadir un `drop-shadow` sutil (`drop-shadow(0 0 12px rgba(126,200,227,0.25))`) para integrarlo con el dark.
+  - `alt="Skillea"` se mantiene (SEO).
 
-**Canvas (`StudyCatalog.tsx`)**
-- Cambiar fondo de pantalla a un slate oscuro con más contraste: `#0B1220` (en vez de `#050508`), gradiente sutil radial al centro `from #142036 → #0B1220`.
-- Subir grid pattern de `0.05` → `0.09` opacity y bajar tamaño a `40px`.
-- Suavizar viñeta: `transparent 55%` y borde `rgba(0,0,0,0.55)` (en vez de 30% / 0.85).
-- Reducir partículas flotantes de 15 → 6 y bajar opacity 0.18 → 0.12.
-- Reducir blur de glows ambientes de `60px` → `40px` y opacity `0.06` → `0.08` para que aporten color sin "lavar".
-
-**Nodos (`renderNode`)**
-- Locked: fill `#141B2E`, stroke `rgba(148,163,184,0.35)` (slate-400/35) — visible contra fondo.
-- Available: subir alpha del fill `0.15` → `0.22` y stroke `0.7` → `0.95`. Glow base `8px` → `12px`.
-- Completed: subir alpha fill `0.30` → `0.40`; mantener glow.
-- Aumentar radio de standard `16` → `18`, keystone `22` → `24`.
-- Iconos: subir fontSize y usar `#E2E8F0` (en vez de `#666`) para locked/available.
-- Labels (keystone/phase_hub): fontSize +2 y agregar `paint-order: stroke` con stroke `rgba(0,0,0,0.6)` 3px para halo legible.
-
-**Conexiones (`renderConnections`)**
-- Base locked→locked: `rgba(148,163,184,0.25)` con dashArray `5 6` (en vez de `#1A1A2E`/0.3).
-- completed→available: subir alpha `0.6` → `0.85` y strokeWidth `1.5` → `2`.
-- completed→completed: strokeWidth `2` → `2.5`.
-
-**Zoom**
-- Subir `INITIAL_ZOOM` desktop de `0.85` → `1.0` y `MIN_ZOOM` desktop `0.85` → `0.7` para encuadre inicial más cercano y útil.
-
----
-
-## Objetivo 2 — Vista Clásica (toggle)
-
-Agregar un switch que alterna entre **Vista Mapa** (actual RPG) y **Vista Clásica** (estilo Coursera/lista por path). **Solo visual** — toda la lógica (Supabase, XP, traits, BOSS, niveles) queda intacta.
-
-### Contrato
-
-Ambas vistas comparten exactamente:
-- Mismo state: `nodeStatuses`, `unlockedPhases`, `profile`, `pathFilters`, `selectedNode`, `bossModalNode`.
-- Mismos handlers: `handleNodeClick`, `handleCompleteNode`, `getMissingRequirements`, `setBossModalNode`.
-- Mismo panel de detalle: `RightPanel` (desktop) y `renderMobileDrawer` (mobile).
-- Mismos modales: `BossModal`, `XPGainAnimation`, `LevelUpModal`, `TraitUnlockedModal`.
-
-### UI del toggle
-
-- Posición: en la `SkillTreeSidebar` (parte superior, debajo del header "Mi Mapa"), y duplicado en la barra mobile de paths para acceso responsive.
-- Componente: `Switch` de shadcn con labels "Mapa" / "Clásica" (íconos `Map` / `LayoutList` de lucide).
-- Persistencia: `localStorage` key `skillea_tree_view` (`"map" | "classic"`), default `"map"`.
-
-### Componente nuevo: `src/components/tree/ClassicTreeView.tsx`
-
-Recibe por props (NO duplica lógica):
-```ts
-interface ClassicTreeViewProps {
-  nodeStatuses: Record<string, NodeStatus>;
-  unlockedPhases: Set<number>;
-  pathFilters: Record<PathId, boolean>;
-  chosenClass: ClassChoice | null;
-  onNodeClick: (node: TreeNode) => void;
-  onEngageBoss: (node: TreeNode) => void;
-  hoveredNode: string | null;
-  setHoveredNode: (id: string | null) => void;
-}
-```
-
-Layout:
-- Scroll vertical, fondo blanco/slate-50 (corporativo Coursera-style).
-- Agrupado por **Fase** (collapsible cards) → dentro por **Path** (sección con color de path).
-- Cada path muestra una barra de progreso `completados/total`.
-- Cada nodo se renderiza como **fila/card horizontal**:
-  - Icono según `activityType` (Video / Quiz / BookOpen / PenLine / Swords para boss).
-  - Título + descripción corta + chip XP + chip estado (Locked/Disponible/Completado).
-  - Click → `onNodeClick(node)` (mismo handler que el mapa).
-  - Locked: opacity 60%, ícono `Lock`, no clickeable o muestra requisitos en tooltip.
-  - Boss: card destacada con borde amber y botón "Enfrentar" → `onEngageBoss`.
-- Filtros de path del sidebar siguen aplicando.
-
-### Cambios en `StudyCatalog.tsx`
-
-1. Nuevo state: `const [viewMode, setViewMode] = useState<"map"|"classic">(() => (localStorage.getItem("skillea_tree_view") as any) ?? "map");`
-2. Effect para persistir.
-3. En el área CENTER del canvas, renderizar condicional:
-   ```tsx
-   {viewMode === "map" ? <CanvasMapa ... /> : <ClassicTreeView ... />}
-   ```
-4. En vista clásica: ocultar minimap, zoom controls y partículas (no aplican).
-5. `RightPanel` y `renderMobileDrawer` se mantienen igual — funcionan idénticos.
-
-### Cambios en `SkillTreeSidebar.tsx`
-
-Agregar prop `viewMode` / `onChangeView` y render del Switch arriba.
-
----
+### 3. Header plano coherente con el sitio
+- Reemplazar el gradiente azul→navy por:
+  - **Sin scroll**: `rgba(7,11,20,0.6)` plano + sin borde.
+  - **Con scroll**: `rgba(13,17,23,0.9)` plano + `backdrop-blur(12px)` + borde inferior `rgba(255,255,255,0.06)`.
+- Mantiene el resto intacto: nav links centrados, underline gradiente activo, botón "Contáctanos" naranja, menú mobile.
 
 ## Archivos tocados
 
-- `src/pages/StudyCatalog.tsx` — ajustes visuales del canvas + toggle viewMode + render condicional.
-- `src/components/tree/SkillTreeSidebar.tsx` — switch Mapa/Clásica.
-- `src/components/tree/ClassicTreeView.tsx` — **nuevo**, vista lista agrupada por fase/path.
-- `src/index.css` — sin cambios estructurales (quizá un keyframe `pulse-soft` para nodos available en vista clásica).
+- `public/logo.png` → eliminado
+- `src/assets/logo-skillea.png.asset.json` → nuevo (pointer a CDN)
+- `src/components/Navbar.tsx` → editar logo + headerStyle
 
 ## Lo que NO cambia
 
-- Esquema DB, servicios (`experienceService`, `dimensionScoreService`), hooks (`useUserExperience`, `useUserTraits`), modales, `BossModal`, `RightPanel`, lógica de XP/traits/niveles.
+- Estructura del nav, rutas, links, auth, botón Contáctanos.
+- Indicador de link activo (underline gradiente cian→naranja).
+- Tipografía y spacing del nav.
+- Mobile menu.
