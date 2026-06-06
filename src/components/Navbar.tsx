@@ -32,16 +32,16 @@ const Navbar = () => {
 
   const headerStyle = scrolled
     ? {
-        background:
-          "linear-gradient(90deg, rgba(13,17,23,0.95) 0%, rgba(27,42,107,0.95) 100%)",
-        borderBottom: "1px solid rgba(126, 200, 227, 0.15)",
+        background: "rgba(13,17,23,0.9)",
+        borderBottom: "1px solid rgba(255,255,255,0.06)",
         backdropFilter: "blur(12px)",
         WebkitBackdropFilter: "blur(12px)",
       }
     : {
-        background:
-          "linear-gradient(90deg, rgba(13,17,23,0.6) 0%, rgba(27,42,107,0.6) 100%)",
+        background: "rgba(7,11,20,0.6)",
         borderBottom: "1px solid transparent",
+        backdropFilter: "blur(8px)",
+        WebkitBackdropFilter: "blur(8px)",
       };
 
   return (
@@ -52,18 +52,13 @@ const Navbar = () => {
       <div className="container mx-auto px-4 py-3">
         <div className="flex justify-between items-center">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 shrink-0">
+          <Link to="/" className="flex items-center shrink-0" aria-label="Skillea — Inicio">
             <img
-              src="/logo.png"
+              src={logoAsset.url}
               alt="Skillea"
-              className="h-9 w-auto"
-              onError={(e) => {
-                (e.currentTarget as HTMLImageElement).style.display = "none";
-              }}
+              className="h-8 w-auto"
+              style={{ filter: "drop-shadow(0 0 12px rgba(126,200,227,0.25))" }}
             />
-            <span className="text-xl font-bold text-white tracking-tight">
-              Skillea
-            </span>
           </Link>
 
           {/* Desktop Links centered */}
