@@ -56,8 +56,8 @@ const Navbar = () => {
             <img
               src={logoAsset.url}
               alt="Skillea"
-              className="h-8 w-auto"
-              style={{ filter: "drop-shadow(0 0 12px rgba(126,200,227,0.25))" }}
+              className="h-14 md:h-16 w-auto"
+              style={{ filter: "drop-shadow(0 0 16px rgba(126,200,227,0.35))" }}
             />
           </Link>
 
