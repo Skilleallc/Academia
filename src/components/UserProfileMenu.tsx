@@ -58,12 +58,7 @@ const UserProfileMenu = () => {
               <span>Mi Perfil</span>
             </Link>
           </DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <Link to="/settings" className="flex w-full cursor-pointer items-center">
-              <Settings className="mr-2 h-4 w-4" />
-              <span>Configuración</span>
-            </Link>
-          </DropdownMenuItem>
+
           {isAdmin() && (
             <DropdownMenuItem asChild>
               <Link to="/admin" className="flex w-full cursor-pointer items-center">
