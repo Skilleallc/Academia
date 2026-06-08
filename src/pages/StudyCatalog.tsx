@@ -514,7 +514,7 @@ const StudyCatalog: React.FC = () => {
           x={pos.x} y={pos.y + (isBoss ? 5 : 4)}
           textAnchor="middle"
           fontSize={isBoss ? 15 : status === "completed" ? 13 : 12}
-          fill={status === "completed" ? "#fff" : status === "available" ? "#E2E8F0" : "#94A3B8"}
+          fill={visuals.iconFill}
           style={{ pointerEvents: "none", fontWeight: 600 }}
         >
           {iconChar}
@@ -644,26 +644,26 @@ const StudyCatalog: React.FC = () => {
         const toStatus = nodeStatuses[targetId] || "locked";
         const pathColor = PATH_COLORS[node.pathId] || "#666";
 
-        let strokeColor = "rgba(148,163,184,0.25)";
-        let strokeWidth = 1.25;
+        let strokeColor = "rgba(148,163,184,0.16)";
+        let strokeWidth = 1;
         let dashArray = "5 6";
-        let lineOpacity = 0.7;
+        let lineOpacity = 0.52;
 
         if (fromStatus === "completed" && toStatus === "available") {
-          strokeColor = hexToRgba(pathColor, 0.85);
-          strokeWidth = 2;
+          strokeColor = hexToRgba(pathColor, 0.55);
+          strokeWidth = 1.45;
           dashArray = "none";
-          lineOpacity = 1;
+          lineOpacity = 0.75;
         } else if (fromStatus === "completed" && toStatus === "completed") {
-          strokeColor = hexToRgba(pathColor, 0.95);
-          strokeWidth = 2.5;
+          strokeColor = hexToRgba(pathColor, 0.38);
+          strokeWidth = 1.25;
           dashArray = "none";
-          lineOpacity = 1;
+          lineOpacity = 0.58;
         }
 
         if (target.type === "boss") {
-          strokeColor = fromStatus === "completed" ? hexToRgba("#FF9800", 0.5) : strokeColor;
-          strokeWidth = Math.max(strokeWidth, 2);
+          strokeColor = fromStatus === "completed" ? hexToRgba("#C8A96E", 0.34) : strokeColor;
+          strokeWidth = Math.max(strokeWidth, 1.2);
         }
 
         // Dim if not in selected path
@@ -673,7 +673,7 @@ const StudyCatalog: React.FC = () => {
           lineOpacity *= 0.15;
           strokeWidth = 1;
         } else if (selectedPath && (nodeInPath || targetInPath)) {
-          strokeWidth += 0.5;
+          strokeWidth += 0.15;
         }
 
         const dx = to.x - from.x;
