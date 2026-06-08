@@ -426,59 +426,16 @@ const StudyCatalog: React.FC = () => {
       }
     }
 
-    // Illumination: dim nodes not in selected path
-    let dimFactor = 1;
-    if (selectedPath && !inPath) {
-      dimFactor = node.type === "boss" ? 0.4 : 0.25;
-    }
-    // Keep active/available glow controlled so the center does not saturate visually.
-    const glowBoost = selectedPath && inPath ? 1.15 : 1;
-
     const isBoss = node.type === "boss";
-    const r = isBoss ? 32 : node.type === "phase_hub" ? 34 : node.type === "keystone" ? 24 : 18;
-
-    let fill = "#141B2E";
-    let stroke = "rgba(148,163,184,0.35)";
-    let strokeW = 1.25;
-    let glowFilter = "";
-    let opacity = status === "locked" ? 0.65 : 1;
-
-    if (status === "available") {
-      fill = hexToRgba(pathColor, 0.22);
-      stroke = hexToRgba(pathColor, 0.95);
-      strokeW = 1.75;
-      const glowSize = selectedPath && inPath ? 10 : 7;
-      glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 0.42 : 0.32)})`;
-    } else if (status === "completed") {
-      fill = hexToRgba(pathColor, 0.18);
-      stroke = pathColor;
-      strokeW = 1.75;
-      glowFilter = "";
-    }
-
-    if (selectedPath && inPath && (nodeStatuses[node.id] || "locked") === "locked") {
-      opacity = 0.65;
-      stroke = hexToRgba(pathColor, 0.3);
-    }
-
-    opacity *= dimFactor;
+    const r = getNodeRadius(node);
+    const visuals = getNodeVisuals(node, status as NodeStatus, pathColor);
+    let opacity = status === "locked" ? 0.48 : 1;
+    if (selectedPath && !inPath) opacity *= node.type === "boss" ? 0.32 : 0.22;
+    if (selectedPath && inPath && status === "locked") opacity = 0.58;
 
     let shape: React.ReactNode;
 
     if (isBoss) {
-      // ─── BOSS NODE — Spiked Octagon ───
-      const bossColor = status === "completed" ? "#FFD700" : "#FF9800";
-      if (status === "available") {
-        stroke = bossColor;
-        fill = "url(#bossGradAvail)";
-        glowFilter = `drop-shadow(0 0 ${9 * glowBoost}px rgba(255,152,0,0.38))`;
-      } else if (status === "completed") {
-        stroke = bossColor;
-        fill = "url(#bossGradDone)";
-        glowFilter = "";
-      }
-
-      // Spiked octagon: alternating outer/inner points
       const outerR = 26;
       const innerR = 20;
       const points = Array.from({ length: 16 }, (_, i) => {
@@ -489,29 +446,18 @@ const StudyCatalog: React.FC = () => {
 
       shape = (
         <>
-          {/* Thin outer ring for available only — completed stays clean */}
-          {status === "available" && (
-            <circle
-              cx={pos.x} cy={pos.y} r={30}
-              fill="none"
-              stroke={hexToRgba(bossColor, 0.28)}
-              strokeWidth={1}
-            />
-          )}
           <polygon
             points={points}
-            fill={fill}
-            stroke={stroke}
-            strokeWidth={2}
+            fill={visuals.fill}
+            stroke={visuals.stroke}
+            strokeWidth={visuals.strokeWidth}
             strokeDasharray={status === "locked" ? "4 3" : "none"}
-            style={{ filter: glowFilter }}
           />
-          {/* Grid pattern overlay */}
           <rect
             x={pos.x - outerR} y={pos.y - outerR}
             width={outerR * 2} height={outerR * 2}
             fill="url(#bossGrid)"
-            opacity={0.08}
+            opacity={status === "available" ? 0.05 : 0.03}
             clipPath={`polygon(${points.split(" ").map(p => {
               const [px, py] = p.split(",");
               return `${parseFloat(px) - pos.x + outerR}px ${parseFloat(py) - pos.y + outerR}px`;
@@ -526,24 +472,20 @@ const StudyCatalog: React.FC = () => {
       shape = (
         <polygon
           points={points}
-          fill={status === "locked" ? "none" : fill}
-          stroke={stroke}
-          strokeWidth={status === "locked" ? 1 : 2.5}
+          fill={status === "locked" ? "none" : visuals.fill}
+          stroke={visuals.stroke}
+          strokeWidth={status === "locked" ? 1 : 1.8}
           strokeDasharray={status === "locked" ? "3 5" : "none"}
-          style={{ filter: glowFilter }}
         />
       );
     } else if (node.type === "keystone") {
-      const points = Array.from({ length: 6 }, (_, i) => {
-        const angle = (Math.PI * 2 * i) / 6 - Math.PI / 6;
-        return `${pos.x + r * Math.cos(angle)},${pos.y + r * Math.sin(angle)}`;
-      }).join(" ");
+      const points = getPolygonPoints(pos.x, pos.y, 6, r, -Math.PI / 6);
       shape = (
-        <polygon points={points} fill={fill} stroke={stroke} strokeWidth={strokeW} style={{ filter: glowFilter }} />
+        <polygon points={points} fill={visuals.fill} stroke={visuals.stroke} strokeWidth={visuals.strokeWidth} />
       );
     } else {
       shape = (
-        <circle cx={pos.x} cy={pos.y} r={r} fill={fill} stroke={stroke} strokeWidth={strokeW} style={{ filter: glowFilter }} />
+        <circle cx={pos.x} cy={pos.y} r={r} fill={visuals.fill} stroke={visuals.stroke} strokeWidth={visuals.strokeWidth} />
       );
     }
 
