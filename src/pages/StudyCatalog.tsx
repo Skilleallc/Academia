@@ -60,6 +60,46 @@ function hexToRgba(hex: string, alpha: number) {
   return `rgba(${r},${g},${b},${alpha})`;
 }
 
+function getNodeRadius(node: TreeNode) {
+  if (node.type === "boss") return 32;
+  if (node.type === "phase_hub") return 34;
+  if (node.type === "keystone") return 24;
+  return 18;
+}
+
+function getPolygonPoints(cx: number, cy: number, sides: number, radius: number, offset = 0) {
+  return Array.from({ length: sides }, (_, i) => {
+    const angle = (Math.PI * 2 * i) / sides + offset;
+    return `${cx + radius * Math.cos(angle)},${cy + radius * Math.sin(angle)}`;
+  }).join(" ");
+}
+
+function getNodeVisuals(node: TreeNode, status: NodeStatus, pathColor: string) {
+  const isBoss = node.type === "boss";
+  if (status === "completed") {
+    return {
+      fill: isBoss ? "url(#bossGradDone)" : hexToRgba(pathColor, 0.1),
+      stroke: isBoss ? "#C8A96E" : hexToRgba(pathColor, 0.82),
+      strokeWidth: isBoss ? 1.6 : 1.35,
+      iconFill: "rgba(248,250,252,0.92)",
+    };
+  }
+  if (status === "available") {
+    return {
+      fill: isBoss ? "url(#bossGradAvail)" : hexToRgba(pathColor, 0.14),
+      stroke: isBoss ? "#FF9800" : hexToRgba(pathColor, 0.88),
+      strokeWidth: isBoss ? 1.7 : 1.5,
+      iconFill: "#E2E8F0",
+    };
+  }
+  return {
+    fill: "#111827",
+    stroke: "rgba(148,163,184,0.24)",
+    strokeWidth: 1,
+    iconFill: "rgba(148,163,184,0.72)",
+  };
+}
+
 // ─── Main Component ───
 const StudyCatalog: React.FC = () => {
   const { isAuthenticated, isLoading: authLoading, user } = useAuth();
