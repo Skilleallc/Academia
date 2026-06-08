@@ -416,8 +416,7 @@ const StudyCatalog: React.FC = () => {
       fill = hexToRgba(pathColor, 0.4);
       stroke = pathColor;
       strokeW = 2.25;
-      const glowSize = selectedPath && inPath ? 26 : 16;
-      glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 1 : 0.75)}) drop-shadow(0 0 ${glowSize * 2}px ${hexToRgba(pathColor, 0.28)})`;
+      glowFilter = `drop-shadow(0 0 4px ${hexToRgba(pathColor, 0.5)})`;
     }
 
     if (selectedPath && inPath && (nodeStatuses[node.id] || "locked") === "locked") {
@@ -439,7 +438,7 @@ const StudyCatalog: React.FC = () => {
       } else if (status === "completed") {
         stroke = bossColor;
         fill = "url(#bossGradDone)";
-        glowFilter = `drop-shadow(0 0 ${16 * glowBoost}px rgba(255,215,0,0.8)) drop-shadow(0 0 ${36 * glowBoost}px rgba(255,215,0,0.4)) drop-shadow(0 0 64px rgba(255,215,0,0.15))`;
+        glowFilter = `drop-shadow(0 0 6px rgba(255,215,0,0.5))`;
       }
 
       // Spiked octagon: alternating outer/inner points
@@ -469,23 +468,6 @@ const StudyCatalog: React.FC = () => {
                 from={`0 ${pos.x} ${pos.y}`}
                 to={`360 ${pos.x} ${pos.y}`}
                 dur={status === "completed" ? "25s" : "30s"}
-                repeatCount="indefinite"
-              />
-            </circle>
-          )}
-          {status === "completed" && (
-            <circle
-              cx={pos.x} cy={pos.y} r={42}
-              fill="none"
-              stroke={hexToRgba("#FFD700", 0.3)}
-              strokeWidth={0.5}
-            >
-              <animateTransform
-                attributeName="transform"
-                type="rotate"
-                from={`360 ${pos.x} ${pos.y}`}
-                to={`0 ${pos.x} ${pos.y}`}
-                dur="25s"
                 repeatCount="indefinite"
               />
             </circle>
@@ -522,15 +504,15 @@ const StudyCatalog: React.FC = () => {
               <animate attributeName="opacity" values="0.7;0.1;0.7" dur={`${8 + i * 1.5}s`} repeatCount="indefinite" />
             </circle>
           ))}
-          {status === "completed" && Array.from({ length: 8 }).map((_, i) => (
-            <circle key={`bpc-${i}`} r={1.5} fill={hexToRgba("#FFD700", 0.6)}>
+          {status === "completed" && Array.from({ length: 3 }).map((_, i) => (
+            <circle key={`bpc-${i}`} r={1.5} fill={hexToRgba("#FFD700", 0.5)}>
               <animateMotion
-                dur={`${10 + i * 2}s`}
+                dur={`${12 + i * 3}s`}
                 repeatCount="indefinite"
-                path={`M ${pos.x + 50 + i * 3} ${pos.y} A ${50 + i * 3} ${50 + i * 3} 0 1 1 ${pos.x + 49.9 + i * 3} ${pos.y}`}
-                begin={`${i}s`}
+                path={`M ${pos.x + 40 + i * 5} ${pos.y} A ${40 + i * 5} ${40 + i * 5} 0 1 1 ${pos.x + 39.9 + i * 5} ${pos.y}`}
+                begin={`${i * 1.5}s`}
               />
-              <animate attributeName="opacity" values="0.5;0.05;0.5" dur={`${10 + i * 2}s`} repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0.4;0.05;0.4" dur={`${12 + i * 3}s`} repeatCount="indefinite" />
             </circle>
           ))}
           {/* Pulse for available */}
