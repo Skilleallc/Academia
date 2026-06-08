@@ -391,11 +391,8 @@ const StudyCatalog: React.FC = () => {
     if (selectedPath && !inPath) {
       dimFactor = node.type === "boss" ? 0.4 : 0.25;
     }
-    // Brighten selected path nodes
-    let glowBoost = 1;
-    if (selectedPath && inPath) {
-      glowBoost = 1.8;
-    }
+    // Keep active/available glow controlled so the center does not saturate visually.
+    const glowBoost = selectedPath && inPath ? 1.15 : 1;
 
     const isBoss = node.type === "boss";
     const r = isBoss ? 32 : node.type === "phase_hub" ? 34 : node.type === "keystone" ? 24 : 18;
@@ -410,8 +407,8 @@ const StudyCatalog: React.FC = () => {
       fill = hexToRgba(pathColor, 0.22);
       stroke = hexToRgba(pathColor, 0.95);
       strokeW = 1.75;
-      const glowSize = selectedPath && inPath ? 20 : 12;
-      glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 0.9 : 0.55)})`;
+      const glowSize = selectedPath && inPath ? 10 : 7;
+      glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 0.42 : 0.32)})`;
     } else if (status === "completed") {
       fill = hexToRgba(pathColor, 0.18);
       stroke = pathColor;
@@ -434,7 +431,7 @@ const StudyCatalog: React.FC = () => {
       if (status === "available") {
         stroke = bossColor;
         fill = "url(#bossGradAvail)";
-        glowFilter = `drop-shadow(0 0 ${12 * glowBoost}px rgba(255,152,0,0.6)) drop-shadow(0 0 ${28 * glowBoost}px rgba(255,152,0,0.3)) drop-shadow(0 0 52px rgba(255,152,0,0.12))`;
+        glowFilter = `drop-shadow(0 0 ${9 * glowBoost}px rgba(255,152,0,0.38))`;
       } else if (status === "completed") {
         stroke = bossColor;
         fill = "url(#bossGradDone)";
@@ -452,24 +449,14 @@ const StudyCatalog: React.FC = () => {
 
       shape = (
         <>
-          {/* Outer ring for available only — completed stays clean */}
+          {/* Thin outer ring for available only — completed stays clean */}
           {status === "available" && (
             <circle
-              cx={pos.x} cy={pos.y} r={34}
+              cx={pos.x} cy={pos.y} r={30}
               fill="none"
-              stroke={hexToRgba(bossColor, 0.6)}
+              stroke={hexToRgba(bossColor, 0.28)}
               strokeWidth={1}
-              style={{ transformOrigin: `${pos.x}px ${pos.y}px` }}
-            >
-              <animateTransform
-                attributeName="transform"
-                type="rotate"
-                from={`0 ${pos.x} ${pos.y}`}
-                to={`360 ${pos.x} ${pos.y}`}
-                dur="30s"
-                repeatCount="indefinite"
-              />
-            </circle>
+            />
           )}
           <polygon
             points={points}
@@ -491,25 +478,6 @@ const StudyCatalog: React.FC = () => {
             }).join(", ")})`}
             style={{ pointerEvents: "none" }}
           />
-          {/* Orbiting particles for available/completed */}
-          {status === "available" && Array.from({ length: 5 }).map((_, i) => (
-            <circle key={`bp-${i}`} r={2} fill={hexToRgba("#FF9800", 0.7)}>
-              <animateMotion
-                dur={`${8 + i * 1.5}s`}
-                repeatCount="indefinite"
-                path={`M ${pos.x + 45} ${pos.y} A 45 45 0 1 1 ${pos.x + 44.9} ${pos.y}`}
-                begin={`${i * 1.5}s`}
-              />
-              <animate attributeName="opacity" values="0.7;0.1;0.7" dur={`${8 + i * 1.5}s`} repeatCount="indefinite" />
-            </circle>
-          ))}
-          {/* Pulse for available */}
-          {status === "available" && (
-            <circle cx={pos.x} cy={pos.y} r={outerR} fill="none" stroke="#FF9800" strokeWidth={1.5}>
-              <animate attributeName="r" from={`${outerR}`} to={`${outerR + 14}`} dur="1.8s" repeatCount="indefinite" />
-              <animate attributeName="opacity" from="0.5" to="0" dur="1.8s" repeatCount="indefinite" />
-            </circle>
-          )}
         </>
       );
     } else if (node.type === "phase_hub") {
@@ -522,11 +490,7 @@ const StudyCatalog: React.FC = () => {
           stroke={stroke}
           strokeWidth={status === "locked" ? 1 : 2.5}
           strokeDasharray={status === "locked" ? "3 5" : "none"}
-          style={{
-            filter: glowFilter,
-            transformOrigin: `${pos.x}px ${pos.y}px`,
-            animation: status !== "locked" ? `spin ${selectedPath ? "15s" : "20s"} linear infinite` : "none",
-          }}
+          style={{ filter: glowFilter }}
         />
       );
     } else if (node.type === "keystone") {
@@ -561,14 +525,6 @@ const StudyCatalog: React.FC = () => {
         onMouseEnter={() => setHoveredNode(node.id)}
         onMouseLeave={() => setHoveredNode(null)}
       >
-        {/* Pulse for available non-boss */}
-        {status === "available" && !isBoss && (
-          <circle cx={pos.x} cy={pos.y} r={r + 6} fill="none" stroke={pathColor} strokeWidth={1} opacity={0.5}>
-            <animate attributeName="r" from={`${r + 2}`} to={`${r + 12}`} dur="2.5s" repeatCount="indefinite" />
-            <animate attributeName="opacity" from="0.6" to="0" dur="2.5s" repeatCount="indefinite" />
-          </circle>
-        )}
-
         {shape}
 
         {/* Icon */}
@@ -760,14 +716,6 @@ const StudyCatalog: React.FC = () => {
           />
         );
 
-        // Particle on completed→completed connections in selected path
-        if (fromStatus === "completed" && toStatus === "completed" && (!selectedPath || (nodeInPath && targetInPath))) {
-          lines.push(
-            <circle key={`part-${node.id}-${targetId}`} r={2} fill="rgba(255,255,255,0.8)">
-              <animateMotion dur="3s" repeatCount="indefinite" path={pathD} />
-            </circle>
-          );
-        }
       }
     }
     return lines;
