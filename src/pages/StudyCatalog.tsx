@@ -525,14 +525,6 @@ const StudyCatalog: React.FC = () => {
         onMouseEnter={() => setHoveredNode(node.id)}
         onMouseLeave={() => setHoveredNode(null)}
       >
-        {/* Pulse for available non-boss */}
-        {status === "available" && !isBoss && (
-          <circle cx={pos.x} cy={pos.y} r={r + 6} fill="none" stroke={pathColor} strokeWidth={1} opacity={0.5}>
-            <animate attributeName="r" from={`${r + 2}`} to={`${r + 12}`} dur="2.5s" repeatCount="indefinite" />
-            <animate attributeName="opacity" from="0.6" to="0" dur="2.5s" repeatCount="indefinite" />
-          </circle>
-        )}
-
         {shape}
 
         {/* Icon */}
@@ -724,14 +716,6 @@ const StudyCatalog: React.FC = () => {
           />
         );
 
-        // Particle on completed→completed connections in selected path
-        if (fromStatus === "completed" && toStatus === "completed" && (!selectedPath || (nodeInPath && targetInPath))) {
-          lines.push(
-            <circle key={`part-${node.id}-${targetId}`} r={2} fill="rgba(255,255,255,0.8)">
-              <animateMotion dur="3s" repeatCount="indefinite" path={pathD} />
-            </circle>
-          );
-        }
       }
     }
     return lines;
