@@ -651,26 +651,26 @@ const StudyCatalog: React.FC = () => {
         const toStatus = nodeStatuses[targetId] || "locked";
         const pathColor = PATH_COLORS[node.pathId] || "#666";
 
-        let strokeColor = "rgba(148,163,184,0.16)";
-        let strokeWidth = 1;
+        let strokeColor = "rgba(148,163,184,0.12)";
+        let strokeWidth = 0.85;
         let dashArray = "5 6";
-        let lineOpacity = 0.52;
+        let lineOpacity = 0.42;
 
         if (fromStatus === "completed" && toStatus === "available") {
-          strokeColor = hexToRgba(pathColor, 0.55);
-          strokeWidth = 1.45;
+          strokeColor = hexToRgba(pathColor, 0.5);
+          strokeWidth = 1.3;
           dashArray = "none";
-          lineOpacity = 0.75;
+          lineOpacity = 0.68;
         } else if (fromStatus === "completed" && toStatus === "completed") {
-          strokeColor = hexToRgba(pathColor, 0.38);
-          strokeWidth = 1.25;
+          strokeColor = hexToRgba(pathColor, 0.24);
+          strokeWidth = 0.95;
           dashArray = "none";
-          lineOpacity = 0.58;
+          lineOpacity = 0.34;
         }
 
         if (target.type === "boss") {
-          strokeColor = fromStatus === "completed" ? hexToRgba("#C8A96E", 0.34) : strokeColor;
-          strokeWidth = Math.max(strokeWidth, 1.2);
+          strokeColor = fromStatus === "completed" ? hexToRgba("#C8A96E", 0.22) : strokeColor;
+          strokeWidth = Math.max(strokeWidth, 1);
         }
 
         // Dim if not in selected path
