@@ -428,7 +428,7 @@ const StudyCatalog: React.FC = () => {
     }
 
     const isBoss = node.type === "boss";
-    const r = getNodeRadius(node);
+    const r = getNodeRadius(node, status as NodeStatus);
     const visuals = getNodeVisuals(node, status as NodeStatus, pathColor);
     let opacity = status === "locked" ? 0.48 : 1;
     if (selectedPath && !inPath) opacity *= node.type === "boss" ? 0.32 : 0.22;
