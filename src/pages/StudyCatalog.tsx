@@ -60,10 +60,11 @@ function hexToRgba(hex: string, alpha: number) {
   return `rgba(${r},${g},${b},${alpha})`;
 }
 
-function getNodeRadius(node: TreeNode) {
-  if (node.type === "boss") return 32;
-  if (node.type === "phase_hub") return 34;
-  if (node.type === "keystone") return 24;
+function getNodeRadius(node: TreeNode, status: NodeStatus) {
+  if (node.type === "boss") return status === "completed" ? 27 : 32;
+  if (node.type === "phase_hub") return status === "completed" ? 25 : 34;
+  if (node.type === "keystone") return status === "completed" ? 18 : 24;
+  if (status === "completed") return 13;
   return 18;
 }
 
