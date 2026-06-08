@@ -60,10 +60,11 @@ function hexToRgba(hex: string, alpha: number) {
   return `rgba(${r},${g},${b},${alpha})`;
 }
 
-function getNodeRadius(node: TreeNode) {
-  if (node.type === "boss") return 32;
-  if (node.type === "phase_hub") return 34;
-  if (node.type === "keystone") return 24;
+function getNodeRadius(node: TreeNode, status: NodeStatus) {
+  if (node.type === "boss") return status === "completed" ? 27 : 32;
+  if (node.type === "phase_hub") return status === "completed" ? 25 : 34;
+  if (node.type === "keystone") return status === "completed" ? 18 : 24;
+  if (status === "completed") return 13;
   return 18;
 }
 
@@ -427,8 +428,14 @@ const StudyCatalog: React.FC = () => {
     }
 
     const isBoss = node.type === "boss";
-    const r = getNodeRadius(node);
+    const nodeStatus = status as NodeStatus;
+    const r = getNodeRadius(node, nodeStatus);
     const visuals = getNodeVisuals(node, status as NodeStatus, pathColor);
+    const shouldShowLabel =
+      isHovered ||
+      node.type === "phase_hub" ||
+      (isBoss && status !== "completed") ||
+      (node.type === "keystone" && status === "available");
     let opacity = status === "locked" ? 0.48 : 1;
     if (selectedPath && !inPath) opacity *= node.type === "boss" ? 0.32 : 0.22;
     if (selectedPath && inPath && status === "locked") opacity = 0.58;
@@ -521,7 +528,7 @@ const StudyCatalog: React.FC = () => {
         </text>
 
         {/* Boss labels */}
-        {isBoss && (
+        {isBoss && shouldShowLabel && (
           <>
             <g>
               <rect
@@ -556,7 +563,7 @@ const StudyCatalog: React.FC = () => {
         )}
 
         {/* Labels for keystones and hubs */}
-        {(node.type === "keystone" || node.type === "phase_hub") && (
+        {shouldShowLabel && (node.type === "keystone" || node.type === "phase_hub") && (
           <text
             x={pos.x} y={pos.y + r + 16}
             textAnchor="middle"
@@ -644,26 +651,26 @@ const StudyCatalog: React.FC = () => {
         const toStatus = nodeStatuses[targetId] || "locked";
         const pathColor = PATH_COLORS[node.pathId] || "#666";
 
-        let strokeColor = "rgba(148,163,184,0.16)";
-        let strokeWidth = 1;
+        let strokeColor = "rgba(148,163,184,0.12)";
+        let strokeWidth = 0.85;
         let dashArray = "5 6";
-        let lineOpacity = 0.52;
+        let lineOpacity = 0.42;
 
         if (fromStatus === "completed" && toStatus === "available") {
-          strokeColor = hexToRgba(pathColor, 0.55);
-          strokeWidth = 1.45;
+          strokeColor = hexToRgba(pathColor, 0.5);
+          strokeWidth = 1.3;
           dashArray = "none";
-          lineOpacity = 0.75;
+          lineOpacity = 0.68;
         } else if (fromStatus === "completed" && toStatus === "completed") {
-          strokeColor = hexToRgba(pathColor, 0.38);
-          strokeWidth = 1.25;
+          strokeColor = hexToRgba(pathColor, 0.24);
+          strokeWidth = 0.95;
           dashArray = "none";
-          lineOpacity = 0.58;
+          lineOpacity = 0.34;
         }
 
         if (target.type === "boss") {
-          strokeColor = fromStatus === "completed" ? hexToRgba("#C8A96E", 0.34) : strokeColor;
-          strokeWidth = Math.max(strokeWidth, 1.2);
+          strokeColor = fromStatus === "completed" ? hexToRgba("#C8A96E", 0.22) : strokeColor;
+          strokeWidth = Math.max(strokeWidth, 1);
         }
 
         // Dim if not in selected path

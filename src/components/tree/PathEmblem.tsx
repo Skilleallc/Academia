@@ -209,8 +209,8 @@ const PathEmblem: React.FC<PathEmblemProps> = ({
         </g>
       )}
 
-      {/* Etiqueta inferior — ancho dinámico según el texto */}
-      {(() => {
+      {/* Etiqueta inferior — solo para paths activos/disponibles */}
+      {isAvailable && (() => {
         const label = (pathName || "").toUpperCase();
         const charW = 6.2; // ancho aprox por carácter a fontSize 9 + letterSpacing 1.2
         const padX = 14;
