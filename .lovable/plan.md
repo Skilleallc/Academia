@@ -1,43 +1,41 @@
-## Diagnóstico
+## Objetivo
 
-El logo actual (`public/logo.png`) es un pixel-art de la palabra **SKILLEA** + un personaje alcanzando una estrella, **sobre una tarjeta blanca con padding**. Al ponerlo sobre el header oscuro:
+Reducir la congestión visual en el centro del Skill Tree eliminando halos grandes, anillos giratorios y partículas en nodos completados. Adoptar el tratamiento "Subtle celestial": nodo sólido sutil, borde definido del color de su ruta y check legible, sin glow externo ni movimiento.
 
-1. La tarjeta blanca se ve como un "sticker" pegado, rompe el dark theme.
-2. El logo **ya dice "SKILLEA"**, pero al lado hay un `<span>Skillea</span>` → la marca aparece duplicada.
-3. El header usa un gradiente azul→navy (`#0d1117` → `#1b2a6b`) que pelea con el fondo `#070b14` del resto del sitio.
+## Cambios en `src/pages/StudyCatalog.tsx`
 
-## Cambios
+### 1. Nodos normales completados (≈ líneas 415–420)
+- Eliminar `glowFilter` (vacío `""`) → sin `drop-shadow`.
+- Mantener: `fill = hexToRgba(pathColor, 0.18)`, `stroke = pathColor`, `strokeW = 1.75`.
+- Resultado: nodo con borde limpio y relleno tenue, sin halo.
 
-### 1. Logo limpio (PNG transparente, sin tarjeta)
-- Procesar `public/logo.png` con ImageMagick para:
-  - Quitar el fondo blanco → PNG transparente.
-  - Recortar el padding sobrante (trim).
-- Subir el resultado como Lovable Asset (`src/assets/logo-skillea.png.asset.json`) para que viva en CDN.
-- Borrar `public/logo.png` viejo.
+### 2. Nodos BOSS completados (≈ líneas 438–442)
+- Eliminar `glowFilter` (vacío `""`).
+- `stroke = #FFD700` con `strokeW = 2`, `fill = url(#bossGradDone)` se mantiene.
 
-### 2. Navbar: usar logo como wordmark
-- En `src/components/Navbar.tsx`:
-  - Importar el nuevo asset y usar su `url`.
-  - **Eliminar** el `<span>Skillea</span>` (queda duplicado con el wordmark del logo).
-  - Subir altura del logo de `h-9` → `h-8` (más fino y proporcional sin la tarjeta).
-  - Añadir un `drop-shadow` sutil (`drop-shadow(0 0 12px rgba(126,200,227,0.25))`) para integrarlo con el dark.
-  - `alt="Skillea"` se mantiene (SEO).
+### 3. Eliminar anillo exterior giratorio en BOSS completados (líneas 456–474)
+- Quitar el `<circle r=34>` con `<animateTransform>` cuando `status === "completed"`.
+- Mantenerlo solo para `status === "available"` (sin animación, opacidad baja) o eliminarlo del todo para completed.
 
-### 3. Header plano coherente con el sitio
-- Reemplazar el gradiente azul→navy por:
-  - **Sin scroll**: `rgba(7,11,20,0.6)` plano + sin borde.
-  - **Con scroll**: `rgba(13,17,23,0.9)` plano + `backdrop-blur(12px)` + borde inferior `rgba(255,255,255,0.06)`.
-- Mantiene el resto intacto: nav links centrados, underline gradiente activo, botón "Contáctanos" naranja, menú mobile.
+### 4. Eliminar partículas orbitando en BOSS completados (líneas 507–517)
+- Borrar el bloque `{status === "completed" && Array.from({ length: 3 })...}` completo.
+- Las partículas de `available` se conservan tal cual.
 
-## Archivos tocados
+### 5. Revisar pulsos/halos en nodos del nodo raíz, keystone y phase_hub completados
+- Buscar en el archivo cualquier `<animate>`, `<animateTransform>` o `drop-shadow` aplicado cuando `status === "completed"` para keystones, phase hubs y nodo identity.
+- Reemplazar `glowFilter` por `""` y eliminar elementos animados asociados a completed. Mantener intactos los estados `available` (que sí deben llamar la atención).
 
-- `public/logo.png` → eliminado
-- `src/assets/logo-skillea.png.asset.json` → nuevo (pointer a CDN)
-- `src/components/Navbar.tsx` → editar logo + headerStyle
+### 6. Check de completado
+- Verificar que el `<text>` o `<path>` del check siga visible con color `#fff` o `pathColor` claro y `font-weight` legible sobre el nuevo fill más opaco.
 
 ## Lo que NO cambia
 
-- Estructura del nav, rutas, links, auth, botón Contáctanos.
-- Indicador de link activo (underline gradiente cian→naranja).
-- Tipografía y spacing del nav.
-- Mobile menu.
+- Layout del árbol, posiciones, paths, colores por ruta, lógica de progresión.
+- Estados `available` (mantienen su glow y pulso para guiar al usuario).
+- Estados `locked` (sin cambios).
+- Líneas de conexión entre nodos.
+- Tamaños de nodos (`r`).
+
+## Resultado esperado
+
+Los nodos completados quedan como "runas grabadas activadas": silueta clara, borde del color de su ruta, check visible y cero animación ni halo. El ojo se enfoca en los nodos `available` (que aún brillan) y el mapa central deja de saturarse.

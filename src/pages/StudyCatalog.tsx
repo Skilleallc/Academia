@@ -413,10 +413,10 @@ const StudyCatalog: React.FC = () => {
       const glowSize = selectedPath && inPath ? 20 : 12;
       glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 0.9 : 0.55)})`;
     } else if (status === "completed") {
-      fill = hexToRgba(pathColor, 0.4);
+      fill = hexToRgba(pathColor, 0.18);
       stroke = pathColor;
-      strokeW = 2.25;
-      glowFilter = `drop-shadow(0 0 4px ${hexToRgba(pathColor, 0.5)})`;
+      strokeW = 1.75;
+      glowFilter = "";
     }
 
     if (selectedPath && inPath && (nodeStatuses[node.id] || "locked") === "locked") {
@@ -438,7 +438,7 @@ const StudyCatalog: React.FC = () => {
       } else if (status === "completed") {
         stroke = bossColor;
         fill = "url(#bossGradDone)";
-        glowFilter = `drop-shadow(0 0 6px rgba(255,215,0,0.5))`;
+        glowFilter = "";
       }
 
       // Spiked octagon: alternating outer/inner points
@@ -452,14 +452,13 @@ const StudyCatalog: React.FC = () => {
 
       shape = (
         <>
-          {/* Outer ring for available/completed */}
-          {status !== "locked" && (
+          {/* Outer ring for available only — completed stays clean */}
+          {status === "available" && (
             <circle
               cx={pos.x} cy={pos.y} r={34}
               fill="none"
-              stroke={hexToRgba(bossColor, status === "completed" ? 0.9 : 0.6)}
+              stroke={hexToRgba(bossColor, 0.6)}
               strokeWidth={1}
-              strokeDasharray="none"
               style={{ transformOrigin: `${pos.x}px ${pos.y}px` }}
             >
               <animateTransform
@@ -467,7 +466,7 @@ const StudyCatalog: React.FC = () => {
                 type="rotate"
                 from={`0 ${pos.x} ${pos.y}`}
                 to={`360 ${pos.x} ${pos.y}`}
-                dur={status === "completed" ? "25s" : "30s"}
+                dur="30s"
                 repeatCount="indefinite"
               />
             </circle>
@@ -502,17 +501,6 @@ const StudyCatalog: React.FC = () => {
                 begin={`${i * 1.5}s`}
               />
               <animate attributeName="opacity" values="0.7;0.1;0.7" dur={`${8 + i * 1.5}s`} repeatCount="indefinite" />
-            </circle>
-          ))}
-          {status === "completed" && Array.from({ length: 3 }).map((_, i) => (
-            <circle key={`bpc-${i}`} r={1.5} fill={hexToRgba("#FFD700", 0.5)}>
-              <animateMotion
-                dur={`${12 + i * 3}s`}
-                repeatCount="indefinite"
-                path={`M ${pos.x + 40 + i * 5} ${pos.y} A ${40 + i * 5} ${40 + i * 5} 0 1 1 ${pos.x + 39.9 + i * 5} ${pos.y}`}
-                begin={`${i * 1.5}s`}
-              />
-              <animate attributeName="opacity" values="0.4;0.05;0.4" dur={`${12 + i * 3}s`} repeatCount="indefinite" />
             </circle>
           ))}
           {/* Pulse for available */}
