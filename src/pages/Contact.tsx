@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,8 +7,13 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import Hero from "@/components/Hero";
 import { Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
+
+const inputDarkStyle = {
+  background: "rgba(255,255,255,0.05)",
+  borderColor: "rgba(255,255,255,0.1)",
+  color: "#ffffff",
+} as React.CSSProperties;
 
 const Contact = () => {
   const { toast } = useToast();
@@ -31,7 +35,6 @@ const Contact = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Simple validation
     if (!formData.name || !formData.email || !formData.message) {
       toast({
         title: "Error",
@@ -40,16 +43,12 @@ const Contact = () => {
       });
       return;
     }
-
-    // TODO: implementar envío real vía edge function (Resend/Sendgrid) o tabla con RLS.
-    // No registrar PII en la consola del navegador.
     
     toast({
       title: "¡Mensaje enviado!",
       description: "Nos pondremos en contacto contigo pronto.",
     });
 
-    // Reset form
     setFormData({
       name: "",
       email: "",
@@ -63,60 +62,75 @@ const Contact = () => {
       name: "Facebook",
       icon: Facebook,
       url: "https://facebook.com/skillea",
-      color: "text-blue-600 hover:text-blue-700"
     },
     {
       name: "Instagram", 
       icon: Instagram,
       url: "https://instagram.com/skillea",
-      color: "text-pink-600 hover:text-pink-700"
     },
     {
       name: "LinkedIn",
       icon: Linkedin,
       url: "https://linkedin.com/company/skillea",
-      color: "text-blue-700 hover:text-blue-800"
     },
     {
       name: "Twitter",
       icon: Twitter,
       url: "https://twitter.com/skillea",
-      color: "text-blue-500 hover:text-blue-600"
     }
   ];
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col" style={{ background: "#070b14" }}>
       <Navbar />
       
-      <Hero
-        title="Contáctanos"
-        subtitle="Estamos aquí para ayudarte a impulsar tu carrera profesional. Ponte en contacto con nosotros."
-        ctaLink="/coaching"
-        ctaText="Conoce nuestro coaching"
-        bgClass="gradient-bg-primary"
-      />
+      {/* Hero */}
+      <section
+        className="relative overflow-hidden py-24"
+        style={{ background: "linear-gradient(180deg, #0d1117 0%, #070b14 100%)" }}
+      >
+        <div className="container mx-auto px-4 text-center">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white leading-tight">
+            Contáctanos
+          </h1>
+          <p className="text-lg md:text-xl max-w-3xl mx-auto mb-8 leading-relaxed" style={{ color: "#94a3b8" }}>
+            Estamos aquí para ayudarte a impulsar tu carrera profesional. Ponte en contacto con nosotros.
+          </p>
+        </div>
+      </section>
 
-      <section className="py-24 bg-gradient-to-br from-slate-50 to-white">
+      <section className="py-24" style={{ background: "#0d1117" }}>
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-16 max-w-6xl mx-auto">
             {/* Contact Information */}
             <div className="space-y-8">
-              <h2 className="text-3xl font-bold text-slate-800">
+              <h2 className="text-3xl font-bold text-white">
                 Información de Contacto
               </h2>
               
               <div className="space-y-8">
-                <div className="p-6 bg-gradient-to-br from-white to-slate-50 rounded-2xl shadow-soft border border-slate-100">
-                  <h3 className="text-xl font-semibold mb-3 text-slate-800">Dirección</h3>
-                  <p className="text-slate-600 leading-relaxed">
+                <div
+                  className="p-6 rounded-2xl"
+                  style={{
+                    background: "rgba(255,255,255,0.05)",
+                    border: "1px solid rgba(255,255,255,0.08)",
+                  }}
+                >
+                  <h3 className="text-xl font-semibold mb-3 text-white">Dirección</h3>
+                  <p className="leading-relaxed" style={{ color: "#94a3b8" }}>
                     Caracas, Venezuela
                   </p>
                 </div>
                 
-                <div className="p-6 bg-gradient-to-br from-white to-slate-50 rounded-2xl shadow-soft border border-slate-100">
-                  <h3 className="text-xl font-semibold mb-3 text-slate-800">Contacto</h3>
-                  <p className="text-slate-600 leading-relaxed">
+                <div
+                  className="p-6 rounded-2xl"
+                  style={{
+                    background: "rgba(255,255,255,0.05)",
+                    border: "1px solid rgba(255,255,255,0.08)",
+                  }}
+                >
+                  <h3 className="text-xl font-semibold mb-3 text-white">Contacto</h3>
+                  <p className="leading-relaxed" style={{ color: "#94a3b8" }}>
                     Email: info@skillea.com<br />
                     Teléfono: +58 123 456 789
                   </p>
@@ -125,7 +139,7 @@ const Contact = () => {
 
               {/* Social Media */}
               <div>
-                <h3 className="text-xl font-semibold mb-6 text-slate-800">Síguenos en Redes Sociales</h3>
+                <h3 className="text-xl font-semibold mb-6 text-white">Síguenos en Redes Sociales</h3>
                 <div className="flex space-x-4">
                   {socialLinks.map((social) => {
                     const IconComponent = social.icon;
@@ -135,7 +149,20 @@ const Contact = () => {
                         href={social.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`p-4 rounded-2xl bg-white shadow-soft hover:shadow-medium transition-all duration-300 hover:scale-110 border border-slate-100 ${social.color}`}
+                        className="p-4 rounded-2xl transition-all duration-300 hover:scale-110"
+                        style={{
+                          background: "rgba(255,255,255,0.05)",
+                          border: "1px solid rgba(255,255,255,0.08)",
+                          color: "#94a3b8",
+                        }}
+                        onMouseEnter={(e) => {
+                          (e.currentTarget as HTMLElement).style.color = "#ffffff";
+                          (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.2)";
+                        }}
+                        onMouseLeave={(e) => {
+                          (e.currentTarget as HTMLElement).style.color = "#94a3b8";
+                          (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.08)";
+                        }}
                         aria-label={`Síguenos en ${social.name}`}
                       >
                         <IconComponent size={24} />
@@ -147,14 +174,20 @@ const Contact = () => {
             </div>
 
             {/* Contact Form */}
-            <Card className="shadow-strong border-0 bg-gradient-to-br from-white to-slate-50">
+            <Card
+              className="border-0"
+              style={{
+                background: "rgba(255,255,255,0.05)",
+                border: "1px solid rgba(255,255,255,0.08)",
+              }}
+            >
               <CardHeader className="pb-6">
-                <CardTitle className="text-2xl text-slate-800">Envíanos un Mensaje</CardTitle>
+                <CardTitle className="text-2xl text-white">Envíanos un Mensaje</CardTitle>
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div>
-                    <Label htmlFor="name" className="text-slate-700 font-medium">Nombre *</Label>
+                    <Label htmlFor="name" className="font-medium" style={{ color: "#94a3b8" }}>Nombre *</Label>
                     <Input
                       id="name"
                       name="name"
@@ -162,12 +195,14 @@ const Contact = () => {
                       value={formData.name}
                       onChange={handleInputChange}
                       required
-                      className="mt-2 border-slate-200 focus:border-primary focus:ring-primary/20 rounded-xl"
+                      className="mt-2 rounded-xl focus-visible:ring-[rgba(245,166,35,0.5)]"
+                      style={inputDarkStyle}
+                      placeholder="Tu nombre"
                     />
                   </div>
                   
                   <div>
-                    <Label htmlFor="email" className="text-slate-700 font-medium">Email *</Label>
+                    <Label htmlFor="email" className="font-medium" style={{ color: "#94a3b8" }}>Email *</Label>
                     <Input
                       id="email"
                       name="email"
@@ -175,24 +210,28 @@ const Contact = () => {
                       value={formData.email}
                       onChange={handleInputChange}
                       required
-                      className="mt-2 border-slate-200 focus:border-primary focus:ring-primary/20 rounded-xl"
+                      className="mt-2 rounded-xl focus-visible:ring-[rgba(245,166,35,0.5)]"
+                      style={inputDarkStyle}
+                      placeholder="tu@email.com"
                     />
                   </div>
                   
                   <div>
-                    <Label htmlFor="phone" className="text-slate-700 font-medium">Teléfono</Label>
+                    <Label htmlFor="phone" className="font-medium" style={{ color: "#94a3b8" }}>Teléfono</Label>
                     <Input
                       id="phone"
                       name="phone"
                       type="tel"
                       value={formData.phone}
                       onChange={handleInputChange}
-                      className="mt-2 border-slate-200 focus:border-primary focus:ring-primary/20 rounded-xl"
+                      className="mt-2 rounded-xl focus-visible:ring-[rgba(245,166,35,0.5)]"
+                      style={inputDarkStyle}
+                      placeholder="+58 123 456 789"
                     />
                   </div>
                   
                   <div>
-                    <Label htmlFor="message" className="text-slate-700 font-medium">Mensaje *</Label>
+                    <Label htmlFor="message" className="font-medium" style={{ color: "#94a3b8" }}>Mensaje *</Label>
                     <Textarea
                       id="message"
                       name="message"
@@ -200,11 +239,19 @@ const Contact = () => {
                       value={formData.message}
                       onChange={handleInputChange}
                       required
-                      className="mt-2 border-slate-200 focus:border-primary focus:ring-primary/20 rounded-xl"
+                      className="mt-2 rounded-xl focus-visible:ring-[rgba(245,166,35,0.5)]"
+                      style={inputDarkStyle}
+                      placeholder="¿En qué podemos ayudarte?"
                     />
                   </div>
                   
-                  <Button type="submit" className="w-full bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 shadow-medium hover:shadow-strong transition-all duration-300 hover:scale-105 py-6 text-lg font-semibold rounded-xl">
+                  <Button
+                    type="submit"
+                    className="w-full text-white font-semibold border-0 transition-all duration-300 hover:scale-105 py-6 text-lg rounded-xl"
+                    style={{
+                      background: "linear-gradient(90deg, #F5A623 0%, #e8920f 100%)",
+                    }}
+                  >
                     Enviar Mensaje
                   </Button>
                 </form>
