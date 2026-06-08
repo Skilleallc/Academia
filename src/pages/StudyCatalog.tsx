@@ -1,13 +1,13 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Navigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import {
-  ALL_NODES, NODE_MAP, ALL_PATHS, PATH_MAP, PHASES, PHASE_COLORS, PATH_COLORS,
-  DIMENSION_META, DIMENSION_MAP, SYNERGY_BONUSES, SAGE_PASSIVE_NODE,
+  ALL_NODES, NODE_MAP, ALL_PATHS, PATH_MAP, PATH_COLORS,
+  DIMENSION_MAP,
   TreeNode, NodeStatus, PhaseKey, PathId, ClassChoice,
 } from "@/data/careerTreeData";
-import { onNodeCompleted, onBossCompleted, onBossFailed, onSideQuestCompleted, onSessionStarted } from "@/services/dimensionScoreService";
+import { onNodeCompleted, onBossCompleted, onSessionStarted } from "@/services/dimensionScoreService";
 import { ExperienceService } from "@/services/experienceService";
 import { XPGainAnimation } from "@/components/experience/XPGainAnimation";
 import { LevelUpModal } from "@/components/experience/LevelUpModal";
