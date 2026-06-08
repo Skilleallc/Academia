@@ -1,13 +1,13 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Navigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import {
-  ALL_NODES, NODE_MAP, ALL_PATHS, PATH_MAP, PHASES, PHASE_COLORS, PATH_COLORS,
-  DIMENSION_META, DIMENSION_MAP, SYNERGY_BONUSES, SAGE_PASSIVE_NODE,
+  ALL_NODES, NODE_MAP, ALL_PATHS, PATH_MAP, PATH_COLORS,
+  DIMENSION_MAP,
   TreeNode, NodeStatus, PhaseKey, PathId, ClassChoice,
 } from "@/data/careerTreeData";
-import { onNodeCompleted, onBossCompleted, onBossFailed, onSideQuestCompleted, onSessionStarted } from "@/services/dimensionScoreService";
+import { onNodeCompleted, onBossCompleted, onSessionStarted } from "@/services/dimensionScoreService";
 import { ExperienceService } from "@/services/experienceService";
 import { XPGainAnimation } from "@/components/experience/XPGainAnimation";
 import { LevelUpModal } from "@/components/experience/LevelUpModal";
@@ -58,6 +58,46 @@ function hexToRgba(hex: string, alpha: number) {
   const g = parseInt(hex.slice(3, 5), 16);
   const b = parseInt(hex.slice(5, 7), 16);
   return `rgba(${r},${g},${b},${alpha})`;
+}
+
+function getNodeRadius(node: TreeNode) {
+  if (node.type === "boss") return 32;
+  if (node.type === "phase_hub") return 34;
+  if (node.type === "keystone") return 24;
+  return 18;
+}
+
+function getPolygonPoints(cx: number, cy: number, sides: number, radius: number, offset = 0) {
+  return Array.from({ length: sides }, (_, i) => {
+    const angle = (Math.PI * 2 * i) / sides + offset;
+    return `${cx + radius * Math.cos(angle)},${cy + radius * Math.sin(angle)}`;
+  }).join(" ");
+}
+
+function getNodeVisuals(node: TreeNode, status: NodeStatus, pathColor: string) {
+  const isBoss = node.type === "boss";
+  if (status === "completed") {
+    return {
+      fill: isBoss ? "url(#bossGradDone)" : hexToRgba(pathColor, 0.1),
+      stroke: isBoss ? "#C8A96E" : hexToRgba(pathColor, 0.82),
+      strokeWidth: isBoss ? 1.6 : 1.35,
+      iconFill: "rgba(248,250,252,0.92)",
+    };
+  }
+  if (status === "available") {
+    return {
+      fill: isBoss ? "url(#bossGradAvail)" : hexToRgba(pathColor, 0.14),
+      stroke: isBoss ? "#FF9800" : hexToRgba(pathColor, 0.88),
+      strokeWidth: isBoss ? 1.7 : 1.5,
+      iconFill: "#E2E8F0",
+    };
+  }
+  return {
+    fill: "#111827",
+    stroke: "rgba(148,163,184,0.24)",
+    strokeWidth: 1,
+    iconFill: "rgba(148,163,184,0.72)",
+  };
 }
 
 // ─── Main Component ───
@@ -386,59 +426,16 @@ const StudyCatalog: React.FC = () => {
       }
     }
 
-    // Illumination: dim nodes not in selected path
-    let dimFactor = 1;
-    if (selectedPath && !inPath) {
-      dimFactor = node.type === "boss" ? 0.4 : 0.25;
-    }
-    // Keep active/available glow controlled so the center does not saturate visually.
-    const glowBoost = selectedPath && inPath ? 1.15 : 1;
-
     const isBoss = node.type === "boss";
-    const r = isBoss ? 32 : node.type === "phase_hub" ? 34 : node.type === "keystone" ? 24 : 18;
-
-    let fill = "#141B2E";
-    let stroke = "rgba(148,163,184,0.35)";
-    let strokeW = 1.25;
-    let glowFilter = "";
-    let opacity = status === "locked" ? 0.65 : 1;
-
-    if (status === "available") {
-      fill = hexToRgba(pathColor, 0.22);
-      stroke = hexToRgba(pathColor, 0.95);
-      strokeW = 1.75;
-      const glowSize = selectedPath && inPath ? 10 : 7;
-      glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 0.42 : 0.32)})`;
-    } else if (status === "completed") {
-      fill = hexToRgba(pathColor, 0.18);
-      stroke = pathColor;
-      strokeW = 1.75;
-      glowFilter = "";
-    }
-
-    if (selectedPath && inPath && (nodeStatuses[node.id] || "locked") === "locked") {
-      opacity = 0.65;
-      stroke = hexToRgba(pathColor, 0.3);
-    }
-
-    opacity *= dimFactor;
+    const r = getNodeRadius(node);
+    const visuals = getNodeVisuals(node, status as NodeStatus, pathColor);
+    let opacity = status === "locked" ? 0.48 : 1;
+    if (selectedPath && !inPath) opacity *= node.type === "boss" ? 0.32 : 0.22;
+    if (selectedPath && inPath && status === "locked") opacity = 0.58;
 
     let shape: React.ReactNode;
 
     if (isBoss) {
-      // ─── BOSS NODE — Spiked Octagon ───
-      const bossColor = status === "completed" ? "#FFD700" : "#FF9800";
-      if (status === "available") {
-        stroke = bossColor;
-        fill = "url(#bossGradAvail)";
-        glowFilter = `drop-shadow(0 0 ${9 * glowBoost}px rgba(255,152,0,0.38))`;
-      } else if (status === "completed") {
-        stroke = bossColor;
-        fill = "url(#bossGradDone)";
-        glowFilter = "";
-      }
-
-      // Spiked octagon: alternating outer/inner points
       const outerR = 26;
       const innerR = 20;
       const points = Array.from({ length: 16 }, (_, i) => {
@@ -449,29 +446,18 @@ const StudyCatalog: React.FC = () => {
 
       shape = (
         <>
-          {/* Thin outer ring for available only — completed stays clean */}
-          {status === "available" && (
-            <circle
-              cx={pos.x} cy={pos.y} r={30}
-              fill="none"
-              stroke={hexToRgba(bossColor, 0.28)}
-              strokeWidth={1}
-            />
-          )}
           <polygon
             points={points}
-            fill={fill}
-            stroke={stroke}
-            strokeWidth={2}
+            fill={visuals.fill}
+            stroke={visuals.stroke}
+            strokeWidth={visuals.strokeWidth}
             strokeDasharray={status === "locked" ? "4 3" : "none"}
-            style={{ filter: glowFilter }}
           />
-          {/* Grid pattern overlay */}
           <rect
             x={pos.x - outerR} y={pos.y - outerR}
             width={outerR * 2} height={outerR * 2}
             fill="url(#bossGrid)"
-            opacity={0.08}
+            opacity={status === "available" ? 0.05 : 0.03}
             clipPath={`polygon(${points.split(" ").map(p => {
               const [px, py] = p.split(",");
               return `${parseFloat(px) - pos.x + outerR}px ${parseFloat(py) - pos.y + outerR}px`;
@@ -486,24 +472,20 @@ const StudyCatalog: React.FC = () => {
       shape = (
         <polygon
           points={points}
-          fill={status === "locked" ? "none" : fill}
-          stroke={stroke}
-          strokeWidth={status === "locked" ? 1 : 2.5}
+          fill={status === "locked" ? "none" : visuals.fill}
+          stroke={visuals.stroke}
+          strokeWidth={status === "locked" ? 1 : 1.8}
           strokeDasharray={status === "locked" ? "3 5" : "none"}
-          style={{ filter: glowFilter }}
         />
       );
     } else if (node.type === "keystone") {
-      const points = Array.from({ length: 6 }, (_, i) => {
-        const angle = (Math.PI * 2 * i) / 6 - Math.PI / 6;
-        return `${pos.x + r * Math.cos(angle)},${pos.y + r * Math.sin(angle)}`;
-      }).join(" ");
+      const points = getPolygonPoints(pos.x, pos.y, 6, r, -Math.PI / 6);
       shape = (
-        <polygon points={points} fill={fill} stroke={stroke} strokeWidth={strokeW} style={{ filter: glowFilter }} />
+        <polygon points={points} fill={visuals.fill} stroke={visuals.stroke} strokeWidth={visuals.strokeWidth} />
       );
     } else {
       shape = (
-        <circle cx={pos.x} cy={pos.y} r={r} fill={fill} stroke={stroke} strokeWidth={strokeW} style={{ filter: glowFilter }} />
+        <circle cx={pos.x} cy={pos.y} r={r} fill={visuals.fill} stroke={visuals.stroke} strokeWidth={visuals.strokeWidth} />
       );
     }
 
@@ -532,7 +514,7 @@ const StudyCatalog: React.FC = () => {
           x={pos.x} y={pos.y + (isBoss ? 5 : 4)}
           textAnchor="middle"
           fontSize={isBoss ? 15 : status === "completed" ? 13 : 12}
-          fill={status === "completed" ? "#fff" : status === "available" ? "#E2E8F0" : "#94A3B8"}
+          fill={visuals.iconFill}
           style={{ pointerEvents: "none", fontWeight: 600 }}
         >
           {iconChar}
@@ -662,26 +644,26 @@ const StudyCatalog: React.FC = () => {
         const toStatus = nodeStatuses[targetId] || "locked";
         const pathColor = PATH_COLORS[node.pathId] || "#666";
 
-        let strokeColor = "rgba(148,163,184,0.25)";
-        let strokeWidth = 1.25;
+        let strokeColor = "rgba(148,163,184,0.16)";
+        let strokeWidth = 1;
         let dashArray = "5 6";
-        let lineOpacity = 0.7;
+        let lineOpacity = 0.52;
 
         if (fromStatus === "completed" && toStatus === "available") {
-          strokeColor = hexToRgba(pathColor, 0.85);
-          strokeWidth = 2;
+          strokeColor = hexToRgba(pathColor, 0.55);
+          strokeWidth = 1.45;
           dashArray = "none";
-          lineOpacity = 1;
+          lineOpacity = 0.75;
         } else if (fromStatus === "completed" && toStatus === "completed") {
-          strokeColor = hexToRgba(pathColor, 0.95);
-          strokeWidth = 2.5;
+          strokeColor = hexToRgba(pathColor, 0.38);
+          strokeWidth = 1.25;
           dashArray = "none";
-          lineOpacity = 1;
+          lineOpacity = 0.58;
         }
 
         if (target.type === "boss") {
-          strokeColor = fromStatus === "completed" ? hexToRgba("#FF9800", 0.5) : strokeColor;
-          strokeWidth = Math.max(strokeWidth, 2);
+          strokeColor = fromStatus === "completed" ? hexToRgba("#C8A96E", 0.34) : strokeColor;
+          strokeWidth = Math.max(strokeWidth, 1.2);
         }
 
         // Dim if not in selected path
@@ -691,7 +673,7 @@ const StudyCatalog: React.FC = () => {
           lineOpacity *= 0.15;
           strokeWidth = 1;
         } else if (selectedPath && (nodeInPath || targetInPath)) {
-          strokeWidth += 0.5;
+          strokeWidth += 0.15;
         }
 
         const dx = to.x - from.x;
@@ -1042,54 +1024,11 @@ const StudyCatalog: React.FC = () => {
             }}
           />
 
-          {/* Ambient floating particles */}
-          <div className="absolute inset-0 pointer-events-none overflow-hidden">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div
-                key={i}
-                className="absolute rounded-full animate-float"
-                style={{
-                  left: `${(i * 73) % 100}%`,
-                  top: `${(i * 41) % 100}%`,
-                  width: `${2 + (i % 3)}px`,
-                  height: `${2 + (i % 3)}px`,
-                  background: ["#F43F5E", "#3B82F6", "#8B5CF6", "#10B981"][i % 4],
-                  opacity: 0.12,
-                  animationDelay: `${i * 0.8}s`,
-                  animationDuration: `${10 + (i % 5) * 2}s`,
-                }}
-              />
-            ))}
-          </div>
-
           {/* Vignette */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{ background: "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55) 100%)" }}
           />
-
-
-          {/* Ambient glows */}
-          {PHASES.map((phase) => {
-            const hub = NODE_MAP[phase.hubId];
-            if (!hub) return null;
-            const pos = getNodeScreenPos(hub);
-            return (
-              <div
-                key={phase.phase}
-                className="absolute pointer-events-none"
-                style={{
-                  left: pos.x * zoom + pan.x - 200,
-                  top: pos.y * zoom + pan.y - 200,
-                  width: 400, height: 400,
-                  borderRadius: "50%",
-                  background: `radial-gradient(circle, ${hexToRgba(phase.color, 0.06)} 0%, transparent 70%)`,
-                  filter: "blur(60px)",
-                  transform: `scale(${zoom})`,
-                }}
-              />
-            );
-          })}
 
           {/* SVG Canvas */}
           <svg
@@ -1117,8 +1056,6 @@ const StudyCatalog: React.FC = () => {
               <pattern id="bossGrid" width="6" height="6" patternUnits="userSpaceOnUse">
                 <path d="M 6 0 L 0 0 0 6" fill="none" stroke="rgba(255,152,0,0.3)" strokeWidth="0.5" />
               </pattern>
-              {/* Spin animation */}
-              <style>{`@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`}</style>
             </defs>
 
             {renderConnections()}

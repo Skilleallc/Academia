@@ -170,12 +170,6 @@ const PathEmblem: React.FC<PathEmblemProps> = ({
   if (isLocked) opacity = 0.45;
   if (selectedPath && !isInSelectedPath) opacity *= 0.25;
 
-  const glow = isCompleted
-    ? `drop-shadow(0 0 12px ${hexToRgba(color, 0.8)})`
-    : isAvailable
-      ? `drop-shadow(0 0 6px ${hexToRgba(color, 0.45)})`
-      : "none";
-
   const ringR = 24;
 
   return (
@@ -192,23 +186,18 @@ const PathEmblem: React.FC<PathEmblemProps> = ({
       />
 
       {/* Anillo principal */}
-      <g style={{ filter: glow }}>
+      <g>
         <circle
           cx={0} cy={0} r={ringR}
           fill="none"
           stroke={color}
-          strokeWidth={1.4}
-          opacity={isLocked ? 0.5 : 1}
+          strokeWidth={isCompleted ? 1.1 : 1.3}
+          opacity={isLocked ? 0.42 : isCompleted ? 0.72 : 0.86}
         />
-        {isCompleted && (
-          <circle cx={0} cy={0} r={ringR + 5} fill="none" stroke={hexToRgba(color, 0.45)} strokeWidth={0.8} strokeDasharray="3 5">
-            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="40s" repeatCount="indefinite" />
-          </circle>
-        )}
       </g>
 
       {/* Icono */}
-      <g style={{ filter: glow, opacity: isLocked ? 0.55 : 1 }}>
+      <g style={{ opacity: isLocked ? 0.55 : isCompleted ? 0.82 : 0.95 }}>
         <EmblemIcon pathId={pathId} color={color} />
       </g>
 
@@ -253,8 +242,7 @@ const PathEmblem: React.FC<PathEmblemProps> = ({
       {isCompleted && (
         <g transform={`translate(0, ${-ringR})`}>
           <circle cx={0} cy={0} r={6} fill="rgba(8,8,16,0.95)" stroke="#FFD700" strokeWidth={1} />
-          <text x={0} y={3} textAnchor="middle" fontSize={8} fill="#FFD700"
-            style={{ filter: `drop-shadow(0 0 3px rgba(255,215,0,0.7))` }}>
+          <text x={0} y={3} textAnchor="middle" fontSize={8} fill="#FFD700">
             ★
           </text>
         </g>
