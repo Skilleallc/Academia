@@ -1024,54 +1024,11 @@ const StudyCatalog: React.FC = () => {
             }}
           />
 
-          {/* Ambient floating particles */}
-          <div className="absolute inset-0 pointer-events-none overflow-hidden">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div
-                key={i}
-                className="absolute rounded-full animate-float"
-                style={{
-                  left: `${(i * 73) % 100}%`,
-                  top: `${(i * 41) % 100}%`,
-                  width: `${2 + (i % 3)}px`,
-                  height: `${2 + (i % 3)}px`,
-                  background: ["#F43F5E", "#3B82F6", "#8B5CF6", "#10B981"][i % 4],
-                  opacity: 0.12,
-                  animationDelay: `${i * 0.8}s`,
-                  animationDuration: `${10 + (i % 5) * 2}s`,
-                }}
-              />
-            ))}
-          </div>
-
           {/* Vignette */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{ background: "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55) 100%)" }}
           />
-
-
-          {/* Ambient glows */}
-          {PHASES.map((phase) => {
-            const hub = NODE_MAP[phase.hubId];
-            if (!hub) return null;
-            const pos = getNodeScreenPos(hub);
-            return (
-              <div
-                key={phase.phase}
-                className="absolute pointer-events-none"
-                style={{
-                  left: pos.x * zoom + pan.x - 200,
-                  top: pos.y * zoom + pan.y - 200,
-                  width: 400, height: 400,
-                  borderRadius: "50%",
-                  background: `radial-gradient(circle, ${hexToRgba(phase.color, 0.06)} 0%, transparent 70%)`,
-                  filter: "blur(60px)",
-                  transform: `scale(${zoom})`,
-                }}
-              />
-            );
-          })}
 
           {/* SVG Canvas */}
           <svg
@@ -1099,8 +1056,6 @@ const StudyCatalog: React.FC = () => {
               <pattern id="bossGrid" width="6" height="6" patternUnits="userSpaceOnUse">
                 <path d="M 6 0 L 0 0 0 6" fill="none" stroke="rgba(255,152,0,0.3)" strokeWidth="0.5" />
               </pattern>
-              {/* Spin animation */}
-              <style>{`@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`}</style>
             </defs>
 
             {renderConnections()}
