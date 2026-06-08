@@ -391,11 +391,8 @@ const StudyCatalog: React.FC = () => {
     if (selectedPath && !inPath) {
       dimFactor = node.type === "boss" ? 0.4 : 0.25;
     }
-    // Brighten selected path nodes
-    let glowBoost = 1;
-    if (selectedPath && inPath) {
-      glowBoost = 1.8;
-    }
+    // Keep active/available glow controlled so the center does not saturate visually.
+    const glowBoost = selectedPath && inPath ? 1.15 : 1;
 
     const isBoss = node.type === "boss";
     const r = isBoss ? 32 : node.type === "phase_hub" ? 34 : node.type === "keystone" ? 24 : 18;
@@ -410,8 +407,8 @@ const StudyCatalog: React.FC = () => {
       fill = hexToRgba(pathColor, 0.22);
       stroke = hexToRgba(pathColor, 0.95);
       strokeW = 1.75;
-      const glowSize = selectedPath && inPath ? 20 : 12;
-      glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 0.9 : 0.55)})`;
+      const glowSize = selectedPath && inPath ? 10 : 7;
+      glowFilter = `drop-shadow(0 0 ${glowSize}px ${hexToRgba(pathColor, selectedPath && inPath ? 0.42 : 0.32)})`;
     } else if (status === "completed") {
       fill = hexToRgba(pathColor, 0.18);
       stroke = pathColor;
@@ -434,7 +431,7 @@ const StudyCatalog: React.FC = () => {
       if (status === "available") {
         stroke = bossColor;
         fill = "url(#bossGradAvail)";
-        glowFilter = `drop-shadow(0 0 ${12 * glowBoost}px rgba(255,152,0,0.6)) drop-shadow(0 0 ${28 * glowBoost}px rgba(255,152,0,0.3)) drop-shadow(0 0 52px rgba(255,152,0,0.12))`;
+        glowFilter = `drop-shadow(0 0 ${9 * glowBoost}px rgba(255,152,0,0.38))`;
       } else if (status === "completed") {
         stroke = bossColor;
         fill = "url(#bossGradDone)";
