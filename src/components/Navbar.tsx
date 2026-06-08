@@ -32,16 +32,16 @@ const Navbar = () => {
 
   const headerStyle = scrolled
     ? {
-        background: "rgba(13,17,23,0.9)",
-        borderBottom: "1px solid rgba(255,255,255,0.06)",
+        background: "#1a1f2e",
+        borderBottom: "1px solid rgba(255,255,255,0.08)",
         backdropFilter: "blur(12px)",
         WebkitBackdropFilter: "blur(12px)",
       }
     : {
-        background: "rgba(7,11,20,0.6)",
-        borderBottom: "1px solid transparent",
-        backdropFilter: "blur(8px)",
-        WebkitBackdropFilter: "blur(8px)",
+        background: "rgba(26,31,46,0.85)",
+        borderBottom: "1px solid rgba(255,255,255,0.08)",
+        backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
       };
 
   return (
