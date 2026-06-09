@@ -260,6 +260,80 @@ const RightPanel: React.FC<RightPanelProps> = ({
               })()}
             </div>
           );
+        })() : selectedEmblem ? (() => {
+          const path = PATH_MAP[selectedEmblem];
+          const color = PATH_COLORS[selectedEmblem] || "#9999BB";
+          const bossNode = path ? NODE_MAP[path.bossId] : null;
+          const bossStatus = bossNode ? (nodeStatuses[bossNode.id] || "locked") : "locked";
+          const completedCount = path ? path.nodeIds.filter((id) => nodeStatuses[id] === "completed").length : 0;
+          const totalCount = path ? path.nodeIds.length : 0;
+          const stateLabel =
+            bossStatus === "completed" ? "PATH COMPLETADO" :
+            bossStatus === "available" ? "BOSS DISPONIBLE" : "PATH EN PROGRESO";
+          return (
+            <div className="p-4">
+              <div className="flex items-start justify-between mb-3">
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-wrap gap-1.5 mb-2">
+                    <span className="text-[9px] px-1.5 py-0.5 rounded font-bold" style={{
+                      background: hexToRgba(color, 0.2), color, letterSpacing: 1,
+                    }}>
+                      {selectedEmblem.toUpperCase()}
+                    </span>
+                    {path && (
+                      <span className="text-[9px] px-1.5 py-0.5 rounded" style={{
+                        background: "rgba(255,255,255,0.05)", color: "#6666AA", letterSpacing: 1,
+                      }}>
+                        FASE {path.phase}
+                      </span>
+                    )}
+                  </div>
+                  <div style={{ color, fontSize: 9, fontWeight: 700, letterSpacing: 1.5, marginBottom: 2 }}>
+                    PATH EMBLEM
+                  </div>
+                  <h3 style={{ color: "#E8E8F0", fontSize: 15, fontWeight: 700, fontFamily: "Syne, sans-serif", lineHeight: 1.25 }}>
+                    {path?.name || selectedEmblem}
+                  </h3>
+                </div>
+                <button onClick={onClearSelectedEmblem} className="ml-2 flex-shrink-0" aria-label="Cerrar">
+                  <X className="h-4 w-4" style={{ color: "#6666AA" }} />
+                </button>
+              </div>
+
+              {/* Logo / emblema grande */}
+              <div
+                className="mb-3 flex items-center justify-center rounded-md"
+                style={{
+                  height: 180,
+                  background: `radial-gradient(circle at 50% 45%, ${hexToRgba(color, 0.35)} 0%, ${hexToRgba(color, 0.1)} 45%, rgba(8,8,16,0.95) 100%)`,
+                  border: `1px solid ${hexToRgba(color, 0.4)}`,
+                  position: "relative",
+                  overflow: "hidden",
+                }}
+              >
+                <svg width={160} height={160} viewBox="-40 -40 80 80" style={{ filter: `drop-shadow(0 0 18px ${hexToRgba(color, 0.7)})` }}>
+                  <circle cx={0} cy={0} r={32} fill="rgba(8,8,16,0.6)" stroke={hexToRgba(color, 0.6)} strokeWidth={1.4} />
+                  <g transform="scale(1.7)">
+                    <EmblemIcon pathId={selectedEmblem} color={color} />
+                  </g>
+                </svg>
+              </div>
+
+              {/* Estado + progreso */}
+              <div className="mb-3 px-2 py-2 rounded" style={{ background: hexToRgba(color, 0.08), border: `1px solid ${hexToRgba(color, 0.25)}` }}>
+                <div style={{ color, fontSize: 10, fontWeight: 700, letterSpacing: 1.5, marginBottom: 4 }}>
+                  {stateLabel}
+                </div>
+                <div style={{ color: "#C5C5DC", fontSize: 11 }}>
+                  Progreso: <span style={{ color: "#E8E8F0", fontWeight: 700 }}>{completedCount}/{totalCount}</span> nodos
+                </div>
+              </div>
+
+              <p style={{ color: "#9999BB", fontSize: 11, lineHeight: 1.5, fontStyle: "italic" }}>
+                Este es el emblema del path. Marca el final del camino, tras superar al boss.
+              </p>
+            </div>
+          );
         })() : (
           <div className="h-full flex flex-col items-center justify-center text-center px-6" style={{ color: "#6666AA" }}>
             <Star className="h-8 w-8 mb-3 opacity-30" />
