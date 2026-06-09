@@ -1031,7 +1031,10 @@ const StudyCatalog: React.FC = () => {
                   selectedPath={selectedPath}
                   centerX={CENTER_X}
                   centerY={CENTER_Y}
+                  isSelected={selectedEmblem === p.id}
+                  onClick={(pid) => { setSelectedNode(null); setSelectedEmblem(pid); }}
                 />
+
               );
             })}
           </svg>
