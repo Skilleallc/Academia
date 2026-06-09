@@ -10,6 +10,8 @@ interface PathEmblemProps {
   selectedPath: PathId | null;
   centerX: number;
   centerY: number;
+  onClick?: (pathId: PathId) => void;
+  isSelected?: boolean;
 }
 
 function hexToRgba(hex: string, alpha: number) {
