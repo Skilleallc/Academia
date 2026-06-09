@@ -51,6 +51,8 @@ interface RightPanelProps {
   onSelectPath: (pathId: PathId | null) => void;
   selectedNode: TreeNode | null;
   onClearSelectedNode: () => void;
+  selectedEmblem?: PathId | null;
+  onClearSelectedEmblem?: () => void;
   onCompleteNode: (node: TreeNode) => void;
   getMissingRequirements: (node: TreeNode) => { phaseLocked: boolean; missingNodes: TreeNode[] };
   totalXp: number;
