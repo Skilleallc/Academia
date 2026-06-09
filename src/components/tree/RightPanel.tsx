@@ -69,7 +69,8 @@ const hexToRgba = (hex: string, a: number) => {
 
 const RightPanel: React.FC<RightPanelProps> = ({
   nodeStatuses, unlockedPhases, selectedPath, onSelectPath,
-  selectedNode, onClearSelectedNode, onCompleteNode, getMissingRequirements,
+  selectedNode, onClearSelectedNode, selectedEmblem, onClearSelectedEmblem,
+  onCompleteNode, getMissingRequirements,
   totalXp, streak, currentPhase,
 }) => {
   const activePathColor = selectedPath ? PATH_COLORS[selectedPath] : "#9999BB";
