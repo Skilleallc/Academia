@@ -151,7 +151,7 @@ export function EmblemIcon({ pathId, color }: { pathId: PathId; color: string })
 }
 
 const PathEmblem: React.FC<PathEmblemProps> = ({
-  pathId, pathName, bossNode, status, isInSelectedPath, selectedPath, centerX, centerY,
+  pathId, pathName, bossNode, status, isInSelectedPath, selectedPath, centerX, centerY, onClick, isSelected,
 }) => {
   const color = PATH_COLORS[pathId] || "#888";
 
