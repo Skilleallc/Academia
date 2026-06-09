@@ -121,6 +121,7 @@ const StudyCatalog: React.FC = () => {
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
   const [selectedPath, setSelectedPath] = useState<PathId | null>(null);
   const [bossModalNode, setBossModalNode] = useState<TreeNode | null>(null);
+  const [selectedEmblem, setSelectedEmblem] = useState<PathId | null>(null);
 
   // Progress state
   const [nodeStatuses, setNodeStatuses] = useState<Record<string, NodeStatus>>({});
@@ -1030,7 +1031,10 @@ const StudyCatalog: React.FC = () => {
                   selectedPath={selectedPath}
                   centerX={CENTER_X}
                   centerY={CENTER_Y}
+                  isSelected={selectedEmblem === p.id}
+                  onClick={(pid) => { setSelectedNode(null); setSelectedEmblem(pid); }}
                 />
+
               );
             })}
           </svg>
@@ -1083,8 +1087,8 @@ const StudyCatalog: React.FC = () => {
         )}
 
 
-        {/* RIGHT PANEL — solo cuando hay nodo seleccionado */}
-        {selectedNode && (
+        {/* RIGHT PANEL — cuando hay nodo o emblema seleccionado */}
+        {(selectedNode || selectedEmblem) && (
           <RightPanel
             nodeStatuses={nodeStatuses}
             unlockedPhases={unlockedPhases}
@@ -1092,6 +1096,8 @@ const StudyCatalog: React.FC = () => {
             onSelectPath={handleSelectPath}
             selectedNode={selectedNode}
             onClearSelectedNode={() => setSelectedNode(null)}
+            selectedEmblem={selectedEmblem}
+            onClearSelectedEmblem={() => setSelectedEmblem(null)}
             onCompleteNode={handleCompleteNode}
             getMissingRequirements={getMissingRequirements}
             totalXp={(profile?.total_xp as number) ?? 0}

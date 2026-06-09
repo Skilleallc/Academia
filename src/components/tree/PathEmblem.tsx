@@ -10,6 +10,8 @@ interface PathEmblemProps {
   selectedPath: PathId | null;
   centerX: number;
   centerY: number;
+  onClick?: (pathId: PathId) => void;
+  isSelected?: boolean;
 }
 
 function hexToRgba(hex: string, alpha: number) {
@@ -149,7 +151,7 @@ export function EmblemIcon({ pathId, color }: { pathId: PathId; color: string })
 }
 
 const PathEmblem: React.FC<PathEmblemProps> = ({
-  pathId, pathName, bossNode, status, isInSelectedPath, selectedPath, centerX, centerY,
+  pathId, pathName, bossNode, status, isInSelectedPath, selectedPath, centerX, centerY, onClick, isSelected,
 }) => {
   const color = PATH_COLORS[pathId] || "#888";
 
@@ -172,18 +174,31 @@ const PathEmblem: React.FC<PathEmblemProps> = ({
 
   const ringR = 24;
 
+  const clickable = !!onClick;
+
   return (
     <g
-      style={{ opacity, transition: "opacity 0.3s ease", pointerEvents: "none" }}
+      style={{
+        opacity,
+        transition: "opacity 0.3s ease",
+        pointerEvents: clickable ? "auto" : "none",
+        cursor: clickable ? "pointer" : "default",
+      }}
       transform={`translate(${ex}, ${ey})`}
+      onClick={clickable ? (e) => { e.stopPropagation(); onClick!(pathId); } : undefined}
     >
+      {/* Hit area */}
+      {clickable && (
+        <circle cx={0} cy={0} r={ringR + 18} fill="transparent" />
+      )}
       {/* Disco de fondo */}
       <circle
         cx={0} cy={0} r={ringR + 3}
         fill="rgba(8,8,16,0.92)"
-        stroke={hexToRgba(color, isLocked ? 0.25 : 0.55)}
-        strokeWidth={1}
+        stroke={isSelected ? color : hexToRgba(color, isLocked ? 0.25 : 0.55)}
+        strokeWidth={isSelected ? 2 : 1}
       />
+
 
       {/* Anillo principal */}
       <g>
