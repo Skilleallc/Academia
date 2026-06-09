@@ -1,6 +1,6 @@
 import React from "react";
 import {
-  ALL_PATHS, PHASES, PHASE_COLORS, PATH_COLORS, NODE_MAP,
+  ALL_PATHS, PHASES, PHASE_COLORS, PATH_COLORS, NODE_MAP, PATH_MAP,
   TreeNode, PathId, PhaseKey, NodeStatus, DIMENSION_MAP,
 } from "@/data/careerTreeData";
 import {
