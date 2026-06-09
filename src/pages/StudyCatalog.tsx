@@ -431,7 +431,6 @@ const StudyCatalog: React.FC = () => {
     const nodeStatus = status as NodeStatus;
     const r = getNodeRadius(node, nodeStatus);
     const visuals = getNodeVisuals(node, status as NodeStatus, pathColor);
-    const shouldShowInlineLabel = isHovered;
     let opacity = status === "locked" ? 0.48 : 1;
     if (selectedPath && !inPath) opacity *= node.type === "boss" ? 0.32 : 0.22;
     if (selectedPath && inPath && status === "locked") opacity = 0.58;
@@ -522,58 +521,6 @@ const StudyCatalog: React.FC = () => {
         >
           {iconChar}
         </text>
-
-        {/* Boss labels */}
-        {isBoss && shouldShowInlineLabel && (
-          <>
-            <g>
-              <rect
-                x={pos.x - 28} y={pos.y - 44}
-                width={56} height={18}
-                rx={3}
-                fill="rgba(0,0,0,0.6)"
-              />
-              <text
-                x={pos.x} y={pos.y - 30}
-                textAnchor="middle"
-                fontSize={11}
-                fill={status === "completed" ? "#FFD700" : status === "available" ? "#FF9800" : "#444"}
-                fontWeight={700}
-                letterSpacing={3}
-                style={{ pointerEvents: "none", fontFamily: "Syne, sans-serif" }}
-              >
-                ⚔ BOSS
-              </text>
-            </g>
-            <text
-              x={pos.x} y={pos.y + 42}
-              textAnchor="middle"
-              fontSize={12}
-              fill="rgba(232,232,240,0.8)"
-              fontWeight={600}
-              style={{ pointerEvents: "none", fontFamily: "Syne, sans-serif" }}
-            >
-              {node.title.length > 20 ? node.title.slice(0, 18) + "..." : `"${node.title}"`}
-            </text>
-          </>
-        )}
-
-        {/* Labels for keystones and hubs */}
-        {shouldShowInlineLabel && (node.type === "keystone" || node.type === "phase_hub") && (
-          <text
-            x={pos.x} y={pos.y + r + 16}
-            textAnchor="middle"
-            fontSize={node.type === "phase_hub" ? 15 : 13}
-            fill={pathColor}
-            fontWeight={700}
-            stroke="rgba(0,0,0,0.7)"
-            strokeWidth={3}
-            paintOrder="stroke"
-            style={{ pointerEvents: "none" }}
-          >
-            {node.title}
-          </text>
-        )}
 
         {/* Hover tooltip (non-boss) */}
         {isHovered && !isBoss && (
