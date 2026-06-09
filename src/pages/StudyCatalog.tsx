@@ -121,6 +121,7 @@ const StudyCatalog: React.FC = () => {
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
   const [selectedPath, setSelectedPath] = useState<PathId | null>(null);
   const [bossModalNode, setBossModalNode] = useState<TreeNode | null>(null);
+  const [selectedEmblem, setSelectedEmblem] = useState<PathId | null>(null);
 
   // Progress state
   const [nodeStatuses, setNodeStatuses] = useState<Record<string, NodeStatus>>({});
