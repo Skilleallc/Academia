@@ -431,11 +431,7 @@ const StudyCatalog: React.FC = () => {
     const nodeStatus = status as NodeStatus;
     const r = getNodeRadius(node, nodeStatus);
     const visuals = getNodeVisuals(node, status as NodeStatus, pathColor);
-    const shouldShowLabel =
-      isHovered ||
-      node.type === "phase_hub" ||
-      (isBoss && status !== "completed") ||
-      (node.type === "keystone" && status === "available");
+    const shouldShowInlineLabel = isHovered;
     let opacity = status === "locked" ? 0.48 : 1;
     if (selectedPath && !inPath) opacity *= node.type === "boss" ? 0.32 : 0.22;
     if (selectedPath && inPath && status === "locked") opacity = 0.58;
@@ -528,7 +524,7 @@ const StudyCatalog: React.FC = () => {
         </text>
 
         {/* Boss labels */}
-        {isBoss && shouldShowLabel && (
+        {isBoss && shouldShowInlineLabel && (
           <>
             <g>
               <rect
@@ -563,7 +559,7 @@ const StudyCatalog: React.FC = () => {
         )}
 
         {/* Labels for keystones and hubs */}
-        {shouldShowLabel && (node.type === "keystone" || node.type === "phase_hub") && (
+        {shouldShowInlineLabel && (node.type === "keystone" || node.type === "phase_hub") && (
           <text
             x={pos.x} y={pos.y + r + 16}
             textAnchor="middle"
