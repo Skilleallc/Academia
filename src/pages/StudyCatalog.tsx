@@ -1087,8 +1087,8 @@ const StudyCatalog: React.FC = () => {
         )}
 
 
-        {/* RIGHT PANEL — solo cuando hay nodo seleccionado */}
-        {selectedNode && (
+        {/* RIGHT PANEL — cuando hay nodo o emblema seleccionado */}
+        {(selectedNode || selectedEmblem) && (
           <RightPanel
             nodeStatuses={nodeStatuses}
             unlockedPhases={unlockedPhases}
@@ -1096,6 +1096,8 @@ const StudyCatalog: React.FC = () => {
             onSelectPath={handleSelectPath}
             selectedNode={selectedNode}
             onClearSelectedNode={() => setSelectedNode(null)}
+            selectedEmblem={selectedEmblem}
+            onClearSelectedEmblem={() => setSelectedEmblem(null)}
             onCompleteNode={handleCompleteNode}
             getMissingRequirements={getMissingRequirements}
             totalXp={(profile?.total_xp as number) ?? 0}
