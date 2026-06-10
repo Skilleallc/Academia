@@ -182,3 +182,13 @@ nav a.nav-link:hover span.nav-underline {
   transform: translateY(-1px);
 }
 
+/* Weekly leaderboard modal entrance */
+@keyframes slideInScale {
+  from { opacity: 0; transform: translate(-50%, -48%) scale(0.95); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+.leaderboard-modal {
+  transform: translate(-50%, -50%);
+  animation: slideInScale 0.2s ease-out forwards;
+}
+

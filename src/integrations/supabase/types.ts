@@ -785,6 +785,15 @@ export type Database = {
         Args: { _answer: string; _question_id: string }
         Returns: boolean
       }
+      get_weekly_leaderboard: {
+        Args: never
+        Returns: {
+          current_level: number
+          display_name: string
+          user_id: string
+          weekly_xp: number
+        }[]
+      }
     }
     Enums: {
       account_type: "standard" | "premium" | "admin"

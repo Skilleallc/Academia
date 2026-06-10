@@ -21,6 +21,7 @@ import PathEmblem from "@/components/tree/PathEmblem";
 import SkillTreeSidebar, { TreeViewMode } from "@/components/tree/SkillTreeSidebar";
 import ClassicTreeView from "@/components/tree/ClassicTreeView";
 import { Lock, X, ZoomIn, ZoomOut, Crosshair, BookOpen, Video, ClipboardList, PenLine, Sparkles, Trophy, Clock, Award, Swords, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import WeeklyLeaderboardModal from "@/components/tree/WeeklyLeaderboardModal";
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useQueryClient } from "@tanstack/react-query";
@@ -122,6 +123,7 @@ const StudyCatalog: React.FC = () => {
   const [selectedPath, setSelectedPath] = useState<PathId | null>(null);
   const [bossModalNode, setBossModalNode] = useState<TreeNode | null>(null);
   const [selectedEmblem, setSelectedEmblem] = useState<PathId | null>(null);
+  const [showLeaderboard, setShowLeaderboard] = useState(false);
 
   // Progress state
   const [nodeStatuses, setNodeStatuses] = useState<Record<string, NodeStatus>>({});
@@ -1049,6 +1051,23 @@ const StudyCatalog: React.FC = () => {
             nodeStatuses={nodeStatuses}
           />
 
+          {/* Weekly leaderboard trigger */}
+          <button
+            onClick={() => setShowLeaderboard(true)}
+            className="absolute top-3 right-3 lg:right-[260px] z-20 flex items-center gap-2 rounded-xl px-3 py-2 transition-all duration-200 hover:scale-105"
+            style={{
+              background: "rgba(255,255,255,0.06)",
+              border: "1px solid rgba(245,166,35,0.30)",
+              backdropFilter: "blur(8px)",
+              color: "#F5A623",
+              fontSize: 12,
+              fontWeight: 600,
+            }}
+          >
+            <Trophy className="h-4 w-4" />
+            <span>Top Semanal</span>
+          </button>
+
           {/* Zoom controls */}
           <div className="absolute bottom-3 right-3 flex flex-col gap-1.5 sm:bottom-4 sm:right-4 sm:gap-2">
             <Button variant="outline" size="icon" onClick={() => setZoom((z) => Math.min(MAX_ZOOM, z + 0.15))}
@@ -1143,6 +1162,13 @@ const StudyCatalog: React.FC = () => {
         isOpen={!!unlockedTrait}
         onClose={() => setUnlockedTrait(null)}
         trait={unlockedTrait}
+      />
+
+      {/* Weekly leaderboard */}
+      <WeeklyLeaderboardModal
+        open={showLeaderboard}
+        onClose={() => setShowLeaderboard(false)}
+        currentUserId={user?.id}
       />
     </div>
   );
