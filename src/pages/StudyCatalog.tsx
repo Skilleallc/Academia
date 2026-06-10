@@ -329,7 +329,9 @@ const StudyCatalog: React.FC = () => {
   // Touch handlers — pan + pinch zoom
   const touchStateRef = useRef<{ pinchDist: number; pinchZoom: number } | null>(null);
   const handleTouchStart = (e: React.TouchEvent) => {
-    if ((e.target as HTMLElement).closest(".node-element")) return;
+    const tgt = e.target as HTMLElement;
+    if (tgt.closest(".node-element")) return;
+    if (tgt.closest("[data-no-pan]")) return;
     if (e.touches.length === 1) {
       const t = e.touches[0];
       setIsDragging(true);
