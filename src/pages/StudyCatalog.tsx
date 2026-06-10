@@ -307,29 +307,16 @@ const StudyCatalog: React.FC = () => {
     return { phaseLocked, missingNodes };
   };
 
-  // Path selection with auto-pan
+  // Path selection — solo ilumina el camino (sin auto-pan)
   const handleSelectPath = (pathId: PathId | null) => {
     setSelectedPath(pathId);
-    if (pathId && canvasRef.current) {
-      const pathObj = ALL_PATHS.find((p) => p.id === pathId);
-      if (pathObj) {
-        const pathNodes = pathObj.nodeIds.map((id) => NODE_MAP[id]).filter(Boolean);
-        if (pathNodes.length > 0) {
-          const avgX = pathNodes.reduce((s, n) => s + (CENTER_X + n.x), 0) / pathNodes.length;
-          const avgY = pathNodes.reduce((s, n) => s + (CENTER_Y + n.y), 0) / pathNodes.length;
-          const containerW = canvasRef.current.clientWidth;
-          const containerH = canvasRef.current.clientHeight;
-          const targetPanX = containerW / 2 - avgX * zoom;
-          const targetPanY = containerH / 2 - avgY * zoom;
-          setPan({ x: targetPanX, y: targetPanY });
-        }
-      }
-    }
   };
 
   // Pan/zoom handlers
   const handleMouseDown = (e: React.MouseEvent) => {
-    if ((e.target as HTMLElement).closest(".node-element")) return;
+    const tgt = e.target as HTMLElement;
+    if (tgt.closest(".node-element")) return;
+    if (tgt.closest("[data-no-pan]")) return;
     setIsDragging(true);
     setDragStart({ x: e.clientX - pan.x, y: e.clientY - pan.y });
   };
@@ -342,7 +329,9 @@ const StudyCatalog: React.FC = () => {
   // Touch handlers — pan + pinch zoom
   const touchStateRef = useRef<{ pinchDist: number; pinchZoom: number } | null>(null);
   const handleTouchStart = (e: React.TouchEvent) => {
-    if ((e.target as HTMLElement).closest(".node-element")) return;
+    const tgt = e.target as HTMLElement;
+    if (tgt.closest(".node-element")) return;
+    if (tgt.closest("[data-no-pan]")) return;
     if (e.touches.length === 1) {
       const t = e.touches[0];
       setIsDragging(true);

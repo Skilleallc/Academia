@@ -28,6 +28,9 @@ const PathSelector: React.FC<Props> = ({
   return (
     <div
       className={className}
+      data-no-pan
+      onMouseDown={(e) => e.stopPropagation()}
+      onTouchStart={(e) => e.stopPropagation()}
       style={{
         background: "rgba(8,8,15,0.92)",
         border: "1px solid #1A1A2E",
