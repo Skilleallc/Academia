@@ -107,13 +107,11 @@ const PersonalInfoForm = () => {
           <Input
             id="email"
             type="email"
-            {...register("email")}
+            value={user?.email || ""}
             disabled
+            readOnly
             className="bg-slate-50 shadow-soft"
           />
-          {errors.email && (
-            <p className="text-sm text-destructive">{errors.email.message}</p>
-          )}
         </div>
 
         <div className="space-y-2">
