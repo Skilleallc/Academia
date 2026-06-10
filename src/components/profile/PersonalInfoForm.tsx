@@ -14,7 +14,6 @@ import { Save } from "lucide-react";
 
 const personalInfoSchema = z.object({
   username: z.string().min(2, "El nombre de usuario debe tener al menos 2 caracteres"),
-  email: z.string().email("Email inválido"),
   phone: z.string().optional(),
   location: z.string().optional(),
   bio: z.string().optional(),
@@ -40,18 +39,16 @@ const PersonalInfoForm = () => {
   });
 
   useEffect(() => {
-    if (userProfile && user) {
-      reset({
-        username: userProfile.username || "",
-        email: user.email || "",
-        phone: (userProfile as any).phone || "",
-        location: (userProfile as any).location || "",
-        bio: (userProfile as any).bio || "",
-        birth_date: (userProfile as any).birth_date || "",
-        linkedin_url: (userProfile as any).linkedin_url || "",
-        github_url: (userProfile as any).github_url || "",
-      });
-    }
+    if (!user) return;
+    reset({
+      username: userProfile?.username || "",
+      phone: (userProfile as any)?.phone || "",
+      location: (userProfile as any)?.location || "",
+      bio: (userProfile as any)?.bio || "",
+      birth_date: (userProfile as any)?.birth_date || "",
+      linkedin_url: (userProfile as any)?.linkedin_url || "",
+      github_url: (userProfile as any)?.github_url || "",
+    });
   }, [userProfile, user, reset]);
 
   const onSubmit = async (data: PersonalInfoForm) => {
