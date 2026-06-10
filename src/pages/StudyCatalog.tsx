@@ -314,7 +314,9 @@ const StudyCatalog: React.FC = () => {
 
   // Pan/zoom handlers
   const handleMouseDown = (e: React.MouseEvent) => {
-    if ((e.target as HTMLElement).closest(".node-element")) return;
+    const tgt = e.target as HTMLElement;
+    if (tgt.closest(".node-element")) return;
+    if (tgt.closest("[data-no-pan]")) return;
     setIsDragging(true);
     setDragStart({ x: e.clientX - pan.x, y: e.clientY - pan.y });
   };
