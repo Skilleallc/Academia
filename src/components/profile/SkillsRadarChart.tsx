@@ -42,7 +42,7 @@ const SkillsRadarChart = () => {
             onClick={generateSampleData}
             variant="outline"
             size="sm"
-            className="shadow-soft hover:shadow-medium"
+            className="bg-white text-slate-800 border-slate-300 hover:bg-slate-100 hover:text-slate-900 shadow-soft hover:shadow-medium"
           >
             <Plus className="h-4 w-4 mr-2" />
             Mostrar Ejemplo
@@ -51,7 +51,7 @@ const SkillsRadarChart = () => {
             onClick={clearAllData}
             variant="outline"
             size="sm"
-            className="shadow-soft hover:shadow-medium"
+            className="bg-white text-slate-800 border-slate-300 hover:bg-slate-100 hover:text-slate-900 shadow-soft hover:shadow-medium"
           >
             <Trash2 className="h-4 w-4 mr-2" />
             Limpiar
@@ -60,12 +60,13 @@ const SkillsRadarChart = () => {
             onClick={syncWithDatabase}
             variant="outline"
             size="sm"
-            className="shadow-soft hover:shadow-medium"
+            className="bg-white text-slate-800 border-slate-300 hover:bg-slate-100 hover:text-slate-900 shadow-soft hover:shadow-medium"
             disabled={isLoading}
           >
             <RefreshCw className="h-4 w-4 mr-2" />
             Sincronizar
           </Button>
+
         </div>
       </div>
 
