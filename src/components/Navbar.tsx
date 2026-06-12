@@ -5,7 +5,7 @@ import { Menu, X, LogIn, UserPlus } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import UserProfileMenu from "./UserProfileMenu";
 import AdminButton from "./AdminButton";
-import logoAsset from "@/assets/logo-skillea.png.asset.json";
+import logoAsset from "@/assets/logo-skillea.png";
 
 const NAV_LINKS = [
   { label: "Inicio", to: "/" },
