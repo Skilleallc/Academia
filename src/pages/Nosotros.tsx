@@ -7,24 +7,29 @@ import daniImg from "@/assets/team-dani.png";
 import gusImg from "@/assets/team-gus.png";
 import rickImg from "@/assets/team-rick.png";
 
+const COMPANY_LINKEDIN = "https://ve.linkedin.com/company/skilleacademy";
+
 const team = [
   {
     name: "Dani",
     role: "Maestre de operaciones y marketing",
     desc: "Psicóloga conductual y especialista en adquisición de talento.",
     img: daniImg,
+    linkedin: "https://www.linkedin.com/in/daniela-medina-a250231b9/",
   },
   {
     name: "Rick",
     role: "Paladín Tech y Producto",
     desc: "Psicólogo dinámico, especialista en RR. HH. y adquisición de talento IT.",
     img: rickImg,
+    linkedin: "https://www.linkedin.com/in/rickpm/",
   },
   {
     name: "Gus",
     role: "Alquimista del Growth",
     desc: "Abogado y estratega de talento para el ecosistema FinTech y Blockchain.",
     img: gusImg,
+    linkedin: "https://www.linkedin.com/in/guscalder/",
   },
 ];
 
@@ -123,8 +128,10 @@ const Nosotros = () => {
                     <div className="text-xs text-slate-400">{m.desc}</div>
                   </div>
                   <a
-                    href="#"
-                    className="text-slate-600 hover:text-[#7EC8E3] transition-colors"
+                    href={m.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-slate-500 hover:text-[#7EC8E3] transition-colors"
                     aria-label={`LinkedIn de ${m.name}`}
                   >
                     <Linkedin className="w-4 h-4" />
@@ -132,6 +139,16 @@ const Nosotros = () => {
                 </div>
               ))}
             </div>
+
+            <a
+              href={COMPANY_LINKEDIN}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-white bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
+            >
+              <Linkedin className="w-4 h-4" style={{ color: "#7EC8E3" }} />
+              Síguenos en LinkedIn — @skilleacademy
+            </a>
           </div>
         </div>
       </section>

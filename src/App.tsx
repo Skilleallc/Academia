@@ -8,7 +8,7 @@ import { AuthProvider } from "./context/AuthContext";
 import Index from "./pages/Index";
 
 import Login from "./pages/Login";
-import Signup from "./pages/Signup";
+import SignupClosed from "./pages/SignupClosed";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import Admin from "./pages/Admin";
@@ -39,7 +39,7 @@ const App = () => (
             <Route path="/asesoria" element={<CoachingPage />} />
             
             <Route path="/login" element={<Login />} />
-            <Route path="/signup" element={<Signup />} />
+            <Route path="/signup" element={<SignupClosed />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/admin" element={<Admin />} />
