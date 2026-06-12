@@ -5,7 +5,7 @@ import { Menu, X, LogIn, UserPlus } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import UserProfileMenu from "./UserProfileMenu";
 import AdminButton from "./AdminButton";
-import logoAsset from "@/assets/logo-skillea.png";
+import logoSrc from "@/assets/logo-skillea.png";
 
 const NAV_LINKS = [
   { label: "Inicio", to: "/" },
@@ -54,7 +54,7 @@ const Navbar = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center shrink-0" aria-label="Skillea — Inicio">
             <img
-              src={logoAsset.url}
+              src={logoSrc}
               alt="Skillea"
               className="h-14 md:h-16 w-auto"
               style={{ filter: "drop-shadow(0 0 16px rgba(126,200,227,0.35))" }}

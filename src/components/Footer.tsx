@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Linkedin } from "lucide-react";
-import logoAsset from "@/assets/logo-skillea.png.asset.json";
+import logoSrc from "@/assets/logo-skillea.png";
 
 const Footer = () => {
   return (
@@ -9,7 +9,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
           <div>
             <img
-              src={logoAsset.url}
+              src={logoSrc}
               alt="Skillea"
               className="h-12 w-auto mb-4"
               style={{ filter: "drop-shadow(0 0 16px rgba(126,200,227,0.35))" }}
