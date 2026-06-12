@@ -1,41 +1,26 @@
-## Objetivo
+## Cambios planeados
 
-Reducir la congestión visual en el centro del Skill Tree eliminando halos grandes, anillos giratorios y partículas en nodos completados. Adoptar el tratamiento "Subtle celestial": nodo sólido sutil, borde definido del color de su ruta y check legible, sin glow externo ni movimiento.
+### 1. `src/pages/Nosotros.tsx` — LinkedIn del equipo y empresa
+- Reemplazar los `href="#"` de cada miembro con su URL real:
+  - Rick → `https://www.linkedin.com/in/rickpm/`
+  - Gus → `https://www.linkedin.com/in/guscalder/`
+  - Dani → `https://www.linkedin.com/in/daniela-medina-a250231b9/`
+- Agregar `target="_blank"` y `rel="noopener noreferrer"`.
+- Agregar el LinkedIn de la empresa (`https://ve.linkedin.com/company/skilleacademy`) como un ítem visible (por ejemplo, un botón/enlace en el hero o un bloque "Síguenos" al final de la sección equipo).
 
-## Cambios en `src/pages/StudyCatalog.tsx`
+### 2. `src/components/Footer.tsx` — Limpieza de contacto y logo
+- Eliminar las líneas de **Email** y **Teléfono** del bloque "Contáctanos".
+- Dejar solo la ubicación, o convertir el bloque en "Síguenos" con el enlace al LinkedIn de la empresa.
+- **Logo no visible (imagen 1)**: el logo de Skillea actualmente no aparece en el footer. Añadir el logo (importando `@/assets/logo-skillea.png.asset.json`) arriba del texto descriptivo en la primera columna, con tamaño adecuado para fondo oscuro.
 
-### 1. Nodos normales completados (≈ líneas 415–420)
-- Eliminar `glowFilter` (vacío `""`) → sin `drop-shadow`.
-- Mantener: `fill = hexToRgba(pathColor, 0.18)`, `stroke = pathColor`, `strokeW = 1.75`.
-- Resultado: nodo con borde limpio y relleno tenue, sin halo.
+### 3. Desactivar registro de cuentas
+- Crear una nueva página `src/pages/SignupClosed.tsx` con un diseño pequeño y coherente con la identidad visual (fondo oscuro, acento `#7EC8E3`/`#F5A623`, ícono de candado/herramienta) que diga algo como:
+  > "Estamos trabajando internamente para abrir el ingreso muy pronto. Mientras tanto, déjanos tus datos en Contáctanos."
+  - Botones: "Volver al inicio" y "Contáctanos".
+- En `src/App.tsx`: cambiar la ruta `/signup` para que renderice `SignupClosed` en vez de `Signup` (mantener el archivo `Signup.tsx` por si se reactiva más adelante).
+- En `src/pages/Login.tsx`: el enlace "Regístrate" seguirá apuntando a `/signup`, que ahora mostrará la página de "próximamente". No se cambia el texto.
+- (Opcional) En `Navbar.tsx` mobile, el botón "Registrarse" también irá a `/signup` → muestra la misma página.
 
-### 2. Nodos BOSS completados (≈ líneas 438–442)
-- Eliminar `glowFilter` (vacío `""`).
-- `stroke = #FFD700` con `strokeW = 2`, `fill = url(#bossGradDone)` se mantiene.
-
-### 3. Eliminar anillo exterior giratorio en BOSS completados (líneas 456–474)
-- Quitar el `<circle r=34>` con `<animateTransform>` cuando `status === "completed"`.
-- Mantenerlo solo para `status === "available"` (sin animación, opacidad baja) o eliminarlo del todo para completed.
-
-### 4. Eliminar partículas orbitando en BOSS completados (líneas 507–517)
-- Borrar el bloque `{status === "completed" && Array.from({ length: 3 })...}` completo.
-- Las partículas de `available` se conservan tal cual.
-
-### 5. Revisar pulsos/halos en nodos del nodo raíz, keystone y phase_hub completados
-- Buscar en el archivo cualquier `<animate>`, `<animateTransform>` o `drop-shadow` aplicado cuando `status === "completed"` para keystones, phase hubs y nodo identity.
-- Reemplazar `glowFilter` por `""` y eliminar elementos animados asociados a completed. Mantener intactos los estados `available` (que sí deben llamar la atención).
-
-### 6. Check de completado
-- Verificar que el `<text>` o `<path>` del check siga visible con color `#fff` o `pathColor` claro y `font-weight` legible sobre el nuevo fill más opaco.
-
-## Lo que NO cambia
-
-- Layout del árbol, posiciones, paths, colores por ruta, lógica de progresión.
-- Estados `available` (mantienen su glow y pulso para guiar al usuario).
-- Estados `locked` (sin cambios).
-- Líneas de conexión entre nodos.
-- Tamaños de nodos (`r`).
-
-## Resultado esperado
-
-Los nodos completados quedan como "runas grabadas activadas": silueta clara, borde del color de su ruta, check visible y cero animación ni halo. El ojo se enfoca en los nodos `available` (que aún brillan) y el mapa central deja de saturarse.
+### Notas técnicas
+- No se modifica lógica de auth ni la base de datos; `Signup.tsx` queda intacto para poder reactivarlo cambiando una sola línea en `App.tsx`.
+- Todos los enlaces externos a LinkedIn usarán `target="_blank"` + `rel="noopener noreferrer"`.

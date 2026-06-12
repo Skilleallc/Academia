@@ -7,24 +7,29 @@ import daniImg from "@/assets/team-dani.png";
 import gusImg from "@/assets/team-gus.png";
 import rickImg from "@/assets/team-rick.png";
 
+const COMPANY_LINKEDIN = "https://ve.linkedin.com/company/skilleacademy";
+
 const team = [
   {
     name: "Dani",
     role: "Maestre de operaciones y marketing",
     desc: "Psicóloga conductual y especialista en adquisición de talento.",
     img: daniImg,
+    linkedin: "https://www.linkedin.com/in/daniela-medina-a250231b9/",
   },
   {
     name: "Rick",
     role: "Paladín Tech y Producto",
     desc: "Psicólogo dinámico, especialista en RR. HH. y adquisición de talento IT.",
     img: rickImg,
+    linkedin: "https://www.linkedin.com/in/rickpm/",
   },
   {
     name: "Gus",
     role: "Alquimista del Growth",
     desc: "Abogado y estratega de talento para el ecosistema FinTech y Blockchain.",
     img: gusImg,
+    linkedin: "https://www.linkedin.com/in/guscalder/",
   },
 ];
 
