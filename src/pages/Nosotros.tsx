@@ -128,8 +128,10 @@ const Nosotros = () => {
                     <div className="text-xs text-slate-400">{m.desc}</div>
                   </div>
                   <a
-                    href="#"
-                    className="text-slate-600 hover:text-[#7EC8E3] transition-colors"
+                    href={m.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-slate-500 hover:text-[#7EC8E3] transition-colors"
                     aria-label={`LinkedIn de ${m.name}`}
                   >
                     <Linkedin className="w-4 h-4" />
@@ -137,6 +139,16 @@ const Nosotros = () => {
                 </div>
               ))}
             </div>
+
+            <a
+              href={COMPANY_LINKEDIN}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-white bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
+            >
+              <Linkedin className="w-4 h-4" style={{ color: "#7EC8E3" }} />
+              Síguenos en LinkedIn — @skilleacademy
+            </a>
           </div>
         </div>
       </section>
