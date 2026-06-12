@@ -63,13 +63,14 @@ export class ExperienceService {
     };
   }
 
-  static async unlockTrait(userId: string, traitId: string, bossNodeId: string): Promise<boolean> {
-    const { error } = await supabase.from("user_traits").insert({
-      user_id: userId,
-      trait_id: traitId,
-      source_boss_node: bossNodeId,
-    });
-    if (error && !error.message?.includes("duplicate")) {
+  static async unlockTrait(_userId: string, _traitId: string, bossNodeId: string): Promise<boolean> {
+    // Trait unlocking is gated server-side: the RPC validates that the boss is
+    // actually completed before granting the trait. The trait_id is also
+    // resolved server-side from the boss node, so the client cannot grant
+    // itself an arbitrary trait.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { error } = await (supabase.rpc as any)("unlock_trait", { _boss_id: bossNodeId });
+    if (error) {
       console.error("unlockTrait error", error);
       return false;
     }

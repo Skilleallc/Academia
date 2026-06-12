@@ -231,50 +231,30 @@ const StudyCatalog: React.FC = () => {
     if (status !== "available") return;
 
     const isBoss = node.type === "boss";
-    if (isBoss) {
-      await onBossCompleted(user.id, node.id, true);
-    } else {
-      await onNodeCompleted(user.id, node.id, node.pathId, node.phase);
-    }
+    // Server-side RPCs perform completion + dimension deltas + XP award
+    // atomically. We use the returned XP/level info for animations.
+    const result = isBoss
+      ? await onBossCompleted(user.id, node.id, true)
+      : await onNodeCompleted(user.id, node.id, node.pathId, node.phase);
+
     if (node.id === "0-3") {
-      await supabase.from("profiles").update({ archetype: "navigator" }).eq("id", user.id);
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      await (supabase.rpc as any)("set_archetype", { _archetype: "navigator" });
     }
 
-    // Award XP via the new experience system
     try {
-      const userTraits = await ExperienceService.getUserTraits(user.id);
-      const traitMults = ExperienceService.calculateTraitMultipliers(
-        userTraits as Array<{ trait: { effect_type: string; effect_value: number; effect_scope: string | null } | null }>,
-        `path_${node.pathId}`,
-        true, // assume perfect score until granular scoring exists
-      );
-      const streakCurrent = (profile?.streak_current as number) ?? 0;
-      const streakBonus = Math.min(streakCurrent * 0.05, 0.5); // 5% per day, cap 50%
+      const previousLevel = (profile?.current_level as number) ?? 1;
+      const leveledUp = !!result && result.new_level > previousLevel;
 
-      const result = await ExperienceService.awardXP(
-        user.id,
-        node.id,
-        isBoss ? "boss" : "regular",
-        true,
-        true,
-        false,
-        {
-          streakBonus,
-          traitBonuses: traitMults,
-          synergyBonus: 0,
-          prestigeBonus: 0,
-        },
-      );
-
-      if (result.success) {
-        setXpAnim({ amount: result.xpGained, breakdown: result.breakdown, key: Date.now() });
-        if (result.leveledUp) {
-          setTimeout(() => setLevelUpData({ newLevel: result.newLevel }), 1200);
+      if (result && result.success && result.xp_gained > 0) {
+        setXpAnim({ amount: result.xp_gained, breakdown: result.breakdown ?? [], key: Date.now() });
+        if (leveledUp) {
+          setTimeout(() => setLevelUpData({ newLevel: result.new_level }), 1200);
         }
         queryClient.invalidateQueries({ queryKey: ["user-experience", user.id] });
       }
 
-      // Unlock trait if BOSS
+      // Unlock trait if BOSS (server-validated)
       if (isBoss) {
         const trait = await ExperienceService.getTraitForBoss(node.id);
         if (trait) {
@@ -282,7 +262,7 @@ const StudyCatalog: React.FC = () => {
           if (ok) {
             setTimeout(() => setUnlockedTrait({
               id: trait.id, name: trait.name, description: trait.description, icon: trait.icon,
-            }), result.leveledUp ? 3500 : 1800);
+            }), leveledUp ? 3500 : 1800);
             queryClient.invalidateQueries({ queryKey: ["user-traits", user.id] });
           }
         }

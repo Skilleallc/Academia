@@ -188,6 +188,39 @@ export type Database = {
           },
         ]
       }
+      node_catalog: {
+        Row: {
+          dimension_deltas: Json
+          node_id: string
+          node_type: string
+          path_id: string
+          phase: number
+          side_quest_id: string | null
+          side_quest_xp: number | null
+          xp: number
+        }
+        Insert: {
+          dimension_deltas?: Json
+          node_id: string
+          node_type: string
+          path_id: string
+          phase: number
+          side_quest_id?: string | null
+          side_quest_xp?: number | null
+          xp?: number
+        }
+        Update: {
+          dimension_deltas?: Json
+          node_id?: string
+          node_type?: string
+          path_id?: string
+          phase?: number
+          side_quest_id?: string | null
+          side_quest_xp?: number | null
+          xp?: number
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           account_type: Database["public"]["Enums"]["account_type"]
@@ -771,6 +804,21 @@ export type Database = {
       }
     }
     Functions: {
+      _apply_dimension_deltas: {
+        Args: { _deltas: Json; _source: string; _user_id: string }
+        Returns: undefined
+      }
+      _clamp_dim: { Args: { _dim: string; _val: number }; Returns: number }
+      _dim_floor: { Args: { _dim: string }; Returns: number }
+      _recalculate_consistency: {
+        Args: { _user_id: string }
+        Returns: undefined
+      }
+      _update_streak: { Args: { _user_id: string }; Returns: undefined }
+      apply_diagnostic_baseline: {
+        Args: { _archetype: string; _baselines: Json }
+        Returns: Json
+      }
       award_xp: {
         Args: {
           _has_speed_bonus: boolean
@@ -785,6 +833,16 @@ export type Database = {
         Args: { _answer: string; _question_id: string }
         Returns: boolean
       }
+      complete_boss: {
+        Args: { _boss_id: string; _first_attempt?: boolean }
+        Returns: Json
+      }
+      complete_node: { Args: { _node_id: string }; Returns: Json }
+      complete_side_quest: {
+        Args: { _boss_id: string; _quest_id: string }
+        Returns: Json
+      }
+      fail_boss: { Args: { _boss_id: string }; Returns: undefined }
       get_weekly_leaderboard: {
         Args: never
         Returns: {
@@ -794,6 +852,13 @@ export type Database = {
           weekly_xp: number
         }[]
       }
+      record_session: { Args: never; Returns: undefined }
+      set_archetype: { Args: { _archetype: string }; Returns: undefined }
+      submit_assessment: {
+        Args: { _answers: Json; _assessment_id: string }
+        Returns: Json
+      }
+      unlock_trait: { Args: { _boss_id: string }; Returns: Json }
     }
     Enums: {
       account_type: "standard" | "premium" | "admin"
