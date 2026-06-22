@@ -789,11 +789,32 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
         .conn-active { animation: dashFlow 1.5s linear infinite; }
       `}</style>
 
+      {/* Quadrant background tint (fills full canvas regardless of zoom/pan) */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          right: canvasRightOffset,
+          bottom: 64,
+          background: `
+            linear-gradient(to right,
+              ${hexToRgba(PATH_COLORS_RADIAL.IDENTITY, 0.04)} 0 50%,
+              ${hexToRgba(PATH_COLORS_RADIAL.VANGUARD, 0.04)} 50% 100%),
+            linear-gradient(to right,
+              ${hexToRgba(PATH_COLORS_RADIAL.GHOST, 0.04)} 0 50%,
+              ${hexToRgba(PATH_COLORS_RADIAL.ORACLE, 0.04)} 50% 100%)
+          `,
+          backgroundSize: "100% 50%, 100% 50%",
+          backgroundPosition: "top, bottom",
+          backgroundRepeat: "no-repeat",
+        }}
+      />
+
       {/* Dot grid */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           right: canvasRightOffset,
+          bottom: 64,
           backgroundImage: "radial-gradient(circle, #CBD5E1 1px, transparent 1px)",
           backgroundSize: "32px 32px",
         }}
@@ -844,15 +865,8 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
             transform={`translate(${pan.x}, ${pan.y}) translate(${CX}, ${CY}) scale(${zoom}) translate(${-CX}, ${-CY})`}
             style={{ transition: isDragging ? "none" : "transform 0.15s ease-out" }}
           >
-            {/* Quadrant zones */}
-            <rect x={0} y={0} width={CX} height={CY}
-              fill={hexToRgba(PATH_COLORS_RADIAL.IDENTITY, 0.04)} />
-            <rect x={CX} y={0} width={CX} height={CY}
-              fill={hexToRgba(PATH_COLORS_RADIAL.VANGUARD, 0.04)} />
-            <rect x={0} y={CY} width={CX} height={VIEW_H - CY}
-              fill={hexToRgba(PATH_COLORS_RADIAL.GHOST, 0.04)} />
-            <rect x={CX} y={CY} width={CX} height={VIEW_H - CY}
-              fill={hexToRgba(PATH_COLORS_RADIAL.ORACLE, 0.04)} />
+            {/* Quadrant zones now rendered as full-canvas DOM background (see wrapper) */}
+
 
             <circle cx={CX} cy={CY} r={RING_PHASE_1} fill="none"
               stroke="rgba(15,23,42,0.10)" strokeWidth={1.5} strokeDasharray="8 8" />
@@ -1036,17 +1050,26 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
         </div>
 
         <div style={{ display: "flex", gap: 16, flexShrink: 0 }}>
-          <div style={{ textAlign: "center" }}>
+          <div
+            title={`Nodos completados: ${completedCount} de ${totalNodes} habilidades desbloqueadas en tu árbol.`}
+            style={{ textAlign: "center", cursor: "help" }}
+          >
             <div style={{ fontSize: 14, fontWeight: 700, color: "#10B981" }}>
               {completedCount}<span style={{ color: "#94A3B8", fontWeight: 500 }}>/{totalNodes}</span>
             </div>
             <div style={{ fontSize: 10, color: "#94A3B8" }}>Nodos</div>
           </div>
-          <div style={{ textAlign: "center" }}>
+          <div
+            title={`Secretos descubiertos: ${unlockedSecrets}. Nodos ocultos que se revelan al cumplir requisitos especiales.`}
+            style={{ textAlign: "center", cursor: "help" }}
+          >
             <div style={{ fontSize: 14, fontWeight: 700, color: "#7C3AED" }}>{unlockedSecrets}</div>
             <div style={{ fontSize: 10, color: "#94A3B8" }}>Secretos</div>
           </div>
-          <div style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
+          <div
+            title={`Racha actual: ${streak} día${(streak as number) === 1 ? "" : "s"} consecutivo${(streak as number) === 1 ? "" : "s"} de actividad. ¡No la pierdas!`}
+            style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", cursor: "help" }}
+          >
             <div style={{ fontSize: 14, fontWeight: 700, color: "#F5A623", display: "flex", alignItems: "center", gap: 4 }}>
               {streak}<Flame size={14} />
             </div>
