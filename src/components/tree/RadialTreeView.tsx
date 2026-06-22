@@ -908,26 +908,63 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
               );
             })}
 
-            {RADIAL_NODES.map((n) => (
-              <g key={n.id} data-skill-node="true">
-                <NodeVisual
-                  node={n}
-                  completed={completed}
-                  available={availability[n.id]}
-                  isSelected={selectedNodeId === n.id}
-                  onHover={(node) => {
-                    if (!node) setHovered(null);
-                    else setHovered({ node, x: 0, y: 0 });
-                  }}
-                  onClick={handleNodeClick}
-                />
-              </g>
-            ))}
+            {RADIAL_NODES.map((n) => {
+              if (n.id === "F0") {
+                const isSel = selectedNodeId === n.id;
+                const accent = isSel ? "#2563EB" : "#F5A623";
+                return (
+                  <g
+                    key={n.id}
+                    data-skill-node="true"
+                    style={{ cursor: "pointer" }}
+                    onClick={(e) => { e.stopPropagation(); handleNodeClick(n); }}
+                    onMouseEnter={() => setHovered({ node: n, x: 0, y: 0 })}
+                    onMouseLeave={() => setHovered(null)}
+                  >
+                    {/* Outer pulsing ring */}
+                    <circle cx={CX} cy={CY} r={50} fill="none" stroke={accent} strokeWidth={2}>
+                      <animate attributeName="r" values="48;64;48" dur="2.2s" repeatCount="indefinite" />
+                      <animate attributeName="opacity" values="0.55;0.1;0.55" dur="2.2s" repeatCount="indefinite" />
+                    </circle>
+                    {/* Dashed mid ring */}
+                    <circle cx={CX} cy={CY} r={40} fill="none" stroke={accent} strokeWidth={1.5}
+                      opacity={0.35} strokeDasharray="4 6" />
+                    {/* Solid core */}
+                    <circle cx={CX} cy={CY} r={26} fill="#FFFFFF" stroke={accent} strokeWidth={2.5} />
+                    {/* Spinning compass icon */}
+                    <foreignObject x={CX - 20} y={CY - 20} width={40} height={40} style={{ pointerEvents: "none" }}>
+                      <div style={{
+                        width: 40, height: 40, display: "flex", alignItems: "center", justifyContent: "center",
+                        animation: "slowSpin 12s linear infinite",
+                      }}>
+                        <Compass size={28} color={accent} strokeWidth={2.2} />
+                      </div>
+                    </foreignObject>
+                    <text x={CX} y={CY + 56} textAnchor="middle" fontSize="12" fontWeight={700} fill="#0F172A">
+                      {n.name}
+                    </text>
+                  </g>
+                );
+              }
+              return (
+                <g key={n.id} data-skill-node="true">
+                  <NodeVisual
+                    node={n}
+                    completed={completed}
+                    available={availability[n.id]}
+                    isSelected={selectedNodeId === n.id}
+                    onHover={(node) => {
+                      if (!node) setHovered(null);
+                      else setHovered({ node, x: 0, y: 0 });
+                    }}
+                    onClick={handleNodeClick}
+                  />
+                </g>
+              );
+            })}
           </g>
         </svg>
 
-        {/* Center animated overlay (outside zoom transform so it follows visible center) */}
-        <CenterOverlay selectedNode={selectedNode} containerSize={containerSize} />
 
         {hovered && tooltipScreen && (
           <NodeTooltip
