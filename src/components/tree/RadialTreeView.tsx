@@ -625,12 +625,15 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
   const { completed, complete, uncomplete, reset } = useRadialProgress();
 
   const containerRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLDivElement>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
   const [containerSize, setContainerSize] = useState({ w: 1200, h: 800 });
   const [hovered, setHovered] = useState<{ node: RadialNode; x: number; y: number } | null>(null);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
   const [zoom, setZoom] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 }); // in SVG units
+  const [isDragging, setIsDragging] = useState(false);
+  const dragRef = useRef<{ startX: number; startY: number; panX: number; panY: number; moved: boolean } | null>(null);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -646,9 +649,12 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
     return () => ro.disconnect();
   }, []);
 
-  // Mouse wheel zoom
+  // Base scale: how SVG units map to screen px (preserveAspectRatio meet)
+  const baseScale = Math.min(containerSize.w / VIEW_W, containerSize.h / VIEW_H) || 1;
+
+  // Mouse wheel zoom (attached to svg)
   useEffect(() => {
-    const el = canvasRef.current;
+    const el = svgRef.current;
     if (!el) return;
     const handleWheel = (e: WheelEvent) => {
       e.preventDefault();
@@ -661,13 +667,42 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
 
   const zoomIn = () => setZoom((z) => Math.min(MAX_ZOOM, +(z + ZOOM_STEP).toFixed(2)));
   const zoomOut = () => setZoom((z) => Math.max(MIN_ZOOM, +(z - ZOOM_STEP).toFixed(2)));
-  const zoomReset = () => setZoom(1);
+  const zoomReset = () => { setZoom(1); setPan({ x: 0, y: 0 }); };
 
+  // Pan handlers (svg background only)
+  const handleSvgMouseDown = (e: React.MouseEvent<SVGSVGElement>) => {
+    // Only start pan if pressing on empty background (not on a node <g>)
+    const target = e.target as Element;
+    if (target.closest("[data-skill-node]")) return;
+    setIsDragging(true);
+    dragRef.current = { startX: e.clientX, startY: e.clientY, panX: pan.x, panY: pan.y, moved: false };
+  };
+  const handleSvgMouseMove = (e: React.MouseEvent<SVGSVGElement>) => {
+    if (!isDragging || !dragRef.current) return;
+    const dx = (e.clientX - dragRef.current.startX) / baseScale;
+    const dy = (e.clientY - dragRef.current.startY) / baseScale;
+    if (Math.abs(dx) > 2 || Math.abs(dy) > 2) dragRef.current.moved = true;
+    setPan({ x: dragRef.current.panX + dx, y: dragRef.current.panY + dy });
+  };
+  const handleSvgMouseUp = () => {
+    setIsDragging(false);
+  };
+  const handleBgClick = (e: React.MouseEvent) => {
+    // If we just dragged, swallow the click
+    if (dragRef.current?.moved) {
+      dragRef.current = null;
+      return;
+    }
+    closePanel();
+  };
+
+  // SVG coords -> screen px, accounting for pan/zoom transform applied around (CX, CY)
   const screenFromSvg = (svgX: number, svgY: number) => {
-    const scale = Math.min(containerSize.w / VIEW_W, containerSize.h / VIEW_H) * zoom;
-    const offsetX = (containerSize.w - VIEW_W * scale) / 2;
-    const offsetY = (containerSize.h - VIEW_H * scale) / 2;
-    return { x: svgX * scale + offsetX, y: svgY * scale + offsetY };
+    const tx = (svgX - CX) * zoom + CX + pan.x;
+    const ty = (svgY - CY) * zoom + CY + pan.y;
+    const offsetX = (containerSize.w - VIEW_W * baseScale) / 2;
+    const offsetY = (containerSize.h - VIEW_H * baseScale) / 2;
+    return { x: tx * baseScale + offsetX, y: ty * baseScale + offsetY };
   };
 
   const handleNodeClick = (n: RadialNode) => {
