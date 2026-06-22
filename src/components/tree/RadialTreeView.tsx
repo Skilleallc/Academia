@@ -865,15 +865,8 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
             transform={`translate(${pan.x}, ${pan.y}) translate(${CX}, ${CY}) scale(${zoom}) translate(${-CX}, ${-CY})`}
             style={{ transition: isDragging ? "none" : "transform 0.15s ease-out" }}
           >
-            {/* Quadrant zones */}
-            <rect x={0} y={0} width={CX} height={CY}
-              fill={hexToRgba(PATH_COLORS_RADIAL.IDENTITY, 0.04)} />
-            <rect x={CX} y={0} width={CX} height={CY}
-              fill={hexToRgba(PATH_COLORS_RADIAL.VANGUARD, 0.04)} />
-            <rect x={0} y={CY} width={CX} height={VIEW_H - CY}
-              fill={hexToRgba(PATH_COLORS_RADIAL.GHOST, 0.04)} />
-            <rect x={CX} y={CY} width={CX} height={VIEW_H - CY}
-              fill={hexToRgba(PATH_COLORS_RADIAL.ORACLE, 0.04)} />
+            {/* Quadrant zones now rendered as full-canvas DOM background (see wrapper) */}
+
 
             <circle cx={CX} cy={CY} r={RING_PHASE_1} fill="none"
               stroke="rgba(15,23,42,0.10)" strokeWidth={1.5} strokeDasharray="8 8" />
