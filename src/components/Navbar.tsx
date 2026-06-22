@@ -81,7 +81,7 @@ const Navbar = () => {
                 variant="ghost"
                 size="sm"
                 asChild
-                className="text-foreground hover:bg-muted"
+                className="nav-icon-btn"
               >
                 <Link to="/login" className="flex items-center gap-1">
                   <LogIn size={16} />
@@ -92,7 +92,7 @@ const Navbar = () => {
 
             <Button
               asChild
-              className="btn-golden font-semibold border-0 transition-all duration-300"
+              className="btn-golden font-semibold border-0"
             >
               <Link to="/contact">Contáctanos</Link>
             </Button>
