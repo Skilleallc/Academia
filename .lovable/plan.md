@@ -1,85 +1,31 @@
+# Rediseño del Skill Tree — Plan
 
-## Objetivo
+Tu spec propone un sistema de nodos completamente nuevo (IDs `I-1`, `V-BOSS`, `S-1`…`S-7`, atributos `PR/MP/CO/EJ/VE/LI/AD/IS/PC`) que **no coincide** con el modelo actual del backend (`node_catalog` usa IDs como `boss-0`, `boss-1i`; los deltas usan `dim_market_readiness` etc., y las funciones `complete_boss` / `award_xp` están atadas a esos IDs y a phases 0/1/2/3).
 
-Aplicar el sistema visual claro estilo Coursera/Duolingo en toda la app. Solo el Career Tree (`/study-catalog` y su canvas) mantiene el fondo oscuro porque es el "mapa RPG".
+Antes de implementar necesito decidir cómo conviven los dos mundos. Te propongo el enfoque más rápido y seguro:
 
-## Cambios
+## Enfoque recomendado: capa visual nueva sobre datos nuevos (frontend-only)
 
-### 1. Tokens (base del sistema)
+1. **Datos**: agrego un archivo `src/data/radialTreeData.ts` con los 28 nodos del spec (F0, I-1…I-BOSS, V-1…V-BOSS, G-1…G-BOSS, O-1…O-BOSS, S-1…S-7), íconos Lucide, posiciones radiales, atributos, requires, color por path/tipo. No tocamos `node_catalog` ni las funciones SQL existentes — el progreso en este árbol se guarda en `localStorage` por ahora (mock) y luego migramos a Supabase cuando definamos el modelo.
+2. **Nueva vista** `src/components/tree/RadialTreeView.tsx` que reemplaza a `ClassicTreeView` dentro de `StudyCatalog.tsx`. Implementa:
+   - Canvas SVG centrado, fondo `#F8FAFC` con grid de puntos, zonas suaves por cuadrante, anillos dashed FASE 1 / FASE 2.
+   - Nodos por tipo (normal, notable ⭐, boss hexagonal 👑, secret 🔮, F0 dorado central, completado ✓) con los estilos exactos del spec.
+   - Ícono Lucide por nodo según el mapeo que diste.
+   - Conexiones SVG con estados: base (gris dashed), activa (animada), completada (sólida color path), cross-path (gradient hacia secretos).
+   - 3 estados de nodos secretos: invisible / visible-locked (`?`) / unlocked.
+3. **Tooltip al hover**: componente `NodeTooltip` con header (icono+nombre+tipo), descripción, barras de atributos +N, sección de trait si es BOSS, sección de requisitos si es secret, footer XP/tiempo.
+4. **XP / Nivel bar**: barra fija bottom del canvas (no global) con nivel, XP actual/siguiente, nodos completados, secretos desbloqueados, racha. Conectada a `useUserExperience` real para nivel/XP, y mocks locales para nodos/secretos hasta migrar backend.
+5. **Pan & zoom**: mantengo el wrapper de pan/zoom actual.
 
-**`src/index.css`** — Reescribir `:root` con la paleta nueva (HSL para shadcn + variables CSS crudas para uso directo):
+## Lo que NO toco
 
-- `--background` blanco, `--foreground` casi negro (#111827)
-- `--primary` = azul EdTech (#2563EB), `--accent` = ámbar (#F59E0B), añadir `--success` = emerald (#10B981)
-- `--muted`, `--border`, `--input`, `--ring` alineados a #F1F3F5 / #E5E7EB / #D1D5DB / azul
-- Variables crudas para usos puntuales: `--blue-soft`, `--blue-border`, `--amber-soft`, `--amber-border`, `--emerald-soft`, `--emerald-border`, `--bg-secondary`, `--bg-tertiary`
-- Sombras `--shadow-sm/md/lg`
-- Variables `--st-*` para el Skill Tree (dark)
-- Eliminar bloque `.dark` (la app es light-only; el árbol usa sus propios tokens `--st-*`)
+- `node_catalog`, `user_node_progress`, `user_boss_progress`, `complete_boss`, `award_xp`, `_apply_dimension_deltas`. El sistema viejo sigue funcionando para diagnostic / experiencia / dimensiones.
+- El sidebar (`SkillTreeSidebar`, `LeftPanel`, `RightPanel`) — los dejo o los oculto si me confirmás. Recomiendo ocultarlos en la vista nueva para que respire.
 
-### 2. Tailwind (`tailwind.config.ts`)
+## Decisiones que necesito de vos
 
-Añadir paletas semánticas a `theme.extend.colors`:
+1. **Persistencia de progreso del nuevo árbol**: ¿OK con `localStorage` ahora (rápido, demo-ready) y migración a una tabla `nodes` + `user_node_unlocks` después? ¿O hago la migración SQL completa ahora (table `nodes` + grants + RLS + insert de los 28 nodos + función `complete_radial_node`)?
+2. **Sidebar / panels**: ¿los oculto en la nueva vista, o los mantengo?
+3. **Atributos PR/MP/CO/…**: ¿son solo visuales en el tooltip por ahora, o querés que sumen a alguna tabla de stats real?
 
-- `success` (emerald) con `DEFAULT`/`foreground`/`soft`/`border`
-- `accent` ya existe — ajustar para mapear al ámbar
-- `blue.soft`, `blue.border`, `amber.soft`, `amber.border`, `emerald.soft`, `emerald.border`
-- `surface` (= bg-secondary) y `surface-alt` (= bg-tertiary)
-- `boxShadow`: `card`, `card-hover`
-
-### 3. Componentes globales
-
-- **`Navbar.tsx`** — Fondo blanco, borde inferior `--border-light`, links `text-secondary` → hover `text-primary`, activo azul con underline 2px. CTA principal en ámbar.
-- **`Footer.tsx`** — Fondo `--bg-secondary`, texto secundario.
-- **`Hero.tsx`** — Fondo blanco/secundario alterno, h1 `text-foreground`, botón primario azul, secundario outline.
-- **`ServiceCard.tsx` / `ServiceSection.tsx` / `Testimonials.tsx`** — Cards blancas con borde `--border-light`, sombra `card`, hover lift.
-
-### 4. Páginas a remapear (quitar dark hardcodeado)
-
-Reemplazar `#070b14`, `#0d1117`, `rgba(255,255,255,0.05)`, `#94a3b8` por tokens light en:
-
-- `Profile.tsx` y subcomponentes (`PersonalInfoForm`, `PasswordChangeForm`, `ProgressPipeline`, `SkillsRadarChart`, `BehavioralReport`, `ProgressDetailDialog`)
-- `Academy.tsx` + `AcademiaIntro.tsx` + `SystemGuide.tsx` (incluye roadmap de fases con la spec emerald/ámbar/dashed)
-- `Diagnostic.tsx` + componentes de `diagnostic/`
-- `Training.tsx`, `Coaching.tsx`, `Staffing.tsx`, `Nosotros.tsx`, `Contact.tsx`, `MaterialAudiovisual.tsx`, `TrainingMaterials.tsx`, `Checkout.tsx`
-- `Login.tsx`, `Signup.tsx`, `ForgotPassword.tsx`, `ResetPassword.tsx`, `SignupClosed.tsx`, `NotFound.tsx`
-- `NotificationBell.tsx` (popover) — cambiar a tema claro (mantiene los íconos coloreados)
-- `Admin.tsx` + `admin/*`
-
-### 5. Skill Tree (mantener dark — solo migrar a tokens `--st-*`)
-
-- `StudyCatalog.tsx`, `ClassicTreeView.tsx`, `LeftPanel.tsx`, `RightPanel.tsx`, `TreeHUD.tsx`, `BossModal.tsx`, `PathSelector.tsx`, `SkillTreeSidebar.tsx`, `WeeklyLeaderboardModal.tsx`
-- Conservar paleta de paths (rose/blue/violet/emerald) y colores actuales de nodos
-- Reemplazar literales `#0D1117` / `rgba(255,255,255,0.05)` por `var(--st-bg)` / `var(--st-bg-card)`
-
-### 6. Detalles específicos del spec
-
-- **Badges**: tres variantes (`edtech` azul, `reward` ámbar, `done` emerald) — agregar como variantes en `src/components/ui/badge.tsx`
-- **Inputs**: focus ring azul con `box-shadow 0 0 0 3px rgba(37,99,235,0.1)` — aplicar en `src/components/ui/input.tsx`
-- **Tabla de progresión XP**: filas `--bg-secondary`, label gris, valor XP ámbar bold, valor SP azul bold (en `ProgressPipeline` y dialogs relacionados)
-- **Roadmap de fases** en `/academy`: línea conectora gradient emerald→ámbar→gris; fase completada emerald, activa ámbar, bloqueadas dashed gris
-
-### 7. Memoria del proyecto
-
-Actualizar `mem://index.md` y crear `mem://style/light-edtech-system` con la paleta + reglas (light global, dark solo en Career Tree).
-
-## Orden de ejecución
-
-1. Tokens (`index.css` + `tailwind.config.ts`) + memoria
-2. Navbar, Footer, Hero (impacto inmediato visible en `/`)
-3. Páginas públicas (Academy, Diagnostic, auth, marketing)
-4. Profile + dashboards
-5. Skill Tree → migrar a `--st-*` (visualmente sin cambios)
-6. Pulido: badges, inputs, roadmap de fases, NotificationBell
-
-## Notas técnicas
-
-- No tocar lógica de negocio ni queries de Supabase.
-- Mantener iconos `lucide-react`; solo cambian colores de contenedor.
-- Conservar las clases `text-white` solo dentro del Skill Tree donde fondo es dark.
-- Tras tokens, muchos componentes shadcn (Button, Card, Input, Tabs) heredarán automáticamente; el grueso del trabajo es quitar los inline styles dark hardcodeados.
-
-## Riesgos
-
-- Volumen alto de archivos (~40). Se recomienda iterar por bloque y revisar visualmente entre cada uno.
-- El Skill Tree usa muchos colores literales; al migrar a `--st-*` hay que ser cuidadoso para no romper el look gaming.
+Decime 1/2/3 y arranco. Si querés que asuma defaults (localStorage, ocultar sidebar, atributos solo visuales) decime "go con defaults".
