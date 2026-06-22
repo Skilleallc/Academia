@@ -20,6 +20,7 @@ import BossModal from "@/components/tree/BossModal";
 import PathEmblem from "@/components/tree/PathEmblem";
 import SkillTreeSidebar, { TreeViewMode } from "@/components/tree/SkillTreeSidebar";
 import ClassicTreeView from "@/components/tree/ClassicTreeView";
+import RadialTreeView from "@/components/tree/RadialTreeView";
 import { Lock, X, ZoomIn, ZoomOut, Crosshair, BookOpen, Video, ClipboardList, PenLine, Sparkles, Trophy, Clock, Award, Swords, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import WeeklyLeaderboardModal from "@/components/tree/WeeklyLeaderboardModal";
 import { Button } from "@/components/ui/button";
@@ -848,9 +849,24 @@ const StudyCatalog: React.FC = () => {
 
   const currentPhase = (profile?.current_phase as number) ?? 0;
 
+  // New radial view as default. Use ?legacy=1 query param to access the old tree.
+  const useRadial = typeof window !== "undefined" && !new URLSearchParams(window.location.search).has("legacy");
+  if (useRadial) {
+    return (
+      <div className="h-screen flex flex-col" style={{ background: "#F8FAFC" }}>
+        <Navbar />
+        <div className="flex-1 overflow-hidden">
+          <RadialTreeView />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="h-screen flex flex-col" style={{ background: viewMode === "classic" ? "#f8fafc" : "#0B1220" }}>
       <Navbar />
+
+
 
       {/* Mobile path tabs (solo en mapa) */}
       {viewMode === "map" && renderMobilePathTabs()}
