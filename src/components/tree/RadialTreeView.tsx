@@ -789,11 +789,32 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
         .conn-active { animation: dashFlow 1.5s linear infinite; }
       `}</style>
 
+      {/* Quadrant background tint (fills full canvas regardless of zoom/pan) */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          right: canvasRightOffset,
+          bottom: 64,
+          background: `
+            linear-gradient(to right,
+              ${hexToRgba(PATH_COLORS_RADIAL.IDENTITY, 0.04)} 0 50%,
+              ${hexToRgba(PATH_COLORS_RADIAL.VANGUARD, 0.04)} 50% 100%),
+            linear-gradient(to right,
+              ${hexToRgba(PATH_COLORS_RADIAL.GHOST, 0.04)} 0 50%,
+              ${hexToRgba(PATH_COLORS_RADIAL.ORACLE, 0.04)} 50% 100%)
+          `,
+          backgroundSize: "100% 50%, 100% 50%",
+          backgroundPosition: "top, bottom",
+          backgroundRepeat: "no-repeat",
+        }}
+      />
+
       {/* Dot grid */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           right: canvasRightOffset,
+          bottom: 64,
           backgroundImage: "radial-gradient(circle, #CBD5E1 1px, transparent 1px)",
           backgroundSize: "32px 32px",
         }}
