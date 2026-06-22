@@ -804,44 +804,46 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
         ref={containerRef}
         className="absolute"
         style={{ top: 0, left: 0, right: canvasRightOffset, bottom: 64 }}
-        onClick={closePanel}
       >
-        <div
-          ref={canvasRef}
-          style={{
-            width: "100%", height: "100%",
-            transform: `scale(${zoom})`,
-            transformOrigin: "center center",
-            transition: "transform 0.15s ease-out",
-          }}
+        <svg
+          ref={svgRef}
+          viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
+          preserveAspectRatio="xMidYMid meet"
+          className="w-full h-full"
+          style={{ display: "block", cursor: isDragging ? "grabbing" : "grab" }}
+          onMouseDown={handleSvgMouseDown}
+          onMouseMove={handleSvgMouseMove}
+          onMouseUp={handleSvgMouseUp}
+          onMouseLeave={handleSvgMouseUp}
+          onClick={handleBgClick}
         >
-          <svg
-            viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-            preserveAspectRatio="xMidYMid meet"
-            className="w-full h-full"
-          >
-            <defs>
-              <radialGradient id="startGrad">
-                <stop offset="0%" stopColor="#FBBF24" />
-                <stop offset="100%" stopColor="#D97706" />
-              </radialGradient>
-              {(["IDENTITY", "VANGUARD", "GHOST", "ORACLE"] as const).map((p) => {
-                const c = PATH_COLORS_RADIAL[p];
-                return (
-                  <linearGradient key={p} id={`bossGrad-${p}`} x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor={c} />
-                    <stop offset="100%" stopColor={hexToRgba(c, 0.7)} />
-                  </linearGradient>
-                );
-              })}
-              {RADIAL_NODES.filter((n) => n.isSecret).map((n) => (
-                <linearGradient key={n.id} id={`secretGrad-${n.id}`} x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor={n.color} />
-                  <stop offset="100%" stopColor="#F5A623" />
+          <defs>
+            <radialGradient id="startGrad">
+              <stop offset="0%" stopColor="#FBBF24" />
+              <stop offset="100%" stopColor="#D97706" />
+            </radialGradient>
+            {(["IDENTITY", "VANGUARD", "GHOST", "ORACLE"] as const).map((p) => {
+              const c = PATH_COLORS_RADIAL[p];
+              return (
+                <linearGradient key={p} id={`bossGrad-${p}`} x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor={c} />
+                  <stop offset="100%" stopColor={hexToRgba(c, 0.7)} />
                 </linearGradient>
-              ))}
-            </defs>
+              );
+            })}
+            {RADIAL_NODES.filter((n) => n.isSecret).map((n) => (
+              <linearGradient key={n.id} id={`secretGrad-${n.id}`} x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor={n.color} />
+                <stop offset="100%" stopColor="#F5A623" />
+              </linearGradient>
+            ))}
+          </defs>
 
+          {/* Zoom + pan group (centered around CX,CY) */}
+          <g
+            transform={`translate(${pan.x}, ${pan.y}) translate(${CX}, ${CY}) scale(${zoom}) translate(${-CX}, ${-CY})`}
+            style={{ transition: isDragging ? "none" : "transform 0.15s ease-out" }}
+          >
             {/* Quadrant zones */}
             <rect x={0} y={0} width={CX} height={CY}
               fill={hexToRgba(PATH_COLORS_RADIAL.IDENTITY, 0.04)} />
@@ -893,21 +895,22 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
             })}
 
             {RADIAL_NODES.map((n) => (
-              <NodeVisual
-                key={n.id}
-                node={n}
-                completed={completed}
-                available={availability[n.id]}
-                isSelected={selectedNodeId === n.id}
-                onHover={(node) => {
-                  if (!node) setHovered(null);
-                  else setHovered({ node, x: 0, y: 0 });
-                }}
-                onClick={handleNodeClick}
-              />
+              <g key={n.id} data-skill-node="true">
+                <NodeVisual
+                  node={n}
+                  completed={completed}
+                  available={availability[n.id]}
+                  isSelected={selectedNodeId === n.id}
+                  onHover={(node) => {
+                    if (!node) setHovered(null);
+                    else setHovered({ node, x: 0, y: 0 });
+                  }}
+                  onClick={handleNodeClick}
+                />
+              </g>
             ))}
-          </svg>
-        </div>
+          </g>
+        </svg>
 
         {/* Center animated overlay (outside zoom transform so it follows visible center) */}
         <CenterOverlay selectedNode={selectedNode} containerSize={containerSize} />
@@ -922,6 +925,7 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
           />
         )}
       </div>
+
 
       {/* Zoom controls */}
       <div
