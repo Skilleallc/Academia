@@ -90,7 +90,7 @@ const Contact = () => {
         style={{ background: "linear-gradient(180deg, #0d1117 0%, #070b14 100%)" }}
       >
         <div className="container mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white leading-tight">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-foreground leading-tight">
             Contáctanos
           </h1>
           <p className="text-lg md:text-xl max-w-3xl mx-auto mb-8 leading-relaxed" style={{ color: "var(--text-tertiary)" }}>
@@ -104,7 +104,7 @@ const Contact = () => {
           <div className="grid md:grid-cols-2 gap-16 max-w-6xl mx-auto">
             {/* Contact Information */}
             <div className="space-y-8">
-              <h2 className="text-3xl font-bold text-white">
+              <h2 className="text-3xl font-bold text-foreground">
                 Información de Contacto
               </h2>
               
@@ -116,7 +116,7 @@ const Contact = () => {
                     border: "1px solid var(--border-light)",
                   }}
                 >
-                  <h3 className="text-xl font-semibold mb-3 text-white">Dirección</h3>
+                  <h3 className="text-xl font-semibold mb-3 text-foreground">Dirección</h3>
                   <p className="leading-relaxed" style={{ color: "var(--text-tertiary)" }}>
                     Caracas, Venezuela
                   </p>
@@ -129,7 +129,7 @@ const Contact = () => {
                     border: "1px solid var(--border-light)",
                   }}
                 >
-                  <h3 className="text-xl font-semibold mb-3 text-white">Contacto</h3>
+                  <h3 className="text-xl font-semibold mb-3 text-foreground">Contacto</h3>
                   <p className="leading-relaxed" style={{ color: "var(--text-tertiary)" }}>
                     Email: info@skillea.com<br />
                     Teléfono: +58 123 456 789
@@ -139,7 +139,7 @@ const Contact = () => {
 
               {/* Social Media */}
               <div>
-                <h3 className="text-xl font-semibold mb-6 text-white">Síguenos en Redes Sociales</h3>
+                <h3 className="text-xl font-semibold mb-6 text-foreground">Síguenos en Redes Sociales</h3>
                 <div className="flex space-x-4">
                   {socialLinks.map((social) => {
                     const IconComponent = social.icon;
@@ -182,7 +182,7 @@ const Contact = () => {
               }}
             >
               <CardHeader className="pb-6">
-                <CardTitle className="text-2xl text-white">Envíanos un Mensaje</CardTitle>
+                <CardTitle className="text-2xl text-foreground">Envíanos un Mensaje</CardTitle>
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleSubmit} className="space-y-6">
@@ -247,7 +247,7 @@ const Contact = () => {
                   
                   <Button
                     type="submit"
-                    className="w-full text-white font-semibold border-0 transition-all duration-300 hover:scale-105 py-6 text-lg rounded-xl"
+                    className="w-full text-foreground font-semibold border-0 transition-all duration-300 hover:scale-105 py-6 text-lg rounded-xl"
                     style={{
                       background: "var(--amber-primary)",
                     }}

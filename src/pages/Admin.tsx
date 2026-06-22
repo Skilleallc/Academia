@@ -234,7 +234,7 @@ const Admin = () => {
                   <CardTitle className="text-xl">{plan.name}</CardTitle>
                   <p className="text-3xl font-bold text-primary">
                     {plan.price}
-                    <span className="text-base font-medium text-slate-500">/{plan.cadence}</span>
+                    <span className="text-base font-medium text-muted-foreground">/{plan.cadence}</span>
                   </p>
                 </CardHeader>
                 <CardContent className="space-y-4">
@@ -343,15 +343,15 @@ const Admin = () => {
               <div className="rounded-lg border border-slate-200 p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <p className="text-sm text-slate-500">Plan actual</p>
+                    <p className="text-sm text-muted-foreground">Plan actual</p>
                     <p className="text-lg font-semibold text-slate-800">Pro</p>
                   </div>
                   <div>
-                    <p className="text-sm text-slate-500">Fecha de corte</p>
+                    <p className="text-sm text-muted-foreground">Fecha de corte</p>
                     <p className="text-lg font-semibold text-slate-800">15 de marzo, 2025</p>
                   </div>
                   <div>
-                    <p className="text-sm text-slate-500">Próximo cobro</p>
+                    <p className="text-sm text-muted-foreground">Próximo cobro</p>
                     <p className="text-lg font-semibold text-slate-800">$49</p>
                   </div>
                 </div>

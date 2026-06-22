@@ -59,37 +59,37 @@ const Nosotros = () => {
       <section className="scroll-reveal pt-28 pb-16 px-6">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-start">
           <div>
-            <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 mb-6">
-              <span className="text-sm text-slate-300 font-medium">Nosotros</span>
+            <div className="inline-flex items-center gap-2 bg-muted border border-border rounded-full px-4 py-1.5 mb-6">
+              <span className="text-sm text-muted-foreground font-medium">Nosotros</span>
             </div>
 
-            <h1 className="text-5xl font-bold text-white mb-6 leading-tight">
+            <h1 className="text-5xl font-bold text-foreground mb-6 leading-tight">
               La identidad profesional no se encuentra,{" "}
               <span className="text-[#7EC8E3]">se construye.</span>
             </h1>
 
-            <p className="text-lg text-slate-400 leading-relaxed mb-8">
+            <p className="text-lg text-muted-foreground leading-relaxed mb-8">
               Somos un colectivo de coaches, consultores y especialistas en
               talento que combina metodologías ágiles, psicología organizacional
               y data para impulsar decisiones profesionales con confianza.
             </p>
 
             <div className="grid grid-cols-2 gap-4">
-              <div className="bg-white/5 border border-white/10 rounded-xl p-5">
+              <div className="bg-muted border border-border rounded-xl p-5">
                 <div className="text-xs text-[#F5A623] font-semibold uppercase tracking-wider mb-2">
                   Misión
                 </div>
-                <p className="text-sm text-slate-300 leading-relaxed">
+                <p className="text-sm text-muted-foreground leading-relaxed">
                   Acompañar a personas y organizaciones a construir carreras y
                   equipos con más claridad, alineación y capacidad de
                   crecimiento.
                 </p>
               </div>
-              <div className="bg-white/5 border border-white/10 rounded-xl p-5">
+              <div className="bg-muted border border-border rounded-xl p-5">
                 <div className="text-xs text-[#7EC8E3] font-semibold uppercase tracking-wider mb-2">
                   Visión
                 </div>
-                <p className="text-sm text-slate-300 leading-relaxed">
+                <p className="text-sm text-muted-foreground leading-relaxed">
                   Ser referencia en Latinoamérica en desarrollo profesional y
                   conexión con oportunidades reales.
                 </p>
@@ -99,8 +99,8 @@ const Nosotros = () => {
 
           {/* Equipo */}
           <div className="scroll-reveal">
-            <h2 className="text-lg font-bold text-white mb-2">Nuestro equipo</h2>
-            <p className="text-sm text-slate-500 mb-6">
+            <h2 className="text-lg font-bold text-foreground mb-2">Nuestro equipo</h2>
+            <p className="text-sm text-muted-foreground mb-6">
               Facilitadores que acompañan cada proceso con cercanía y métricas
               claras.
             </p>
@@ -109,10 +109,10 @@ const Nosotros = () => {
               {team.map((m) => (
                 <div
                   key={m.name}
-                  className="bg-white/5 border border-white/10 rounded-2xl p-5 flex items-center gap-4 hover:bg-white/10 transition-all duration-300"
+                  className="bg-muted border border-border rounded-2xl p-5 flex items-center gap-4 hover:bg-muted transition-all duration-300"
                 >
                   <div
-                    className="w-16 h-16 rounded-full flex-shrink-0 overflow-hidden border border-white/10"
+                    className="w-16 h-16 rounded-full flex-shrink-0 overflow-hidden border border-border"
                     style={{ background: "#0a1a3a" }}
                   >
                     <img
@@ -123,15 +123,15 @@ const Nosotros = () => {
                     />
                   </div>
                   <div className="flex-1">
-                    <div className="font-bold text-white">{m.name}</div>
+                    <div className="font-bold text-foreground">{m.name}</div>
                     <div className="text-xs text-[#F5A623] mb-1">{m.role}</div>
-                    <div className="text-xs text-slate-400">{m.desc}</div>
+                    <div className="text-xs text-muted-foreground">{m.desc}</div>
                   </div>
                   <a
                     href={m.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-slate-500 hover:text-[#7EC8E3] transition-colors"
+                    className="text-muted-foreground hover:text-[#7EC8E3] transition-colors"
                     aria-label={`LinkedIn de ${m.name}`}
                   >
                     <Linkedin className="w-4 h-4" />
@@ -144,7 +144,7 @@ const Nosotros = () => {
               href={COMPANY_LINKEDIN}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-white bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
+              className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-foreground bg-muted border border-border hover:bg-muted transition-colors"
             >
               <Linkedin className="w-4 h-4" style={{ color: "var(--blue-primary)" }} />
               Síguenos en LinkedIn — @skilleacademy
@@ -162,16 +162,16 @@ const Nosotros = () => {
         }}
       >
         <div className="max-w-5xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 mb-4">
-            <span className="text-xs text-slate-400 font-medium uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 bg-muted border border-border rounded-full px-4 py-1.5 mb-4">
+            <span className="text-xs text-muted-foreground font-medium uppercase tracking-wider">
               Valores
             </span>
           </div>
 
-          <h2 className="text-4xl font-bold text-white mb-3">Lo que nos guía</h2>
-          <p className="text-slate-400 mb-14">
+          <h2 className="text-4xl font-bold text-foreground mb-3">Lo que nos guía</h2>
+          <p className="text-muted-foreground mb-14">
             Las iniciales de nuestros valores forman{" "}
-            <span className="font-black text-white tracking-wider">SKILLEA</span>
+            <span className="font-black text-foreground tracking-wider">SKILLEA</span>
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-6">
@@ -183,10 +183,10 @@ const Nosotros = () => {
                 >
                   {v.letter}
                 </div>
-                <div className="text-xs font-bold text-white mb-1">
+                <div className="text-xs font-bold text-foreground mb-1">
                   {v.word}
                 </div>
-                <div className="text-xs text-slate-500 leading-tight">
+                <div className="text-xs text-muted-foreground leading-tight">
                   {v.desc}
                 </div>
               </div>

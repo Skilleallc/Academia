@@ -178,10 +178,10 @@ const DiagnosticQuiz: React.FC<Props> = ({ onComplete }) => {
               width: "100%",
             }}
           >
-            <h3 className="text-white" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700, fontSize: 16 }}>
+            <h3 className="text-foreground" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700, fontSize: 16 }}>
               ¿Salir del diagnóstico?
             </h3>
-            <p className="text-gray-400" style={{ fontSize: 13, marginTop: 8 }}>
+            <p className="text-muted-foreground" style={{ fontSize: 13, marginTop: 8 }}>
               Tu progreso no se guardará.
             </p>
             <button
@@ -200,7 +200,7 @@ const DiagnosticQuiz: React.FC<Props> = ({ onComplete }) => {
             <button
               type="button"
               onClick={exitNow}
-              className="w-full mt-2 py-2.5 rounded-md bg-transparent text-gray-400 hover:text-white transition-colors"
+              className="w-full mt-2 py-2.5 rounded-md bg-transparent text-muted-foreground hover:text-foreground transition-colors"
               style={{ border: "1px solid #2A2A45" }}
             >
               Sí, salir

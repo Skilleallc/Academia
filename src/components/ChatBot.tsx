@@ -118,7 +118,7 @@ const ChatBot = () => {
       {/* Chat Window */}
       {isOpen && (
         <Card className="fixed bottom-4 right-4 z-50 w-80 h-96 shadow-xl">
-          <CardHeader className="pb-2 bg-primary text-white rounded-t-lg">
+          <CardHeader className="pb-2 bg-primary text-foreground rounded-t-lg">
             <div className="flex justify-between items-center">
               <CardTitle className="text-sm">Asistente Virtual</CardTitle>
               <div className="flex gap-1">
@@ -126,7 +126,7 @@ const ChatBot = () => {
                   variant="ghost"
                   size="icon"
                   onClick={resetChat}
-                  className="h-6 w-6 text-white hover:bg-white/10"
+                  className="h-6 w-6 text-foreground hover:bg-muted"
                 >
                   <RefreshCw className="h-4 w-4" />
                 </Button>
@@ -134,7 +134,7 @@ const ChatBot = () => {
                   variant="ghost"
                   size="icon"
                   onClick={() => setIsOpen(false)}
-                  className="h-6 w-6 text-white hover:bg-white/10"
+                  className="h-6 w-6 text-foreground hover:bg-muted"
                 >
                   <X className="h-4 w-4" />
                 </Button>
@@ -151,7 +151,7 @@ const ChatBot = () => {
                     className={`p-2 rounded-lg text-sm ${
                       message.isBot
                         ? "bg-gray-100 text-gray-800"
-                        : "bg-primary text-white ml-8"
+                        : "bg-primary text-foreground ml-8"
                     }`}
                   >
                     {message.text}

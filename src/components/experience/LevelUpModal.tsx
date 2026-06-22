@@ -22,7 +22,7 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-w-md border-0 bg-[#0A0A12] text-white">
+      <DialogContent className="max-w-md border-0 bg-[#0A0A12] text-foreground">
         {isOpen && (
           <Confetti width={width} height={height} numberOfPieces={200} recycle={false} />
         )}
@@ -37,7 +37,7 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
               boxShadow: "0 0 40px rgba(255,193,7,0.6)",
             }}
           >
-            <TrendingUp className="w-12 h-12 text-white" />
+            <TrendingUp className="w-12 h-12 text-foreground" />
           </motion.div>
 
           <h2 className="text-2xl mb-2" style={{ fontFamily: "Syne, sans-serif", fontWeight: 700, letterSpacing: 1 }}>

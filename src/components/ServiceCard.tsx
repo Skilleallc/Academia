@@ -34,7 +34,7 @@ const ServiceCard = ({
         <div className="text-gray-600"></div>
       </CardContent>
       <CardFooter className="pt-0">
-        <Button asChild variant="outline" className="w-full border-2 border-primary/20 hover:border-primary hover:bg-primary hover:text-white transition-all duration-300 text-primary font-semibold">
+        <Button asChild variant="outline" className="w-full border-2 border-primary/20 hover:border-primary hover:bg-primary hover:text-foreground transition-all duration-300 text-primary font-semibold">
           <Link to={link}>{linkText}</Link>
         </Button>
       </CardFooter>

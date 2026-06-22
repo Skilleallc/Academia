@@ -102,7 +102,7 @@ const Profile = () => {
             <TabsContent value="personal" className="space-y-6">
               <Card style={cardStyle}>
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-white">
+                  <CardTitle className="flex items-center gap-2 text-foreground">
                     <User className="h-5 w-5" style={{ color: "var(--blue-primary)" }} />
                     Información Personal
                   </CardTitle>
@@ -119,7 +119,7 @@ const Profile = () => {
             <TabsContent value="security" className="space-y-6">
               <Card style={cardStyle}>
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-white">
+                  <CardTitle className="flex items-center gap-2 text-foreground">
                     <Lock className="h-5 w-5" style={{ color: "var(--blue-primary)" }} />
                     Cambiar Contraseña
                   </CardTitle>
@@ -136,7 +136,7 @@ const Profile = () => {
             <TabsContent value="progress" className="space-y-6">
               <Card style={cardStyle}>
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-white">
+                  <CardTitle className="flex items-center gap-2 text-foreground">
                     <BarChart3 className="h-5 w-5" style={{ color: "var(--blue-primary)" }} />
                     Mi Progreso
                   </CardTitle>
@@ -153,7 +153,7 @@ const Profile = () => {
             <TabsContent value="skills" className="space-y-6">
               <Card style={cardStyle}>
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-white">
+                  <CardTitle className="flex items-center gap-2 text-foreground">
                     <Radar className="h-5 w-5" style={{ color: "var(--blue-primary)" }} />
                     Evaluación de Habilidades
                   </CardTitle>
@@ -174,7 +174,7 @@ const Profile = () => {
             <TabsContent value="plans" className="space-y-6">
               <Card style={cardStyle}>
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-white">
+                  <CardTitle className="flex items-center gap-2 text-foreground">
                     <DollarSign className="h-5 w-5" style={{ color: "var(--blue-primary)" }} />
                     Planes y Costos
                   </CardTitle>
@@ -186,7 +186,7 @@ const Profile = () => {
                   {plans.map((plan) => (
                     <Card key={plan.name} style={cardStyle}>
                       <CardHeader>
-                        <CardTitle className="text-xl text-white">{plan.name}</CardTitle>
+                        <CardTitle className="text-xl text-foreground">{plan.name}</CardTitle>
                         <p className="text-3xl font-bold" style={{ color: "var(--amber-primary)" }}>
                           {plan.price}
                           <span className="text-base font-medium" style={{ color: "var(--text-tertiary)" }}>
@@ -209,7 +209,7 @@ const Profile = () => {
                         </ul>
                         <Button
                           variant="outline"
-                          className="w-full border-white/20 text-white hover:bg-white/10 bg-transparent"
+                          className="w-full border-border text-foreground hover:bg-muted bg-transparent"
                         >
                           Seleccionar plan
                         </Button>
@@ -221,7 +221,7 @@ const Profile = () => {
 
               <Card style={cardStyle}>
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-white">
+                  <CardTitle className="flex items-center gap-2 text-foreground">
                     <Crown className="h-5 w-5" style={{ color: "var(--amber-primary)" }} />
                     Manejar Suscripción
                   </CardTitle>
@@ -240,27 +240,27 @@ const Profile = () => {
                     <div className="flex flex-wrap items-center justify-between gap-4">
                       <div>
                         <p className="text-sm" style={{ color: "var(--text-tertiary)" }}>Plan actual</p>
-                        <p className="text-lg font-semibold text-white">Pro</p>
+                        <p className="text-lg font-semibold text-foreground">Pro</p>
                       </div>
                       <div>
                         <p className="text-sm" style={{ color: "var(--text-tertiary)" }}>Fecha de corte</p>
-                        <p className="text-lg font-semibold text-white">15 de marzo, 2025</p>
+                        <p className="text-lg font-semibold text-foreground">15 de marzo, 2025</p>
                       </div>
                       <div>
                         <p className="text-sm" style={{ color: "var(--text-tertiary)" }}>Próximo cobro</p>
-                        <p className="text-lg font-semibold text-white">$49</p>
+                        <p className="text-lg font-semibold text-foreground">$49</p>
                       </div>
                     </div>
                     <div className="flex flex-wrap gap-3">
                       <Button
-                        className="text-white border-0"
+                        className="text-foreground border-0"
                         style={{ background: "var(--amber-primary)" }}
                       >
                         Mejorar plan
                       </Button>
                       <Button
                         variant="outline"
-                        className="border-white/20 text-white hover:bg-white/10 bg-transparent"
+                        className="border-border text-foreground hover:bg-muted bg-transparent"
                       >
                         Ver historial
                       </Button>

@@ -176,24 +176,24 @@ const VideoUploadForm = ({ onVideoUploaded }: VideoUploadFormProps) => {
               disabled={isUploading}
             />
             <label htmlFor="video" className="cursor-pointer flex flex-col items-center justify-center">
-              <Video className="h-10 w-10 text-gray-400 mb-2" />
+              <Video className="h-10 w-10 text-muted-foreground mb-2" />
               {videoFile ? (
                 <div className="space-y-1">
                   <span className="text-sm text-primary font-medium block">
                     {videoFile.name}
                   </span>
                   {videoDuration && (
-                    <span className="text-xs text-gray-500 block">
+                    <span className="text-xs text-muted-foreground block">
                       Duración: {videoDuration}
                     </span>
                   )}
                 </div>
               ) : (
-                <span className="text-sm text-gray-500">
+                <span className="text-sm text-muted-foreground">
                   Haz clic para seleccionar un archivo de video o arrástralo aquí
                 </span>
               )}
-              <span className="text-xs text-gray-400 mt-2">
+              <span className="text-xs text-muted-foreground mt-2">
                 Formatos recomendados: MP4, WebM
               </span>
             </label>

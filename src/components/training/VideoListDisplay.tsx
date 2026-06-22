@@ -48,14 +48,14 @@ const VideoListDisplay: React.FC<VideoListDisplayProps> = ({
                     }
                   >
                     {isLocked ? (
-                      <Lock size={16} className="text-white drop-shadow" />
+                      <Lock size={16} className="text-foreground drop-shadow" />
                     ) : (
-                      <Play size={16} className="text-white drop-shadow" />
+                      <Play size={16} className="text-foreground drop-shadow" />
                     )}
                   </div>
                   <div className="flex-grow overflow-hidden">
                     <h4 className="font-medium text-sm truncate">{video.title}</h4>
-                    <p className="text-xs text-gray-500">{video.duration}</p>
+                    <p className="text-xs text-muted-foreground">{video.duration}</p>
                     {index === 0 && (
                       <span className="text-xs text-green-600 font-medium">Gratis</span>
                     )}
@@ -68,7 +68,7 @@ const VideoListDisplay: React.FC<VideoListDisplayProps> = ({
             );
           })
       ) : (
-        <p className="text-sm text-gray-500 py-4 text-center">
+        <p className="text-sm text-muted-foreground py-4 text-center">
           No hay videos disponibles para este programa.
         </p>
       )}
