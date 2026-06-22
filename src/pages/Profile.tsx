@@ -40,7 +40,7 @@ const Profile = () => {
   ];
 
   if (isLoading) {
-    return <div className="min-h-screen flex items-center justify-center" style={{ background: "#070b14", color: "#94a3b8" }}>Cargando...</div>;
+    return <div className="min-h-screen flex items-center justify-center bg-background text-muted-foreground">Cargando...</div>;
   }
 
   if (!isAuthenticated) {
@@ -48,28 +48,23 @@ const Profile = () => {
   }
 
   const cardStyle = {
-    background: "rgba(255,255,255,0.05)",
-    border: "1px solid rgba(255,255,255,0.08)",
-    color: "#e2e8f0",
+    background: "var(--bg-primary)",
+    border: "1px solid var(--border-light)",
+    color: "var(--text-primary)",
+    boxShadow: "var(--shadow-sm)",
   } as React.CSSProperties;
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: "#070b14" }}>
+    <div className="min-h-screen flex flex-col" style={{ background: "var(--bg-secondary)" }}>
       <Navbar />
 
-      <div
-        className="flex-1 py-10"
-        style={{
-          background:
-            "linear-gradient(180deg, #0d1117 0%, #070b14 100%)",
-        }}
-      >
+      <div className="flex-1 py-10">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="mb-8">
-            <h1 className="text-3xl md:text-4xl font-bold mb-2" style={{ color: "#ffffff" }}>
+            <h1 className="text-3xl md:text-4xl font-bold mb-2" style={{ color: "var(--text-primary)" }}>
               Mi Perfil
             </h1>
-            <p style={{ color: "#94a3b8" }}>
+            <p style={{ color: "var(--text-secondary)" }}>
               Gestiona tu información personal y visualiza tu progreso profesional
             </p>
           </div>
@@ -78,8 +73,9 @@ const Profile = () => {
             <TabsList
               className="grid w-full grid-cols-6 rounded-xl p-1 h-auto"
               style={{
-                background: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(255,255,255,0.08)",
+                background: "var(--bg-primary)",
+                border: "1px solid var(--border-light)",
+                boxShadow: "var(--shadow-sm)",
               }}
             >
               {[
@@ -93,16 +89,15 @@ const Profile = () => {
                 <TabsTrigger
                   key={v}
                   value={v}
-                  className="flex items-center gap-2 text-slate-400 data-[state=active]:text-white data-[state=active]:shadow-none rounded-lg"
-                  style={{
-                    background: "transparent",
-                  }}
+                  className="flex items-center gap-2 rounded-lg data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+                  style={{ color: "var(--text-secondary)" }}
                 >
                   <Icon className="h-4 w-4" />
                   <span className="hidden sm:inline">{label}</span>
                 </TabsTrigger>
               ))}
             </TabsList>
+
 
             <TabsContent value="personal" className="space-y-6">
               <Card style={cardStyle}>
