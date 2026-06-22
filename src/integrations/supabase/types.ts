@@ -221,6 +221,54 @@ export type Database = {
         }
         Relationships: []
       }
+      notifications: {
+        Row: {
+          action_url: string | null
+          category: string
+          created_at: string
+          dedupe_key: string | null
+          dismissed_at: string | null
+          icon: string | null
+          id: string
+          message: string
+          metadata: Json
+          read_at: string | null
+          title: string
+          type: string
+          user_id: string
+        }
+        Insert: {
+          action_url?: string | null
+          category: string
+          created_at?: string
+          dedupe_key?: string | null
+          dismissed_at?: string | null
+          icon?: string | null
+          id?: string
+          message: string
+          metadata?: Json
+          read_at?: string | null
+          title: string
+          type: string
+          user_id: string
+        }
+        Update: {
+          action_url?: string | null
+          category?: string
+          created_at?: string
+          dedupe_key?: string | null
+          dismissed_at?: string | null
+          icon?: string | null
+          id?: string
+          message?: string
+          metadata?: Json
+          read_at?: string | null
+          title?: string
+          type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           account_type: Database["public"]["Enums"]["account_type"]
@@ -842,7 +890,9 @@ export type Database = {
         Args: { _boss_id: string; _quest_id: string }
         Returns: Json
       }
+      dismiss_notification: { Args: { _id: string }; Returns: undefined }
       fail_boss: { Args: { _boss_id: string }; Returns: undefined }
+      generate_reminders_for_user: { Args: never; Returns: undefined }
       get_weekly_leaderboard: {
         Args: never
         Returns: {
@@ -852,6 +902,8 @@ export type Database = {
           weekly_xp: number
         }[]
       }
+      mark_all_notifications_read: { Args: never; Returns: undefined }
+      mark_notification_read: { Args: { _id: string }; Returns: undefined }
       record_session: { Args: never; Returns: undefined }
       set_archetype: { Args: { _archetype: string }; Returns: undefined }
       submit_assessment: {
