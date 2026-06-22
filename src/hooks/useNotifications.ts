@@ -51,11 +51,11 @@ export function useNotifications() {
     })();
   }, [isAuthenticated, user, fetchNotifications]);
 
-  // Realtime
+  // Realtime — depend only on user.id to avoid resubscribing on every fetchNotifications change
   useEffect(() => {
     if (!user) return;
     const channel = supabase
-      .channel(`notifications:${user.id}`)
+      .channel(`notifications:${user.id}:${Math.random().toString(36).slice(2)}`)
       .on(
         "postgres_changes",
         {
@@ -72,7 +72,8 @@ export function useNotifications() {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [user, fetchNotifications]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.id]);
 
   const unreadCount = notifications.filter((n) => !n.read_at).length;
 
