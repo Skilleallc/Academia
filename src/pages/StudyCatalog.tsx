@@ -849,18 +849,6 @@ const StudyCatalog: React.FC = () => {
 
   const currentPhase = (profile?.current_phase as number) ?? 0;
 
-  // New radial view as default. Use ?legacy=1 query param to access the old tree.
-  const useRadial = typeof window !== "undefined" && !new URLSearchParams(window.location.search).has("legacy");
-  if (useRadial) {
-    return (
-      <div className="h-screen flex flex-col" style={{ background: "#F8FAFC" }}>
-        <Navbar />
-        <div className="flex-1 overflow-hidden">
-          <RadialTreeView />
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="h-screen flex flex-col" style={{ background: viewMode === "classic" ? "#f8fafc" : "#0B1220" }}>
