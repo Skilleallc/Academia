@@ -5,9 +5,8 @@ import {
 } from "@/data/careerTreeData";
 import {
   Lock, X, Check, BookOpen, Video, ClipboardList, PenLine,
-  Sparkles, Swords, Clock, MousePointer,
+  Sparkles, Swords, Clock, MousePointer, type LucideIcon,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 type ContentKind = "lectura" | "video" | "prueba" | "ejercicio" | "reflexion" | "boss" | "hito";
 
