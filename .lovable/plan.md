@@ -1,26 +1,56 @@
-## Cambios planeados
+## Centro de Notificaciones (sin email)
 
-### 1. `src/pages/Nosotros.tsx` — LinkedIn del equipo y empresa
-- Reemplazar los `href="#"` de cada miembro con su URL real:
-  - Rick → `https://www.linkedin.com/in/rickpm/`
-  - Gus → `https://www.linkedin.com/in/guscalder/`
-  - Dani → `https://www.linkedin.com/in/daniela-medina-a250231b9/`
-- Agregar `target="_blank"` y `rel="noopener noreferrer"`.
-- Agregar el LinkedIn de la empresa (`https://ve.linkedin.com/company/skilleacademy`) como un ítem visible (por ejemplo, un botón/enlace en el hero o un bloque "Síguenos" al final de la sección equipo).
+Crear un área de notificaciones en la app que muestre logros recientes y recordatorios automáticos. Sin envío de emails.
 
-### 2. `src/components/Footer.tsx` — Limpieza de contacto y logo
-- Eliminar las líneas de **Email** y **Teléfono** del bloque "Contáctanos".
-- Dejar solo la ubicación, o convertir el bloque en "Síguenos" con el enlace al LinkedIn de la empresa.
-- **Logo no visible (imagen 1)**: el logo de Skillea actualmente no aparece en el footer. Añadir el logo (importando `@/assets/logo-skillea.png.asset.json`) arriba del texto descriptivo en la primera columna, con tamaño adecuado para fondo oscuro.
+### Qué se construye
 
-### 3. Desactivar registro de cuentas
-- Crear una nueva página `src/pages/SignupClosed.tsx` con un diseño pequeño y coherente con la identidad visual (fondo oscuro, acento `#7EC8E3`/`#F5A623`, ícono de candado/herramienta) que diga algo como:
-  > "Estamos trabajando internamente para abrir el ingreso muy pronto. Mientras tanto, déjanos tus datos en Contáctanos."
-  - Botones: "Volver al inicio" y "Contáctanos".
-- En `src/App.tsx`: cambiar la ruta `/signup` para que renderice `SignupClosed` en vez de `Signup` (mantener el archivo `Signup.tsx` por si se reactiva más adelante).
-- En `src/pages/Login.tsx`: el enlace "Regístrate" seguirá apuntando a `/signup`, que ahora mostrará la página de "próximamente". No se cambia el texto.
-- (Opcional) En `Navbar.tsx` mobile, el botón "Registrarse" también irá a `/signup` → muestra la misma página.
+**1. Tabla `notifications` (Supabase)**
+Almacena tanto logros como recordatorios en un solo lugar.
+- `user_id`, `type` (`achievement` | `reminder`), `category` (ej: `level_up`, `boss_completed`, `trait_unlocked`, `streak_at_risk`, `inactivity`, `pending_boss`)
+- `title`, `message`, `action_url` (opcional, ej `/study-catalog`)
+- `icon` (nombre lucide), `metadata` (jsonb)
+- `read_at`, `dismissed_at`, `dedupe_key` (evita duplicados)
+- RLS: cada usuario sólo ve/edita las suyas. GRANTs para `authenticated` y `service_role`.
 
-### Notas técnicas
-- No se modifica lógica de auth ni la base de datos; `Signup.tsx` queda intacto para poder reactivarlo cambiando una sola línea en `App.tsx`.
-- Todos los enlaces externos a LinkedIn usarán `target="_blank"` + `rel="noopener noreferrer"`.
+**2. Generación automática de notificaciones**
+
+*Logros (instantáneos, server-side via DB functions existentes):*
+- Al subir de nivel → trigger en `user_experience` inserta `achievement/level_up`
+- Al completar boss → trigger en `user_boss_progress` (cuando `completed=true` por primera vez) inserta `achievement/boss_completed`
+- Al desbloquear trait → trigger en `user_traits` inserta `achievement/trait_unlocked`
+- Al completar quest → trigger en `user_node_progress` para side_quests
+
+*Recordatorios (función `generate_reminders_for_user(_user_id)`):*
+- **Inactividad 3-7 días**: si `last_activity_at` está entre 3 y 7 días → recordatorio "Tu racha te espera"
+- **Racha en riesgo**: si `streak_current >= 3` y última actividad >20h → "No pierdas tu racha de X días"
+- **Boss/quest pendiente**: boss desbloqueado no completado en >5 días → "Tienes un boss esperándote"
+- Usa `dedupe_key` (ej `inactivity:2026-06-22`) para no spamear
+
+La función se invocará:
+- Al hacer login / cargar la app (client-side: `supabase.rpc('generate_reminders_for_user')`)
+- Opcionalmente más adelante via cron, pero por ahora no hace falta
+
+**3. UI — Campanita en Navbar**
+Componente `NotificationBell.tsx` insertado en `Navbar.tsx` (junto a `UserProfileMenu`, tanto desktop como mobile):
+- Icono `Bell` (lucide) con badge numérico de no leídas
+- Popover con scroll, últimas 15 no descartadas
+- Cada item: icono según `category`, título, mensaje, tiempo relativo ("hace 2h"), botón "Ir" (si tiene `action_url` → navega y marca como leída) y "X" (descarta)
+- Botón "Marcar todas como leídas" arriba
+- Estado vacío amigable ("Sin novedades por ahora")
+- Realtime subscription a `notifications` para que aparezcan al instante (con cleanup en useEffect)
+- Estilo coherente con el navbar oscuro (#1a1f2e) + acentos `#7EC8E3` / `#F5A623`
+
+**4. Texto en español (es-LA)**, código en inglés. Sin email, sin push.
+
+### Detalles técnicos
+
+- Migración SQL: tabla + RLS + GRANTs + 4 triggers (level_up, boss, trait, side_quest) + función `generate_reminders_for_user` + `mark_notification_read(_id)` + `dismiss_notification(_id)` + `mark_all_read()`.
+- Realtime: `ALTER PUBLICATION supabase_realtime ADD TABLE public.notifications;`
+- Hook `useNotifications()` en `src/hooks/` que expone `notifications`, `unreadCount`, acciones y mantiene la suscripción.
+- Sin cambios en rutas ni en otras páginas. Sólo se agrega la campanita.
+
+### Fuera de alcance
+- Emails (descartado por pedido).
+- Notificaciones push del navegador.
+- Pestaña dedicada en Perfil (sólo campanita, como pediste antes).
+- Recordatorios creados manualmente por el usuario.
