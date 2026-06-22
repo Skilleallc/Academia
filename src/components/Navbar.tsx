@@ -33,11 +33,9 @@ const Navbar = () => {
 
   return (
     <nav
-      className="sticky top-0 z-50 transition-all duration-300"
+      className="navbar-dark sticky top-0 z-50 transition-all duration-300"
       style={{
-        background: "var(--bg-primary)",
-        borderBottom: "1px solid var(--border-light)",
-        boxShadow: scrolled ? "var(--shadow-sm)" : "none",
+        boxShadow: scrolled ? "0 4px 16px rgba(0,0,0,0.25)" : "none",
       }}
     >
       <div className="container mx-auto px-4 py-3">
@@ -55,17 +53,14 @@ const Navbar = () => {
                 <Link
                   key={link.to}
                   to={link.to}
-                  className="nav-link relative text-sm font-medium transition-colors"
-                  style={{
-                    color: isActive ? "var(--blue-primary)" : "var(--text-secondary)",
-                  }}
+                  className={`nav-link relative text-sm font-medium ${isActive ? "is-active" : ""}`}
                 >
                   {link.label}
                   <span
                     className="nav-underline absolute -bottom-1.5 left-0 h-[2px] transition-all duration-300"
                     style={{
                       width: isActive ? "100%" : "0%",
-                      background: "var(--blue-primary)",
+                      background: "var(--amber-primary)",
                     }}
                   />
                 </Link>
@@ -86,7 +81,7 @@ const Navbar = () => {
                 variant="ghost"
                 size="sm"
                 asChild
-                className="text-foreground hover:bg-muted"
+                className="nav-icon-btn"
               >
                 <Link to="/login" className="flex items-center gap-1">
                   <LogIn size={16} />
@@ -97,7 +92,7 @@ const Navbar = () => {
 
             <Button
               asChild
-              className="btn-golden font-semibold border-0 transition-all duration-300"
+              className="btn-golden font-semibold border-0"
             >
               <Link to="/contact">Contáctanos</Link>
             </Button>
@@ -116,7 +111,7 @@ const Navbar = () => {
               variant="ghost"
               size="icon"
               onClick={toggleMenu}
-              className="text-foreground hover:bg-muted"
+              className="nav-icon-btn"
             >
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </Button>
@@ -136,7 +131,7 @@ const Navbar = () => {
                     onClick={() => setIsMenuOpen(false)}
                     className="py-2 font-medium transition-colors"
                     style={{
-                      color: isActive ? "var(--blue-primary)" : "var(--text-secondary)",
+                      color: isActive ? "#FFFFFF" : "#94A3B8",
                     }}
                   >
                     {link.label}
