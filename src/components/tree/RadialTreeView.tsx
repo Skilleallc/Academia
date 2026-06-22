@@ -237,7 +237,7 @@ const NodeVisual: React.FC<NodeVisualProps> = ({ node, completed, available, isS
       onMouseEnter={(e) => onHover(node, e.clientX, e.clientY)}
       onMouseMove={(e) => onHover(node, e.clientX, e.clientY)}
       onMouseLeave={() => onHover(null, 0, 0)}
-      onClick={() => onClick(node)}
+      onClick={(e) => { e.stopPropagation(); onClick(node); }}
     >
       {/* Selection ring */}
       {isSelected && (
@@ -629,6 +629,7 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
   const [containerSize, setContainerSize] = useState({ w: 1200, h: 800 });
   const [hovered, setHovered] = useState<{ node: RadialNode; x: number; y: number } | null>(null);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+  const [panelOpen, setPanelOpen] = useState(false);
   const [zoom, setZoom] = useState(1);
 
   useEffect(() => {
@@ -671,6 +672,12 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
 
   const handleNodeClick = (n: RadialNode) => {
     setSelectedNodeId(n.id);
+    setPanelOpen(true);
+  };
+
+  const closePanel = () => {
+    setSelectedNodeId(null);
+    setPanelOpen(false);
   };
 
   const handleStart = (n: RadialNode) => {
@@ -731,8 +738,7 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
     sy(hovered.node.y),
   ) : null;
 
-  // Reserve space for right panel on wide viewports
-  const panelOpen = containerSize.w >= 900;
+  // Right-panel open state is user-controlled, not viewport-locked
   const canvasRightOffset = panelOpen ? PANEL_W : 0;
 
   return (
@@ -763,6 +769,7 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
         ref={containerRef}
         className="absolute"
         style={{ top: 0, left: 0, right: canvasRightOffset, bottom: 64 }}
+        onClick={closePanel}
       >
         <div
           ref={canvasRef}
@@ -934,7 +941,7 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
         <RightPanel
           selectedNode={selectedNode}
           completed={completed}
-          onClose={() => setSelectedNodeId(null)}
+          onClose={closePanel}
           onStart={handleStart}
           onReview={handleReview}
         />
