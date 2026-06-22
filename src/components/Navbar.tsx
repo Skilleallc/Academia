@@ -111,7 +111,7 @@ const Navbar = () => {
               variant="ghost"
               size="icon"
               onClick={toggleMenu}
-              className="text-foreground hover:bg-muted"
+              className="nav-icon-btn"
             >
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </Button>
