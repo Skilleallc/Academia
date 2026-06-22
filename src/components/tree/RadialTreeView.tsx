@@ -672,6 +672,12 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
 
   const handleNodeClick = (n: RadialNode) => {
     setSelectedNodeId(n.id);
+    setPanelOpen(true);
+  };
+
+  const closePanel = () => {
+    setSelectedNodeId(null);
+    setPanelOpen(false);
   };
 
   const handleStart = (n: RadialNode) => {
