@@ -732,8 +732,7 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
     sy(hovered.node.y),
   ) : null;
 
-  // Reserve space for right panel on wide viewports
-  const panelOpen = containerSize.w >= 900;
+  // Right-panel open state is user-controlled, not viewport-locked
   const canvasRightOffset = panelOpen ? PANEL_W : 0;
 
   return (
