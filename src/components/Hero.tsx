@@ -24,15 +24,24 @@ const Hero = ({
   customCTAs,
 }: HeroProps) => {
   return (
-    <section className={`py-24 lg:py-32 ${bgClass} relative overflow-hidden`}>
-      <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-primary/5 rounded-full blur-3xl -z-10" />
-      <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-accent/5 rounded-full blur-3xl -z-10" />
+    <section
+      className={`py-24 lg:py-32 ${bgClass} relative overflow-hidden`}
+      style={{ minHeight: "60vh" }}
+    >
+      <div className="absolute top-1/4 left-1/4 w-72 h-72 rounded-full blur-3xl -z-10" style={{ background: "rgba(126,200,227,0.10)" }} />
+      <div className="absolute bottom-1/4 right-1/4 w-72 h-72 rounded-full blur-3xl -z-10" style={{ background: "rgba(245,166,35,0.10)" }} />
 
       <div className="container mx-auto px-4 text-center relative z-10">
-        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-8 leading-tight" style={{ color: "var(--text-primary)" }}>
+        <h1
+          className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-8 leading-tight"
+          style={{ color: "#FFFFFF" }}
+        >
           {title}
         </h1>
-        <p className="text-lg md:text-xl max-w-3xl mx-auto mb-12 leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+        <p
+          className="text-lg md:text-xl max-w-3xl mx-auto mb-12 leading-relaxed"
+          style={{ color: "#E2E8F0" }}
+        >
           {subtitle}
         </p>
         {customCTAs ? (
@@ -42,7 +51,7 @@ const Hero = ({
             <Button
               asChild
               size="lg"
-              className="px-10 py-7 text-lg shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-0.5 bg-primary hover:bg-primary-hover text-primary-foreground"
+              className="btn-golden px-10 py-7 text-lg border-0 font-semibold"
             >
               <Link to={ctaLink}>{ctaText}</Link>
             </Button>
@@ -51,11 +60,11 @@ const Hero = ({
                 asChild
                 variant="outline"
                 size="lg"
-                className="px-10 py-7 text-lg transition-all duration-300 hover:-translate-y-0.5"
+                className="px-10 py-7 text-lg transition-all duration-300"
                 style={{
-                  background: "var(--bg-primary)",
-                  border: "1px solid var(--border-light)",
-                  color: "var(--text-primary)",
+                  background: "rgba(255,255,255,0.04)",
+                  border: "1px solid rgba(255,255,255,0.3)",
+                  color: "#FFFFFF",
                 }}
               >
                 <Link to={secondaryCTALink}>{secondaryCTAText}</Link>
@@ -69,4 +78,3 @@ const Hero = ({
 };
 
 export default Hero;
-
