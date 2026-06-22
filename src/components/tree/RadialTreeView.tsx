@@ -1067,7 +1067,7 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
             <div style={{ fontSize: 10, color: "#94A3B8" }}>Secretos</div>
           </div>
           <div
-            title={`Racha actual: ${streak} día${streak === 1 ? "" : "s"} consecutivo${streak === 1 ? "" : "s"} de actividad. ¡No la pierdas!`}
+            title={`Racha actual: ${streak} día${(streak as number) === 1 ? "" : "s"} consecutivo${(streak as number) === 1 ? "" : "s"} de actividad. ¡No la pierdas!`}
             style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", cursor: "help" }}
           >
             <div style={{ fontSize: 14, fontWeight: 700, color: "#F5A623", display: "flex", alignItems: "center", gap: 4 }}>
