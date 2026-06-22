@@ -21,8 +21,8 @@ const RING_PHASE_1 = 400;
 const RING_PHASE_2 = 700;
 
 // Zoom limits
-const MIN_ZOOM = 0.6;
-const MAX_ZOOM = 1.4;
+const MIN_ZOOM = 0.5;
+const MAX_ZOOM = 1.5;
 const ZOOM_STEP = 0.1;
 
 // Right panel width
