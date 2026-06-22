@@ -769,6 +769,7 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
         ref={containerRef}
         className="absolute"
         style={{ top: 0, left: 0, right: canvasRightOffset, bottom: 64 }}
+        onClick={closePanel}
       >
         <div
           ref={canvasRef}
