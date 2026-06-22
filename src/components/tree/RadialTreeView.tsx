@@ -21,8 +21,8 @@ const RING_PHASE_1 = 400;
 const RING_PHASE_2 = 700;
 
 // Zoom limits
-const MIN_ZOOM = 0.6;
-const MAX_ZOOM = 1.4;
+const MIN_ZOOM = 0.5;
+const MAX_ZOOM = 1.5;
 const ZOOM_STEP = 0.1;
 
 // Right panel width
@@ -625,12 +625,15 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
   const { completed, complete, uncomplete, reset } = useRadialProgress();
 
   const containerRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLDivElement>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
   const [containerSize, setContainerSize] = useState({ w: 1200, h: 800 });
   const [hovered, setHovered] = useState<{ node: RadialNode; x: number; y: number } | null>(null);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
   const [zoom, setZoom] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 }); // in SVG units
+  const [isDragging, setIsDragging] = useState(false);
+  const dragRef = useRef<{ startX: number; startY: number; panX: number; panY: number; moved: boolean } | null>(null);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -646,9 +649,12 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
     return () => ro.disconnect();
   }, []);
 
-  // Mouse wheel zoom
+  // Base scale: how SVG units map to screen px (preserveAspectRatio meet)
+  const baseScale = Math.min(containerSize.w / VIEW_W, containerSize.h / VIEW_H) || 1;
+
+  // Mouse wheel zoom (attached to svg)
   useEffect(() => {
-    const el = canvasRef.current;
+    const el = svgRef.current;
     if (!el) return;
     const handleWheel = (e: WheelEvent) => {
       e.preventDefault();
@@ -661,13 +667,42 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
 
   const zoomIn = () => setZoom((z) => Math.min(MAX_ZOOM, +(z + ZOOM_STEP).toFixed(2)));
   const zoomOut = () => setZoom((z) => Math.max(MIN_ZOOM, +(z - ZOOM_STEP).toFixed(2)));
-  const zoomReset = () => setZoom(1);
+  const zoomReset = () => { setZoom(1); setPan({ x: 0, y: 0 }); };
 
+  // Pan handlers (svg background only)
+  const handleSvgMouseDown = (e: React.MouseEvent<SVGSVGElement>) => {
+    // Only start pan if pressing on empty background (not on a node <g>)
+    const target = e.target as Element;
+    if (target.closest("[data-skill-node]")) return;
+    setIsDragging(true);
+    dragRef.current = { startX: e.clientX, startY: e.clientY, panX: pan.x, panY: pan.y, moved: false };
+  };
+  const handleSvgMouseMove = (e: React.MouseEvent<SVGSVGElement>) => {
+    if (!isDragging || !dragRef.current) return;
+    const dx = (e.clientX - dragRef.current.startX) / baseScale;
+    const dy = (e.clientY - dragRef.current.startY) / baseScale;
+    if (Math.abs(dx) > 2 || Math.abs(dy) > 2) dragRef.current.moved = true;
+    setPan({ x: dragRef.current.panX + dx, y: dragRef.current.panY + dy });
+  };
+  const handleSvgMouseUp = () => {
+    setIsDragging(false);
+  };
+  const handleBgClick = (e: React.MouseEvent) => {
+    // If we just dragged, swallow the click
+    if (dragRef.current?.moved) {
+      dragRef.current = null;
+      return;
+    }
+    closePanel();
+  };
+
+  // SVG coords -> screen px, accounting for pan/zoom transform applied around (CX, CY)
   const screenFromSvg = (svgX: number, svgY: number) => {
-    const scale = Math.min(containerSize.w / VIEW_W, containerSize.h / VIEW_H) * zoom;
-    const offsetX = (containerSize.w - VIEW_W * scale) / 2;
-    const offsetY = (containerSize.h - VIEW_H * scale) / 2;
-    return { x: svgX * scale + offsetX, y: svgY * scale + offsetY };
+    const tx = (svgX - CX) * zoom + CX + pan.x;
+    const ty = (svgY - CY) * zoom + CY + pan.y;
+    const offsetX = (containerSize.w - VIEW_W * baseScale) / 2;
+    const offsetY = (containerSize.h - VIEW_H * baseScale) / 2;
+    return { x: tx * baseScale + offsetX, y: ty * baseScale + offsetY };
   };
 
   const handleNodeClick = (n: RadialNode) => {
@@ -769,44 +804,46 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
         ref={containerRef}
         className="absolute"
         style={{ top: 0, left: 0, right: canvasRightOffset, bottom: 64 }}
-        onClick={closePanel}
       >
-        <div
-          ref={canvasRef}
-          style={{
-            width: "100%", height: "100%",
-            transform: `scale(${zoom})`,
-            transformOrigin: "center center",
-            transition: "transform 0.15s ease-out",
-          }}
+        <svg
+          ref={svgRef}
+          viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
+          preserveAspectRatio="xMidYMid meet"
+          className="w-full h-full"
+          style={{ display: "block", cursor: isDragging ? "grabbing" : "grab" }}
+          onMouseDown={handleSvgMouseDown}
+          onMouseMove={handleSvgMouseMove}
+          onMouseUp={handleSvgMouseUp}
+          onMouseLeave={handleSvgMouseUp}
+          onClick={handleBgClick}
         >
-          <svg
-            viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-            preserveAspectRatio="xMidYMid meet"
-            className="w-full h-full"
-          >
-            <defs>
-              <radialGradient id="startGrad">
-                <stop offset="0%" stopColor="#FBBF24" />
-                <stop offset="100%" stopColor="#D97706" />
-              </radialGradient>
-              {(["IDENTITY", "VANGUARD", "GHOST", "ORACLE"] as const).map((p) => {
-                const c = PATH_COLORS_RADIAL[p];
-                return (
-                  <linearGradient key={p} id={`bossGrad-${p}`} x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor={c} />
-                    <stop offset="100%" stopColor={hexToRgba(c, 0.7)} />
-                  </linearGradient>
-                );
-              })}
-              {RADIAL_NODES.filter((n) => n.isSecret).map((n) => (
-                <linearGradient key={n.id} id={`secretGrad-${n.id}`} x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor={n.color} />
-                  <stop offset="100%" stopColor="#F5A623" />
+          <defs>
+            <radialGradient id="startGrad">
+              <stop offset="0%" stopColor="#FBBF24" />
+              <stop offset="100%" stopColor="#D97706" />
+            </radialGradient>
+            {(["IDENTITY", "VANGUARD", "GHOST", "ORACLE"] as const).map((p) => {
+              const c = PATH_COLORS_RADIAL[p];
+              return (
+                <linearGradient key={p} id={`bossGrad-${p}`} x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor={c} />
+                  <stop offset="100%" stopColor={hexToRgba(c, 0.7)} />
                 </linearGradient>
-              ))}
-            </defs>
+              );
+            })}
+            {RADIAL_NODES.filter((n) => n.isSecret).map((n) => (
+              <linearGradient key={n.id} id={`secretGrad-${n.id}`} x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor={n.color} />
+                <stop offset="100%" stopColor="#F5A623" />
+              </linearGradient>
+            ))}
+          </defs>
 
+          {/* Zoom + pan group (centered around CX,CY) */}
+          <g
+            transform={`translate(${pan.x}, ${pan.y}) translate(${CX}, ${CY}) scale(${zoom}) translate(${-CX}, ${-CY})`}
+            style={{ transition: isDragging ? "none" : "transform 0.15s ease-out" }}
+          >
             {/* Quadrant zones */}
             <rect x={0} y={0} width={CX} height={CY}
               fill={hexToRgba(PATH_COLORS_RADIAL.IDENTITY, 0.04)} />
@@ -858,21 +895,22 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
             })}
 
             {RADIAL_NODES.map((n) => (
-              <NodeVisual
-                key={n.id}
-                node={n}
-                completed={completed}
-                available={availability[n.id]}
-                isSelected={selectedNodeId === n.id}
-                onHover={(node) => {
-                  if (!node) setHovered(null);
-                  else setHovered({ node, x: 0, y: 0 });
-                }}
-                onClick={handleNodeClick}
-              />
+              <g key={n.id} data-skill-node="true">
+                <NodeVisual
+                  node={n}
+                  completed={completed}
+                  available={availability[n.id]}
+                  isSelected={selectedNodeId === n.id}
+                  onHover={(node) => {
+                    if (!node) setHovered(null);
+                    else setHovered({ node, x: 0, y: 0 });
+                  }}
+                  onClick={handleNodeClick}
+                />
+              </g>
             ))}
-          </svg>
-        </div>
+          </g>
+        </svg>
 
         {/* Center animated overlay (outside zoom transform so it follows visible center) */}
         <CenterOverlay selectedNode={selectedNode} containerSize={containerSize} />
@@ -888,44 +926,52 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
         )}
       </div>
 
-      {/* Zoom controls */}
+
+      {/* Zoom controls — bottom-left, above XP bar */}
       <div
         className="absolute z-30"
         style={{
-          top: 12, left: 12,
+          bottom: 80, left: 16,
           display: "flex", flexDirection: "column", gap: 4,
-          background: "#FFFFFF", border: "1px solid #E2E8F0",
-          borderRadius: 10, padding: 4,
-          boxShadow: "0 2px 8px rgba(15,23,42,0.06)",
         }}
       >
         <button onClick={zoomIn} disabled={zoom >= MAX_ZOOM}
           style={{
-            width: 30, height: 30, border: "none", background: "transparent",
-            borderRadius: 6, cursor: zoom >= MAX_ZOOM ? "not-allowed" : "pointer",
+            width: 36, height: 36,
+            background: "#FFFFFF", border: "1px solid #E2E8F0",
+            borderRadius: 8, fontSize: 18, fontWeight: 300,
+            cursor: zoom >= MAX_ZOOM ? "not-allowed" : "pointer",
             color: zoom >= MAX_ZOOM ? "#CBD5E1" : "#475569",
             display: "flex", alignItems: "center", justifyContent: "center",
+            boxShadow: "0 1px 4px rgba(0,0,0,0.08)", transition: "all 0.15s",
           }}>
           <Plus size={16} />
         </button>
         <button onClick={zoomReset}
+          title="Centrar y restablecer zoom"
           style={{
-            width: 30, height: 24, border: "none", background: "transparent",
-            borderRadius: 6, cursor: "pointer",
-            color: "#475569", fontSize: 10, fontWeight: 700,
+            width: 36, height: 28,
+            background: "#F8FAFC", border: "1px solid #E2E8F0",
+            borderRadius: 6, fontSize: 11, fontWeight: 700, color: "#64748B",
+            cursor: "pointer",
+            display: "flex", alignItems: "center", justifyContent: "center",
           }}>
           {Math.round(zoom * 100)}%
         </button>
         <button onClick={zoomOut} disabled={zoom <= MIN_ZOOM}
           style={{
-            width: 30, height: 30, border: "none", background: "transparent",
-            borderRadius: 6, cursor: zoom <= MIN_ZOOM ? "not-allowed" : "pointer",
+            width: 36, height: 36,
+            background: "#FFFFFF", border: "1px solid #E2E8F0",
+            borderRadius: 8, fontSize: 18, fontWeight: 300,
+            cursor: zoom <= MIN_ZOOM ? "not-allowed" : "pointer",
             color: zoom <= MIN_ZOOM ? "#CBD5E1" : "#475569",
             display: "flex", alignItems: "center", justifyContent: "center",
+            boxShadow: "0 1px 4px rgba(0,0,0,0.08)", transition: "all 0.15s",
           }}>
           <Minus size={16} />
         </button>
       </div>
+
 
       <button onClick={reset}
         className="absolute top-3 z-30 px-3 py-1.5 rounded-md text-xs font-semibold inline-flex items-center gap-1.5"
