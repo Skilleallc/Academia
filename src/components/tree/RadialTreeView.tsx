@@ -237,7 +237,7 @@ const NodeVisual: React.FC<NodeVisualProps> = ({ node, completed, available, isS
       onMouseEnter={(e) => onHover(node, e.clientX, e.clientY)}
       onMouseMove={(e) => onHover(node, e.clientX, e.clientY)}
       onMouseLeave={() => onHover(null, 0, 0)}
-      onClick={() => onClick(node)}
+      onClick={(e) => { e.stopPropagation(); onClick(node); }}
     >
       {/* Selection ring */}
       {isSelected && (
