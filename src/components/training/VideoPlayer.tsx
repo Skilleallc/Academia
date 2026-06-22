@@ -13,7 +13,7 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({ selectedVideo, onVideoEnd }) 
   if (!selectedVideo) {
     return (
       <div className="flex items-center justify-center h-full">
-        <p className="text-gray-500">Selecciona un video para comenzar.</p>
+        <p className="text-muted-foreground">Selecciona un video para comenzar.</p>
       </div>
     );
   }
@@ -34,14 +34,14 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({ selectedVideo, onVideoEnd }) 
         </video>
         
         {/* Security overlay notice */}
-        <div className="absolute bottom-0 right-0 bg-black/70 text-white text-xs px-2 py-1 rounded-tl flex items-center">
+        <div className="absolute bottom-0 right-0 bg-black/70 text-foreground text-xs px-2 py-1 rounded-tl flex items-center">
           <Lock size={12} className="mr-1" />
           Reproducción segura
         </div>
       </div>
       
       <h1 className="text-2xl font-bold mb-2">{selectedVideo.title}</h1>
-      <p className="text-sm text-gray-500 mb-4">
+      <p className="text-sm text-muted-foreground mb-4">
         {selectedVideo.duration}
       </p>
       <Card>

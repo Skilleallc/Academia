@@ -93,7 +93,7 @@ const ProgressDetailDialog: React.FC<ProgressDetailDialogProps> = ({
                             <ExternalLink className="h-2 w-2 opacity-60" />
                           </Link>
                         )}
-                        <div className="text-xs text-slate-500">
+                        <div className="text-xs text-muted-foreground">
                           Completado: {item.completedDate}
                         </div>
                       </div>
@@ -105,7 +105,7 @@ const ProgressDetailDialog: React.FC<ProgressDetailDialogProps> = ({
           ) : (
             <Card className="border-0 bg-slate-50">
               <CardContent className="p-4 text-center">
-                <div className="text-slate-500 text-sm">
+                <div className="text-muted-foreground text-sm">
                   No hay {itemName} completados en este período
                 </div>
               </CardContent>

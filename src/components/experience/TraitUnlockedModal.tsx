@@ -26,7 +26,7 @@ export const TraitUnlockedModal: React.FC<TraitUnlockedModalProps> = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-w-md border-0 bg-[#0A0A12] text-white">
+      <DialogContent className="max-w-md border-0 bg-[#0A0A12] text-foreground">
         {isOpen && (
           <Confetti width={width} height={height} numberOfPieces={150} recycle={false} colors={["#9333EA", "#C084FC", "#FFC107"]} />
         )}

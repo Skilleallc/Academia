@@ -45,7 +45,7 @@ const Checkout = () => {
         <div className="max-w-4xl mx-auto">
           <div className="mb-6">
             <h1 className="text-3xl font-bold">Finalizar Compra</h1>
-            <p className="text-gray-500 mt-1">Completa tu información para acceder al contenido premium</p>
+            <p className="text-muted-foreground mt-1">Completa tu información para acceder al contenido premium</p>
           </div>
           
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -183,7 +183,7 @@ const Checkout = () => {
                     <ul className="space-y-2 text-sm">
                       <li className="flex items-center">
                         <div className="bg-green-500 rounded-full p-1 mr-2">
-                          <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <svg className="w-3 h-3 text-foreground" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path>
                           </svg>
                         </div>
@@ -191,7 +191,7 @@ const Checkout = () => {
                       </li>
                       <li className="flex items-center">
                         <div className="bg-green-500 rounded-full p-1 mr-2">
-                          <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <svg className="w-3 h-3 text-foreground" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path>
                           </svg>
                         </div>
@@ -199,7 +199,7 @@ const Checkout = () => {
                       </li>
                       <li className="flex items-center">
                         <div className="bg-green-500 rounded-full p-1 mr-2">
-                          <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <svg className="w-3 h-3 text-foreground" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path>
                           </svg>
                         </div>

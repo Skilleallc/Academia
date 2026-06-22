@@ -45,7 +45,7 @@ const PremiumDialog: React.FC<PremiumDialogProps> = ({ open, onOpenChange, compl
             <ul className="space-y-2 mb-6">
               <li className="flex items-center">
                 <div className="bg-green-500 rounded-full p-1 mr-2">
-                  <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <svg className="w-3 h-3 text-foreground" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path>
                   </svg>
                 </div>
@@ -53,7 +53,7 @@ const PremiumDialog: React.FC<PremiumDialogProps> = ({ open, onOpenChange, compl
               </li>
               <li className="flex items-center">
                 <div className="bg-green-500 rounded-full p-1 mr-2">
-                  <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <svg className="w-3 h-3 text-foreground" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path>
                   </svg>
                 </div>
@@ -61,7 +61,7 @@ const PremiumDialog: React.FC<PremiumDialogProps> = ({ open, onOpenChange, compl
               </li>
               <li className="flex items-center">
                 <div className="bg-green-500 rounded-full p-1 mr-2">
-                  <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <svg className="w-3 h-3 text-foreground" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path>
                   </svg>
                 </div>

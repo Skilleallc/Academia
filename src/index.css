@@ -1,87 +1,97 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* ── shadcn semantic tokens (HSL, sin "hsl()") ── */
+    --background: 0 0% 100%;              /* #FFFFFF */
+    --foreground: 220 39% 11%;            /* #111827 */
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 220 39% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 220 39% 11%;
 
-    --primary: 142 76% 36%;
-    --primary-foreground: 210 40% 98%;
+    /* Azul EdTech */
+    --primary: 221 83% 53%;               /* #2563EB */
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 224 76% 48%;         /* #1D4ED8 */
 
-    --secondary: 215 25% 27%;
-    --secondary-foreground: 210 40% 98%;
+    /* Texto / superficies secundarias */
+    --secondary: 220 14% 96%;             /* #F1F3F5 -ish; superficie clara */
+    --secondary-foreground: 220 39% 11%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 220 14% 96%;                 /* #F1F3F5 */
+    --muted-foreground: 220 9% 46%;       /* #6B7280 / acerca a #4B5563 */
 
-    --accent: 24 95% 53%;
-    --accent-foreground: 210 40% 98%;
+    /* Ámbar — rewards */
+    --accent: 38 92% 50%;                 /* #F59E0B */
+    --accent-foreground: 0 0% 100%;
+    --accent-hover: 32 95% 44%;           /* #D97706 */
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    /* Emerald — éxito */
+    --success: 160 84% 39%;               /* #10B981 */
+    --success-foreground: 0 0% 100%;
+    --success-hover: 161 94% 30%;         /* #059669 */
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 142 76% 36%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;                /* #E5E7EB */
+    --input: 220 13% 84%;                 /* #D1D5DB */
+    --ring: 221 83% 53%;                  /* azul focus */
 
     --radius: 0.75rem;
 
+    /* ── Variables crudas para usos puntuales ── */
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #F8F9FA;
+    --bg-tertiary: #F1F3F5;
+
+    --text-primary: #111827;
+    --text-secondary: #4B5563;
+    --text-tertiary: #9CA3AF;
+
+    --blue-primary: #2563EB;
+    --blue-hover: #1D4ED8;
+    --blue-soft: #EFF6FF;
+    --blue-border: #BFDBFE;
+
+    --amber-primary: #F59E0B;
+    --amber-hover: #D97706;
+    --amber-soft: #FFFBEB;
+    --amber-border: #FDE68A;
+
+    --emerald-primary: #10B981;
+    --emerald-hover: #059669;
+    --emerald-soft: #ECFDF5;
+    --emerald-border: #A7F3D0;
+
+    --border-light: #E5E7EB;
+    --border-medium: #D1D5DB;
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.10);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+    /* ── Skill Tree (excepción dark) ── */
+    --st-bg: #0D1117;
+    --st-bg-card: rgba(255, 255, 255, 0.05);
+    --st-border: rgba(255, 255, 255, 0.08);
+    --st-text: #FFFFFF;
+    --st-text-muted: #94A3B8;
+
+    /* Sidebar (shadcn) — mantener light */
     --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 142 76% 36%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 142 76% 36%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 215 25% 27%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 24 95% 53%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 142 76% 36%;
-    
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 142 76% 36%;
+    --sidebar-foreground: 220 9% 30%;
+    --sidebar-primary: 221 83% 53%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 142 76% 36%;
+    --sidebar-accent: 220 14% 96%;
+    --sidebar-accent-foreground: 220 39% 11%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 221 83% 53%;
   }
 }
 
@@ -96,27 +106,23 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-semibold tracking-tight;
+    @apply font-semibold tracking-tight text-foreground;
   }
 
-  h1 {
-    @apply text-4xl lg:text-5xl;
-  }
+  h1 { @apply text-4xl lg:text-5xl; }
+  h2 { @apply text-3xl lg:text-4xl; }
+  h3 { @apply text-2xl lg:text-3xl; }
+  h4 { @apply text-xl lg:text-2xl; }
 
-  h2 {
-    @apply text-3xl lg:text-4xl;
-  }
+  p { @apply leading-7; }
 
-  h3 {
-    @apply text-2xl lg:text-3xl;
-  }
-
-  h4 {
-    @apply text-xl lg:text-2xl;
-  }
-
-  p {
-    @apply leading-7;
+  /* Inputs: focus ring azul EdTech */
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: none;
+    border-color: var(--blue-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
   }
 }
 
@@ -124,39 +130,68 @@
   @apply mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl;
 }
 
+/* ── Utilidades del sistema ── */
 .gradient-text {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-primary/80 to-secondary;
-}
-
-/* Nuevos gradientes mejorados */
-.gradient-bg-primary {
-  @apply bg-gradient-to-br from-primary/10 via-primary/5 to-primary/10;
-}
-
-.gradient-bg-secondary {
-  @apply bg-gradient-to-br from-secondary/10 via-secondary/5 to-accent/10;
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
 }
 
 .gradient-bg-hero {
-  @apply bg-gradient-to-br from-primary/5 via-white to-secondary/10;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8F9FA 100%);
 }
 
-/* Efectos de sombra mejorados */
-.shadow-soft {
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+.surface-alt { background-color: var(--bg-secondary); }
+.surface-soft { background-color: var(--bg-tertiary); }
+
+.shadow-card { box-shadow: var(--shadow-sm); }
+.shadow-card-hover { box-shadow: var(--shadow-md); }
+.shadow-card-strong { box-shadow: var(--shadow-lg); }
+
+.shadow-soft   { box-shadow: var(--shadow-sm); }
+.shadow-medium { box-shadow: var(--shadow-md); }
+.shadow-strong { box-shadow: var(--shadow-lg); }
+
+/* Card pattern: hover lift */
+.card-elevated {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+.card-elevated:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
 }
 
-.shadow-medium {
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+/* Badges del sistema */
+.badge-edtech {
+  background: var(--blue-soft);
+  color: var(--blue-primary);
+  border: 1px solid var(--blue-border);
 }
-
-.shadow-strong {
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+.badge-reward {
+  background: var(--amber-soft);
+  color: var(--amber-hover);
+  border: 1px solid var(--amber-border);
+}
+.badge-done {
+  background: var(--emerald-soft);
+  color: var(--emerald-hover);
+  border: 1px solid var(--emerald-border);
 }
 
 /* ============================================
-   PROFESSIONAL GAMING AESTHETIC — Skill Tree
+   Skill Tree (dark, excepción justificada)
    ============================================ */
+.skill-tree-canvas {
+  background: var(--st-bg);
+  color: var(--st-text);
+}
+.skill-tree-canvas .st-card {
+  background: var(--st-bg-card);
+  border: 1px solid var(--st-border);
+}
+
 @keyframes float {
   0%, 100% { transform: translateY(0) translateX(0); opacity: 0.1; }
   25% { transform: translateY(-20px) translateX(10px); opacity: 0.3; }
@@ -168,17 +203,26 @@
   will-change: transform, opacity;
 }
 
-/* Navbar link hover */
+/* Navbar link hover (dentro de Skill Tree quedaba blanco; aquí pisa para light) */
+nav a.nav-link {
+  color: var(--text-secondary);
+}
 nav a.nav-link:hover {
-  color: #ffffff !important;
+  color: var(--text-primary) !important;
 }
 nav a.nav-link:hover span.nav-underline {
   width: 100% !important;
+  background: var(--blue-primary);
 }
 
-/* Glow sutil en botón naranja dorado */
+/* CTA dorado (botón ámbar marketing) */
+.btn-golden {
+  background: var(--amber-primary);
+  color: #fff;
+}
 .btn-golden:hover {
-  box-shadow: 0 4px 20px rgba(245, 166, 35, 0.45);
+  background: var(--amber-hover);
+  box-shadow: 0 4px 20px rgba(245, 158, 11, 0.35);
   transform: translateY(-1px);
 }
 
@@ -191,4 +235,3 @@ nav a.nav-link:hover span.nav-underline {
   transform: translate(-50%, -50%);
   animation: slideInScale 0.2s ease-out forwards;
 }
-

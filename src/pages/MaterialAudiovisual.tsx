@@ -150,8 +150,8 @@ const MaterialAudiovisualPage = () => {
       
       <section className="py-16 bg-primary">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">¿Listo para Empezar a Ejecutar?</h2>
-          <p className="text-lg text-white/90 max-w-3xl mx-auto mb-10">
+          <h2 className="text-3xl md:text-4xl font-bold mb-6 text-foreground">¿Listo para Empezar a Ejecutar?</h2>
+          <p className="text-lg text-foreground/90 max-w-3xl mx-auto mb-10">
             Accede ahora al toolkit de misiones aplicadas y convierte el aprendizaje en resultados concretos.
           </p>
           <Button asChild size="lg" variant="secondary">

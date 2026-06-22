@@ -30,9 +30,9 @@ const VideoList = ({
   if (videos.length === 0) {
     return (
       <div className="text-center py-12">
-        <Folder className="h-12 w-12 text-gray-300 mx-auto mb-4" />
+        <Folder className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
         <h3 className="text-lg font-medium text-gray-600">No hay videos disponibles</h3>
-        <p className="text-sm text-gray-500 mt-1">
+        <p className="text-sm text-muted-foreground mt-1">
           Los videos que subas aparecerán aquí
         </p>
       </div>

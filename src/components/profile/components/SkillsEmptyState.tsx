@@ -8,7 +8,7 @@ const SkillsEmptyState: React.FC = () => {
     <Card className="shadow-medium border-0">
       <CardContent className="p-8 text-center">
         <div className="mx-auto p-4 bg-slate-100 rounded-full w-fit mb-4">
-          <BookOpen className="h-8 w-8 text-slate-400" />
+          <BookOpen className="h-8 w-8 text-muted-foreground" />
         </div>
         <h4 className="text-lg font-semibold text-slate-800 mb-2">
           No hay datos de evaluación disponibles
@@ -40,10 +40,10 @@ const SkillsEmptyState: React.FC = () => {
           </div>
         </div>
         
-        <p className="text-sm text-slate-500 mb-4">
+        <p className="text-sm text-muted-foreground mb-4">
           Cada evaluación completada actualizará automáticamente tu diagrama de radar.
         </p>
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-muted-foreground">
           Usa el botón "Mostrar Ejemplo" para ver cómo funcionará la visualización.
         </p>
       </CardContent>

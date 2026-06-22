@@ -31,35 +31,20 @@ const Navbar = () => {
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
-  const headerStyle = scrolled
-    ? {
-        background: "#1a1f2e",
-        borderBottom: "1px solid rgba(255,255,255,0.08)",
-        backdropFilter: "blur(12px)",
-        WebkitBackdropFilter: "blur(12px)",
-      }
-    : {
-        background: "rgba(26,31,46,0.85)",
-        borderBottom: "1px solid rgba(255,255,255,0.08)",
-        backdropFilter: "blur(12px)",
-        WebkitBackdropFilter: "blur(12px)",
-      };
-
   return (
     <nav
-      className="sticky top-0 z-50 transition-all duration-500"
-      style={headerStyle}
+      className="sticky top-0 z-50 transition-all duration-300"
+      style={{
+        background: "var(--bg-primary)",
+        borderBottom: "1px solid var(--border-light)",
+        boxShadow: scrolled ? "var(--shadow-sm)" : "none",
+      }}
     >
       <div className="container mx-auto px-4 py-3">
         <div className="flex justify-between items-center">
           {/* Logo */}
           <Link to="/" className="flex items-center shrink-0" aria-label="Skillea — Inicio">
-            <img
-              src={logoSrc}
-              alt="Skillea"
-              className="h-14 md:h-16 w-auto"
-              style={{ filter: "drop-shadow(0 0 16px rgba(126,200,227,0.35))" }}
-            />
+            <img src={logoSrc} alt="Skillea" className="h-12 md:h-14 w-auto" />
           </Link>
 
           {/* Desktop Links centered */}
@@ -71,15 +56,16 @@ const Navbar = () => {
                   key={link.to}
                   to={link.to}
                   className="nav-link relative text-sm font-medium transition-colors"
-                  style={{ color: isActive ? "#7EC8E3" : "#94a3b8" }}
+                  style={{
+                    color: isActive ? "var(--blue-primary)" : "var(--text-secondary)",
+                  }}
                 >
                   {link.label}
                   <span
-                    className="nav-underline absolute -bottom-1 left-0 h-[2px] transition-all duration-300"
+                    className="nav-underline absolute -bottom-1.5 left-0 h-[2px] transition-all duration-300"
                     style={{
                       width: isActive ? "100%" : "0%",
-                      background:
-                        "linear-gradient(90deg, #7EC8E3 0%, #F5A623 100%)",
+                      background: "var(--blue-primary)",
                     }}
                   />
                 </Link>
@@ -100,7 +86,7 @@ const Navbar = () => {
                 variant="ghost"
                 size="sm"
                 asChild
-                className="text-slate-300 hover:text-white hover:bg-white/10"
+                className="text-foreground hover:bg-muted"
               >
                 <Link to="/login" className="flex items-center gap-1">
                   <LogIn size={16} />
@@ -111,10 +97,7 @@ const Navbar = () => {
 
             <Button
               asChild
-              className="btn-golden text-white font-semibold border-0 transition-all duration-300"
-              style={{
-                background: "linear-gradient(90deg, #F5A623 0%, #e8920f 100%)",
-              }}
+              className="btn-golden font-semibold border-0 transition-all duration-300"
             >
               <Link to="/contact">Contáctanos</Link>
             </Button>
@@ -133,7 +116,7 @@ const Navbar = () => {
               variant="ghost"
               size="icon"
               onClick={toggleMenu}
-              className="text-white hover:bg-white/10"
+              className="text-foreground hover:bg-muted"
             >
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </Button>
@@ -152,7 +135,9 @@ const Navbar = () => {
                     to={link.to}
                     onClick={() => setIsMenuOpen(false)}
                     className="py-2 font-medium transition-colors"
-                    style={{ color: isActive ? "#7EC8E3" : "#cbd5e1" }}
+                    style={{
+                      color: isActive ? "var(--blue-primary)" : "var(--text-secondary)",
+                    }}
                   >
                     {link.label}
                   </Link>
@@ -164,7 +149,7 @@ const Navbar = () => {
                   <Button
                     variant="outline"
                     asChild
-                    className="w-full flex justify-center items-center gap-1 border-white/20 text-white hover:bg-white/10"
+                    className="w-full flex justify-center items-center gap-1"
                   >
                     <Link to="/login" onClick={() => setIsMenuOpen(false)}>
                       <LogIn size={18} />
@@ -173,7 +158,7 @@ const Navbar = () => {
                   </Button>
                   <Button
                     asChild
-                    className="w-full flex justify-center items-center gap-1 border-white/20 text-white hover:bg-white/10"
+                    className="w-full flex justify-center items-center gap-1"
                     variant="outline"
                   >
                     <Link to="/signup" onClick={() => setIsMenuOpen(false)}>
@@ -184,14 +169,7 @@ const Navbar = () => {
                 </>
               )}
 
-              <Button
-                asChild
-                className="w-full text-white font-semibold border-0"
-                style={{
-                  background:
-                    "linear-gradient(90deg, #F5A623 0%, #e8920f 100%)",
-                }}
-              >
+              <Button asChild className="w-full btn-golden font-semibold border-0">
                 <Link to="/contact" onClick={() => setIsMenuOpen(false)}>
                   Contáctanos
                 </Link>

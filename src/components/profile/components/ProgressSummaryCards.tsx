@@ -30,7 +30,7 @@ const ProgressSummaryCards: React.FC<ProgressSummaryCardsProps> = ({
         </CardHeader>
         <CardContent className="pt-0">
           <div className="text-center">
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-muted-foreground">
               Durante {periodLabel}
             </p>
             <p className="text-xs text-primary font-medium mt-1">
@@ -50,7 +50,7 @@ const ProgressSummaryCards: React.FC<ProgressSummaryCardsProps> = ({
         </CardHeader>
         <CardContent className="pt-0">
           <div className="text-center">
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-muted-foreground">
               Durante {periodLabel}
             </p>
             <p className="text-xs text-secondary font-medium mt-1">

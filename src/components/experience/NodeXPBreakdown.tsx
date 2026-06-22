@@ -52,7 +52,7 @@ export const NodeXPBreakdown: React.FC<NodeXPBreakdownProps> = ({
       {multipliers.traits ? <Row label="Traits" value={`x${multipliers.traits.toFixed(2)}`} /> : null}
       {multipliers.synergy ? <Row label="Sinergia" value={`x${multipliers.synergy.toFixed(2)}`} /> : null}
 
-      <div className="h-px my-1.5" style={{ background: "rgba(255,255,255,0.08)" }} />
+      <div className="h-px my-1.5" style={{ background: "var(--border-light)" }} />
       <Row label="Total" value={`${totalXP} XP`} highlight />
     </div>
   );

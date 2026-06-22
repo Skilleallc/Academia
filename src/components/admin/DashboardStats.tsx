@@ -49,7 +49,7 @@ const DashboardStats = ({ stats }: DashboardStatsProps) => {
             <div className="space-y-4">
               <div>
                 <div className="flex justify-between items-center mb-1">
-                  <span className="text-sm text-gray-500">Visitas</span>
+                  <span className="text-sm text-muted-foreground">Visitas</span>
                   <span className="text-sm text-green-600">
                     +{calculateGrowth(stats.coaching.views, stats.coaching.lastMonth.views)}%
                   </span>
@@ -58,7 +58,7 @@ const DashboardStats = ({ stats }: DashboardStatsProps) => {
               </div>
               <div>
                 <div className="flex justify-between items-center mb-1">
-                  <span className="text-sm text-gray-500">Aplicaciones</span>
+                  <span className="text-sm text-muted-foreground">Aplicaciones</span>
                   <span className="text-sm text-green-600">
                     +{calculateGrowth(stats.coaching.applications, stats.coaching.lastMonth.applications)}%
                   </span>
@@ -80,7 +80,7 @@ const DashboardStats = ({ stats }: DashboardStatsProps) => {
             <div className="space-y-4">
               <div>
                 <div className="flex justify-between items-center mb-1">
-                  <span className="text-sm text-gray-500">Visitas</span>
+                  <span className="text-sm text-muted-foreground">Visitas</span>
                   <span className="text-sm text-green-600">
                     +{calculateGrowth(stats.training.views, stats.training.lastMonth.views)}%
                   </span>
@@ -89,7 +89,7 @@ const DashboardStats = ({ stats }: DashboardStatsProps) => {
               </div>
               <div>
                 <div className="flex justify-between items-center mb-1">
-                  <span className="text-sm text-gray-500">Inscripciones</span>
+                  <span className="text-sm text-muted-foreground">Inscripciones</span>
                   <span className="text-sm text-green-600">
                     +{calculateGrowth(stats.training.applications, stats.training.lastMonth.applications)}%
                   </span>
@@ -111,7 +111,7 @@ const DashboardStats = ({ stats }: DashboardStatsProps) => {
             <div className="space-y-4">
               <div>
                 <div className="flex justify-between items-center mb-1">
-                  <span className="text-sm text-gray-500">Visitas</span>
+                  <span className="text-sm text-muted-foreground">Visitas</span>
                   <span className="text-sm text-green-600">
                     +{calculateGrowth(stats.academy.views, stats.academy.lastMonth.views)}%
                   </span>
@@ -120,7 +120,7 @@ const DashboardStats = ({ stats }: DashboardStatsProps) => {
               </div>
               <div>
                 <div className="flex justify-between items-center mb-1">
-                  <span className="text-sm text-gray-500">Matriculaciones</span>
+                  <span className="text-sm text-muted-foreground">Matriculaciones</span>
                   <span className="text-sm text-green-600">
                     +{calculateGrowth(stats.academy.applications, stats.academy.lastMonth.applications)}%
                   </span>

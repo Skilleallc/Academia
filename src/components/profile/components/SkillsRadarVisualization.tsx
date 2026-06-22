@@ -99,7 +99,7 @@ const SkillsRadarVisualization: React.FC<SkillsRadarVisualizationProps> = ({
 
   const chartConfig = {
     value: { label: "Actual", color: "hsl(var(--primary))" },
-    baseline: { label: "Inicio", color: "#FFFFFF" },
+    baseline: { label: "Inicio", color: "var(--text-primary)" },
   };
 
   return (
@@ -128,11 +128,11 @@ const SkillsRadarVisualization: React.FC<SkillsRadarVisualizationProps> = ({
                 <Radar
                   name="Punto de partida"
                   dataKey="baseline"
-                  stroke="#FFFFFF"
+                  stroke="var(--text-primary)"
                   strokeOpacity={0.35}
                   strokeDasharray="4 4"
                   strokeWidth={1}
-                  fill="#FFFFFF"
+                  fill="var(--text-primary)"
                   fillOpacity={0.15}
                   isAnimationActive={false}
                 />
