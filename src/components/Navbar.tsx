@@ -131,7 +131,7 @@ const Navbar = () => {
                     onClick={() => setIsMenuOpen(false)}
                     className="py-2 font-medium transition-colors"
                     style={{
-                      color: isActive ? "var(--blue-primary)" : "var(--text-secondary)",
+                      color: isActive ? "#FFFFFF" : "#94A3B8",
                     }}
                   >
                     {link.label}
