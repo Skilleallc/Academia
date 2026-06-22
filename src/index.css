@@ -4,64 +4,66 @@
 
 @layer base {
   :root {
-    /* ── shadcn semantic tokens (HSL, sin "hsl()") ── */
+    /* ── shadcn semantic tokens (HSL) ── */
     --background: 0 0% 100%;              /* #FFFFFF */
-    --foreground: 220 39% 11%;            /* #111827 */
+    --foreground: 222 47% 11%;            /* #0F172A */
 
     --card: 0 0% 100%;
-    --card-foreground: 220 39% 11%;
+    --card-foreground: 222 47% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 39% 11%;
+    --popover-foreground: 222 47% 11%;
 
-    /* Azul EdTech */
-    --primary: 221 83% 53%;               /* #2563EB */
+    /* Navy primary */
+    --primary: 230 60% 26%;               /* #1B2A6B */
     --primary-foreground: 0 0% 100%;
-    --primary-hover: 224 76% 48%;         /* #1D4ED8 */
+    --primary-hover: 230 60% 20%;
 
-    /* Texto / superficies secundarias */
-    --secondary: 220 14% 96%;             /* #F1F3F5 -ish; superficie clara */
-    --secondary-foreground: 220 39% 11%;
+    --secondary: 210 40% 96%;             /* #F1F5F9 */
+    --secondary-foreground: 222 47% 11%;
 
-    --muted: 220 14% 96%;                 /* #F1F3F5 */
-    --muted-foreground: 220 9% 46%;       /* #6B7280 / acerca a #4B5563 */
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 25% 35%;      /* #475569 */
 
-    /* Ámbar — rewards */
-    --accent: 38 92% 50%;                 /* #F59E0B */
+    /* Ámbar — rewards / CTA */
+    --accent: 35 91% 55%;                 /* #F5A623 */
     --accent-foreground: 0 0% 100%;
     --accent-hover: 32 95% 44%;           /* #D97706 */
 
-    /* Emerald — éxito */
     --success: 160 84% 39%;               /* #10B981 */
     --success-foreground: 0 0% 100%;
-    --success-hover: 161 94% 30%;         /* #059669 */
+    --success-hover: 161 94% 30%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 13% 91%;                /* #E5E7EB */
-    --input: 220 13% 84%;                 /* #D1D5DB */
-    --ring: 221 83% 53%;                  /* azul focus */
+    --border: 214 32% 91%;                /* #E2E8F0 */
+    --input: 215 20% 75%;                 /* #CBD5E1 */
+    --ring: 221 83% 53%;
 
     --radius: 0.75rem;
 
-    /* ── Variables crudas para usos puntuales ── */
+    /* ── Variables crudas ── */
     --bg-primary: #FFFFFF;
-    --bg-secondary: #F8F9FA;
-    --bg-tertiary: #F1F3F5;
+    --bg-secondary: #F8FAFC;
+    --bg-tertiary: #F1F5F9;
 
-    --text-primary: #111827;
-    --text-secondary: #4B5563;
-    --text-tertiary: #9CA3AF;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-tertiary: #94A3B8;
 
-    --blue-primary: #2563EB;
-    --blue-hover: #1D4ED8;
+    /* Brand colors */
+    --blue-primary: #1B2A6B;              /* Navy principal */
+    --blue-hover: #15214f;
+    --blue-mid: #2563EB;                  /* Links / CTAs */
+    --blue-light: #7EC8E3;                /* Acentos pixel logo */
     --blue-soft: #EFF6FF;
-    --blue-border: #BFDBFE;
+    --blue-border: #C7D2FE;
+    --navy-soft: #EEF2FF;
 
-    --amber-primary: #F59E0B;
+    --amber-primary: #F5A623;
     --amber-hover: #D97706;
-    --amber-soft: #FFFBEB;
+    --amber-soft: #FFF7ED;
     --amber-border: #FDE68A;
 
     --emerald-primary: #10B981;
@@ -69,12 +71,19 @@
     --emerald-soft: #ECFDF5;
     --emerald-border: #A7F3D0;
 
-    --border-light: #E5E7EB;
-    --border-medium: #D1D5DB;
+    --border-light: #E2E8F0;
+    --border-medium: #CBD5E1;
+
+    /* Hero / Navbar / Footer dark surfaces */
+    --hero-bg: linear-gradient(135deg, #0D1117 0%, #1B2A6B 100%);
+    --navbar-bg: linear-gradient(to right, rgba(13,17,23,0.97), rgba(27,42,107,0.97));
+    --hero-title: #FFFFFF;
+    --hero-subtitle: #E2E8F0;
+    --hero-muted: #94A3B8;
 
     --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
     --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.10);
-    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.15);
 
     /* ── Skill Tree (excepción dark) ── */
     --st-bg: #0D1117;
@@ -83,14 +92,14 @@
     --st-text: #FFFFFF;
     --st-text-muted: #94A3B8;
 
-    /* Sidebar (shadcn) — mantener light */
+    /* Sidebar */
     --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 220 9% 30%;
-    --sidebar-primary: 221 83% 53%;
+    --sidebar-foreground: 215 25% 35%;
+    --sidebar-primary: 230 60% 26%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 14% 96%;
-    --sidebar-accent-foreground: 220 39% 11%;
-    --sidebar-border: 220 13% 91%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 32% 91%;
     --sidebar-ring: 221 83% 53%;
   }
 }
