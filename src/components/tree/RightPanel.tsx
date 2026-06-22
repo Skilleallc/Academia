@@ -1,46 +1,31 @@
 import React from "react";
 import {
-  ALL_PATHS, PHASES, PHASE_COLORS, PATH_COLORS, NODE_MAP, PATH_MAP,
-  TreeNode, PathId, PhaseKey, NodeStatus, DIMENSION_MAP,
+  ALL_PATHS, PATH_COLORS, NODE_MAP, PATH_MAP,
+  TreeNode, PathId, NodeStatus, DIMENSION_MAP,
 } from "@/data/careerTreeData";
 import {
-  Lock, X, Flame, Star, Check, Swords, Crown,
-  BookOpen, Video, ClipboardList, PenLine, Sparkles, Trophy, Clock, Award,
+  Lock, X, Check, BookOpen, Video, ClipboardList, PenLine,
+  Sparkles, Swords, Clock, MousePointer, type LucideIcon,
 } from "lucide-react";
-import { EmblemIcon } from "./PathEmblem";
-import { Button } from "@/components/ui/button";
 
-// ─── Heurística de tipo de contenido y duración ───
 type ContentKind = "lectura" | "video" | "prueba" | "ejercicio" | "reflexion" | "boss" | "hito";
 
 function getContentMeta(node: TreeNode): {
   kind: ContentKind;
   label: string;
-  icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>;
+  icon: LucideIcon;
   duration: string;
 } {
-  if (node.type === "boss") {
-    return { kind: "boss", label: "Reto Boss", icon: Swords, duration: "~30 min" };
-  }
-  if (node.type === "phase_hub") {
-    return { kind: "hito", label: "Hito de fase", icon: Sparkles, duration: "~2 min" };
-  }
-  if (node.type === "passive") {
-    return { kind: "hito", label: "Pasivo", icon: Sparkles, duration: "—" };
-  }
+  if (node.type === "boss") return { kind: "boss", label: "Reto Boss", icon: Swords, duration: "~30 min" };
+  if (node.type === "phase_hub") return { kind: "hito", label: "Hito de fase", icon: Sparkles, duration: "~2 min" };
+  if (node.type === "passive") return { kind: "hito", label: "Pasivo", icon: Sparkles, duration: "—" };
   switch (node.activityType) {
-    case "quiz":
-      return { kind: "prueba", label: "Prueba", icon: ClipboardList, duration: "~10 min" };
-    case "survey":
-      return { kind: "prueba", label: "Encuesta", icon: ClipboardList, duration: "~8 min" };
-    case "result":
-      return { kind: "lectura", label: "Lectura", icon: BookOpen, duration: "~5 min" };
-    case "exercise":
-      return { kind: "ejercicio", label: "Ejercicio práctico", icon: PenLine, duration: "~15 min" };
-    case "video":
-      return { kind: "video", label: "Video", icon: Video, duration: "~12 min" };
-    default:
-      return { kind: "lectura", label: "Contenido", icon: BookOpen, duration: "~10 min" };
+    case "quiz": return { kind: "prueba", label: "Prueba", icon: ClipboardList, duration: "~10 min" };
+    case "survey": return { kind: "prueba", label: "Encuesta", icon: ClipboardList, duration: "~8 min" };
+    case "result": return { kind: "lectura", label: "Lectura", icon: BookOpen, duration: "~5 min" };
+    case "exercise": return { kind: "ejercicio", label: "Ejercicio", icon: PenLine, duration: "~15 min" };
+    case "video": return { kind: "video", label: "Video", icon: Video, duration: "~12 min" };
+    default: return { kind: "lectura", label: "Contenido", icon: BookOpen, duration: "~10 min" };
   }
 }
 
@@ -60,293 +45,285 @@ interface RightPanelProps {
   currentPhase: number;
 }
 
-const hexToRgba = (hex: string, a: number) => {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `rgba(${r},${g},${b},${a})`;
-};
-
 const RightPanel: React.FC<RightPanelProps> = ({
-  nodeStatuses, unlockedPhases, selectedPath, onSelectPath,
-  selectedNode, onClearSelectedNode, selectedEmblem, onClearSelectedEmblem,
+  nodeStatuses, selectedNode, onClearSelectedNode,
+  selectedEmblem, onClearSelectedEmblem,
   onCompleteNode, getMissingRequirements,
-  totalXp, streak, currentPhase,
 }) => {
-  const activePathColor = selectedPath ? PATH_COLORS[selectedPath] : "#9999BB";
-
   return (
     <div
       className="hidden lg:flex flex-col flex-shrink-0"
-      style={{ width: 340, background: "#0A0A14", borderLeft: "1px solid #1A1A2E" }}
+      style={{
+        width: 320,
+        background: "#FFFFFF",
+        borderLeft: "1px solid #E2E8F0",
+        height: "100%",
+        overflow: "hidden",
+      }}
     >
-      {/* ─── BRIEF DEL NODO (panel central) ─── */}
-      <div className="flex-1 overflow-y-auto" style={{ minHeight: 0 }}>
-        {selectedNode ? (() => {
-          const meta = getContentMeta(selectedNode);
-          const pathColor = PATH_COLORS[selectedNode.pathId] || "#666";
-          const status = nodeStatuses[selectedNode.id] || "locked";
-          const MetaIcon = meta.icon;
-          return (
-            <div className="p-4">
-              {/* Header con badges */}
-              <div className="flex items-start justify-between mb-3">
-                <div className="flex-1 min-w-0">
-                  <div className="flex flex-wrap gap-1.5 mb-2">
-                    <span className="text-[9px] px-1.5 py-0.5 rounded font-bold" style={{
-                      background: hexToRgba(pathColor, 0.2), color: pathColor, letterSpacing: 1,
-                    }}>
-                      {(selectedNode.pathId || "GENERAL").toUpperCase()}
-                    </span>
-                    <span className="text-[9px] px-1.5 py-0.5 rounded" style={{
-                      background: "rgba(255,255,255,0.05)", color: "#6666AA", letterSpacing: 1,
-                    }}>
-                      FASE {selectedNode.phase}
-                    </span>
-                  </div>
-                  <div style={{ color: pathColor, fontSize: 9, fontWeight: 700, letterSpacing: 1.5, marginBottom: 2 }}>
-                    NODE DETAIL
-                  </div>
-                  <h3 style={{ color: "#E8E8F0", fontSize: 15, fontWeight: 700, fontFamily: "Syne, sans-serif", lineHeight: 1.25 }}>
-                    {selectedNode.title}
-                  </h3>
+      {!selectedNode && !selectedEmblem && (
+        <div style={{
+          flex: 1, display: "flex", flexDirection: "column",
+          alignItems: "center", justifyContent: "center",
+          padding: 32, textAlign: "center",
+        }}>
+          <div style={{
+            width: 48, height: 48,
+            background: "#F8FAFC", borderRadius: 12,
+            display: "flex", alignItems: "center", justifyContent: "center",
+            marginBottom: 12,
+          }}>
+            <MousePointer size={20} color="#CBD5E1" />
+          </div>
+          <p style={{ fontSize: 13, color: "#94A3B8", lineHeight: 1.5 }}>
+            Selecciona un módulo para ver sus detalles
+          </p>
+        </div>
+      )}
+
+      {selectedNode && (() => {
+        const meta = getContentMeta(selectedNode);
+        const pathColor = PATH_COLORS[selectedNode.pathId] || "#2563EB";
+        const status = nodeStatuses[selectedNode.id] || "locked";
+        const MetaIcon = meta.icon;
+        const isBoss = selectedNode.type === "boss";
+
+        return (
+          <>
+            {/* Header */}
+            <div style={{ padding: 16, borderBottom: "1px solid #F1F5F9" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8 }}>
+                <div style={{ display: "flex", gap: 6, marginBottom: 10, flexWrap: "wrap" }}>
+                  <span style={{
+                    fontSize: 11, fontWeight: 600,
+                    background: `${pathColor}12`,
+                    color: pathColor,
+                    border: `1px solid ${pathColor}30`,
+                    borderRadius: 4, padding: "2px 8px",
+                  }}>
+                    {(selectedNode.pathId || "GENERAL").toUpperCase()}
+                  </span>
+                  <span style={{
+                    fontSize: 11, fontWeight: 600,
+                    background: "#F8FAFC", color: "#64748B",
+                    border: "1px solid #E2E8F0",
+                    borderRadius: 4, padding: "2px 8px",
+                  }}>
+                    {isBoss ? "👑 BOSS" : selectedNode.type === "phase_hub" ? "✨ Hito" : meta.label}
+                  </span>
                 </div>
-                <button onClick={onClearSelectedNode} className="ml-2 flex-shrink-0" aria-label="Cerrar">
-                  <X className="h-4 w-4" style={{ color: "#6666AA" }} />
+                <button onClick={onClearSelectedNode} aria-label="Cerrar" style={{ flexShrink: 0 }}>
+                  <X size={16} color="#94A3B8" />
                 </button>
               </div>
 
-              {/* Emblema del path */}
-              <div
-                className="mb-3 flex items-center justify-center rounded-md"
-                style={{
-                  height: 110,
-                  background: `radial-gradient(circle at 50% 45%, ${hexToRgba(pathColor, 0.28)} 0%, ${hexToRgba(pathColor, 0.08)} 45%, rgba(8,8,16,0.95) 100%)`,
-                  border: `1px solid ${hexToRgba(pathColor, 0.35)}`,
-                  position: "relative",
-                  overflow: "hidden",
-                }}
-              >
-                <svg width={88} height={88} viewBox="-36 -36 72 72" style={{ filter: `drop-shadow(0 0 12px ${hexToRgba(pathColor, 0.6)})` }}>
-                  <circle cx={0} cy={0} r={28} fill="rgba(8,8,16,0.6)" stroke={hexToRgba(pathColor, 0.55)} strokeWidth={1.2} />
-                  <g transform="scale(1.05)">
-                    <EmblemIcon pathId={selectedNode.pathId as any} color={pathColor} />
-                  </g>
-                </svg>
-              </div>
+              <h3 style={{
+                fontSize: 17, fontWeight: 700, color: "#0F172A",
+                marginBottom: 6, lineHeight: 1.3,
+              }}>
+                {selectedNode.title}
+              </h3>
 
-              {/* Meta: tipo + duración + XP */}
-              <div className="grid grid-cols-3 gap-1.5 mb-3">
-                <div className="flex items-center gap-1 px-1.5 py-1.5 rounded" style={{ background: "rgba(255,255,255,0.04)" }}>
-                  <MetaIcon className="h-3 w-3" style={{ color: pathColor }} />
-                  <span style={{ color: "#E8E8F0", fontSize: 10, fontWeight: 600 }}>{meta.label}</span>
-                </div>
-                <div className="flex items-center gap-1 px-1.5 py-1.5 rounded" style={{ background: "rgba(255,255,255,0.04)" }}>
-                  <Clock className="h-3 w-3" style={{ color: "#9999BB" }} />
-                  <span style={{ color: "#E8E8F0", fontSize: 10 }}>{meta.duration}</span>
-                </div>
-                <div className="flex items-center gap-1 px-1.5 py-1.5 rounded justify-center" style={{ background: "rgba(105,240,174,0.1)" }}>
-                  <Award className="h-3 w-3" style={{ color: "#69F0AE" }} />
-                  <span style={{ color: "#69F0AE", fontSize: 10, fontWeight: 700 }}>{selectedNode.xp} XP</span>
-                </div>
+              <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+                <span style={{ fontSize: 12, color: "#F5A623", fontWeight: 700 }}>
+                  ⚡ {selectedNode.xp} XP
+                </span>
+                <span style={{ fontSize: 12, color: "#94A3B8", display: "inline-flex", alignItems: "center", gap: 4 }}>
+                  <Clock size={12} /> {meta.duration}
+                </span>
               </div>
+            </div>
 
-              {/* Descripción */}
-              <div className="mb-3">
-                <div style={{ color: "#6666AA", fontSize: 9, fontWeight: 700, letterSpacing: 1.5, marginBottom: 4 }}>
-                  CONTENIDO
-                </div>
-                <p style={{ color: "#C5C5DC", fontSize: 12, lineHeight: 1.5 }}>
-                  {selectedNode.description}
-                </p>
-              </div>
+            {/* Scroll area */}
+            <div style={{ flex: 1, overflowY: "auto", padding: 16 }}>
+              <p style={{ fontSize: 13, color: "#475569", lineHeight: 1.6, marginBottom: 20 }}>
+                {selectedNode.description}
+              </p>
 
-              {/* Dimensiones impactadas */}
-              {selectedNode.dimensionDeltas.length > 0 && (
-                <div className="mb-3">
-                  <div style={{ color: "#6666AA", fontSize: 9, fontWeight: 700, letterSpacing: 1.5, marginBottom: 4 }}>
-                    IMPACTA
+              {/* Dimensiones */}
+              {selectedNode.dimensionDeltas && selectedNode.dimensionDeltas.length > 0 && (
+                <div style={{ marginBottom: 20 }}>
+                  <div style={{
+                    fontSize: 11, fontWeight: 700, color: "#94A3B8",
+                    textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 10,
+                  }}>
+                    Atributos que ganas
                   </div>
-                  <div className="flex flex-wrap gap-1">
+                  <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                     {selectedNode.dimensionDeltas.map((d) => {
                       const dim = DIMENSION_MAP[d.dimension];
                       const label = dim?.label || d.dimension;
+                      const pct = Math.min(100, Math.abs(d.delta) * 12);
                       return (
-                        <span key={d.dimension} className="text-[10px] px-1.5 py-0.5 rounded" style={{
-                          background: "rgba(200,169,110,0.12)", color: "#C8A96E",
-                        }}>
-                          {label} <span style={{ color: "#69F0AE", fontWeight: 600 }}>+{d.delta}</span>
-                        </span>
+                        <div key={d.dimension} style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                          <span style={{ fontSize: 12, color: "#475569", width: 140, flexShrink: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                            {label}
+                          </span>
+                          <div style={{ flex: 1, height: 5, background: "#F1F5F9", borderRadius: 3, overflow: "hidden" }}>
+                            <div style={{ width: `${pct}%`, height: "100%", background: pathColor, borderRadius: 3 }} />
+                          </div>
+                          <span style={{ fontSize: 12, fontWeight: 700, color: pathColor, width: 28, textAlign: "right" }}>
+                            +{d.delta}
+                          </span>
+                        </div>
                       );
                     })}
                   </div>
                 </div>
               )}
 
-              {/* Estado / Acción */}
-              {status === "available" && (
-                <Button
-                  className="w-full h-9 text-xs"
-                  style={{ background: pathColor, color: "#fff" }}
-                  onClick={() => onCompleteNode(selectedNode)}
-                >
-                  Comenzar
-                </Button>
+              {/* Trait — BOSS */}
+              {isBoss && (
+                <div style={{
+                  background: "#FFFBEB",
+                  border: "1px solid #FDE68A",
+                  borderRadius: 10,
+                  padding: 12,
+                  marginBottom: 20,
+                }}>
+                  <div style={{
+                    fontSize: 11, fontWeight: 700, color: "#D97706",
+                    textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 6,
+                  }}>
+                    👑 Trait Permanente
+                  </div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: "#0F172A", marginBottom: 4 }}>
+                    Maestría de {selectedNode.title}
+                  </div>
+                  <div style={{ fontSize: 12, color: "#92400E" }}>
+                    Desbloqueás un trait permanente al derrotar este boss.
+                  </div>
+                </div>
               )}
 
+              {/* Estado completado */}
               {status === "completed" && (
-                <div className="rounded p-3" style={{
-                  background: "linear-gradient(135deg, rgba(105,240,174,0.12), rgba(200,169,110,0.08))",
-                  border: "1px solid rgba(105,240,174,0.25)",
+                <div style={{
+                  background: "#ECFDF5",
+                  border: "1px solid #A7F3D0",
+                  borderRadius: 10,
+                  padding: 12,
+                  marginBottom: 20,
+                  display: "flex", alignItems: "center", gap: 10,
                 }}>
-                  <div className="flex items-center gap-1.5 mb-2">
-                    <Trophy className="h-3.5 w-3.5" style={{ color: "#FFD700" }} />
-                    <span style={{ color: "#69F0AE", fontSize: 11, fontWeight: 700, letterSpacing: 1 }}>
-                      COMPLETADO
-                    </span>
+                  <div style={{
+                    width: 32, height: 32,
+                    background: "#10B981", borderRadius: "50%",
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                    flexShrink: 0,
+                  }}>
+                    <Check size={16} color="#FFFFFF" strokeWidth={3} />
                   </div>
-                  <div className="grid grid-cols-2 gap-2 mb-2">
-                    <div>
-                      <div style={{ color: "#6666AA", fontSize: 9, letterSpacing: 1 }}>SCORE</div>
-                      <div style={{ color: "#FFD700", fontSize: 18, fontWeight: 700, fontFamily: "monospace" }}>
-                        100<span style={{ fontSize: 10, color: "#9999BB" }}>/100</span>
-                      </div>
-                    </div>
-                    <div>
-                      <div style={{ color: "#6666AA", fontSize: 9, letterSpacing: 1 }}>XP GANADA</div>
-                      <div style={{ color: "#69F0AE", fontSize: 18, fontWeight: 700, fontFamily: "monospace" }}>
-                        +{selectedNode.xp}
-                      </div>
-                    </div>
+                  <div>
+                    <div style={{ fontSize: 13, fontWeight: 700, color: "#065F46" }}>Completado</div>
+                    <div style={{ fontSize: 12, color: "#059669" }}>Tu progreso quedó registrado</div>
                   </div>
-                  <p style={{ color: "#C5C5DC", fontSize: 10, lineHeight: 1.4, fontStyle: "italic" }}>
-                    {selectedNode.type === "boss"
-                      ? "Superaste el reto y consolidaste el path. ¡Excelente trabajo!"
-                      : "Dominaste este módulo. Tu progreso quedó registrado."}
-                  </p>
                 </div>
+              )}
+
+              {/* Acción */}
+              {status === "available" && (
+                <button
+                  onClick={() => onCompleteNode(selectedNode)}
+                  style={{
+                    width: "100%", padding: 12,
+                    background: pathColor, color: "#FFFFFF",
+                    border: "none", borderRadius: 10,
+                    fontSize: 14, fontWeight: 700,
+                    cursor: "pointer", transition: "opacity .2s",
+                  }}
+                  onMouseOver={(e) => (e.currentTarget.style.opacity = "0.9")}
+                  onMouseOut={(e) => (e.currentTarget.style.opacity = "1")}
+                >
+                  {isBoss ? "Enfrentar Boss →" : "Comenzar Módulo →"}
+                </button>
               )}
 
               {status === "locked" && (() => {
                 const { phaseLocked, missingNodes } = getMissingRequirements(selectedNode);
                 return (
-                  <div className="rounded p-2.5" style={{
-                    background: "rgba(102,102,170,0.08)",
-                    border: "1px dashed rgba(102,102,170,0.3)",
+                  <div style={{
+                    background: "#F8FAFC",
+                    border: "1px solid #E2E8F0",
+                    borderRadius: 10,
+                    padding: 12,
                   }}>
-                    <div className="flex items-center gap-1.5 mb-1">
-                      <Lock className="h-3 w-3" style={{ color: "#9999BB" }} />
-                      <span style={{ color: "#9999BB", fontSize: 10, fontWeight: 600, letterSpacing: 1 }}>
-                        BLOQUEADO
+                    <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6 }}>
+                      <Lock size={14} color="#94A3B8" />
+                      <span style={{ fontSize: 12, fontWeight: 700, color: "#64748B", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+                        Bloqueado
                       </span>
                     </div>
                     {phaseLocked && (
-                      <p style={{ color: "#9999BB", fontSize: 10, marginBottom: 4 }}>
+                      <p style={{ fontSize: 12, color: "#64748B", marginBottom: 6 }}>
                         Fase {selectedNode.phase} aún no desbloqueada.
                       </p>
                     )}
                     {missingNodes.length > 0 && (
-                      <ul className="space-y-0.5">
-                        {missingNodes.slice(0, 4).map((m) => (
-                          <li key={m.id} style={{ color: "#E8E8F0", fontSize: 10 }}>• {m.title}</li>
-                        ))}
-                        {missingNodes.length > 4 && (
-                          <li style={{ color: "#6666AA", fontSize: 10 }}>+{missingNodes.length - 4} más</li>
-                        )}
-                      </ul>
+                      <>
+                        <div style={{ fontSize: 11, color: "#94A3B8", marginBottom: 4 }}>Requisitos:</div>
+                        <ul style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                          {missingNodes.slice(0, 4).map((m) => (
+                            <li key={m.id} style={{ fontSize: 12, color: "#475569" }}>• {m.title}</li>
+                          ))}
+                          {missingNodes.length > 4 && (
+                            <li style={{ fontSize: 12, color: "#94A3B8" }}>+{missingNodes.length - 4} más</li>
+                          )}
+                        </ul>
+                      </>
+                    )}
+                    {!phaseLocked && missingNodes.length === 0 && (
+                      <p style={{ fontSize: 12, color: "#64748B" }}>
+                        Completá los módulos anteriores para desbloquear.
+                      </p>
                     )}
                   </div>
                 );
               })()}
             </div>
-          );
-        })() : selectedEmblem ? (() => {
-          const path = PATH_MAP[selectedEmblem];
-          const color = PATH_COLORS[selectedEmblem] || "#9999BB";
-          const bossNode = path ? NODE_MAP[path.bossId] : null;
-          const bossStatus = bossNode ? (nodeStatuses[bossNode.id] || "locked") : "locked";
-          const completedCount = path ? path.nodeIds.filter((id) => nodeStatuses[id] === "completed").length : 0;
-          const totalCount = path ? path.nodeIds.length : 0;
-          const stateLabel =
-            bossStatus === "completed" ? "PATH COMPLETADO" :
-            bossStatus === "available" ? "BOSS DISPONIBLE" : "PATH EN PROGRESO";
-          return (
-            <div className="p-4">
-              <div className="flex items-start justify-between mb-3">
-                <div className="flex-1 min-w-0">
-                  <div className="flex flex-wrap gap-1.5 mb-2">
-                    <span className="text-[9px] px-1.5 py-0.5 rounded font-bold" style={{
-                      background: hexToRgba(color, 0.2), color, letterSpacing: 1,
-                    }}>
-                      {selectedEmblem.toUpperCase()}
-                    </span>
-                    {path && (
-                      <span className="text-[9px] px-1.5 py-0.5 rounded" style={{
-                        background: "rgba(255,255,255,0.05)", color: "#6666AA", letterSpacing: 1,
-                      }}>
-                        FASE {path.phase}
-                      </span>
-                    )}
-                  </div>
-                  <div style={{ color, fontSize: 9, fontWeight: 700, letterSpacing: 1.5, marginBottom: 2 }}>
-                    PATH EMBLEM
-                  </div>
-                  <h3 style={{ color: "#E8E8F0", fontSize: 15, fontWeight: 700, fontFamily: "Syne, sans-serif", lineHeight: 1.25 }}>
-                    {path?.name || selectedEmblem}
-                  </h3>
-                </div>
-                <button onClick={onClearSelectedEmblem} className="ml-2 flex-shrink-0" aria-label="Cerrar">
-                  <X className="h-4 w-4" style={{ color: "#6666AA" }} />
-                </button>
-              </div>
+          </>
+        );
+      })()}
 
-              {/* Logo / emblema grande */}
-              <div
-                className="mb-3 flex items-center justify-center rounded-md"
-                style={{
-                  height: 180,
-                  background: `radial-gradient(circle at 50% 45%, ${hexToRgba(color, 0.35)} 0%, ${hexToRgba(color, 0.1)} 45%, rgba(8,8,16,0.95) 100%)`,
-                  border: `1px solid ${hexToRgba(color, 0.4)}`,
-                  position: "relative",
-                  overflow: "hidden",
-                }}
-              >
-                <svg width={160} height={160} viewBox="-40 -40 80 80" style={{ filter: `drop-shadow(0 0 18px ${hexToRgba(color, 0.7)})` }}>
-                  <circle cx={0} cy={0} r={32} fill="rgba(8,8,16,0.6)" stroke={hexToRgba(color, 0.6)} strokeWidth={1.4} />
-                  <g transform="scale(1.7)">
-                    <EmblemIcon pathId={selectedEmblem} color={color} />
-                  </g>
-                </svg>
-              </div>
-
-              {/* Estado + progreso */}
-              <div className="mb-3 px-2 py-2 rounded" style={{ background: hexToRgba(color, 0.08), border: `1px solid ${hexToRgba(color, 0.25)}` }}>
-                <div style={{ color, fontSize: 10, fontWeight: 700, letterSpacing: 1.5, marginBottom: 4 }}>
-                  {stateLabel}
-                </div>
-                <div style={{ color: "#C5C5DC", fontSize: 11 }}>
-                  Progreso: <span style={{ color: "#E8E8F0", fontWeight: 700 }}>{completedCount}/{totalCount}</span> nodos
-                </div>
-              </div>
-
-              <p style={{ color: "#9999BB", fontSize: 11, lineHeight: 1.5, fontStyle: "italic" }}>
-                Este es el emblema del path. Marca el final del camino, tras superar al boss.
-              </p>
+      {!selectedNode && selectedEmblem && (() => {
+        const path = PATH_MAP[selectedEmblem];
+        const color = PATH_COLORS[selectedEmblem] || "#2563EB";
+        const completedCount = path ? path.nodeIds.filter((id) => nodeStatuses[id] === "completed").length : 0;
+        const totalCount = path ? path.nodeIds.length : 0;
+        return (
+          <div style={{ padding: 16 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10 }}>
+              <span style={{
+                fontSize: 11, fontWeight: 600,
+                background: `${color}12`, color, border: `1px solid ${color}30`,
+                borderRadius: 4, padding: "2px 8px",
+              }}>
+                {selectedEmblem.toUpperCase()}
+              </span>
+              <button onClick={onClearSelectedEmblem} aria-label="Cerrar">
+                <X size={16} color="#94A3B8" />
+              </button>
             </div>
-          );
-        })() : (
-          <div className="h-full flex flex-col items-center justify-center text-center px-6" style={{ color: "#6666AA" }}>
-            <Star className="h-8 w-8 mb-3 opacity-30" />
-            <p style={{ fontSize: 12, color: "#9999BB", fontWeight: 600, marginBottom: 4 }}>
-              Selecciona un nodo
-            </p>
-            <p className="text-[11px]" style={{ lineHeight: 1.5 }}>
-              Toca cualquier nodo del árbol para ver su contenido, duración estimada y recompensas.
+            <h3 style={{ fontSize: 17, fontWeight: 700, color: "#0F172A", marginBottom: 8 }}>
+              {path?.name || selectedEmblem}
+            </h3>
+            <div style={{
+              background: `${color}10`, border: `1px solid ${color}30`,
+              borderRadius: 10, padding: 12, marginBottom: 12,
+            }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4 }}>
+                Progreso del Path
+              </div>
+              <div style={{ fontSize: 14, color: "#0F172A", fontWeight: 700 }}>
+                {completedCount}/{totalCount} nodos
+              </div>
+            </div>
+            <p style={{ fontSize: 12, color: "#64748B", lineHeight: 1.5 }}>
+              Este es el emblema del path. Marca el final del camino, tras superar al boss.
             </p>
           </div>
-        )}
-      </div>
-
+        );
+      })()}
     </div>
   );
 };
