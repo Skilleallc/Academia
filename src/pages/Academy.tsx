@@ -26,7 +26,7 @@ import {
 
 const Academy = () => {
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: "#070b14" }}>
+    <div className="min-h-screen flex flex-col" style={{ background: "var(--bg-secondary)" }}>
       <Navbar />
 
       <main className="flex-1">
@@ -44,18 +44,18 @@ const Academy = () => {
               padding: "6px 16px",
             }}
           >
-            <span className="text-sm font-medium" style={{ color: "#94a3b8" }}>
+            <span className="text-sm font-medium" style={{ color: "var(--text-tertiary)" }}>
               Academia Profesional Skillea
             </span>
           </div>
 
-          <h1 className="text-5xl md:text-6xl font-bold mb-6" style={{ color: "#ffffff" }}>
+          <h1 className="text-5xl md:text-6xl font-bold mb-6" style={{ color: "var(--text-primary)" }}>
             Transforma tu Carrera Profesional
           </h1>
 
           <p
             className="text-xl mb-10 max-w-2xl mx-auto leading-relaxed"
-            style={{ color: "#94a3b8" }}
+            style={{ color: "var(--text-tertiary)" }}
           >
             Plataforma de desarrollo profesional diseñada para latinoamericanos que buscan
             competir en el mercado global. Aprende con un sistema estructurado que se adapta
@@ -72,7 +72,7 @@ const Academy = () => {
               asChild
               style={{
                 border: "1px solid rgba(255,255,255,0.25)",
-                color: "#ffffff",
+                color: "var(--text-primary)",
                 background: "transparent",
               }}
             >
@@ -82,12 +82,12 @@ const Academy = () => {
         </section>
 
         {/* SECCIÓN 2: Cómo Está Organizado */}
-        <section className="py-20 px-6" style={{ background: "#0d1117" }}>
+        <section className="py-20 px-6" style={{ background: "var(--bg-primary)" }}>
           <div className="max-w-5xl mx-auto text-center">
-            <h2 className="text-4xl font-bold mb-3" style={{ color: "#ffffff" }}>
+            <h2 className="text-4xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>
               Cómo Está Organizado el Contenido
             </h2>
-            <p className="mb-14" style={{ color: "#94a3b8" }}>
+            <p className="mb-14" style={{ color: "var(--text-tertiary)" }}>
               La Academia usa un sistema de rutas y módulos progresivos
             </p>
 
@@ -99,10 +99,10 @@ const Academy = () => {
                 >
                   <Map className="w-7 h-7" style={{ color: "#10b981" }} />
                 </div>
-                <h3 className="text-lg font-bold mb-2" style={{ color: "#ffffff" }}>
+                <h3 className="text-lg font-bold mb-2" style={{ color: "var(--text-primary)" }}>
                   Rutas (Paths)
                 </h3>
-                <p className="text-sm" style={{ color: "#94a3b8" }}>
+                <p className="text-sm" style={{ color: "var(--text-tertiary)" }}>
                   Secuencias de módulos agrupados por área temática. Cada ruta desarrolla
                   una competencia de principio a fin.
                 </p>
@@ -113,12 +113,12 @@ const Academy = () => {
                   className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4"
                   style={{ background: "rgba(245,166,35,0.15)" }}
                 >
-                  <Layers className="w-7 h-7" style={{ color: "#F5A623" }} />
+                  <Layers className="w-7 h-7" style={{ color: "var(--amber-primary)" }} />
                 </div>
-                <h3 className="text-lg font-bold mb-2" style={{ color: "#ffffff" }}>
+                <h3 className="text-lg font-bold mb-2" style={{ color: "var(--text-primary)" }}>
                   Módulos
                 </h3>
-                <p className="text-sm" style={{ color: "#94a3b8" }}>
+                <p className="text-sm" style={{ color: "var(--text-tertiary)" }}>
                   Cada módulo es un ejercicio aplicado con objetivos claros y un entregable
                   concreto que va a tu portfolio.
                 </p>
@@ -129,12 +129,12 @@ const Academy = () => {
                   className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4"
                   style={{ background: "rgba(126,200,227,0.15)" }}
                 >
-                  <Trophy className="w-7 h-7" style={{ color: "#7EC8E3" }} />
+                  <Trophy className="w-7 h-7" style={{ color: "var(--blue-primary)" }} />
                 </div>
-                <h3 className="text-lg font-bold mb-2" style={{ color: "#ffffff" }}>
+                <h3 className="text-lg font-bold mb-2" style={{ color: "var(--text-primary)" }}>
                   Hitos
                 </h3>
-                <p className="text-sm" style={{ color: "#94a3b8" }}>
+                <p className="text-sm" style={{ color: "var(--text-tertiary)" }}>
                   Al completar una ruta desbloqueas contenido avanzado y accedes a
                   beneficios exclusivos de la plataforma.
                 </p>
@@ -144,13 +144,13 @@ const Academy = () => {
         </section>
 
         {/* SECCIÓN 3: Nuestro Enfoque */}
-        <section className="py-20 px-6" style={{ background: "#070b14" }}>
+        <section className="py-20 px-6" style={{ background: "var(--bg-secondary)" }}>
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-14">
-              <h2 className="text-4xl font-bold mb-3" style={{ color: "#ffffff" }}>
+              <h2 className="text-4xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>
                 Nuestro Enfoque de Aprendizaje
               </h2>
-              <p style={{ color: "#94a3b8" }}>4 pilares que hacen funcionar el método Skillea</p>
+              <p style={{ color: "var(--text-tertiary)" }}>4 pilares que hacen funcionar el método Skillea</p>
             </div>
 
             <div className="grid md:grid-cols-2 gap-6">
@@ -164,14 +164,14 @@ const Academy = () => {
                 },
                 {
                   icon: Zap,
-                  color: "#F5A623",
+                  color: "var(--amber-primary)",
                   bg: "rgba(245,166,35,0.15)",
                   title: "Aplicación Práctica",
                   desc: "Proyectos y ejercicios que replican desafíos reales de la industria. Aprendes haciendo, no solo leyendo o viendo videos.",
                 },
                 {
                   icon: TrendingUp,
-                  color: "#7EC8E3",
+                  color: "var(--blue-primary)",
                   bg: "rgba(126,200,227,0.15)",
                   title: "Seguimiento de Progreso",
                   desc: "Registra cada logro, desbloquea módulos avanzados y visualiza tu desarrollo. Un sistema que celebra cada paso completado.",
@@ -188,8 +188,8 @@ const Academy = () => {
                   key={item.title}
                   className="rounded-2xl p-7"
                   style={{
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid rgba(255,255,255,0.08)",
+                    background: "var(--bg-primary)",
+                    border: "1px solid var(--border-light)",
                   }}
                 >
                   <div
@@ -198,10 +198,10 @@ const Academy = () => {
                   >
                     <item.icon className="w-6 h-6" style={{ color: item.color }} />
                   </div>
-                  <h3 className="text-lg font-bold mb-2" style={{ color: "#ffffff" }}>
+                  <h3 className="text-lg font-bold mb-2" style={{ color: "var(--text-primary)" }}>
                     {item.title}
                   </h3>
-                  <p className="text-sm leading-relaxed" style={{ color: "#94a3b8" }}>
+                  <p className="text-sm leading-relaxed" style={{ color: "var(--text-tertiary)" }}>
                     {item.desc}
                   </p>
                 </div>
@@ -211,13 +211,13 @@ const Academy = () => {
         </section>
 
         {/* SECCIÓN 4: Qué Vas a Lograr */}
-        <section className="py-20 px-6" style={{ background: "#0d1117" }}>
+        <section className="py-20 px-6" style={{ background: "var(--bg-primary)" }}>
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-14">
-              <h2 className="text-4xl font-bold mb-3" style={{ color: "#ffffff" }}>
+              <h2 className="text-4xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>
                 Qué Vas a Lograr
               </h2>
-              <p style={{ color: "#94a3b8" }}>
+              <p style={{ color: "var(--text-tertiary)" }}>
                 Habilidades concretas que aumentan tu empleabilidad en el mercado global
               </p>
             </div>
@@ -226,14 +226,14 @@ const Academy = () => {
               {[
                 {
                   icon: Users,
-                  color: "#F5A623",
+                  color: "var(--amber-primary)",
                   bg: "rgba(245,166,35,0.15)",
                   title: "Marca Personal Efectiva",
                   desc: "Posicionamiento profesional en LinkedIn y presencia digital que atraiga oportunidades.",
                 },
                 {
                   icon: Network,
-                  color: "#7EC8E3",
+                  color: "var(--blue-primary)",
                   bg: "rgba(126,200,227,0.15)",
                   title: "Networking Estratégico",
                   desc: "Construye relaciones profesionales de alto valor que abran puertas a oportunidades globales.",
@@ -254,7 +254,7 @@ const Academy = () => {
                 },
                 {
                   icon: FileText,
-                  color: "#F5A623",
+                  color: "var(--amber-primary)",
                   bg: "rgba(245,166,35,0.15)",
                   title: "Portfolio Profesional",
                   desc: "Proyectos documentados que demuestran tu expertise a empleadores.",
@@ -264,8 +264,8 @@ const Academy = () => {
                   key={item.title}
                   className="rounded-2xl p-6"
                   style={{
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid rgba(255,255,255,0.08)",
+                    background: "var(--bg-primary)",
+                    border: "1px solid var(--border-light)",
                   }}
                 >
                   <div
@@ -274,10 +274,10 @@ const Academy = () => {
                   >
                     <item.icon className="w-5 h-5" style={{ color: item.color }} />
                   </div>
-                  <h3 className="font-bold mb-2" style={{ color: "#ffffff" }}>
+                  <h3 className="font-bold mb-2" style={{ color: "var(--text-primary)" }}>
                     {item.title}
                   </h3>
-                  <p className="text-sm" style={{ color: "#94a3b8" }}>
+                  <p className="text-sm" style={{ color: "var(--text-tertiary)" }}>
                     {item.desc}
                   </p>
                 </div>
@@ -288,7 +288,7 @@ const Academy = () => {
               <Button
                 asChild
                 variant="outline"
-                style={{ borderColor: "rgba(255,255,255,0.2)", color: "#ffffff", background: "transparent" }}
+                style={{ borderColor: "rgba(255,255,255,0.2)", color: "var(--text-primary)", background: "transparent" }}
               >
                 <Link to="/study-catalog">Ver Contenido Completo</Link>
               </Button>
@@ -297,12 +297,12 @@ const Academy = () => {
         </section>
 
         {/* SECCIÓN 5: Personaliza tu Camino */}
-        <section className="py-20 px-6" style={{ background: "#070b14" }}>
+        <section className="py-20 px-6" style={{ background: "var(--bg-secondary)" }}>
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-4xl font-bold mb-4" style={{ color: "#ffffff" }}>
+            <h2 className="text-4xl font-bold mb-4" style={{ color: "var(--text-primary)" }}>
               Personaliza tu Camino
             </h2>
-            <p className="mb-12" style={{ color: "#94a3b8" }}>
+            <p className="mb-12" style={{ color: "var(--text-tertiary)" }}>
               A medida que avanzas, puedes enfocarte en desarrollo generalista o
               especialización técnica según tus objetivos profesionales.
             </p>
@@ -311,14 +311,14 @@ const Academy = () => {
               <div
                 className="rounded-2xl p-8 text-left"
                 style={{
-                  background: "rgba(255,255,255,0.05)",
-                  border: "1px solid rgba(255,255,255,0.08)",
+                  background: "var(--bg-primary)",
+                  border: "1px solid var(--border-light)",
                 }}
               >
-                <h3 className="text-xl font-bold mb-3" style={{ color: "#ffffff" }}>
+                <h3 className="text-xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>
                   Perfil Generalista
                 </h3>
-                <p className="text-sm" style={{ color: "#94a3b8" }}>
+                <p className="text-sm" style={{ color: "var(--text-tertiary)" }}>
                   Para roles que requieren visión amplia: product management, consultoría,
                   liderazgo de equipos.
                 </p>
@@ -326,14 +326,14 @@ const Academy = () => {
               <div
                 className="rounded-2xl p-8 text-left"
                 style={{
-                  background: "rgba(255,255,255,0.05)",
-                  border: "1px solid rgba(255,255,255,0.08)",
+                  background: "var(--bg-primary)",
+                  border: "1px solid var(--border-light)",
                 }}
               >
-                <h3 className="text-xl font-bold mb-3" style={{ color: "#ffffff" }}>
+                <h3 className="text-xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>
                   Perfil Especialista
                 </h3>
-                <p className="text-sm" style={{ color: "#94a3b8" }}>
+                <p className="text-sm" style={{ color: "var(--text-tertiary)" }}>
                   Para roles que requieren expertise profundo: ingeniería, ciencia de datos,
                   arquitectura técnica.
                 </p>
@@ -343,7 +343,7 @@ const Academy = () => {
         </section>
 
         {/* PUENTE VISUAL */}
-        <div className="py-12 px-6 text-center" style={{ background: "#070b14" }}>
+        <div className="py-12 px-6 text-center" style={{ background: "var(--bg-secondary)" }}>
           <div className="max-w-xl mx-auto">
             <div
               className="w-px h-10 mx-auto mb-5"
@@ -356,12 +356,12 @@ const Academy = () => {
               className="inline-flex items-center gap-3 rounded-2xl px-6 py-4"
               style={{
                 background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.08)",
+                border: "1px solid var(--border-light)",
               }}
             >
               <span className="text-xl">⚙️</span>
               <div className="text-left">
-                <div className="text-sm font-bold" style={{ color: "#ffffff" }}>
+                <div className="text-sm font-bold" style={{ color: "var(--text-primary)" }}>
                   ¿Cómo funciona el sistema?
                 </div>
                 <div className="text-xs" style={{ color: "#64748b" }}>
@@ -399,15 +399,15 @@ const Academy = () => {
               >
                 <span
                   className="text-xs font-medium uppercase tracking-wider"
-                  style={{ color: "#7EC8E3" }}
+                  style={{ color: "var(--blue-primary)" }}
                 >
                   Sistema de Fases
                 </span>
               </div>
-              <h2 className="text-4xl font-bold mb-3" style={{ color: "#ffffff" }}>
+              <h2 className="text-4xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>
                 Tu Camino en la Academia
               </h2>
-              <p style={{ color: "#94a3b8" }}>4 fases progresivas de desarrollo profesional</p>
+              <p style={{ color: "var(--text-tertiary)" }}>4 fases progresivas de desarrollo profesional</p>
             </div>
 
             <div className="relative">
@@ -434,28 +434,28 @@ const Academy = () => {
                   >
                     <span
                       className="text-[9px] font-semibold tracking-wider"
-                      style={{ color: "#7EC8E3" }}
+                      style={{ color: "var(--blue-primary)" }}
                     >
                       FASE
                     </span>
-                    <span className="text-2xl font-black" style={{ color: "#7EC8E3" }}>
+                    <span className="text-2xl font-black" style={{ color: "var(--blue-primary)" }}>
                       0
                     </span>
                     <div
                       className="absolute -top-2 -right-2 w-6 h-6 rounded-full flex items-center justify-center"
-                      style={{ background: "#7EC8E3" }}
+                      style={{ background: "var(--blue-primary)" }}
                     >
-                      <Check className="w-3 h-3" style={{ color: "#070b14" }} strokeWidth={3} />
+                      <Check className="w-3 h-3" style={{ color: "var(--bg-secondary)" }} strokeWidth={3} />
                     </div>
                   </div>
                   <div className="text-center">
-                    <div className="text-sm font-bold mb-2" style={{ color: "#ffffff" }}>
+                    <div className="text-sm font-bold mb-2" style={{ color: "var(--text-primary)" }}>
                       El Despertar
                     </div>
                     <div className="text-xs space-y-1" style={{ color: "#64748b" }}>
                       <div>1 nodo (Quiz)</div>
                       <div>~10 minutos</div>
-                      <div style={{ color: "#7EC8E3" }}>Resultado: Tu arquetipo</div>
+                      <div style={{ color: "var(--blue-primary)" }}>Resultado: Tu arquetipo</div>
                     </div>
                   </div>
                 </div>
@@ -479,30 +479,30 @@ const Academy = () => {
                     />
                     <span
                       className="text-[9px] font-semibold tracking-wider"
-                      style={{ color: "#F5A623" }}
+                      style={{ color: "var(--amber-primary)" }}
                     >
                       FASE
                     </span>
-                    <span className="text-2xl font-black" style={{ color: "#F5A623" }}>
+                    <span className="text-2xl font-black" style={{ color: "var(--amber-primary)" }}>
                       1
                     </span>
                     <div
                       className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-2 py-0.5"
-                      style={{ background: "#F5A623" }}
+                      style={{ background: "var(--amber-primary)" }}
                     >
-                      <span className="text-[8px] font-black" style={{ color: "#070b14" }}>
+                      <span className="text-[8px] font-black" style={{ color: "var(--bg-secondary)" }}>
                         ACTIVO
                       </span>
                     </div>
                   </div>
                   <div className="text-center">
-                    <div className="text-sm font-bold mb-2" style={{ color: "#ffffff" }}>
+                    <div className="text-sm font-bold mb-2" style={{ color: "var(--text-primary)" }}>
                       Foundation
                     </div>
                     <div className="text-xs space-y-1" style={{ color: "#64748b" }}>
                       <div>4 paths × 5 nodos</div>
                       <div>4 BOSS nodes</div>
-                      <div style={{ color: "#F5A623" }}>Nivel esperado: 15</div>
+                      <div style={{ color: "var(--amber-primary)" }}>Nivel esperado: 15</div>
                     </div>
                   </div>
                 </div>
@@ -545,7 +545,7 @@ const Academy = () => {
                     className="relative w-[72px] h-[72px] rounded-full flex flex-col items-center justify-center mb-5 z-10"
                     style={{
                       border: "2px dashed rgba(255,255,255,0.1)",
-                      background: "rgba(255,255,255,0.02)",
+                      background: "var(--bg-secondary)",
                     }}
                   >
                     <Lock className="w-4 h-4 mb-0.5" style={{ color: "#334155" }} />
@@ -578,14 +578,14 @@ const Academy = () => {
         {/* SECCIÓN 7: Paths de Fase 1 */}
         <section
           className="py-20 px-6"
-          style={{ background: "#070b14", borderTop: "1px solid rgba(255,255,255,0.05)" }}
+          style={{ background: "var(--bg-secondary)", borderTop: "1px solid var(--border-light)" }}
         >
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-4">
-              <h2 className="text-3xl font-bold mb-3" style={{ color: "#ffffff" }}>
+              <h2 className="text-3xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>
                 Paths de Fase 1
               </h2>
-              <p className="text-sm max-w-xl mx-auto" style={{ color: "#94a3b8" }}>
+              <p className="text-sm max-w-xl mx-auto" style={{ color: "var(--text-tertiary)" }}>
                 La fase inicial incluye paths fundamentales de competencias base. El catálogo
                 evoluciona regularmente.
               </p>
@@ -638,7 +638,7 @@ const Academy = () => {
                   key={path.id}
                   className="rounded-xl p-6 transition-all duration-300 hover:-translate-y-0.5"
                   style={{
-                    background: "rgba(255,255,255,0.05)",
+                    background: "var(--bg-primary)",
                     border: `1px solid ${path.border}`,
                   }}
                 >
@@ -656,12 +656,12 @@ const Academy = () => {
                       >
                         {path.id}
                       </div>
-                      <div className="text-base font-bold" style={{ color: "#ffffff" }}>
+                      <div className="text-base font-bold" style={{ color: "var(--text-primary)" }}>
                         {path.name}
                       </div>
                     </div>
                   </div>
-                  <p className="text-sm mb-4" style={{ color: "#94a3b8" }}>
+                  <p className="text-sm mb-4" style={{ color: "var(--text-tertiary)" }}>
                     {path.desc}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
@@ -670,7 +670,7 @@ const Academy = () => {
                         key={tag}
                         className="text-xs px-2 py-0.5 rounded-full"
                         style={{
-                          background: "rgba(255,255,255,0.05)",
+                          background: "var(--bg-primary)",
                           border: "1px solid rgba(255,255,255,0.1)",
                           color: "#64748b",
                         }}
@@ -692,14 +692,14 @@ const Academy = () => {
         {/* SECCIÓN 8: Sistema de Progresión */}
         <section
           className="py-20 px-6"
-          style={{ background: "#0d1117", borderTop: "1px solid rgba(255,255,255,0.05)" }}
+          style={{ background: "var(--bg-primary)", borderTop: "1px solid var(--border-light)" }}
         >
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
-              <h2 className="text-3xl font-bold mb-3" style={{ color: "#ffffff" }}>
+              <h2 className="text-3xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>
                 Sistema de Progresión
               </h2>
-              <p className="text-sm" style={{ color: "#94a3b8" }}>
+              <p className="text-sm" style={{ color: "var(--text-tertiary)" }}>
                 Mecánicas de gamificación que registran y recompensan tu avance
               </p>
             </div>
@@ -709,26 +709,26 @@ const Academy = () => {
               <div
                 className="rounded-2xl p-7"
                 style={{
-                  background: "rgba(255,255,255,0.05)",
-                  border: "1px solid rgba(255,255,255,0.08)",
+                  background: "var(--bg-primary)",
+                  border: "1px solid var(--border-light)",
                 }}
               >
                 <h3
                   className="text-lg font-bold mb-2 flex items-center gap-2"
-                  style={{ color: "#ffffff" }}
+                  style={{ color: "var(--text-primary)" }}
                 >
-                  <Star className="w-5 h-5" style={{ color: "#F5A623" }} />
+                  <Star className="w-5 h-5" style={{ color: "var(--amber-primary)" }} />
                   Nodos y XP
                 </h3>
-                <p className="text-sm mb-5" style={{ color: "#94a3b8" }}>
+                <p className="text-sm mb-5" style={{ color: "var(--text-tertiary)" }}>
                   Cada nodo completado otorga XP. Acumula para subir de nivel.
                 </p>
                 <div className="space-y-2.5">
                   {[
-                    { label: "Nodo Regular", xp: "50-90 XP", dot: "#94a3b8" },
+                    { label: "Nodo Regular", xp: "50-90 XP", dot: "var(--text-tertiary)" },
                     { label: "Side Quest", xp: "75-130 XP", dot: "#3b82f6" },
                     { label: "Challenge", xp: "100-180 XP", dot: "#8b5cf6" },
-                    { label: "BOSS Node", xp: "200-350 XP", dot: "#F5A623" },
+                    { label: "BOSS Node", xp: "200-350 XP", dot: "var(--amber-primary)" },
                   ].map((item) => (
                     <div
                       key={item.label}
@@ -743,11 +743,11 @@ const Academy = () => {
                           className="w-2 h-2 rounded-full"
                           style={{ background: item.dot }}
                         />
-                        <span className="text-sm" style={{ color: "#94a3b8" }}>
+                        <span className="text-sm" style={{ color: "var(--text-tertiary)" }}>
                           {item.label}
                         </span>
                       </div>
-                      <span className="text-sm font-bold" style={{ color: "#ffffff" }}>
+                      <span className="text-sm font-bold" style={{ color: "var(--text-primary)" }}>
                         {item.xp}
                       </span>
                     </div>
@@ -759,18 +759,18 @@ const Academy = () => {
               <div
                 className="rounded-2xl p-7"
                 style={{
-                  background: "rgba(255,255,255,0.05)",
-                  border: "1px solid rgba(255,255,255,0.08)",
+                  background: "var(--bg-primary)",
+                  border: "1px solid var(--border-light)",
                 }}
               >
                 <h3
                   className="text-lg font-bold mb-2 flex items-center gap-2"
-                  style={{ color: "#ffffff" }}
+                  style={{ color: "var(--text-primary)" }}
                 >
-                  <TrendingUp className="w-5 h-5" style={{ color: "#7EC8E3" }} />
+                  <TrendingUp className="w-5 h-5" style={{ color: "var(--blue-primary)" }} />
                   Niveles y Skill Points
                 </h3>
-                <p className="text-sm mb-5" style={{ color: "#94a3b8" }}>
+                <p className="text-sm mb-5" style={{ color: "var(--text-tertiary)" }}>
                   Cada nivel otorga Skill Points para tu árbol de habilidades.
                 </p>
                 <div className="space-y-2.5">
@@ -788,10 +788,10 @@ const Academy = () => {
                         border: "1px solid rgba(255,255,255,0.06)",
                       }}
                     >
-                      <span className="text-sm" style={{ color: "#94a3b8" }}>
+                      <span className="text-sm" style={{ color: "var(--text-tertiary)" }}>
                         {item.range}
                       </span>
-                      <span className="text-sm font-bold" style={{ color: "#7EC8E3" }}>
+                      <span className="text-sm font-bold" style={{ color: "var(--blue-primary)" }}>
                         {item.sp}
                       </span>
                     </div>
@@ -803,18 +803,18 @@ const Academy = () => {
               <div
                 className="rounded-2xl p-7"
                 style={{
-                  background: "rgba(255,255,255,0.05)",
+                  background: "var(--bg-primary)",
                   border: "1px solid rgba(245,166,35,0.2)",
                 }}
               >
                 <h3
                   className="text-lg font-bold mb-2 flex items-center gap-2"
-                  style={{ color: "#ffffff" }}
+                  style={{ color: "var(--text-primary)" }}
                 >
-                  <Trophy className="w-5 h-5" style={{ color: "#F5A623" }} />
+                  <Trophy className="w-5 h-5" style={{ color: "var(--amber-primary)" }} />
                   BOSS Nodes y Traits
                 </h3>
-                <p className="text-sm mb-5" style={{ color: "#94a3b8" }}>
+                <p className="text-sm mb-5" style={{ color: "var(--text-tertiary)" }}>
                   Al final de cada path hay un BOSS node. Derrotarlo otorga un Trait
                   permanente.
                 </p>
@@ -827,7 +827,7 @@ const Academy = () => {
                 >
                   <div
                     className="text-xs font-semibold uppercase tracking-wider mb-3"
-                    style={{ color: "#F5A623" }}
+                    style={{ color: "var(--amber-primary)" }}
                   >
                     Ejemplo de Trait
                   </div>
@@ -839,10 +839,10 @@ const Academy = () => {
                       🎯
                     </div>
                     <div>
-                      <div className="text-sm font-bold" style={{ color: "#ffffff" }}>
+                      <div className="text-sm font-bold" style={{ color: "var(--text-primary)" }}>
                         Arquitecto de Identidad
                       </div>
-                      <div className="text-xs" style={{ color: "#F5A623" }}>
+                      <div className="text-xs" style={{ color: "var(--amber-primary)" }}>
                         +15% XP en todos los nodos de IDENTITY
                       </div>
                     </div>
@@ -854,18 +854,18 @@ const Academy = () => {
               <div
                 className="rounded-2xl p-7"
                 style={{
-                  background: "rgba(255,255,255,0.05)",
-                  border: "1px solid rgba(255,255,255,0.08)",
+                  background: "var(--bg-primary)",
+                  border: "1px solid var(--border-light)",
                 }}
               >
                 <h3
                   className="text-lg font-bold mb-2 flex items-center gap-2"
-                  style={{ color: "#ffffff" }}
+                  style={{ color: "var(--text-primary)" }}
                 >
                   <Flame className="w-5 h-5" style={{ color: "#f97316" }} />
                   Streaks y Bonificaciones
                 </h3>
-                <p className="text-sm mb-5" style={{ color: "#94a3b8" }}>
+                <p className="text-sm mb-5" style={{ color: "var(--text-tertiary)" }}>
                   Días consecutivos activos multiplican tu XP ganado.
                 </p>
                 <div className="space-y-2.5">
@@ -885,7 +885,7 @@ const Academy = () => {
                     >
                       <div className="flex items-center gap-2">
                         <span className="text-sm">{item.fires}</span>
-                        <span className="text-sm" style={{ color: "#94a3b8" }}>
+                        <span className="text-sm" style={{ color: "var(--text-tertiary)" }}>
                           {item.days}
                         </span>
                       </div>
@@ -903,13 +903,13 @@ const Academy = () => {
         {/* SECCIÓN 9: CTA Final */}
         <section
           className="py-20 px-6"
-          style={{ background: "#070b14", borderTop: "1px solid rgba(255,255,255,0.05)" }}
+          style={{ background: "var(--bg-secondary)", borderTop: "1px solid var(--border-light)" }}
         >
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-4xl font-bold mb-4" style={{ color: "#ffffff" }}>
+            <h2 className="text-4xl font-bold mb-4" style={{ color: "var(--text-primary)" }}>
               ¿Listo para Impulsar tu Carrera?
             </h2>
-            <p className="text-xl mb-10" style={{ color: "#94a3b8" }}>
+            <p className="text-xl mb-10" style={{ color: "var(--text-tertiary)" }}>
               Comienza con una evaluación de perfil y descubre tu ruta personalizada hacia el
               éxito profesional global.
             </p>
@@ -923,7 +923,7 @@ const Academy = () => {
                 asChild
                 style={{
                   border: "1px solid rgba(255,255,255,0.2)",
-                  color: "#ffffff",
+                  color: "var(--text-primary)",
                   background: "transparent",
                 }}
               >

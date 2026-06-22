@@ -34,20 +34,20 @@ const team = [
 ];
 
 const values = [
-  { letter: "S", word: "Sentido", desc: "Construimos con propósito.", color: "#7EC8E3" },
-  { letter: "K", word: "Knowledge", desc: "Contenido útil y aplicable.", color: "#F5A623" },
+  { letter: "S", word: "Sentido", desc: "Construimos con propósito.", color: "var(--blue-primary)" },
+  { letter: "K", word: "Knowledge", desc: "Contenido útil y aplicable.", color: "var(--amber-primary)" },
   { letter: "I", word: "Impulso", desc: "Intención en avance.", color: "#C084FC" },
-  { letter: "L", word: "Liderazgo", desc: "Agencia y autonomía.", color: "#7EC8E3" },
-  { letter: "L", word: "Libertad", desc: "Carreras con más opciones.", color: "#F5A623" },
+  { letter: "L", word: "Liderazgo", desc: "Agencia y autonomía.", color: "var(--blue-primary)" },
+  { letter: "L", word: "Libertad", desc: "Carreras con más opciones.", color: "var(--amber-primary)" },
   { letter: "E", word: "Empatía", desc: "Profundidad humana.", color: "#C084FC" },
-  { letter: "A", word: "Adaptabilidad", desc: "Evolución con el mercado.", color: "#7EC8E3" },
+  { letter: "A", word: "Adaptabilidad", desc: "Evolución con el mercado.", color: "var(--blue-primary)" },
 ];
 
 const Nosotros = () => {
   useScrollReveal();
 
   return (
-    <div className="min-h-screen" style={{ background: "#070b14" }}>
+    <div className="min-h-screen" style={{ background: "var(--bg-secondary)" }}>
       <SEO
         title="Nosotros | Skillea"
         description="Colectivo de coaches, consultores y especialistas en talento. Conoce nuestra misión, visión y al equipo Skillea."
@@ -146,7 +146,7 @@ const Nosotros = () => {
               rel="noopener noreferrer"
               className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-white bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
             >
-              <Linkedin className="w-4 h-4" style={{ color: "#7EC8E3" }} />
+              <Linkedin className="w-4 h-4" style={{ color: "var(--blue-primary)" }} />
               Síguenos en LinkedIn — @skilleacademy
             </a>
           </div>
@@ -157,7 +157,7 @@ const Nosotros = () => {
       <section
         className="scroll-reveal py-20 px-6"
         style={{
-          background: "rgba(255,255,255,0.02)",
+          background: "var(--bg-secondary)",
           borderTop: "1px solid rgba(255,255,255,0.06)",
         }}
       >

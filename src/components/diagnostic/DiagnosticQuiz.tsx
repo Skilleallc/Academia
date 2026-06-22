@@ -89,14 +89,14 @@ const DiagnosticQuiz: React.FC<Props> = ({ onComplete }) => {
           height: 36,
           minWidth: 44,
           minHeight: 44,
-          background: "rgba(255,255,255,0.08)",
+          background: "var(--border-light)",
           border: "1px solid rgba(255,255,255,0.15)",
         }}
         onMouseEnter={(e) => {
           (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.15)";
         }}
         onMouseLeave={(e) => {
-          (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.08)";
+          (e.currentTarget as HTMLButtonElement).style.background = "var(--border-light)";
         }}
       >
         <X size={16} className="text-foreground" />

@@ -10,7 +10,7 @@ const Staffing = () => {
   useScrollReveal();
 
   return (
-    <div className="min-h-screen" style={{ background: "#070b14" }}>
+    <div className="min-h-screen" style={{ background: "var(--bg-secondary)" }}>
       <SEO
         title="Staffing & Recruitment | Skillea"
         description="Conectamos empresas con talento LATAM validado. Proceso curado de evaluación técnica, humana y cultural."
@@ -100,7 +100,7 @@ const Staffing = () => {
       {/* Perfiles */}
       <section
         className="scroll-reveal py-20 px-6 mt-12"
-        style={{ background: "rgba(255,255,255,0.02)" }}
+        style={{ background: "var(--bg-secondary)" }}
       >
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
@@ -229,7 +229,7 @@ const Staffing = () => {
         className="scroll-reveal py-20 px-6 mx-6 mb-12 rounded-3xl"
         style={{
           background: "rgba(255,255,255,0.04)",
-          border: "1px solid rgba(255,255,255,0.08)",
+          border: "1px solid var(--border-light)",
         }}
       >
         <div className="max-w-2xl mx-auto text-center">

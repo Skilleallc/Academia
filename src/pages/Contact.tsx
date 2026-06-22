@@ -10,9 +10,9 @@ import Footer from "@/components/Footer";
 import { Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
 
 const inputDarkStyle = {
-  background: "rgba(255,255,255,0.05)",
+  background: "var(--bg-primary)",
   borderColor: "rgba(255,255,255,0.1)",
-  color: "#ffffff",
+  color: "var(--text-primary)",
 } as React.CSSProperties;
 
 const Contact = () => {
@@ -81,7 +81,7 @@ const Contact = () => {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: "#070b14" }}>
+    <div className="min-h-screen flex flex-col" style={{ background: "var(--bg-secondary)" }}>
       <Navbar />
       
       {/* Hero */}
@@ -93,13 +93,13 @@ const Contact = () => {
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white leading-tight">
             Contáctanos
           </h1>
-          <p className="text-lg md:text-xl max-w-3xl mx-auto mb-8 leading-relaxed" style={{ color: "#94a3b8" }}>
+          <p className="text-lg md:text-xl max-w-3xl mx-auto mb-8 leading-relaxed" style={{ color: "var(--text-tertiary)" }}>
             Estamos aquí para ayudarte a impulsar tu carrera profesional. Ponte en contacto con nosotros.
           </p>
         </div>
       </section>
 
-      <section className="py-24" style={{ background: "#0d1117" }}>
+      <section className="py-24" style={{ background: "var(--bg-primary)" }}>
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-16 max-w-6xl mx-auto">
             {/* Contact Information */}
@@ -112,12 +112,12 @@ const Contact = () => {
                 <div
                   className="p-6 rounded-2xl"
                   style={{
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid rgba(255,255,255,0.08)",
+                    background: "var(--bg-primary)",
+                    border: "1px solid var(--border-light)",
                   }}
                 >
                   <h3 className="text-xl font-semibold mb-3 text-white">Dirección</h3>
-                  <p className="leading-relaxed" style={{ color: "#94a3b8" }}>
+                  <p className="leading-relaxed" style={{ color: "var(--text-tertiary)" }}>
                     Caracas, Venezuela
                   </p>
                 </div>
@@ -125,12 +125,12 @@ const Contact = () => {
                 <div
                   className="p-6 rounded-2xl"
                   style={{
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid rgba(255,255,255,0.08)",
+                    background: "var(--bg-primary)",
+                    border: "1px solid var(--border-light)",
                   }}
                 >
                   <h3 className="text-xl font-semibold mb-3 text-white">Contacto</h3>
-                  <p className="leading-relaxed" style={{ color: "#94a3b8" }}>
+                  <p className="leading-relaxed" style={{ color: "var(--text-tertiary)" }}>
                     Email: info@skillea.com<br />
                     Teléfono: +58 123 456 789
                   </p>
@@ -151,17 +151,17 @@ const Contact = () => {
                         rel="noopener noreferrer"
                         className="p-4 rounded-2xl transition-all duration-300 hover:scale-110"
                         style={{
-                          background: "rgba(255,255,255,0.05)",
-                          border: "1px solid rgba(255,255,255,0.08)",
-                          color: "#94a3b8",
+                          background: "var(--bg-primary)",
+                          border: "1px solid var(--border-light)",
+                          color: "var(--text-tertiary)",
                         }}
                         onMouseEnter={(e) => {
-                          (e.currentTarget as HTMLElement).style.color = "#ffffff";
+                          (e.currentTarget as HTMLElement).style.color = "var(--text-primary)";
                           (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.2)";
                         }}
                         onMouseLeave={(e) => {
-                          (e.currentTarget as HTMLElement).style.color = "#94a3b8";
-                          (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.08)";
+                          (e.currentTarget as HTMLElement).style.color = "var(--text-tertiary)";
+                          (e.currentTarget as HTMLElement).style.borderColor = "var(--border-light)";
                         }}
                         aria-label={`Síguenos en ${social.name}`}
                       >
@@ -177,8 +177,8 @@ const Contact = () => {
             <Card
               className="border-0"
               style={{
-                background: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(255,255,255,0.08)",
+                background: "var(--bg-primary)",
+                border: "1px solid var(--border-light)",
               }}
             >
               <CardHeader className="pb-6">
@@ -187,7 +187,7 @@ const Contact = () => {
               <CardContent>
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div>
-                    <Label htmlFor="name" className="font-medium" style={{ color: "#94a3b8" }}>Nombre *</Label>
+                    <Label htmlFor="name" className="font-medium" style={{ color: "var(--text-tertiary)" }}>Nombre *</Label>
                     <Input
                       id="name"
                       name="name"
@@ -202,7 +202,7 @@ const Contact = () => {
                   </div>
                   
                   <div>
-                    <Label htmlFor="email" className="font-medium" style={{ color: "#94a3b8" }}>Email *</Label>
+                    <Label htmlFor="email" className="font-medium" style={{ color: "var(--text-tertiary)" }}>Email *</Label>
                     <Input
                       id="email"
                       name="email"
@@ -217,7 +217,7 @@ const Contact = () => {
                   </div>
                   
                   <div>
-                    <Label htmlFor="phone" className="font-medium" style={{ color: "#94a3b8" }}>Teléfono</Label>
+                    <Label htmlFor="phone" className="font-medium" style={{ color: "var(--text-tertiary)" }}>Teléfono</Label>
                     <Input
                       id="phone"
                       name="phone"
@@ -231,7 +231,7 @@ const Contact = () => {
                   </div>
                   
                   <div>
-                    <Label htmlFor="message" className="font-medium" style={{ color: "#94a3b8" }}>Mensaje *</Label>
+                    <Label htmlFor="message" className="font-medium" style={{ color: "var(--text-tertiary)" }}>Mensaje *</Label>
                     <Textarea
                       id="message"
                       name="message"
@@ -249,7 +249,7 @@ const Contact = () => {
                     type="submit"
                     className="w-full text-white font-semibold border-0 transition-all duration-300 hover:scale-105 py-6 text-lg rounded-xl"
                     style={{
-                      background: "linear-gradient(90deg, #F5A623 0%, #e8920f 100%)",
+                      background: "var(--amber-primary)",
                     }}
                   >
                     Enviar Mensaje
