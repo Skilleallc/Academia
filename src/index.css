@@ -145,11 +145,22 @@
 }
 
 .gradient-bg-hero {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F8F9FA 100%);
+  background: var(--hero-bg);
+  color: var(--hero-title);
 }
 
-.surface-alt { background-color: var(--bg-secondary); }
-.surface-soft { background-color: var(--bg-tertiary); }
+/* Hero text rules — always white on dark */
+.gradient-bg-hero h1,
+.gradient-bg-hero h2,
+.gradient-bg-hero h3 {
+  color: var(--hero-title) !important;
+}
+.gradient-bg-hero p {
+  color: var(--hero-subtitle) !important;
+}
+.gradient-bg-hero .hero-accent {
+  color: var(--blue-light);
+}
 
 .shadow-card { box-shadow: var(--shadow-sm); }
 .shadow-card-hover { box-shadow: var(--shadow-md); }
