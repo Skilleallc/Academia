@@ -21,7 +21,7 @@ const Index = () => {
   const { isAdmin } = useAuth();
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100">
+    <div className="min-h-screen flex flex-col" style={{ background: "var(--bg-primary)", color: "var(--text-primary)" }}>
       <SEO
         title="Skillea | Desarrollo profesional para LATAM"
         description="Plataforma de upskilling gamificada para profesionales latinoamericanos que quieren competir y destacar en el mercado global."
@@ -51,42 +51,57 @@ const Index = () => {
         )}
 
         {/* 1. HERO */}
-        <section className="relative overflow-hidden min-h-[85vh] flex items-center py-20">
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 -z-10" />
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl -z-10" />
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl -z-10" />
+        <section
+          className="relative overflow-hidden min-h-[85vh] flex items-center py-20"
+          style={{ background: "linear-gradient(180deg, #FFFFFF 0%, var(--bg-secondary) 100%)" }}
+        >
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-3xl -z-10" style={{ background: "rgba(37,99,235,0.06)" }} />
+          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full blur-3xl -z-10" style={{ background: "rgba(245,158,11,0.06)" }} />
 
           <div className="max-w-5xl mx-auto text-center px-6">
             <div className="inline-block mb-6">
-              <div className="flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 rounded-full px-4 py-2">
-                <Sparkles className="w-4 h-4 text-emerald-400" />
-                <span className="text-sm text-emerald-300 font-semibold">
+              <div
+                className="flex items-center gap-2 rounded-full px-4 py-2"
+                style={{
+                  background: "var(--blue-soft)",
+                  border: "1px solid var(--blue-border)",
+                }}
+              >
+                <Sparkles className="w-4 h-4" style={{ color: "var(--blue-primary)" }} />
+                <span className="text-sm font-semibold" style={{ color: "var(--blue-primary)" }}>
                   Plataforma de Desarrollo Profesional
                 </span>
               </div>
             </div>
 
-            <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight" style={{ color: "var(--text-primary)" }}>
               Desarrolla las Habilidades que el{" "}
-              <span className="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
-                Mercado Global
-              </span>{" "}
+              <span style={{ color: "var(--blue-primary)" }}>Mercado Global</span>{" "}
               Demanda
             </h1>
 
-            <p className="text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl mx-auto">
+            <p className="text-xl mb-10 leading-relaxed max-w-2xl mx-auto" style={{ color: "var(--text-secondary)" }}>
               Skillea es la plataforma de upskilling para profesionales latinoamericanos
               que quieren competir y destacar en el mercado internacional.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" asChild className="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white px-8">
+              <Button size="lg" asChild className="bg-primary hover:bg-primary-hover text-primary-foreground px-8">
                 <Link to="/academy">
                   Explorar la Academia
                   <ArrowRight className="ml-2 w-4 h-4" />
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" asChild className="border-slate-600 text-slate-200 bg-transparent hover:bg-slate-800 hover:text-white">
+              <Button
+                size="lg"
+                variant="outline"
+                asChild
+                style={{
+                  background: "var(--bg-primary)",
+                  border: "1px solid var(--border-light)",
+                  color: "var(--text-primary)",
+                }}
+              >
                 <Link to="/academy#diagnostic">Descubrir mi Perfil</Link>
               </Button>
             </div>
@@ -94,40 +109,42 @@ const Index = () => {
         </section>
 
         {/* 2. STATS */}
-        <section className="py-12 border-y border-slate-800 bg-slate-900/50">
+        <section
+          className="py-12"
+          style={{
+            background: "var(--bg-primary)",
+            borderTop: "1px solid var(--border-light)",
+            borderBottom: "1px solid var(--border-light)",
+          }}
+        >
           <div className="max-w-5xl mx-auto px-6">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-              <div>
-                <div className="text-4xl font-bold text-emerald-400 mb-2">50+</div>
-                <div className="text-sm text-slate-400">Habilidades Prácticas</div>
-              </div>
-              <div>
-                <div className="text-4xl font-bold text-cyan-400 mb-2">100+</div>
-                <div className="text-sm text-slate-400">Ejercicios Aplicados</div>
-              </div>
-              <div>
-                <div className="text-4xl font-bold text-violet-400 mb-2">15+</div>
-                <div className="text-sm text-slate-400">Proyectos de Portfolio</div>
-              </div>
-              <div>
-                <div className="text-4xl font-bold text-orange-400 mb-2">LATAM</div>
-                <div className="text-sm text-slate-400">Diseñado para ti</div>
-              </div>
+              {[
+                { v: "50+", l: "Habilidades Prácticas", c: "var(--blue-primary)" },
+                { v: "100+", l: "Ejercicios Aplicados", c: "var(--emerald-primary)" },
+                { v: "15+", l: "Proyectos de Portfolio", c: "var(--amber-primary)" },
+                { v: "LATAM", l: "Diseñado para ti", c: "var(--blue-primary)" },
+              ].map((s) => (
+                <div key={s.l}>
+                  <div className="text-4xl font-bold mb-2" style={{ color: s.c }}>{s.v}</div>
+                  <div className="text-sm" style={{ color: "var(--text-secondary)" }}>{s.l}</div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
         {/* 3. QUÉ ES SKILLEA */}
-        <section className="py-24">
+        <section className="py-24" style={{ background: "var(--bg-primary)" }}>
           <div className="max-w-6xl mx-auto px-6">
             <div className="grid md:grid-cols-2 gap-16 items-center">
               <div>
-                <h2 className="text-4xl font-bold text-white mb-6">
+                <h2 className="text-4xl font-bold mb-6" style={{ color: "var(--text-primary)" }}>
                   No otro curso online.
                   <br />
-                  <span className="text-emerald-400">Un sistema de desarrollo real.</span>
+                  <span style={{ color: "var(--blue-primary)" }}>Un sistema de desarrollo real.</span>
                 </h2>
-                <p className="text-lg text-slate-300 mb-8 leading-relaxed">
+                <p className="text-lg mb-8 leading-relaxed" style={{ color: "var(--text-secondary)" }}>
                   Skillea combina contenido práctico, seguimiento de progreso y
                   un sistema de rutas estructuradas para que aprendas con dirección
                   y puedas medir tu avance en todo momento.
@@ -141,68 +158,57 @@ const Index = () => {
                     "Diseñado específicamente para el profesional LATAM",
                   ].map((t) => (
                     <div key={t} className="flex items-start gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-                      <span className="text-slate-300">{t}</span>
+                      <CheckCircle2 className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: "var(--emerald-primary)" }} />
+                      <span style={{ color: "var(--text-secondary)" }}>{t}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
               <div className="relative">
-                <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-8 border border-slate-700">
-                  <div className="text-xs text-slate-500 uppercase tracking-wide mb-6">
+                <div
+                  className="rounded-2xl p-8"
+                  style={{
+                    background: "var(--bg-primary)",
+                    border: "1px solid var(--border-light)",
+                    boxShadow: "var(--shadow-md)",
+                  }}
+                >
+                  <div className="text-xs uppercase tracking-wide mb-6" style={{ color: "var(--text-tertiary)" }}>
                     Tu progreso en la plataforma
                   </div>
 
                   <div className="space-y-4">
-                    <div>
-                      <div className="flex justify-between text-sm mb-2">
-                        <span className="text-slate-300">Identidad Profesional</span>
-                        <span className="text-emerald-400">4/5</span>
+                    {[
+                      { label: "Identidad Profesional", val: "4/5", color: "var(--blue-primary)", pct: "80%" },
+                      { label: "Comunicación", val: "3/5", color: "var(--blue-primary)", pct: "60%" },
+                      { label: "Ejecución", val: "1/5", color: "var(--amber-primary)", pct: "20%" },
+                      { label: "Estrategia", val: "0/5", color: "var(--text-tertiary)", pct: "0%" },
+                    ].map((r) => (
+                      <div key={r.label}>
+                        <div className="flex justify-between text-sm mb-2">
+                          <span style={{ color: "var(--text-secondary)" }}>{r.label}</span>
+                          <span style={{ color: r.color, fontWeight: 600 }}>{r.val}</span>
+                        </div>
+                        <div className="h-2 rounded-full" style={{ background: "var(--bg-tertiary)" }}>
+                          <div className="h-2 rounded-full" style={{ width: r.pct, background: r.color }} />
+                        </div>
                       </div>
-                      <div className="h-2 bg-slate-700 rounded-full">
-                        <div className="h-2 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full w-4/5"></div>
-                      </div>
-                    </div>
-                    <div>
-                      <div className="flex justify-between text-sm mb-2">
-                        <span className="text-slate-300">Comunicación</span>
-                        <span className="text-blue-400">3/5</span>
-                      </div>
-                      <div className="h-2 bg-slate-700 rounded-full">
-                        <div className="h-2 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full w-3/5"></div>
-                      </div>
-                    </div>
-                    <div>
-                      <div className="flex justify-between text-sm mb-2">
-                        <span className="text-slate-300">Ejecución</span>
-                        <span className="text-violet-400">1/5</span>
-                      </div>
-                      <div className="h-2 bg-slate-700 rounded-full">
-                        <div className="h-2 bg-gradient-to-r from-violet-500 to-purple-500 rounded-full w-1/5"></div>
-                      </div>
-                    </div>
-                    <div>
-                      <div className="flex justify-between text-sm mb-2">
-                        <span className="text-slate-300">Estrategia</span>
-                        <span className="text-slate-500">0/5</span>
-                      </div>
-                      <div className="h-2 bg-slate-700 rounded-full"></div>
-                    </div>
+                    ))}
                   </div>
 
-                  <div className="mt-6 pt-6 border-t border-slate-700 flex items-center gap-3">
+                  <div className="mt-6 pt-6 flex items-center gap-3" style={{ borderTop: "1px solid var(--border-light)" }}>
                     <div className="flex-1">
-                      <div className="text-xs text-slate-500 mb-1">Nivel actual</div>
-                      <div className="text-2xl font-bold text-white">8</div>
+                      <div className="text-xs mb-1" style={{ color: "var(--text-tertiary)" }}>Nivel actual</div>
+                      <div className="text-2xl font-bold" style={{ color: "var(--text-primary)" }}>8</div>
                     </div>
                     <div className="flex-1">
-                      <div className="text-xs text-slate-500 mb-1">XP total</div>
-                      <div className="text-2xl font-bold text-emerald-400">640</div>
+                      <div className="text-xs mb-1" style={{ color: "var(--text-tertiary)" }}>XP total</div>
+                      <div className="text-2xl font-bold" style={{ color: "var(--amber-primary)" }}>640</div>
                     </div>
                     <div className="flex-1">
-                      <div className="text-xs text-slate-500 mb-1">Racha</div>
-                      <div className="text-2xl font-bold text-orange-400">7 días</div>
+                      <div className="text-xs mb-1" style={{ color: "var(--text-tertiary)" }}>Racha</div>
+                      <div className="text-2xl font-bold" style={{ color: "var(--emerald-primary)" }}>7 días</div>
                     </div>
                   </div>
                 </div>
@@ -212,11 +218,18 @@ const Index = () => {
         </section>
 
         {/* 4. CÓMO FUNCIONA */}
-        <section className="py-24 bg-slate-900/50 border-y border-slate-800">
+        <section
+          className="py-24"
+          style={{
+            background: "var(--bg-secondary)",
+            borderTop: "1px solid var(--border-light)",
+            borderBottom: "1px solid var(--border-light)",
+          }}
+        >
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-16">
-              <h2 className="text-4xl font-bold text-white mb-4">Así Funciona</h2>
-              <p className="text-lg text-slate-400">
+              <h2 className="text-4xl font-bold mb-4" style={{ color: "var(--text-primary)" }}>Así Funciona</h2>
+              <p className="text-lg" style={{ color: "var(--text-secondary)" }}>
                 Tres pasos para empezar tu desarrollo profesional
               </p>
             </div>
@@ -225,33 +238,38 @@ const Index = () => {
               {[
                 {
                   n: "1",
-                  color: "emerald",
                   title: "Descubre tu Perfil",
                   desc: "Completa una evaluación inicial y obtén una ruta personalizada según tus objetivos y experiencia.",
-                  bg: "from-emerald-500/20 to-teal-500/20 border-emerald-500/30",
-                  text: "text-emerald-400",
+                  soft: "var(--blue-soft)",
+                  border: "var(--blue-border)",
+                  text: "var(--blue-primary)",
                 },
                 {
                   n: "2",
                   title: "Aprende y Construye",
                   desc: "Avanza por módulos prácticos. Cada ejercicio completado suma a tu portfolio y a tu progreso.",
-                  bg: "from-blue-500/20 to-cyan-500/20 border-blue-500/30",
-                  text: "text-blue-400",
+                  soft: "var(--amber-soft)",
+                  border: "var(--amber-border)",
+                  text: "var(--amber-hover)",
                 },
                 {
                   n: "3",
                   title: "Demuestra tu Valor",
                   desc: "Comparte tu progreso, portfolio y perfil con empleadores o clientes internacionales.",
-                  bg: "from-violet-500/20 to-purple-500/20 border-violet-500/30",
-                  text: "text-violet-400",
+                  soft: "var(--emerald-soft)",
+                  border: "var(--emerald-border)",
+                  text: "var(--emerald-hover)",
                 },
               ].map((s) => (
                 <div key={s.n} className="text-center">
-                  <div className={`w-16 h-16 bg-gradient-to-br ${s.bg} border rounded-2xl flex items-center justify-center mx-auto mb-6`}>
-                    <span className={`text-2xl font-bold ${s.text}`}>{s.n}</span>
+                  <div
+                    className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6"
+                    style={{ background: s.soft, border: `1px solid ${s.border}` }}
+                  >
+                    <span className="text-2xl font-bold" style={{ color: s.text }}>{s.n}</span>
                   </div>
-                  <h3 className="text-xl font-bold text-white mb-3">{s.title}</h3>
-                  <p className="text-slate-400">{s.desc}</p>
+                  <h3 className="text-xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>{s.title}</h3>
+                  <p style={{ color: "var(--text-secondary)" }}>{s.desc}</p>
                 </div>
               ))}
             </div>
@@ -259,80 +277,71 @@ const Index = () => {
         </section>
 
         {/* 5. PARA QUIÉN */}
-        <section className="py-24">
+        <section className="py-24" style={{ background: "var(--bg-primary)" }}>
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-16">
-              <h2 className="text-4xl font-bold text-white mb-4">
+              <h2 className="text-4xl font-bold mb-4" style={{ color: "var(--text-primary)" }}>
                 ¿Para Quién es Skillea?
               </h2>
             </div>
 
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-slate-800/50 border border-slate-700 rounded-xl p-8">
-                <Briefcase className="w-10 h-10 text-emerald-400 mb-4" />
-                <h3 className="text-xl font-bold text-white mb-3">
-                  Profesionales con 2-8 años de experiencia
-                </h3>
-                <p className="text-slate-400">
-                  Que quieren dar el salto a roles internacionales o remotos
-                  y necesitan fortalecer su perfil y habilidades clave.
-                </p>
-              </div>
-
-              <div className="bg-slate-800/50 border border-slate-700 rounded-xl p-8">
-                <Globe className="w-10 h-10 text-blue-400 mb-4" />
-                <h3 className="text-xl font-bold text-white mb-3">
-                  Profesionales que trabajan con equipos globales
-                </h3>
-                <p className="text-slate-400">
-                  Que necesitan mejorar comunicación, visibilidad y capacidad
-                  de ejecución en contextos multiculturales.
-                </p>
-              </div>
-
-              <div className="bg-slate-800/50 border border-slate-700 rounded-xl p-8">
-                <TrendingUp className="w-10 h-10 text-violet-400 mb-4" />
-                <h3 className="text-xl font-bold text-white mb-3">
-                  Freelancers y consultores independientes
-                </h3>
-                <p className="text-slate-400">
-                  Que quieren posicionarse mejor, atraer clientes internacionales
-                  y cobrar lo que realmente valen.
-                </p>
-              </div>
-
-              <div className="bg-slate-800/50 border border-slate-700 rounded-xl p-8">
-                <Users className="w-10 h-10 text-orange-400 mb-4" />
-                <h3 className="text-xl font-bold text-white mb-3">
-                  Empresas que quieren desarrollar su talento
-                </h3>
-                <p className="text-slate-400">
-                  Que buscan preparar a sus equipos para operar eficientemente
-                  en mercados y clientes internacionales.
-                </p>
-              </div>
+              {[
+                { Icon: Briefcase, color: "var(--blue-primary)", title: "Profesionales con 2-8 años de experiencia", desc: "Que quieren dar el salto a roles internacionales o remotos y necesitan fortalecer su perfil y habilidades clave." },
+                { Icon: Globe, color: "var(--emerald-primary)", title: "Profesionales que trabajan con equipos globales", desc: "Que necesitan mejorar comunicación, visibilidad y capacidad de ejecución en contextos multiculturales." },
+                { Icon: TrendingUp, color: "var(--amber-primary)", title: "Freelancers y consultores independientes", desc: "Que quieren posicionarse mejor, atraer clientes internacionales y cobrar lo que realmente valen." },
+                { Icon: Users, color: "var(--blue-primary)", title: "Empresas que quieren desarrollar su talento", desc: "Que buscan preparar a sus equipos para operar eficientemente en mercados y clientes internacionales." },
+              ].map(({ Icon, color, title, desc }) => (
+                <div
+                  key={title}
+                  className="rounded-xl p-8 transition-all duration-200 hover:-translate-y-1"
+                  style={{
+                    background: "var(--bg-primary)",
+                    border: "1px solid var(--border-light)",
+                    boxShadow: "var(--shadow-sm)",
+                  }}
+                >
+                  <Icon className="w-10 h-10 mb-4" style={{ color }} />
+                  <h3 className="text-xl font-bold mb-3" style={{ color: "var(--text-primary)" }}>{title}</h3>
+                  <p style={{ color: "var(--text-secondary)" }}>{desc}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
         {/* 6. CTA FINAL */}
-        <section className="py-24 bg-slate-900/50 border-t border-slate-800">
+        <section
+          className="py-24"
+          style={{
+            background: "var(--bg-secondary)",
+            borderTop: "1px solid var(--border-light)",
+          }}
+        >
           <div className="max-w-3xl mx-auto text-center px-6">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6" style={{ color: "var(--text-primary)" }}>
               Empieza a construir tu perfil profesional global
             </h2>
-            <p className="text-xl text-slate-300 mb-10">
-              Descubre en qué punto estás y qué camino tomar para llegar a donde
-              quieres estar.
+            <p className="text-xl mb-10" style={{ color: "var(--text-secondary)" }}>
+              Descubre en qué punto estás y qué camino tomar para llegar a donde quieres estar.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" asChild className="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white">
+              <Button size="lg" asChild className="bg-primary hover:bg-primary-hover text-primary-foreground">
                 <Link to="/academy">
                   Explorar la Academia
                   <ArrowRight className="ml-2 w-4 h-4" />
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" asChild className="border-slate-600 text-slate-200 bg-transparent hover:bg-slate-800 hover:text-white">
+              <Button
+                size="lg"
+                variant="outline"
+                asChild
+                style={{
+                  background: "var(--bg-primary)",
+                  border: "1px solid var(--border-light)",
+                  color: "var(--text-primary)",
+                }}
+              >
                 <Link to="/asesoria">Conocer Asesoría</Link>
               </Button>
             </div>
