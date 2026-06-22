@@ -32,30 +32,30 @@ const Academy = () => {
       <main className="flex-1">
         {/* SECCIÓN 1: Hero */}
         <section
-          style={{ background: "linear-gradient(180deg, #0d1117 0%, #070b14 100%)" }}
+          style={{ background: "var(--hero-bg)" }}
           className="pt-28 pb-20 px-6 text-center"
         >
           <div
             className="inline-flex items-center gap-2 mb-6"
             style={{
-              background: "rgba(255,255,255,0.06)",
-              border: "1px solid rgba(255,255,255,0.1)",
+              background: "rgba(255,255,255,0.08)",
+              border: "1px solid rgba(255,255,255,0.15)",
               borderRadius: "999px",
               padding: "6px 16px",
             }}
           >
-            <span className="text-sm font-medium" style={{ color: "var(--text-tertiary)" }}>
+            <span className="text-sm font-medium" style={{ color: "#E2E8F0" }}>
               Academia Profesional Skillea
             </span>
           </div>
 
-          <h1 className="text-5xl md:text-6xl font-bold mb-6" style={{ color: "var(--text-primary)" }}>
+          <h1 className="text-5xl md:text-6xl font-extrabold mb-6" style={{ color: "#FFFFFF" }}>
             Transforma tu Carrera Profesional
           </h1>
 
           <p
             className="text-xl mb-10 max-w-2xl mx-auto leading-relaxed"
-            style={{ color: "var(--text-tertiary)" }}
+            style={{ color: "#E2E8F0" }}
           >
             Plataforma de desarrollo profesional diseñada para latinoamericanos que buscan
             competir en el mercado global. Aprende con un sistema estructurado que se adapta
@@ -63,7 +63,7 @@ const Academy = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild style={{ background: "#10b981", color: "white" }}>
+            <Button asChild className="btn-golden border-0 font-semibold">
               <Link to="/diagnostic">
                 Descubrir mi Perfil <ArrowRight size={16} className="ml-2" />
               </Link>
@@ -71,9 +71,9 @@ const Academy = () => {
             <Button
               asChild
               style={{
-                border: "1px solid rgba(255,255,255,0.25)",
-                color: "var(--text-primary)",
-                background: "transparent",
+                border: "1px solid rgba(255,255,255,0.3)",
+                color: "#FFFFFF",
+                background: "rgba(255,255,255,0.04)",
               }}
             >
               <Link to="/study-catalog">Explorar Contenido</Link>
