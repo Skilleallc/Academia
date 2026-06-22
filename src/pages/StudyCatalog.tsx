@@ -851,7 +851,7 @@ const StudyCatalog: React.FC = () => {
 
 
   return (
-    <div className="h-screen flex flex-col" style={{ background: viewMode === "classic" ? "#f8fafc" : "#0B1220" }}>
+    <div className="h-screen flex flex-col" style={{ background: viewMode === "classic" ? "#f8fafc" : "#F8FAFC" }}>
       <Navbar />
 
 
@@ -926,156 +926,9 @@ const StudyCatalog: React.FC = () => {
           <></>
         )}
         {viewMode === "map" && (
-        /* CENTER — Canvas */
-
-        <div
-          className="flex-1 relative overflow-hidden"
-          style={{ cursor: isDragging ? "grabbing" : "crosshair", touchAction: "none" }}
-          onMouseDown={handleMouseDown}
-          onMouseMove={handleMouseMove}
-          onMouseUp={handleMouseUp}
-          onMouseLeave={handleMouseUp}
-          onTouchStart={handleTouchStart}
-          onTouchMove={handleTouchMove}
-          onTouchEnd={handleTouchEnd}
-          onClick={handleCanvasClick}
-          ref={canvasRef}
-        >
-          {/* Grid pattern background — subtle */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              backgroundImage: `linear-gradient(rgba(148,163,184,0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.09) 1px, transparent 1px)`,
-              backgroundSize: "40px 40px",
-            }}
-          />
-
-          {/* Vignette */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{ background: "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55) 100%)" }}
-          />
-
-          {/* SVG Canvas */}
-          <svg
-            width={CANVAS_W}
-            height={CANVAS_H}
-            viewBox={`0 0 ${CANVAS_W} ${CANVAS_H}`}
-            overflow="visible"
-            style={{
-              overflow: "visible",
-              transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
-              transformOrigin: "0 0",
-              transition: isDragging ? "none" : "transform 0.5s ease-in-out",
-            }}
-          >
-            {/* Defs for boss gradients */}
-            <defs>
-              <radialGradient id="bossGradAvail">
-                <stop offset="0%" stopColor="#1A0500" />
-                <stop offset="100%" stopColor="#050508" />
-              </radialGradient>
-              <radialGradient id="bossGradDone">
-                <stop offset="0%" stopColor="rgba(255,152,0,0.19)" />
-                <stop offset="100%" stopColor="#050508" />
-              </radialGradient>
-              <pattern id="bossGrid" width="6" height="6" patternUnits="userSpaceOnUse">
-                <path d="M 6 0 L 0 0 0 6" fill="none" stroke="rgba(255,152,0,0.3)" strokeWidth="0.5" />
-              </pattern>
-            </defs>
-
-            {renderConnections()}
-            {ALL_NODES.map(renderNode)}
-
-            {/* ─── Path Emblems — al final de cada path, después del BOSS ─── */}
-            {ALL_PATHS.map((p) => {
-              const bossNode = NODE_MAP[p.bossId];
-              if (!bossNode) return null;
-              // Phase 2 class filter: hide if user has chosen a class and path doesn't match
-              if (p.phase === 2 && chosenClass && p.classReq && p.classReq !== chosenClass) return null;
-              const bossStatus = (nodeStatuses[p.bossId] || "locked") as NodeStatus;
-              const inPath = !selectedPath || selectedPath === p.id;
-              return (
-                <PathEmblem
-                  key={`emblem-${p.id}`}
-                  pathId={p.id}
-                  pathName={p.name}
-                  bossNode={bossNode}
-                  status={bossStatus}
-                  isInSelectedPath={inPath}
-                  selectedPath={selectedPath}
-                  centerX={CENTER_X}
-                  centerY={CENTER_Y}
-                  isSelected={selectedEmblem === p.id}
-                  onClick={(pid) => { setSelectedNode(null); setSelectedEmblem(pid); }}
-                />
-
-              );
-            })}
-          </svg>
-
-          {/* Zoom controls */}
-          {/* Path selector — top-right, just before the right panel (desktop only) */}
-          <PathSelector
-            className="absolute top-3 right-3 hidden lg:block z-20"
-            selectedPath={selectedPath}
-            onSelectPath={handleSelectPath}
-            unlockedPhases={unlockedPhases}
-            nodeStatuses={nodeStatuses}
-          />
-
-          {/* Weekly leaderboard trigger */}
-          <button
-            onClick={() => setShowLeaderboard(true)}
-            className="absolute top-3 right-3 lg:right-[260px] z-20 flex items-center gap-2 rounded-xl px-3 py-2 transition-all duration-200 hover:scale-105"
-            style={{
-              background: "rgba(255,255,255,0.06)",
-              border: "1px solid rgba(245,166,35,0.30)",
-              backdropFilter: "blur(8px)",
-              color: "#F5A623",
-              fontSize: 12,
-              fontWeight: 600,
-            }}
-          >
-            <Trophy className="h-4 w-4" />
-            <span>Top Semanal</span>
-          </button>
-
-          {/* Zoom controls */}
-          <div className="absolute bottom-3 right-3 flex flex-col gap-1.5 sm:bottom-4 sm:right-4 sm:gap-2">
-            <Button variant="outline" size="icon" onClick={() => setZoom((z) => Math.min(MAX_ZOOM, z + 0.15))}
-              className="h-9 w-9 sm:h-10 sm:w-10"
-              style={{ background: "#0A0A14", borderColor: "#1A1A2E", color: "#E8E8F0" }}>
-              <ZoomIn className="h-4 w-4" />
-            </Button>
-            <Button variant="outline" size="icon" onClick={() => setZoom((z) => Math.max(MIN_ZOOM, z - 0.15))}
-              className="h-9 w-9 sm:h-10 sm:w-10"
-              style={{ background: "#0A0A14", borderColor: "#1A1A2E", color: "#E8E8F0" }}>
-              <ZoomOut className="h-4 w-4" />
-            </Button>
-            <Button variant="outline" size="icon" onClick={centerView}
-              className="h-9 w-9 sm:h-10 sm:w-10"
-              style={{ background: "#0A0A14", borderColor: "#1A1A2E", color: "#E8E8F0" }}>
-              <Crosshair className="h-4 w-4" />
-            </Button>
+          <div className="flex-1 overflow-hidden">
+            <RadialTreeView />
           </div>
-
-
-
-
-
-          {/* HUD inferior — solo mobile (en desktop el sidebar lo reemplaza) */}
-          <div className="lg:hidden">
-            <TreeHUD
-              currentPhase={currentPhase}
-              totalXp={(profile?.total_xp as number) ?? 0}
-              streak={(profile?.streak_current as number) ?? 0}
-              nodeStatuses={nodeStatuses}
-              unlockedPhases={unlockedPhases}
-              onEngageBoss={(node) => setBossModalNode(node)}
-            />
-          </div>
-        </div>
         )}
 
 
