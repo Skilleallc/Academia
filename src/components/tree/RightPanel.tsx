@@ -13,7 +13,7 @@ type ContentKind = "lectura" | "video" | "prueba" | "ejercicio" | "reflexion" | 
 function getContentMeta(node: TreeNode): {
   kind: ContentKind;
   label: string;
-  icon: React.ComponentType<{ size?: number; color?: string }>;
+  icon: LucideIcon;
   duration: string;
 } {
   if (node.type === "boss") return { kind: "boss", label: "Reto Boss", icon: Swords, duration: "~30 min" };
