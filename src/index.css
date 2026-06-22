@@ -223,27 +223,55 @@
   will-change: transform, opacity;
 }
 
-/* Navbar link hover (dentro de Skill Tree quedaba blanco; aquí pisa para light) */
-nav a.nav-link {
-  color: var(--text-secondary);
+/* Navbar dark navy */
+.navbar-dark {
+  background: var(--navbar-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
 }
-nav a.nav-link:hover {
-  color: var(--text-primary) !important;
+.navbar-dark a.nav-link {
+  color: #94A3B8;
+  transition: color 0.2s ease;
 }
-nav a.nav-link:hover span.nav-underline {
+.navbar-dark a.nav-link:hover {
+  color: #FFFFFF !important;
+}
+.navbar-dark a.nav-link.is-active {
+  color: var(--blue-light);
+}
+.navbar-dark a.nav-link:hover span.nav-underline {
   width: 100% !important;
-  background: var(--blue-primary);
+  background: var(--amber-primary);
 }
+.navbar-dark .nav-icon-btn {
+  color: #E2E8F0;
+}
+.navbar-dark .nav-icon-btn:hover {
+  background: rgba(255,255,255,0.08);
+  color: #FFFFFF;
+}
+
+/* Footer dark navy */
+.footer-dark {
+  background: var(--hero-bg);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  color: #94A3B8;
+}
+.footer-dark h4 { color: #FFFFFF; }
+.footer-dark a { color: #94A3B8; transition: color 0.2s ease; }
+.footer-dark a:hover { color: #FFFFFF; }
+.footer-dark .footer-muted { color: #64748B; }
 
 /* CTA dorado (botón ámbar marketing) */
 .btn-golden {
-  background: var(--amber-primary);
+  background: linear-gradient(135deg, var(--amber-primary), var(--amber-hover));
   color: #fff;
+  transition: all 0.2s ease;
 }
 .btn-golden:hover {
-  background: var(--amber-hover);
-  box-shadow: 0 4px 20px rgba(245, 158, 11, 0.35);
-  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(245, 166, 35, 0.40);
+  transform: scale(1.03);
 }
 
 /* Weekly leaderboard modal entrance */
