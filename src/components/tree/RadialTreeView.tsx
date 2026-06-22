@@ -927,44 +927,51 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
       </div>
 
 
-      {/* Zoom controls */}
+      {/* Zoom controls — bottom-left, above XP bar */}
       <div
         className="absolute z-30"
         style={{
-          top: 12, left: 12,
+          bottom: 80, left: 16,
           display: "flex", flexDirection: "column", gap: 4,
-          background: "#FFFFFF", border: "1px solid #E2E8F0",
-          borderRadius: 10, padding: 4,
-          boxShadow: "0 2px 8px rgba(15,23,42,0.06)",
         }}
       >
         <button onClick={zoomIn} disabled={zoom >= MAX_ZOOM}
           style={{
-            width: 30, height: 30, border: "none", background: "transparent",
-            borderRadius: 6, cursor: zoom >= MAX_ZOOM ? "not-allowed" : "pointer",
+            width: 36, height: 36,
+            background: "#FFFFFF", border: "1px solid #E2E8F0",
+            borderRadius: 8, fontSize: 18, fontWeight: 300,
+            cursor: zoom >= MAX_ZOOM ? "not-allowed" : "pointer",
             color: zoom >= MAX_ZOOM ? "#CBD5E1" : "#475569",
             display: "flex", alignItems: "center", justifyContent: "center",
+            boxShadow: "0 1px 4px rgba(0,0,0,0.08)", transition: "all 0.15s",
           }}>
           <Plus size={16} />
         </button>
         <button onClick={zoomReset}
+          title="Centrar y restablecer zoom"
           style={{
-            width: 30, height: 24, border: "none", background: "transparent",
-            borderRadius: 6, cursor: "pointer",
-            color: "#475569", fontSize: 10, fontWeight: 700,
+            width: 36, height: 28,
+            background: "#F8FAFC", border: "1px solid #E2E8F0",
+            borderRadius: 6, fontSize: 11, fontWeight: 700, color: "#64748B",
+            cursor: "pointer",
+            display: "flex", alignItems: "center", justifyContent: "center",
           }}>
           {Math.round(zoom * 100)}%
         </button>
         <button onClick={zoomOut} disabled={zoom <= MIN_ZOOM}
           style={{
-            width: 30, height: 30, border: "none", background: "transparent",
-            borderRadius: 6, cursor: zoom <= MIN_ZOOM ? "not-allowed" : "pointer",
+            width: 36, height: 36,
+            background: "#FFFFFF", border: "1px solid #E2E8F0",
+            borderRadius: 8, fontSize: 18, fontWeight: 300,
+            cursor: zoom <= MIN_ZOOM ? "not-allowed" : "pointer",
             color: zoom <= MIN_ZOOM ? "#CBD5E1" : "#475569",
             display: "flex", alignItems: "center", justifyContent: "center",
+            boxShadow: "0 1px 4px rgba(0,0,0,0.08)", transition: "all 0.15s",
           }}>
           <Minus size={16} />
         </button>
       </div>
+
 
       <button onClick={reset}
         className="absolute top-3 z-30 px-3 py-1.5 rounded-md text-xs font-semibold inline-flex items-center gap-1.5"
