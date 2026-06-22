@@ -1050,17 +1050,26 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
         </div>
 
         <div style={{ display: "flex", gap: 16, flexShrink: 0 }}>
-          <div style={{ textAlign: "center" }}>
+          <div
+            title={`Nodos completados: ${completedCount} de ${totalNodes} habilidades desbloqueadas en tu árbol.`}
+            style={{ textAlign: "center", cursor: "help" }}
+          >
             <div style={{ fontSize: 14, fontWeight: 700, color: "#10B981" }}>
               {completedCount}<span style={{ color: "#94A3B8", fontWeight: 500 }}>/{totalNodes}</span>
             </div>
             <div style={{ fontSize: 10, color: "#94A3B8" }}>Nodos</div>
           </div>
-          <div style={{ textAlign: "center" }}>
+          <div
+            title={`Secretos descubiertos: ${unlockedSecrets}. Nodos ocultos que se revelan al cumplir requisitos especiales.`}
+            style={{ textAlign: "center", cursor: "help" }}
+          >
             <div style={{ fontSize: 14, fontWeight: 700, color: "#7C3AED" }}>{unlockedSecrets}</div>
             <div style={{ fontSize: 10, color: "#94A3B8" }}>Secretos</div>
           </div>
-          <div style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
+          <div
+            title={`Racha actual: ${streak} día${streak === 1 ? "" : "s"} consecutivo${streak === 1 ? "" : "s"} de actividad. ¡No la pierdas!`}
+            style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", cursor: "help" }}
+          >
             <div style={{ fontSize: 14, fontWeight: 700, color: "#F5A623", display: "flex", alignItems: "center", gap: 4 }}>
               {streak}<Flame size={14} />
             </div>
