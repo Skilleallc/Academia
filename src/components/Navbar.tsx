@@ -5,6 +5,7 @@ import { Menu, X, LogIn, UserPlus } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import UserProfileMenu from "./UserProfileMenu";
 import AdminButton from "./AdminButton";
+import NotificationBell from "./NotificationBell";
 import logoSrc from "@/assets/logo-skillea.png";
 
 const NAV_LINKS = [
@@ -89,7 +90,8 @@ const Navbar = () => {
           {/* Right side */}
           <div className="hidden md:flex items-center gap-3">
             {isAuthenticated ? (
-              <div className="flex items-center">
+              <div className="flex items-center gap-1">
+                <NotificationBell />
                 <AdminButton />
                 <UserProfileMenu />
               </div>
@@ -122,6 +124,7 @@ const Navbar = () => {
           <div className="md:hidden flex items-center space-x-2">
             {isAuthenticated && (
               <>
+                <NotificationBell />
                 <AdminButton />
                 <UserProfileMenu />
               </>
