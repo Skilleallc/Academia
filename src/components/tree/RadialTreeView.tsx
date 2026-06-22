@@ -940,7 +940,7 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
         <RightPanel
           selectedNode={selectedNode}
           completed={completed}
-          onClose={() => setSelectedNodeId(null)}
+          onClose={closePanel}
           onStart={handleStart}
           onReview={handleReview}
         />
