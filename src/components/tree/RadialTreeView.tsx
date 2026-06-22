@@ -629,6 +629,7 @@ const RadialTreeView: React.FC<RadialTreeViewProps> = () => {
   const [containerSize, setContainerSize] = useState({ w: 1200, h: 800 });
   const [hovered, setHovered] = useState<{ node: RadialNode; x: number; y: number } | null>(null);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+  const [panelOpen, setPanelOpen] = useState(false);
   const [zoom, setZoom] = useState(1);
 
   useEffect(() => {
