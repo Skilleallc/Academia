@@ -55,7 +55,7 @@ const NotificationBell = () => {
         <Button
           variant="ghost"
           size="icon"
-          className="relative text-foreground hover:bg-muted"
+          className="nav-icon-btn relative"
           aria-label="Notificaciones"
         >
           <Bell size={20} />

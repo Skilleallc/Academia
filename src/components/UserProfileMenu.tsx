@@ -33,9 +33,9 @@ const UserProfileMenu = () => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" className="relative h-10 w-10 rounded-full">
-          <Avatar>
-            <AvatarFallback className="bg-primary/10 text-primary">
+        <Button variant="ghost" className="nav-icon-btn relative h-10 w-10 rounded-full p-0">
+          <Avatar className="h-8 w-8">
+            <AvatarFallback className="navbar-avatar-fallback">
               {getInitials()}
             </AvatarFallback>
           </Avatar>

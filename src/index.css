@@ -246,10 +246,25 @@
 }
 .navbar-dark .nav-icon-btn {
   color: #E2E8F0;
+  border: 1px solid transparent;
 }
 .navbar-dark .nav-icon-btn:hover {
   background: rgba(255,255,255,0.08);
   color: #FFFFFF;
+}
+.navbar-dark .nav-icon-btn svg {
+  color: #E2E8F0;
+  stroke: #E2E8F0;
+}
+.navbar-dark .nav-icon-btn:hover svg {
+  color: #FFFFFF;
+  stroke: #FFFFFF;
+}
+.navbar-dark .navbar-avatar-fallback {
+  background: rgba(255,255,255,0.12);
+  color: #FFFFFF;
+  border: 1px solid rgba(255,255,255,0.22);
+  font-weight: 700;
 }
 
 /* Footer dark navy */
