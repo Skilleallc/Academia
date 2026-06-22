@@ -1,19 +1,15 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import { BookOpen, Filter, Flame, Swords, Map, LayoutList } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Check, Map, List } from "lucide-react";
 import {
   ALL_PATHS, NODE_MAP, PATH_COLORS, NodeStatus, PathId, TreeNode,
 } from "@/data/careerTreeData";
-import { useAuth } from "@/context/AuthContext";
-import { useUserExperience } from "@/hooks/useUserExperience";
 
 // Paths principales (Fase 1) — los 4 core para el filtro visual
-const CORE_PATHS: { id: PathId; name: string; label: string }[] = [
-  { id: "identity", name: "IDENTITY", label: "Marca Personal" },
-  { id: "vanguard", name: "VANGUARD", label: "Comunicación Global" },
-  { id: "ghost", name: "GHOST", label: "Presencia Digital" },
-  { id: "oracle", name: "ORACLE", label: "Estrategia de Mercado" },
+const CORE_PATHS: { id: PathId; label: string; sub: string }[] = [
+  { id: "identity", label: "Identity", sub: "Marca Personal" },
+  { id: "vanguard", label: "Vanguard", sub: "Comunicación Global" },
+  { id: "ghost", label: "Ghost", sub: "Entrega y Ejecución" },
+  { id: "oracle", label: "Oracle", sub: "Estrategia" },
 ];
 
 export type TreeViewMode = "map" | "classic";
@@ -32,120 +28,126 @@ interface SkillTreeSidebarProps {
 }
 
 export const SkillTreeSidebar: React.FC<SkillTreeSidebarProps> = ({
-  currentPhase, streak, nodeStatuses, unlockedPhases, pathFilters, onTogglePathFilter, onEngageBoss,
-  viewMode, onChangeView,
+  nodeStatuses, pathFilters, onTogglePathFilter, viewMode, onChangeView,
 }) => {
-  const { user } = useAuth();
-  const { data: exp } = useUserExperience(user?.id);
-
-  const level = exp?.level ?? 1;
-  const xpIntoLevel = exp?.currentXP ?? 0;
-  const xpSpan = Math.max(1, exp?.xpToNextLevel ?? 1);
-  const xpPct = Math.min(100, Math.round((xpIntoLevel / xpSpan) * 100));
-  const totalXp = exp?.total_xp_earned ?? 0;
-
-  const findAvailableBoss = (): TreeNode | null => {
-    const anyPath = ALL_PATHS.find(
-      (p) => nodeStatuses[p.bossId] === "available" && unlockedPhases.has(p.phase)
-    );
-    return anyPath ? NODE_MAP[anyPath.bossId] ?? null : null;
-  };
-  const activeBoss = findAvailableBoss();
-
   return (
     <aside
-      className="hidden lg:flex flex-col flex-shrink-0 bg-white border-r border-slate-200 overflow-y-auto"
-      style={{ width: 280 }}
+      className="hidden lg:flex flex-shrink-0"
+      style={{
+        width: 220,
+        background: "#FFFFFF",
+        borderRight: "1px solid #E2E8F0",
+        display: "flex",
+        flexDirection: "column",
+        padding: "16px",
+        gap: "20px",
+        overflowY: "auto",
+      }}
     >
-      {/* Header */}
-      <div className="px-5 pt-5 pb-4 border-b border-slate-100">
-        <h2 className="text-xl font-bold text-slate-900" style={{ fontFamily: "Syne, sans-serif", letterSpacing: 0.5 }}>
-          Mi Mapa
-        </h2>
-        <p className="text-xs text-slate-500 mt-0.5">Fase {currentPhase} · Tu progreso</p>
+      {/* Toggle Mapa / Clásica */}
+      <div
+        style={{
+          display: "flex",
+          background: "#F1F5F9",
+          borderRadius: 10,
+          padding: 3,
+          gap: 2,
+        }}
+      >
+        <button
+          onClick={() => onChangeView("map")}
+          style={{
+            flex: 1, padding: 7,
+            borderRadius: 8, border: "none",
+            fontSize: 12, fontWeight: 600,
+            cursor: "pointer", transition: "all 0.2s",
+            background: viewMode === "map" ? "#FFFFFF" : "transparent",
+            color: viewMode === "map" ? "#0F172A" : "#64748B",
+            boxShadow: viewMode === "map" ? "0 1px 3px rgba(0,0,0,0.08)" : "none",
+            display: "flex", alignItems: "center",
+            justifyContent: "center", gap: 5,
+          }}
+        >
+          <Map size={13} />
+          Mapa
+        </button>
+        <button
+          onClick={() => onChangeView("classic")}
+          style={{
+            flex: 1, padding: 7,
+            borderRadius: 8, border: "none",
+            fontSize: 12, fontWeight: 600,
+            cursor: "pointer", transition: "all 0.2s",
+            background: viewMode === "classic" ? "#FFFFFF" : "transparent",
+            color: viewMode === "classic" ? "#0F172A" : "#64748B",
+            boxShadow: viewMode === "classic" ? "0 1px 3px rgba(0,0,0,0.08)" : "none",
+            display: "flex", alignItems: "center",
+            justifyContent: "center", gap: 5,
+          }}
+        >
+          <List size={13} />
+          Clásica
+        </button>
       </div>
 
-      {/* View mode toggle */}
-      <div className="px-5 pt-4">
-        <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-slate-100">
-          <button
-            onClick={() => onChangeView("map")}
-            className={`flex items-center justify-center gap-1.5 py-1.5 rounded-md text-xs font-semibold transition-all ${
-              viewMode === "map" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-700"
-            }`}
-          >
-            <Map className="h-3.5 w-3.5" /> Mapa
-          </button>
-          <button
-            onClick={() => onChangeView("classic")}
-            className={`flex items-center justify-center gap-1.5 py-1.5 rounded-md text-xs font-semibold transition-all ${
-              viewMode === "classic" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-700"
-            }`}
-          >
-            <LayoutList className="h-3.5 w-3.5" /> Clásica
-          </button>
-        </div>
-      </div>
-
-
-
-      {/* Level + XP card */}
-      <div className="px-5 pt-4">
-        <div className="rounded-xl bg-gradient-to-br from-slate-50 to-slate-100 border border-slate-200 p-4">
-          <div className="flex items-end justify-between mb-3">
-            <div>
-              <div className="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">Nivel</div>
-              <div className="text-3xl font-bold text-slate-900 leading-none mt-1" style={{ fontFamily: "Syne, sans-serif" }}>
-                {level}
-              </div>
-            </div>
-            <div className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-orange-50 border border-orange-200">
-              <Flame className="h-3 w-3 text-orange-500" />
-              <span className="text-xs font-bold text-orange-600">{streak}</span>
-            </div>
-          </div>
-          <div className="h-2 rounded-full bg-slate-200 overflow-hidden">
-            <div
-              className="h-full rounded-full transition-all duration-500"
-              style={{ width: `${xpPct}%`, background: "linear-gradient(90deg,#3B82F6,#8B5CF6)" }}
-            />
-          </div>
-          <div className="flex items-center justify-between mt-2 text-[11px]">
-            <span className="font-mono text-slate-600">{xpIntoLevel} / {xpSpan} XP</span>
-            <span className="text-slate-400">{xpPct}%</span>
-          </div>
-          <div className="mt-2 text-[10px] text-slate-400 font-mono">Total: {totalXp} XP</div>
-        </div>
-      </div>
-
-      {/* Progress per Path */}
-      <div className="px-5 pt-5">
-        <h3 className="text-[10px] uppercase tracking-widest text-slate-500 font-bold mb-3">
+      {/* Progreso por Path */}
+      <div>
+        <div
+          style={{
+            fontSize: 10, fontWeight: 700, color: "#94A3B8",
+            textTransform: "uppercase", letterSpacing: "0.07em",
+            marginBottom: 12,
+          }}
+        >
           Progreso por Path
-        </h3>
-        <div className="space-y-3">
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           {CORE_PATHS.map((p) => {
             const path = ALL_PATHS.find((x) => x.id === p.id);
-            if (!path) return null;
-            const total = path.nodeIds.length;
-            const completed = path.nodeIds.filter((id) => nodeStatuses[id] === "completed").length;
-            const pct = total > 0 ? (completed / total) * 100 : 0;
+            const total = path?.nodeIds.length ?? 0;
+            const completed = path
+              ? path.nodeIds.filter((id) => nodeStatuses[id] === "completed").length
+              : 0;
+            const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
             const color = PATH_COLORS[p.id];
             return (
               <div key={p.id}>
-                <div className="flex items-center justify-between mb-1.5">
-                  <div className="flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full" style={{ background: color }} />
-                    <span className="text-xs font-bold text-slate-700" style={{ letterSpacing: 0.5 }}>
-                      {p.name}
+                <div
+                  style={{
+                    display: "flex", justifyContent: "space-between",
+                    alignItems: "center", marginBottom: 5,
+                  }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                    <div style={{ width: 7, height: 7, borderRadius: "50%", background: color }} />
+                    <span style={{ fontSize: 12, fontWeight: 600, color: "#0F172A" }}>
+                      {p.label}
                     </span>
                   </div>
-                  <span className="text-[11px] font-mono text-slate-500">{completed}/{total}</span>
+                  <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                    <span style={{ fontSize: 11, color: "#94A3B8" }}>
+                      {completed}/{total}
+                    </span>
+                    <span style={{ fontSize: 11, fontWeight: 700, color }}>
+                      {pct}%
+                    </span>
+                  </div>
                 </div>
-                <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                <div
+                  style={{
+                    height: 4, background: "#F1F5F9",
+                    borderRadius: 2, overflow: "hidden",
+                  }}
+                >
                   <div
-                    className="h-full rounded-full transition-all duration-500"
-                    style={{ width: `${pct}%`, background: color }}
+                    style={{
+                      height: "100%",
+                      width: `${pct}%`,
+                      background: color,
+                      borderRadius: 2,
+                      transition: "width 0.5s ease",
+                    }}
                   />
                 </div>
               </div>
@@ -154,69 +156,67 @@ export const SkillTreeSidebar: React.FC<SkillTreeSidebarProps> = ({
         </div>
       </div>
 
-      {/* Filters */}
-      <div className="px-5 pt-5">
-        <div className="flex items-center gap-2 mb-3">
-          <Filter className="h-3.5 w-3.5 text-slate-500" />
-          <h3 className="text-[10px] uppercase tracking-widest text-slate-500 font-bold">
-            Filtrar Paths
-          </h3>
+      {/* Separador */}
+      <div style={{ height: 1, background: "#F1F5F9" }} />
+
+      {/* Filtrar Paths */}
+      <div>
+        <div
+          style={{
+            fontSize: 10, fontWeight: 700, color: "#94A3B8",
+            textTransform: "uppercase", letterSpacing: "0.07em",
+            marginBottom: 12,
+          }}
+        >
+          Filtrar Paths
         </div>
-        <div className="space-y-2">
+
+        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           {CORE_PATHS.map((p) => {
             const color = PATH_COLORS[p.id];
             const checked = pathFilters[p.id] ?? true;
             return (
               <label
                 key={p.id}
-                className="flex items-center gap-2.5 px-2 py-1.5 rounded-md hover:bg-slate-50 cursor-pointer transition-colors"
+                style={{
+                  display: "flex", alignItems: "center", gap: 9,
+                  cursor: "pointer", padding: "6px 8px",
+                  borderRadius: 8, transition: "background 0.15s",
+                }}
+                onClick={() => onTogglePathFilter(p.id)}
+                onMouseOver={(e) => (e.currentTarget.style.background = "#F8FAFC")}
+                onMouseOut={(e) => (e.currentTarget.style.background = "transparent")}
               >
-                <input
-                  type="checkbox"
-                  checked={checked}
-                  onChange={() => onTogglePathFilter(p.id)}
-                  className="h-3.5 w-3.5 rounded border-slate-300"
-                  style={{ accentColor: color }}
-                />
-                <span className="text-xs font-semibold text-slate-700">{p.name}</span>
-                <span className="text-[10px] text-slate-400 ml-auto">{p.label}</span>
+                <div
+                  style={{
+                    width: 16, height: 16,
+                    borderRadius: 4, flexShrink: 0,
+                    background: checked ? color : "#FFFFFF",
+                    border: `2px solid ${checked ? color : "#CBD5E1"}`,
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                    transition: "all 0.15s",
+                  }}
+                >
+                  {checked && <Check size={10} color="white" strokeWidth={3} />}
+                </div>
+
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontSize: 12, fontWeight: 600, color: "#0F172A" }}>
+                    {p.label}
+                  </div>
+                  <div
+                    style={{
+                      fontSize: 10, color: "#94A3B8",
+                      overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
+                    }}
+                  >
+                    {p.sub}
+                  </div>
+                </div>
               </label>
             );
           })}
         </div>
-      </div>
-
-      {/* Active BOSS */}
-      {activeBoss && (
-        <div className="px-5 pt-5">
-          <button
-            onClick={() => onEngageBoss(activeBoss)}
-            className="w-full text-left rounded-xl border border-amber-300 bg-gradient-to-br from-amber-50 to-orange-50 px-3 py-2.5 hover:border-amber-400 hover:shadow-md transition-all"
-          >
-            <div className="flex items-center gap-2 mb-1">
-              <Swords className="h-3 w-3 text-amber-600" />
-              <span className="text-[9px] uppercase tracking-widest font-bold text-amber-700">
-                BOSS disponible
-              </span>
-            </div>
-            <div className="text-xs font-bold text-slate-800 truncate" style={{ fontFamily: "Syne, sans-serif" }}>
-              {activeBoss.title}
-            </div>
-          </button>
-        </div>
-      )}
-
-      {/* Spacer */}
-      <div className="flex-1" />
-
-      {/* Help button */}
-      <div className="px-5 pt-5 pb-5">
-        <Button asChild variant="outline" className="w-full justify-start gap-2 border-slate-200 text-slate-700 hover:bg-slate-50">
-          <Link to="/academy?tab=guide">
-            <BookOpen className="h-4 w-4" />
-            Guía del Sistema
-          </Link>
-        </Button>
       </div>
     </aside>
   );

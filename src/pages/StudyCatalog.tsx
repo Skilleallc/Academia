@@ -883,7 +883,7 @@ const StudyCatalog: React.FC = () => {
           onClick={() => setSidebarOpen((v) => !v)}
           className="hidden lg:flex items-center gap-1.5 absolute top-3 z-30 px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all shadow-sm"
           style={{
-            left: sidebarOpen ? 280 - 16 : 12,
+            left: sidebarOpen ? 220 - 16 : 12,
             background: viewMode === "classic" ? "#ffffff" : "rgba(15,23,42,0.9)",
             border: viewMode === "classic" ? "1px solid #e2e8f0" : "1px solid rgba(148,163,184,0.25)",
             color: viewMode === "classic" ? "#0f172a" : "#E2E8F0",
