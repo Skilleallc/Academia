@@ -20,6 +20,7 @@ import BossModal from "@/components/tree/BossModal";
 import PathEmblem from "@/components/tree/PathEmblem";
 import SkillTreeSidebar, { TreeViewMode } from "@/components/tree/SkillTreeSidebar";
 import ClassicTreeView from "@/components/tree/ClassicTreeView";
+import RadialTreeView from "@/components/tree/RadialTreeView";
 import { Lock, X, ZoomIn, ZoomOut, Crosshair, BookOpen, Video, ClipboardList, PenLine, Sparkles, Trophy, Clock, Award, Swords, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import WeeklyLeaderboardModal from "@/components/tree/WeeklyLeaderboardModal";
 import { Button } from "@/components/ui/button";
