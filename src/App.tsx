@@ -23,6 +23,7 @@ import Diagnostic from "./pages/Diagnostic";
 import NotFound from "./pages/NotFound";
 import Staffing from "./pages/Staffing";
 import Nosotros from "./pages/Nosotros";
+import Servicios from "./pages/Servicios";
 
 const queryClient = new QueryClient();
 
