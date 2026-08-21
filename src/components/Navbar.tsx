@@ -10,10 +10,10 @@ import logoSrc from "@/assets/logo-skillea.png";
 
 const NAV_LINKS = [
   { label: "Inicio", to: "/" },
+  { label: "Servicios", to: "/servicios" },
   { label: "Academia", to: "/academy" },
-  { label: "Asesoría", to: "/asesoria" },
   { label: "Staffing", to: "/staffing" },
-  { label: "Nosotros", to: "/nosotros" },
+  { label: "Sobre Nosotros", to: "/sobre-nosotros" },
 ];
 
 const Navbar = () => {
